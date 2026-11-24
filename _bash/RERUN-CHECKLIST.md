@@ -597,7 +597,7 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       Submitted 2026-11-19 (cluster 12597746); the first run took ~16 h.
       PASS 2026-11-20 (10.4 h): time set 7,869,842 sites, space 8,111,855,
       all 12,940,196.
-- [ ] **K3.** `03-select-time/00-baypass-inputs` → `01-baypass-init` →
+- [x] **K3.** `03-select-time/00-baypass-inputs` → `01-baypass-init` →
       `02-check-omegas` → `03-baypass-beta` (270 jobs).
       Inputs PASS 2026-11-20 (0.2 h): SNPs kept mp050 1,019,795, mp075
       964,052, mp100 596,437 (18 pools: 1,023,857; 955,748; 528,372);
@@ -608,7 +608,10 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       to `tany_dir("baypass-init")` when a drive is connected.
       Check-omegas PASS 2026-11-22: FMD within settings mp050 0.17-0.20,
       mp075 0.20-0.22, mp100 0.28-0.31 (18 pools: 0.22-0.33).
-      Beta (270 jobs; 4 GB memory, 10 GB disk) submitted 2026-11-22.
+      Beta (270 jobs; 4 GB memory, 10 GB disk) submitted 2026-11-22;
+      PASS 2026-11-24 (longest 30.6 h, mp050-sub1-logN-beta0-run4).
+      Outputs (54 GB) copied to LAN_4TB_SSD (`tany_dir("baypass-beta")`,
+      MD5s match).
 - [x] **K4.** PODs: `_R/baypass-pod-inputs.R` (new Ω) → `04-baypass-pod`.
       Init outputs copied to LAN_4TB_SSD (MD5s match) 2026-11-22. POD
       inputs built 2026-11-22 (`_data/baypass-pod-inputs.txt`: 400,000
@@ -630,3 +633,11 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       1.04-1.13). POD medians at the BF ceiling: 0-3 per pair (18 pools:
       up to 11, all hm_logN_6). GPD fit works in 4 of 9 pairs (18 pools:
       2); the rule (no GPD in step 5) is unchanged.
+      Also done 2026-11-24: `_R/baypass-pod-xtx.R` (POD/real XtX ratios
+      0.999-1.012, match in 9 of 9) and `_R/baypass-pdelta-check.R`:
+      **the POD null fails its criterion in 5 of 9 pairs** (real mean
+      P(δ) above the POD maximum), including `hm_logN_6` in all three
+      settings (e.g. mp050: real 0.00432, POD max 0.00404; 18 pools: 9
+      of 9 held). By the rule, step 5 waits for the owner's decision.
+      `_R/baypass-read-bf.R` was also run (writes `_data/baypass-bf.rds`,
+      270 of 270 outputs found); nothing in it has been looked at.
