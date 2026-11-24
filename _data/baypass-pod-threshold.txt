@@ -1,368 +1,228 @@
 == 1. Omega re-estimated from POD vs. Omega simulated from
-    tag  fmd trace_ratio diag_ratio_min diag_ratio_max offdiag_cor
-1 mp050 1.11       0.984          0.831           1.05       0.997
-2 mp075 1.13       0.981          0.841           1.04       0.998
-3 mp100 1.04       0.976          0.828           1.05       0.998
+    tag   fmd trace_ratio diag_ratio_min diag_ratio_max offdiag_cor
+1 mp050 0.896       0.979          0.835           1.06       0.999
+2 mp075 0.857       0.979          0.842           1.06       0.998
+3 mp100 0.755       0.983          0.851           1.05       0.999
   offdiag_mean_pod offdiag_mean_sim
-1        -0.000198         0.000420
-2        -0.000266         0.000317
-3        -0.000385         0.000237
-(Real subsamples within a setting: FMD 0.22-0.33; Gautier 2015 uses
+1        -0.000346         2.65e-04
+2        -0.000380         1.50e-04
+3        -0.000486         6.95e-05
+(Real subsamples within a setting: FMD 0.17-0.31; Gautier 2015 uses
  FMD < 0.5 as close.)
 
 POD covariate-model outputs found: 90 of 90
 
 == 2. Null BF (dB) quantiles
-     tag covariate    statistic    snps   q99  q999 q9999   max at_ceiling
-1  mp050 hm_logN_6 median of 10  400000 10.97 19.43 33.81 59.96         11
-2  mp050 hm_logN_6   single run 4000000 12.35 21.08 49.95 59.96        275
-3  mp050      logN median of 10  400000  9.91 18.85 28.96 56.95          0
-4  mp050      logN   single run 4000000 10.78 19.72 31.48 59.96         64
-5  mp050 logN_lag1 median of 10  400000  6.16 15.48 24.68 38.01          0
-6  mp050 logN_lag1   single run 4000000  7.08 15.98 25.62 59.96          5
-7  mp075 hm_logN_6 median of 10  400000 11.62 20.41 38.87 59.96         11
-8  mp075 hm_logN_6   single run 4000000 12.96 21.95 52.17 59.96        301
-9  mp075      logN median of 10  400000  9.56 19.02 28.67 59.96          1
-10 mp075      logN   single run 4000000 10.35 19.56 30.84 59.96         29
-11 mp075 logN_lag1 median of 10  400000  5.82 15.00 23.86 58.45          0
-12 mp075 logN_lag1   single run 4000000  6.73 15.51 24.86 59.96         11
-13 mp100 hm_logN_6 median of 10  400000 11.32 20.51 31.08 59.96          7
-14 mp100 hm_logN_6   single run 4000000 12.57 21.70 43.50 59.96        179
-15 mp100      logN median of 10  400000  9.15 18.22 28.14 59.96          2
-16 mp100      logN   single run 4000000  9.87 18.73 29.13 59.96         33
-17 mp100 logN_lag1 median of 10  400000  5.79 14.86 24.11 53.93          0
-18 mp100 logN_lag1   single run 4000000  6.52 15.30 24.46 59.96          4
+     tag covariate    statistic    snps  q99  q999 q9999   max at_ceiling
+1  mp050 hm_logN_6 median of 10  400000 7.34 16.45 25.49 48.82          0
+2  mp050 hm_logN_6   single run 4000000 7.94 16.87 26.61 59.96          5
+3  mp050      logN median of 10  400000 9.17 18.50 29.20 59.96          3
+4  mp050      logN   single run 4000000 9.97 19.00 30.53 59.96         71
+5  mp050 logN_lag1 median of 10  400000 5.27 14.59 23.16 44.82          0
+6  mp050 logN_lag1   single run 4000000 6.33 15.08 24.18 59.96          5
+7  mp075 hm_logN_6 median of 10  400000 7.08 16.74 25.16 41.42          0
+8  mp075 hm_logN_6   single run 4000000 7.64 17.03 25.94 53.93          0
+9  mp075      logN median of 10  400000 8.86 18.05 27.96 59.96          2
+10 mp075      logN   single run 4000000 9.63 18.55 29.20 59.96         30
+11 mp075 logN_lag1 median of 10  400000 5.16 14.31 22.78 54.56          0
+12 mp075 logN_lag1   single run 4000000 6.11 14.79 23.48 59.96          6
+13 mp100 hm_logN_6 median of 10  400000 6.64 16.15 25.14 56.95          0
+14 mp100 hm_logN_6   single run 4000000 7.21 16.40 25.66 59.96          3
+15 mp100      logN median of 10  400000 9.08 18.04 27.20 59.96          1
+16 mp100      logN   single run 4000000 9.72 18.65 28.14 59.96         16
+17 mp100 logN_lag1 median of 10  400000 5.68 14.79 22.19 39.36          0
+18 mp100 logN_lag1   single run 4000000 6.48 15.16 23.01 56.95          0
 
 == 3. Median BF >= cutoff: null proportion and expected false positives
-(SNPs tested: mp050 = 1023857, mp075 = 955748, mp100 = 528372)
+(SNPs tested: mp050 = 1019795, mp075 = 964052, mp100 = 596437)
      tag covariate cutoff n_exceed   p_null expected_fp
-1  mp050 hm_logN_6  10.00     5254 1.31e-02     13448.4
-2  mp050 hm_logN_6  15.00     1317 3.29e-03      3371.0
-3  mp050 hm_logN_6  20.00      347 8.68e-04       888.2
-4  mp050 hm_logN_6  25.00      132 3.30e-04       337.9
-5  mp050 hm_logN_6  30.00       59 1.48e-04       151.0
-6  mp050 hm_logN_6  35.00       39 9.75e-05        99.8
-7  mp050 hm_logN_6  40.00       26 6.50e-05        66.6
-8  mp050 hm_logN_6  45.00       21 5.25e-05        53.8
-9  mp050 hm_logN_6  50.00       17 4.25e-05        43.5
-10 mp050 hm_logN_6  59.96       11 2.75e-05        28.2
-11 mp050      logN  10.00     3925 9.81e-03     10046.6
-12 mp050      logN  15.00     1120 2.80e-03      2866.8
-13 mp050      logN  20.00      295 7.38e-04       755.1
-14 mp050      logN  25.00       89 2.22e-04       227.8
-15 mp050      logN  30.00       36 9.00e-05        92.1
-16 mp050      logN  35.00       14 3.50e-05        35.8
-17 mp050      logN  40.00       12 3.00e-05        30.7
-18 mp050      logN  45.00        9 2.25e-05        23.0
-19 mp050      logN  50.00        7 1.75e-05        17.9
-20 mp050      logN  59.96        0 0.00e+00         0.0
-21 mp050 logN_lag1  10.00     1565 3.91e-03      4005.8
-22 mp050 logN_lag1  15.00      450 1.12e-03      1151.8
-23 mp050 logN_lag1  20.00      122 3.05e-04       312.3
-24 mp050 logN_lag1  25.00       38 9.50e-05        97.3
-25 mp050 logN_lag1  30.00       10 2.50e-05        25.6
-26 mp050 logN_lag1  35.00        2 5.00e-06         5.1
-27 mp050 logN_lag1  40.00        0 0.00e+00         0.0
+1  mp050 hm_logN_6  10.00     2110 5.28e-03      5379.4
+2  mp050 hm_logN_6  15.00      575 1.44e-03      1466.0
+3  mp050 hm_logN_6  20.00      165 4.12e-04       420.7
+4  mp050 hm_logN_6  25.00       48 1.20e-04       122.4
+5  mp050 hm_logN_6  30.00       15 3.75e-05        38.2
+6  mp050 hm_logN_6  35.00        5 1.25e-05        12.7
+7  mp050 hm_logN_6  40.00        1 2.50e-06         2.5
+8  mp050 hm_logN_6  45.00        1 2.50e-06         2.5
+9  mp050 hm_logN_6  50.00        0 0.00e+00         0.0
+10 mp050 hm_logN_6  59.96        0 0.00e+00         0.0
+11 mp050      logN  10.00     3276 8.19e-03      8352.1
+12 mp050      logN  15.00      912 2.28e-03      2325.1
+13 mp050      logN  20.00      283 7.08e-04       721.5
+14 mp050      logN  25.00       89 2.22e-04       226.9
+15 mp050      logN  30.00       34 8.50e-05        86.7
+16 mp050      logN  35.00       17 4.25e-05        43.3
+17 mp050      logN  40.00       12 3.00e-05        30.6
+18 mp050      logN  45.00        7 1.75e-05        17.8
+19 mp050      logN  50.00        6 1.50e-05        15.3
+20 mp050      logN  59.96        3 7.50e-06         7.6
+21 mp050 logN_lag1  10.00     1266 3.16e-03      3227.7
+22 mp050 logN_lag1  15.00      354 8.85e-04       902.5
+23 mp050 logN_lag1  20.00       93 2.32e-04       237.1
+24 mp050 logN_lag1  25.00       25 6.25e-05        63.7
+25 mp050 logN_lag1  30.00       11 2.75e-05        28.0
+26 mp050 logN_lag1  35.00        3 7.50e-06         7.6
+27 mp050 logN_lag1  40.00        1 2.50e-06         2.5
 28 mp050 logN_lag1  45.00        0 0.00e+00         0.0
 29 mp050 logN_lag1  50.00        0 0.00e+00         0.0
 30 mp050 logN_lag1  59.96        0 0.00e+00         0.0
-31 mp075 hm_logN_6  10.00     6226 1.56e-02     14876.2
-32 mp075 hm_logN_6  15.00     1584 3.96e-03      3784.8
-33 mp075 hm_logN_6  20.00      445 1.11e-03      1063.3
-34 mp075 hm_logN_6  25.00      142 3.55e-04       339.3
-35 mp075 hm_logN_6  30.00       71 1.78e-04       169.6
-36 mp075 hm_logN_6  35.00       46 1.15e-04       109.9
-37 mp075 hm_logN_6  40.00       38 9.50e-05        90.8
-38 mp075 hm_logN_6  45.00       29 7.25e-05        69.3
-39 mp075 hm_logN_6  50.00       24 6.00e-05        57.3
-40 mp075 hm_logN_6  59.96       11 2.75e-05        26.3
-41 mp075      logN  10.00     3597 8.99e-03      8594.6
-42 mp075      logN  15.00     1034 2.58e-03      2470.6
-43 mp075      logN  20.00      304 7.60e-04       726.4
-44 mp075      logN  25.00       98 2.45e-04       234.2
-45 mp075      logN  30.00       33 8.25e-05        78.8
-46 mp075      logN  35.00       11 2.75e-05        26.3
-47 mp075      logN  40.00        6 1.50e-05        14.3
-48 mp075      logN  45.00        4 1.00e-05         9.6
-49 mp075      logN  50.00        3 7.50e-06         7.2
-50 mp075      logN  59.96        1 2.50e-06         2.4
-51 mp075 logN_lag1  10.00     1455 3.64e-03      3476.5
-52 mp075 logN_lag1  15.00      398 9.95e-04       951.0
-53 mp075 logN_lag1  20.00      120 3.00e-04       286.7
-54 mp075 logN_lag1  25.00       33 8.25e-05        78.8
-55 mp075 logN_lag1  30.00       10 2.50e-05        23.9
-56 mp075 logN_lag1  35.00        5 1.25e-05        11.9
+31 mp075 hm_logN_6  10.00     2021 5.05e-03      4870.9
+32 mp075 hm_logN_6  15.00      617 1.54e-03      1487.1
+33 mp075 hm_logN_6  20.00      181 4.52e-04       436.2
+34 mp075 hm_logN_6  25.00       42 1.05e-04       101.2
+35 mp075 hm_logN_6  30.00       16 4.00e-05        38.6
+36 mp075 hm_logN_6  35.00        7 1.75e-05        16.9
+37 mp075 hm_logN_6  40.00        1 2.50e-06         2.4
+38 mp075 hm_logN_6  45.00        0 0.00e+00         0.0
+39 mp075 hm_logN_6  50.00        0 0.00e+00         0.0
+40 mp075 hm_logN_6  59.96        0 0.00e+00         0.0
+41 mp075      logN  10.00     3055 7.64e-03      7362.9
+42 mp075      logN  15.00      852 2.13e-03      2053.4
+43 mp075      logN  20.00      247 6.18e-04       595.3
+44 mp075      logN  25.00       78 1.95e-04       188.0
+45 mp075      logN  30.00       28 7.00e-05        67.5
+46 mp075      logN  35.00       12 3.00e-05        28.9
+47 mp075      logN  40.00        6 1.50e-05        14.5
+48 mp075      logN  45.00        5 1.25e-05        12.1
+49 mp075      logN  50.00        5 1.25e-05        12.1
+50 mp075      logN  59.96        2 5.00e-06         4.8
+51 mp075 logN_lag1  10.00     1207 3.02e-03      2909.0
+52 mp075 logN_lag1  15.00      333 8.32e-04       802.6
+53 mp075 logN_lag1  20.00       84 2.10e-04       202.5
+54 mp075 logN_lag1  25.00       23 5.75e-05        55.4
+55 mp075 logN_lag1  30.00        5 1.25e-05        12.1
+56 mp075 logN_lag1  35.00        2 5.00e-06         4.8
 57 mp075 logN_lag1  40.00        2 5.00e-06         4.8
-58 mp075 logN_lag1  45.00        2 5.00e-06         4.8
+58 mp075 logN_lag1  45.00        1 2.50e-06         2.4
 59 mp075 logN_lag1  50.00        1 2.50e-06         2.4
 60 mp075 logN_lag1  59.96        0 0.00e+00         0.0
-61 mp100 hm_logN_6  10.00     5698 1.42e-02      7526.7
-62 mp100 hm_logN_6  15.00     1488 3.72e-03      1965.5
-63 mp100 hm_logN_6  20.00      441 1.10e-03       582.5
-64 mp100 hm_logN_6  25.00      137 3.42e-04       181.0
-65 mp100 hm_logN_6  30.00       53 1.32e-04        70.0
-66 mp100 hm_logN_6  35.00       26 6.50e-05        34.3
-67 mp100 hm_logN_6  40.00       16 4.00e-05        21.1
-68 mp100 hm_logN_6  45.00       14 3.50e-05        18.5
-69 mp100 hm_logN_6  50.00       13 3.25e-05        17.2
-70 mp100 hm_logN_6  59.96        7 1.75e-05         9.2
-71 mp100      logN  10.00     3221 8.05e-03      4254.7
-72 mp100      logN  15.00      895 2.24e-03      1182.2
-73 mp100      logN  20.00      239 5.98e-04       315.7
-74 mp100      logN  25.00       70 1.75e-04        92.5
-75 mp100      logN  30.00       23 5.75e-05        30.4
-76 mp100      logN  35.00       15 3.75e-05        19.8
-77 mp100      logN  40.00        4 1.00e-05         5.3
-78 mp100      logN  45.00        3 7.50e-06         4.0
-79 mp100      logN  50.00        3 7.50e-06         4.0
-80 mp100      logN  59.96        2 5.00e-06         2.6
-81 mp100 logN_lag1  10.00     1410 3.52e-03      1862.5
-82 mp100 logN_lag1  15.00      389 9.72e-04       513.8
-83 mp100 logN_lag1  20.00      113 2.82e-04       149.3
-84 mp100 logN_lag1  25.00       35 8.75e-05        46.2
-85 mp100 logN_lag1  30.00        7 1.75e-05         9.2
-86 mp100 logN_lag1  35.00        3 7.50e-06         4.0
-87 mp100 logN_lag1  40.00        1 2.50e-06         1.3
-88 mp100 logN_lag1  45.00        1 2.50e-06         1.3
-89 mp100 logN_lag1  50.00        1 2.50e-06         1.3
+61 mp100 hm_logN_6  10.00     1847 4.62e-03      2754.0
+62 mp100 hm_logN_6  15.00      532 1.33e-03       793.3
+63 mp100 hm_logN_6  20.00      148 3.70e-04       220.7
+64 mp100 hm_logN_6  25.00       44 1.10e-04        65.6
+65 mp100 hm_logN_6  30.00       11 2.75e-05        16.4
+66 mp100 hm_logN_6  35.00        4 1.00e-05         6.0
+67 mp100 hm_logN_6  40.00        2 5.00e-06         3.0
+68 mp100 hm_logN_6  45.00        1 2.50e-06         1.5
+69 mp100 hm_logN_6  50.00        1 2.50e-06         1.5
+70 mp100 hm_logN_6  59.96        0 0.00e+00         0.0
+71 mp100      logN  10.00     3189 7.97e-03      4755.1
+72 mp100      logN  15.00      908 2.27e-03      1353.9
+73 mp100      logN  20.00      248 6.20e-04       369.8
+74 mp100      logN  25.00       66 1.65e-04        98.4
+75 mp100      logN  30.00       22 5.50e-05        32.8
+76 mp100      logN  35.00       10 2.50e-05        14.9
+77 mp100      logN  40.00        3 7.50e-06         4.5
+78 mp100      logN  45.00        1 2.50e-06         1.5
+79 mp100      logN  50.00        1 2.50e-06         1.5
+80 mp100      logN  59.96        1 2.50e-06         1.5
+81 mp100 logN_lag1  10.00     1410 3.52e-03      2102.4
+82 mp100 logN_lag1  15.00      378 9.45e-04       563.6
+83 mp100 logN_lag1  20.00       82 2.05e-04       122.3
+84 mp100 logN_lag1  25.00       20 5.00e-05        29.8
+85 mp100 logN_lag1  30.00        4 1.00e-05         6.0
+86 mp100 logN_lag1  35.00        1 2.50e-06         1.5
+87 mp100 logN_lag1  40.00        0 0.00e+00         0.0
+88 mp100 logN_lag1  45.00        0 0.00e+00         0.0
+89 mp100 logN_lag1  50.00        0 0.00e+00         0.0
 90 mp100 logN_lag1  59.96        0 0.00e+00         0.0
 
 == 4. GPD tail fit of POD median BFs (sensitivity)
      tag covariate u_prob      u  n_u  n_pod sigma     xi se_xi converged
-1  mp050 hm_logN_6  0.990 10.969 4000 400000 3.281  0.153 0.016      TRUE
-2  mp050 hm_logN_6  0.995 13.470 2000 400000 3.265  0.216 0.025      TRUE
-3  mp050 hm_logN_6  0.999 19.425  400 400000 4.175  0.353 0.070      TRUE
-4  mp050      logN  0.990  9.912 4000 400000 3.835  0.045 0.015      TRUE
-5  mp050      logN  0.995 12.670 2000 400000 3.710  0.081 0.022      TRUE
-6  mp050      logN  0.999 18.854  400 400000 3.704  0.200 0.058      TRUE
-7  mp050 logN_lag1  0.990  6.164 4000 400000 4.098 -0.013 0.016      TRUE
-8  mp050 logN_lag1  0.995  8.996 2000 400000 4.040 -0.009 0.022      TRUE
-9  mp050 logN_lag1  0.999 15.480  400 400000 3.958 -0.006 0.055      TRUE
-10 mp075 hm_logN_6  0.990 11.623 4000 400000 3.309  0.167 0.017      TRUE
-11 mp075 hm_logN_6  0.995 14.121 2000 400000 3.387  0.221 0.025      TRUE
-12 mp075 hm_logN_6  0.999 20.407  400 400000 3.668  0.474 0.076      TRUE
-13 mp075      logN  0.990  9.563 4000 400000 3.870  0.049 0.016      TRUE
-14 mp075      logN  0.995 12.259 2000 400000 4.045  0.046 0.022      TRUE
-15 mp075      logN  0.999 19.024  400 400000 3.792  0.137 0.056      TRUE
-16 mp075 logN_lag1  0.990  5.820 4000 400000 4.183 -0.017 0.013      TRUE
-17 mp075 logN_lag1  0.995  8.745 2000 400000 3.866  0.021 0.021      TRUE
-18 mp075 logN_lag1  0.999 14.996  400 400000 3.622  0.095 0.053      TRUE
-19 mp100 hm_logN_6  0.990 11.319 4000 400000 3.466  0.121 0.017      TRUE
-20 mp100 hm_logN_6  0.995 13.854 2000 400000 3.664  0.138 0.024      TRUE
-21 mp100 hm_logN_6  0.999 20.513  400 400000 3.865  0.253 0.059      TRUE
-22 mp100      logN  0.990  9.154 4000 400000 3.801  0.039 0.015      TRUE
-23 mp100      logN  0.995 11.814 2000 400000 3.881  0.044 0.021      TRUE
-24 mp100      logN  0.999 18.219  400 400000 3.466  0.184 0.060      TRUE
-25 mp100 logN_lag1  0.990  5.789 4000 400000 4.060 -0.010 0.014      TRUE
-26 mp100 logN_lag1  0.995  8.609 2000 400000 3.855  0.018 0.022      TRUE
-27 mp100 logN_lag1  0.999 14.857  400 400000 3.824  0.049 0.050      TRUE
+1  mp050 hm_logN_6  0.990  7.344 4000 400000 4.116 -0.011 0.015      TRUE
+2  mp050 hm_logN_6  0.995 10.190 2000 400000 3.958  0.010 0.022      TRUE
+3  mp050 hm_logN_6  0.999 16.450  400 400000 4.101  0.020 0.051      TRUE
+4  mp050      logN  0.990  9.169 4000 400000 3.795  0.064 0.015      TRUE
+5  mp050      logN  0.995 11.894 2000 400000 3.735  0.101 0.023      TRUE
+6  mp050      logN  0.999 18.497  400 400000 3.617  0.230 0.060      TRUE
+7  mp050 logN_lag1  0.990  5.270 4000 400000 4.114 -0.017 0.015      TRUE
+8  mp050 logN_lag1  0.995  8.083 2000 400000 4.024 -0.008 0.021      TRUE
+9  mp050 logN_lag1  0.999 14.587  400 400000 3.426  0.088 0.056      TRUE
+10 mp075 hm_logN_6  0.990  7.084 4000 400000 4.294 -0.022 0.015      TRUE
+11 mp075 hm_logN_6  0.995 10.036 2000 400000 4.186 -0.015 0.022      TRUE
+12 mp075 hm_logN_6  0.999 16.744  400 400000 3.857  0.017 0.051      TRUE
+13 mp075      logN  0.990  8.858 4000 400000 3.954  0.032 0.014      TRUE
+14 mp075      logN  0.995 11.695 2000 400000 3.793  0.066 0.021      TRUE
+15 mp075      logN  0.999 18.054  400 400000 3.873  0.144 0.053      TRUE
+16 mp075 logN_lag1  0.990  5.163 4000 400000 4.032 -0.012 0.014      TRUE
+17 mp075 logN_lag1  0.995  7.956 2000 400000 3.933 -0.002 0.020      TRUE
+18 mp075 logN_lag1  0.999 14.314  400 400000 3.510  0.062 0.048      TRUE
+19 mp100 hm_logN_6  0.990  6.641 4000 400000 4.368 -0.031 0.013      TRUE
+20 mp100 hm_logN_6  0.995  9.658 2000 400000 4.193 -0.022 0.018      TRUE
+21 mp100 hm_logN_6  0.999 16.146  400 400000 3.699  0.056 0.050      TRUE
+22 mp100      logN  0.990  9.076 4000 400000 3.946  0.006 0.015      TRUE
+23 mp100      logN  0.995 11.869 2000 400000 3.800  0.029 0.022      TRUE
+24 mp100      logN  0.999 18.039  400 400000 3.829  0.066 0.049      TRUE
+25 mp100 logN_lag1  0.990  5.679 3999 400000 4.261 -0.064 0.014      TRUE
+26 mp100 logN_lag1  0.995  8.540 2000 400000 4.041 -0.056 0.020      TRUE
+27 mp100 logN_lag1  0.999 14.792  400 400000 3.578 -0.036 0.045      TRUE
    endpoint
-1       Inf
+1   398.119
 2       Inf
 3       Inf
 4       Inf
 5       Inf
 6       Inf
-7   325.521
-8   448.829
-9   731.406
-10      Inf
-11      Inf
+7   251.810
+8   541.959
+9       Inf
+10  201.809
+11  291.401
 12      Inf
 13      Inf
 14      Inf
 15      Inf
-16  255.293
-17      Inf
+16  346.822
+17 1935.259
 18      Inf
-19      Inf
-20      Inf
+19  145.317
+20  204.098
 21      Inf
 22      Inf
 23      Inf
 24      Inf
-25  411.616
-26      Inf
-27      Inf
+25   72.149
+26   80.397
+27  114.729
 
 Observed vs. predicted POD exceedances (threshold at quantile 0.99):
      tag covariate  level bf_db observed predicted  lo  hi inside
-1  mp050 hm_logN_6  99.9% 19.43      400    455.79 414 498  FALSE
-2  mp050 hm_logN_6 99.99% 33.81       40     35.03  24  47   TRUE
-3  mp050 hm_logN_6    max 59.96       11      1.69   0   5  FALSE
-4  mp050      logN  99.9% 18.85      400    436.03 396 477   TRUE
-5  mp050      logN 99.99% 28.96       40     45.36  33  59   TRUE
-6  mp050      logN    max 56.95        2      0.23   0   1  FALSE
-7  mp050 logN_lag1  99.9% 15.48      400    398.28 360 438   TRUE
-8  mp050 logN_lag1 99.99% 24.68       40     38.09  26  51   TRUE
-9  mp050 logN_lag1    max 38.01        1      1.11   0   4   TRUE
-10 mp075 hm_logN_6  99.9% 20.41      400    444.33 403 486  FALSE
-11 mp075 hm_logN_6 99.99% 38.87       40     22.49  14  32  FALSE
-12 mp075 hm_logN_6    max 59.96       11      2.45   0   6  FALSE
-13 mp075      logN  99.9% 19.02      400    397.07 358 437   TRUE
-14 mp075      logN 99.99% 28.67       40     47.94  35  62   TRUE
-15 mp075      logN    max 59.96        1      0.17   0   1   TRUE
-16 mp075 logN_lag1  99.9% 15.00      400    427.93 388 469   TRUE
-17 mp075 logN_lag1 99.99% 23.86       40     45.50  33  59   TRUE
-18 mp075 logN_lag1    max 58.45        1      0.00   0   0  FALSE
-19 mp100 hm_logN_6  99.9% 20.51      400    400.84 362 441   TRUE
-20 mp100 hm_logN_6 99.99% 31.08       40     52.35  39  67   TRUE
-21 mp100 hm_logN_6    max 59.96        7      1.10   0   4  FALSE
-22 mp100      logN  99.9% 18.22      400    409.23 370 449   TRUE
-23 mp100      logN 99.99% 28.14       40     41.82  30  55   TRUE
-24 mp100      logN    max 59.96        2      0.09   0   1  FALSE
-25 mp100 logN_lag1  99.9% 14.86      400    418.00 378 459   TRUE
-26 mp100 logN_lag1 99.99% 24.11       40     39.56  28  52   TRUE
-27 mp100 logN_lag1    max 53.93        1      0.01   0   0  FALSE
+1  mp050 hm_logN_6  99.9% 16.45      400    426.34 386 467   TRUE
+2  mp050 hm_logN_6 99.99% 25.49       40     43.74  31  57   TRUE
+3  mp050 hm_logN_6    max 48.82        1      0.09   0   1   TRUE
+4  mp050      logN  99.9% 18.50      400    408.41 369 448   TRUE
+5  mp050      logN 99.99% 29.20       40     42.53  30  56   TRUE
+6  mp050      logN    max 59.96        3      0.26   0   2  FALSE
+7  mp050 logN_lag1  99.9% 14.59      400    397.59 359 437   TRUE
+8  mp050 logN_lag1 99.99% 23.16       40     43.77  31  57   TRUE
+9  mp050 logN_lag1    max 44.82        1      0.11   0   1   TRUE
+10 mp075 hm_logN_6  99.9% 16.74      400    398.19 360 438   TRUE
+11 mp075 hm_logN_6 99.99% 25.16       40     48.23  35  62   TRUE
+12 mp075 hm_logN_6    max 41.42        1      0.61   0   2   TRUE
+13 mp075      logN  99.9% 18.05      400    424.69 385 466   TRUE
+14 mp075      logN 99.99% 27.96       40     44.91  32  58   TRUE
+15 mp075      logN    max 59.96        2      0.08   0   1  FALSE
+16 mp075 logN_lag1  99.9% 14.31      400    400.86 362 441   TRUE
+17 mp075 logN_lag1 99.99% 22.78       40     45.13  32  59   TRUE
+18 mp075 logN_lag1    max 54.56        1      0.01   0   0  FALSE
+19 mp100 hm_logN_6  99.9% 16.15      400    419.96 380 461   TRUE
+20 mp100 hm_logN_6 99.99% 25.14       40     42.48  30  56   TRUE
+21 mp100 hm_logN_6    max 56.95        1      0.00   0   0  FALSE
+22 mp100      logN  99.9% 18.04      400    419.51 380 460   TRUE
+23 mp100      logN 99.99% 27.20       40     43.22  31  57   TRUE
+24 mp100      logN    max 59.96        1      0.02   0   0  FALSE
+25 mp100 logN_lag1  99.9% 14.79      400    400.89 362 441   TRUE
+26 mp100 logN_lag1 99.99% 22.19       40     46.51  34  60   TRUE
+27 mp100 logN_lag1    max 39.36        1      0.07   0   1   TRUE
 
 Does the fit work? (criteria in the script)
     tag covariate xi_overlap converged gof_inside works
-1 mp050 hm_logN_6      FALSE      TRUE      FALSE FALSE
+1 mp050 hm_logN_6       TRUE      TRUE       TRUE  TRUE
 2 mp050      logN      FALSE      TRUE      FALSE FALSE
 3 mp050 logN_lag1       TRUE      TRUE       TRUE  TRUE
-4 mp075 hm_logN_6      FALSE      TRUE      FALSE FALSE
-5 mp075      logN       TRUE      TRUE       TRUE  TRUE
+4 mp075 hm_logN_6       TRUE      TRUE       TRUE  TRUE
+5 mp075      logN       TRUE      TRUE      FALSE FALSE
 6 mp075 logN_lag1       TRUE      TRUE      FALSE FALSE
 7 mp100 hm_logN_6       TRUE      TRUE      FALSE FALSE
 8 mp100      logN       TRUE      TRUE      FALSE FALSE
-9 mp100 logN_lag1       TRUE      TRUE      FALSE FALSE
-
-== 5. Candidates by Storey's q-value (empirical p; BF with z tie-break)
-    tag covariate    snps pi0   min_p q05 q10 beyond_null at_ceiling
-1 mp050 hm_logN_6 1023857   1 2.5e-06   0   0          12         56
-2 mp050      logN 1023857   1 2.5e-06   0   0          11         11
-3 mp050 logN_lag1 1023857   1 2.5e-06   0   0          15          5
-4 mp075 hm_logN_6  955748   1 2.5e-06   0   0          10         39
-5 mp075      logN  955748   1 2.5e-06   0   0           1          5
-6 mp075 logN_lag1  955748   1 2.5e-06   0   0           1          1
-7 mp100 hm_logN_6  528372   1 5.0e-06   0   0           0         11
-8 mp100      logN  528372   1 7.5e-06   0   0           0          0
-9 mp100 logN_lag1  528372   1 2.5e-06   0   0           1          0
-  min_bf_db_q05 min_bf_db_q10
-1           Inf           Inf
-2           Inf           Inf
-3           Inf           Inf
-4           Inf           Inf
-5           Inf           Inf
-6           Inf           Inf
-7           Inf           Inf
-8           Inf           Inf
-9           Inf           Inf
-
-Observed / expected share of p-values <= level:
-    tag covariate p_1e1 p_1e2 p_1e3 p_1e4
-1 mp050 hm_logN_6  0.92  0.89  1.01  1.34
-2 mp050      logN  0.98  0.97  1.03  1.10
-3 mp050 logN_lag1  0.98  0.99  0.98  1.00
-4 mp075 hm_logN_6  0.86  0.83  0.89  1.15
-5 mp075      logN  0.94  0.94  0.87  1.07
-6 mp075 logN_lag1  0.97  0.96  0.97  1.01
-7 mp100 hm_logN_6  0.82  0.76  0.68  0.91
-8 mp100      logN  0.92  0.90  0.92  0.83
-9 mp100 logN_lag1  0.94  0.92  1.00  0.87
-
-Real SNPs beyond the null (no POD SNP at least as extreme):
-     tag covariate   contig      pos    bf_db    z n_runs_ceiling        p_emp
-1  mp050 hm_logN_6 CONTIG18   373184 59.95592 6.85             10 2.499994e-06
-2  mp050 hm_logN_6 CONTIG18   373192 59.95592 6.46             10 2.499994e-06
-3  mp050 hm_logN_6 CONTIG18   373132 59.95592 6.35             10 2.499994e-06
-4  mp050 hm_logN_6 CONTIG18   373170 59.95592 6.24             10 2.499994e-06
-5  mp050 hm_logN_6 CONTIG18   373167 59.95592 6.07             10 2.499994e-06
-6  mp050 hm_logN_6 CONTIG18   373124 59.95592 6.03             10 2.499994e-06
-7  mp050 hm_logN_6 CONTIG18   373196 59.95592 5.97             10 2.499994e-06
-8  mp050 hm_logN_6 CONTIG18   373206 59.95592 5.84             10 2.499994e-06
-9  mp050 hm_logN_6 CONTIG18   373162 59.95592 5.84             10 2.499994e-06
-10 mp050 hm_logN_6 CONTIG36  3036448 59.95592 5.33              9 2.499994e-06
-11 mp050 hm_logN_6 CONTIG44  6121630 59.95592 5.32              9 2.499994e-06
-12 mp050 hm_logN_6 CONTIG18   579929 59.95592 5.15             10 2.499994e-06
-13 mp050      logN CONTIG39  4267464 59.95592 5.76             10 2.499994e-06
-14 mp050      logN CONTIG45  3163276 59.95592 5.36             10 2.499994e-06
-15 mp050      logN CONTIG45  3163277 59.95592 5.02             10 2.499994e-06
-16 mp050      logN CONTIG36  3026871 59.95592 4.99              6 2.499994e-06
-17 mp050      logN CONTIG41  4156567 59.95592 4.88              6 2.499994e-06
-18 mp050      logN CONTIG36  3026867 59.95592 4.87              7 2.499994e-06
-19 mp050      logN CONTIG38    84159 59.95592 3.85              9 2.499994e-06
-20 mp050      logN CONTIG42  1977929 59.95592 3.72              6 2.499994e-06
-21 mp050      logN CONTIG36  3036508 59.95592 3.54              6 2.499994e-06
-22 mp050      logN CONTIG39  1710737 59.95592 3.27              6 2.499994e-06
-23 mp050      logN CONTIG27   543144 59.95592 3.26              7 2.499994e-06
-24 mp050 logN_lag1 CONTIG30   537980 59.95592 6.27              8 2.499994e-06
-25 mp050 logN_lag1 CONTIG39  3621820 59.95592 5.04              7 2.499994e-06
-26 mp050 logN_lag1 CONTIG36  1639247 59.95592 4.29              8 2.499994e-06
-27 mp050 logN_lag1 CONTIG18   575394 59.95592 4.22              9 2.499994e-06
-28 mp050 logN_lag1 CONTIG42  4191300 59.95592 3.30              6 2.499994e-06
-29 mp050 logN_lag1 CONTIG41  4594922 58.45055 5.18              5 2.499994e-06
-30 mp050 logN_lag1 CONTIG39  3623088 56.94518 4.74              4 2.499994e-06
-31 mp050 logN_lag1 CONTIG39  3621862 56.94497 5.02              5 2.499994e-06
-32 mp050 logN_lag1 CONTIG17   164068 53.44664 3.72              5 2.499994e-06
-33 mp050 logN_lag1 CONTIG17   164070 53.44664 3.47              5 2.499994e-06
-34 mp050 logN_lag1 CONTIG38  4977395 51.06212 4.64              3 2.499994e-06
-35 mp050 logN_lag1 CONTIG33   297200 49.22050 4.59              3 2.499994e-06
-36 mp050 logN_lag1 CONTIG33   297196 45.46165 4.34              3 2.499994e-06
-37 mp050 logN_lag1 CONTIG44 12008330 40.15952 3.95              1 2.499994e-06
-38 mp050 logN_lag1 CONTIG18   580826 38.46646 4.03              2 2.499994e-06
-39 mp075 hm_logN_6 CONTIG18   373132 59.95592 6.63             10 2.499994e-06
-40 mp075 hm_logN_6 CONTIG18   373192 59.95592 6.51             10 2.499994e-06
-41 mp075 hm_logN_6 CONTIG18   373184 59.95592 6.37             10 2.499994e-06
-42 mp075 hm_logN_6 CONTIG18   373167 59.95592 6.29             10 2.499994e-06
-43 mp075 hm_logN_6 CONTIG18   373170 59.95592 6.06             10 2.499994e-06
-44 mp075 hm_logN_6 CONTIG18   373124 59.95592 5.95             10 2.499994e-06
-45 mp075 hm_logN_6 CONTIG18   373196 59.95592 5.94             10 2.499994e-06
-46 mp075 hm_logN_6 CONTIG18   373162 59.95592 5.89             10 2.499994e-06
-47 mp075 hm_logN_6 CONTIG18   373206 59.95592 5.80             10 2.499994e-06
-48 mp075 hm_logN_6 CONTIG44  6121630 59.95592 5.23             10 2.499994e-06
-49 mp075      logN CONTIG39  4267464 59.95592 5.76              9 2.499994e-06
-50 mp075 logN_lag1 CONTIG39  3621820 59.95592 4.90              7 2.499994e-06
-51 mp100 logN_lag1 CONTIG39  3621820 55.43960 4.72              4 2.499994e-06
-       q
-1  0.213
-2  0.213
-3  0.213
-4  0.213
-5  0.213
-6  0.213
-7  0.213
-8  0.213
-9  0.213
-10 0.213
-11 0.213
-12 0.213
-13 0.233
-14 0.233
-15 0.233
-16 0.233
-17 0.233
-18 0.233
-19 0.233
-20 0.233
-21 0.233
-22 0.233
-23 0.233
-24 0.171
-25 0.171
-26 0.171
-27 0.171
-28 0.171
-29 0.171
-30 0.171
-31 0.171
-32 0.171
-33 0.171
-34 0.171
-35 0.171
-36 0.171
-37 0.171
-38 0.171
-39 0.239
-40 0.239
-41 0.239
-42 0.239
-43 0.239
-44 0.239
-45 0.239
-46 0.239
-47 0.239
-48 0.239
-49 0.517
-50 0.597
-51 0.660
+9 mp100 logN_lag1       TRUE      TRUE       TRUE  TRUE

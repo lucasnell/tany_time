@@ -8,8 +8,8 @@
 #' Reports, per missing-data setting x covariate:
 #'   1. whether the POD mimics the data: FMD between the Ω re-estimated
 #'      from the POD (core model) and the Ω it was simulated from, against
-#'      FMD between real subsamples of a setting (0.22-0.33,
-#'      `_data/baypass-omega-fmd.csv`);
+#'      FMD between real subsamples of a setting
+#'      (`_data/baypass-omega-fmd.csv`);
 #'   2. null quantiles of BF (dB) from single runs and of the median over
 #'      the 10 runs (the statistic used for candidates);
 #'   3. the null probability that the median BF reaches each of a grid of
@@ -22,10 +22,11 @@
 #' at q <= 0.05 and q <= 0.10, both reported.
 #'
 #' Step 4: generalized Pareto fit to the POD tail (planned as a
-#' sensitivity analysis for p-values below 1 / (n_pod + 1)). It fails its
-#' criteria in 7 of 9 setting x covariate pairs, mainly from the pile-up of
-#' POD SNPs at the BF ceiling, so step 5 doesn't use it (owner,
-#' 2026-11-19); it flags real SNPs beyond the null instead.
+#' sensitivity analysis for p-values below 1 / (n_pod + 1)). In the
+#' 18-pool rerun it failed its criteria in 7 of 9 setting x covariate
+#' pairs, mainly from the pile-up of POD SNPs at the BF ceiling, so step 5
+#' doesn't use it (owner, 2026-11-19); it flags real SNPs beyond the null
+#' instead. With 17 pools it fails in 5 of 9 (2026-11-24).
 #'
 #' Reads `tany_dir("baypass-pod")` (and, for step 5, `_data/baypass-bf.rds`
 #' from `_R/baypass-read-bf.R` and `pod-null-stats.rds` from
@@ -102,8 +103,15 @@ tibble(tag = mp_tags) |>
     mutate(across(where(is.double), \(x) signif(x, 3))) |>
     as.data.frame() |>
     print()
-cat("(Real subsamples within a setting: FMD 0.22-0.33; Gautier 2015 uses\n",
-    "FMD < 0.5 as close.)\n")
+#' Range of FMD between real subsamples of a setting
+#' (`_R/baypass-check-omegas.R`).
+fmd_within <- read_csv("_data/baypass-omega-fmd.csv", col_types = cols()) |>
+    filter(pair == "within") |>
+    pull(fmd) |>
+    range()
+cat(sprintf(paste0("(Real subsamples within a setting: FMD %.2f-%.2f; ",
+                   "Gautier 2015 uses\n FMD < 0.5 as close.)\n"),
+            fmd_within[1], fmd_within[2]))
 
 
 
