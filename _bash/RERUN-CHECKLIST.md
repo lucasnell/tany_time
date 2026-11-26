@@ -641,3 +641,11 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       of 9 held). By the rule, step 5 waits for the owner's decision.
       `_R/baypass-read-bf.R` was also run (writes `_data/baypass-bf.rds`,
       270 of 270 outputs found); nothing in it has been looked at.
+      Owner (2026-11-26): add a tolerance to the P(δ) rule, justified
+      independently of the result. `_R/baypass-pdelta-tolerance.R` →
+      `_data/baypass-pdelta-tolerance.txt` (P(δ) only, no real BF):
+      BayPass's BF scales with odds(P(δ)), so the real P(δ) predicts null
+      BFs 0.39 dB too low at most (mp050 hm_logN_6); the mechanism holds
+      within the POD at the 99th percentile (slope 0.99); shifting the
+      POD null by that much raises its tail counts at most 1.12-fold
+      (1.30 with twice the shift). Tolerance value: owner to decide.
