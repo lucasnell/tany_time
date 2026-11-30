@@ -89,12 +89,18 @@ are written by `_R/make-job-lists.R`.
    |M_Beta| / SD_Beta → `_data/baypass-bf.rds`. Step 5 of
    `_R/baypass-pod-threshold.R` (run with `compare_real <- TRUE`):
    empirical p against the POD null (BF, ties at the ceiling broken by
-   z), Storey q, `beyond_null` → `_data/baypass-qvalues.rds`. (POD null
+   z) within bins of read depth, the null shifted by Δ for P(δ)
+   (`baypass-pdelta-tolerance.R` → `_data/baypass-pdelta-shift.csv`;
+   depths from `baypass-snp-depth.R`), Storey q, `beyond_null`, plus
+   sensitivity variants → `_data/baypass-qvalues.rds`. (POD null
    checks: `baypass-pod-diagnose.R`, `baypass-pod-correct.R`,
    `baypass-pod-xtx.R`, `baypass-pod-stat-compare.R`,
-   `baypass-pod-spike.R`, `baypass-pdelta-check.R`.)
+   `baypass-pod-spike.R`, `baypass-pdelta-check.R`,
+   `baypass-depth-check.R`.)
    `_R/baypass-analysis.R`: candidates at q ≤ 0.10 (flag for q ≤ 0.05) →
-   `_data/baypass-candidates.rds` (none, 2026-11-19); nearest gene within
+   `_data/baypass-candidates.rds` (none, 17 pools, 2026-11-30);
+   exploratory screen of the regions beyond the null:
+   `_R/beyond-null-regions.R`; nearest gene within
    5 kb → `_data/baypass-candidate-genes.rds`. BLASTP against
    *D. melanogaster* UniProt and GO over-representation (`clusterProfiler`)
    still use the 2025 candidates (`candi_funcs_df.rds`).
