@@ -557,8 +557,9 @@ Follow `_bash/RERUN-CHECKLIST.md`.
          batches were held at the 72-h limit (2026-11-30) and are rerun as
          one-simulation jobs with the same seeds (`abc_split` in
          `_R/make-job-lists.R`, `_bash/04-diversity/abc-combine-split.sh`).
-         M5 (400 batches, not started; slowest model in `main`) will likely
-         have more.
+         All 400 M5 batches (slowest model in `main`) were removed before
+         starting and resubmitted as 5 parts of 5 simulations each (owner,
+         2026-11-30).
        - posterior-predictive simulations from `_data/abc-ppc-params.csv`
          need a job mode that reads a parameter file (`abc-sim.py --fix`
          per simulation; not written yet);

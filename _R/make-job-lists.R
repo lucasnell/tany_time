@@ -198,32 +198,40 @@ iwalk(abc_lists, \(x, nm) {
 write_csv(abc_rows(abc_lists[[abc_submit]]), "_bash/04-diversity/abc_info.txt",
           col_names = FALSE)
 
-#' Batches that hit CHTC's 72-h limit are rerun as 25 parts of one
-#' simulation each, with the batch's own seeds (part k: seed0 + k - 1), so
-#' they give the simulations the batch would have. One simulation per job
-#' because these batches hold the slowest draws (single `older`
-#' simulations took up to 36.6 h in batches that finished, 2026-11-30).
-#' `abc-combine-split.sh` then joins the parts into the batch's output.
-#' Dropping these batches instead would bias the reference table against
-#' slow parameter draws.
-#' `abc_split.txt` lists every part (`check-step.sh` reads it);
-#' `abc_split_submit.txt` only those of the latest round.
-#' Round 1 (2026-11-30): `older` M1 batches held at 72 h (cluster
-#' 12655753).
+#' Batches split into parts, each part a job of `n_part` simulations with
+#' the batch's own seeds (part k: seed0 + n_part (k - 1)), so they give the
+#' simulations the batch would have; `abc-combine-split.sh` then joins the
+#' parts into the batch's output. `abc_split.txt` lists every part
+#' (`check-step.sh` reads it); `abc_split_submit.txt` only those of the
+#' rounds in `abc_split_submit_rounds`. `older` batches run 3-8x slower
+#' than `main` (single simulations up to 36.6 h in batches that finished,
+#' 2026-11-30).
+#' Round 1 (2026-11-30): `older` M1 batches held at CHTC's 72-h limit
+#' (cluster 12655753), one simulation per job, since these batches hold the
+#' slowest draws. Dropping them instead would bias the reference table
+#' against slow parameter draws.
+#' Round 2 (2026-11-30; owner): all 400 `older` M5 batches, before any
+#' started (M5 was the slowest model in `main`: batches up to 56.6 h), 5
+#' simulations per job.
 abc_split <- bind_rows(
-    tibble(round = 1L, variant = "older", model = "M1",
-           batch = c(31L, 45L, 46L, 86L, 113L, 163L, 166L, 195L, 222L, 264L)))
+    tibble(round = 1L, variant = "older", model = "M1", n_part = 1L,
+           batch = c(31L, 45L, 46L, 86L, 113L, 163L, 166L, 195L, 222L, 264L)),
+    tibble(round = 2L, variant = "older", model = "M5", n_part = 5L,
+           batch = 1:400))
+abc_split_submit_rounds <- 1:2
 abc_split_rows <- abc_split |>
     left_join(abc_rows(bind_rows(abc_lists)), by = c("variant", "model", "batch")) |>
-    crossing(part = 1:25) |>
-    mutate(seed0 = seed0 + part - 1L, n_sims = 1L,
+    mutate(part = map2(n_sims, n_part, \(n, k) seq_len(n %/% k))) |>
+    unnest(part) |>
+    mutate(seed0 = seed0 + n_part * (part - 1L), n_sims = n_part,
            batch = paste0(batch, "s", part)) |>
     arrange(round, variant, model, as.integer(str_remove(batch, "s.*")), part)
-stopifnot(!anyNA(abc_split_rows$seed0))
+stopifnot(!anyNA(abc_split_rows$seed0),
+          all(25L %% abc_split$n_part == 0L))
 abc_split_rows |>
     select(variant, model, batch, seed0, n_sims) |>
     write_csv("_bash/04-diversity/abc_split.txt", col_names = FALSE)
 abc_split_rows |>
-    filter(round == max(round)) |>
+    filter(round %in% abc_split_submit_rounds) |>
     select(variant, model, batch, seed0, n_sims) |>
     write_csv("_bash/04-diversity/abc_split_submit.txt", col_names = FALSE)

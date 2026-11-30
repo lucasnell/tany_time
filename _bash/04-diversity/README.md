@@ -49,9 +49,10 @@ sed 's|^queue \(.*\) from .*|queue \1 from logs/01-abc-sims/rest.txt|' 01-abc-si
 Batches held at CHTC's 72-h limit: add them to `abc_split` in
 `_R/make-job-lists.R` (a new round), run it locally, push, and `git pull`
 here. That writes `abc_split.txt` (all parts; `check-step.sh` counts the
-parts' jobs in place of the batch's) and `abc_split_submit.txt` (this
-round): each batch as 25 one-simulation jobs with the batch's seeds. Remove
-the held jobs, then submit the parts:
+parts' jobs in place of the batch's) and `abc_split_submit.txt` (the
+rounds in `abc_split_submit_rounds`): each batch as jobs of `n_part`
+simulations with the batch's seeds. Remove the held jobs, then submit the
+parts:
 ```
 condor_rm <cluster>.<proc> ...
 sed 's|^queue \(.*\) from .*|queue \1 from abc_split_submit.txt|' 01-abc-sims.sub | condor_submit -
