@@ -1,14 +1,14 @@
 == Per setting x covariate
     tag covariate    snps pi0 q05 q10 min_q beyond_null median_at_ceiling
-1 mp050 hm_logN_6 1019795   1   0   0 0.134          19                15
-2 mp050      logN 1019795   1   0   0 0.425           6                 9
-3 mp050 logN_lag1 1019795   1   0   0 0.255          10                 4
-4 mp075 hm_logN_6  964052   1   0   0 0.110          22                12
-5 mp075      logN  964052   1   0   0 0.742           1                 6
-6 mp075 logN_lag1  964052   1   0   0 0.402           3                 2
-7 mp100 hm_logN_6  596437   1   0   0 0.373           1                 1
-8 mp100      logN  596437   1   0   0 0.746           1                 1
-9 mp100 logN_lag1  596437   1   0   0 0.249           4                 1
+1 mp050 hm_logN_6 1019795   1   0   0 0.556          81                15
+2 mp050      logN 1019795   1   0   0 0.978          23                 9
+3 mp050 logN_lag1 1019795   1   0   0 0.849          29                 4
+4 mp075 hm_logN_6  964052   1   0   0 0.602          52                12
+5 mp075      logN  964052   1   0   0 0.974          15                 6
+6 mp075 logN_lag1  964052   1   0   0 0.418          51                 2
+7 mp100 hm_logN_6  596437   1   0   0 0.439          20                 1
+8 mp100      logN  596437   1   0   0 0.890          17                 1
+9 mp100 logN_lag1  596437   1   0   0 0.439          24                 1
 
 == Median BF >= 30 dB: real SNPs vs. expected under the POD null
     tag covariate real_ge30 expected_null ratio
@@ -23,78 +23,264 @@
 9 mp100 logN_lag1        17           6.0  2.83
 
 == SNPs beyond the null, by number of runs at the BF ceiling
-    tag covariate 0 1 2 3 4 5 6 7 8 9 10
-1 mp050 hm_logN_6 0 1 0 0 2 1 1 1 1 0 12
-2 mp050      logN 0 0 0 0 0 0 1 1 1 1  2
-3 mp050 logN_lag1 1 1 0 1 2 1 2 0 2 0  0
-4 mp075 hm_logN_6 4 3 1 0 1 1 0 1 0 3  8
-5 mp075      logN 0 0 0 0 0 0 0 0 0 0  1
-6 mp075 logN_lag1 0 0 0 0 0 1 0 2 0 0  0
-7 mp100 hm_logN_6 0 0 0 0 0 0 0 0 0 1  0
-8 mp100      logN 0 0 0 0 0 0 0 0 0 1  0
-9 mp100 logN_lag1 1 0 2 0 0 0 1 0 0 0  0
+    tag covariate  0 1 2 3 4 5 6 7 8 9 10
+1 mp050 hm_logN_6 53 5 2 3 2 1 1 1 1 0 12
+2 mp050      logN  9 2 1 2 1 1 1 1 2 1  2
+3 mp050 logN_lag1 12 4 2 4 2 1 2 0 2 0  0
+4 mp075 hm_logN_6 32 5 1 0 1 1 0 1 0 3  8
+5 mp075      logN  3 4 1 1 0 0 5 0 0 0  1
+6 mp075 logN_lag1 44 4 0 0 0 1 0 2 0 0  0
+7 mp100 hm_logN_6 14 3 2 0 0 0 0 0 0 1  0
+8 mp100      logN 12 1 2 1 0 0 0 0 0 1  0
+9 mp100 logN_lag1 20 1 2 0 0 0 1 0 0 0  0
 
 == SNPs beyond the null, grouped into regions (SNPs within 1 kb)
-     tag covariate   contig    from      to snps max_z
-1  mp050 hm_logN_6 CONTIG18   33321   33321    1  3.91
-2  mp050 hm_logN_6 CONTIG18  373124  373206    9  6.37
-3  mp050 hm_logN_6 CONTIG27   48700   48702    2  5.90
-4  mp050 hm_logN_6 CONTIG36 3036448 3036448    1  5.14
-5  mp050 hm_logN_6 CONTIG38 4097661 4097661    1  3.92
-6  mp050 hm_logN_6 CONTIG40 5279994 5279994    1  4.88
-7  mp050 hm_logN_6 CONTIG43 5286358 5286358    1  5.02
-8  mp050 hm_logN_6 CONTIG44 6124708 6124708    1  5.11
-9  mp050 hm_logN_6 CONTIG45 3164341 3164371    2  6.44
-10 mp050      logN CONTIG36 3026867 3026871    2  5.05
-11 mp050      logN CONTIG39 4267464 4267464    1  5.71
-12 mp050      logN CONTIG45 3163276 3163277    2  5.58
-13 mp050      logN CONTIG45 8989075 8989075    1  4.47
-14 mp050 logN_lag1 CONTIG17  164068  164068    1  4.09
-15 mp050 logN_lag1 CONTIG18  575394  575394    1  3.76
-16 mp050 logN_lag1 CONTIG30  537980  537980    1  6.41
-17 mp050 logN_lag1 CONTIG36 1639247 1639247    1  3.71
-18 mp050 logN_lag1 CONTIG39 3621820 3621976    3  5.05
-19 mp050 logN_lag1 CONTIG39 3623088 3623088    1  4.74
-20 mp050 logN_lag1 CONTIG41 4594922 4594922    1  4.90
-21 mp050 logN_lag1 CONTIG42 4191300 4191300    1  3.30
-22 mp075 hm_logN_6 CONTIG18  373124  373206    9  6.32
-23 mp075 hm_logN_6 CONTIG27   48700   48702    2  5.78
-24 mp075 hm_logN_6 CONTIG38 4281206 4281206    1  4.54
-25 mp075 hm_logN_6 CONTIG40 2486651 2486651    1  4.64
-26 mp075 hm_logN_6 CONTIG40 5279994 5279994    1  5.02
-27 mp075 hm_logN_6 CONTIG43  150268  150273    2  4.54
-28 mp075 hm_logN_6 CONTIG43 5286358 5286358    1  5.00
-29 mp075 hm_logN_6 CONTIG43 7456086 7456091    2  4.58
-30 mp075 hm_logN_6 CONTIG44 6121630 6121630    1  4.71
-31 mp075 hm_logN_6 CONTIG44 6124708 6124708    1  4.90
-32 mp075 hm_logN_6 CONTIG45 3164371 3164371    1  6.37
-33 mp075      logN CONTIG39 4267464 4267464    1  5.78
-34 mp075 logN_lag1 CONTIG39 3621862 3621862    1  5.14
-35 mp075 logN_lag1 CONTIG39 3623088 3623088    1  4.82
-36 mp075 logN_lag1 CONTIG42 4191300 4191300    1  3.32
-37 mp100 hm_logN_6 CONTIG27   48700   48700    1  5.77
-38 mp100      logN CONTIG39 4267464 4267464    1  5.67
-39 mp100 logN_lag1 CONTIG38 4977395 4977395    1  4.62
-40 mp100 logN_lag1 CONTIG39 3621820 3621862    2  5.08
-41 mp100 logN_lag1 CONTIG44 4046272 4046272    1  4.27
+      tag covariate   contig     from       to snps max_z
+1   mp050 hm_logN_6 CONTIG12    16737    16737    1  1.58
+2   mp050 hm_logN_6 CONTIG14   346039   346039    1  3.38
+3   mp050 hm_logN_6 CONTIG15    67935    67935    1  1.01
+4   mp050 hm_logN_6 CONTIG15   235229   235229    1  1.73
+5   mp050 hm_logN_6 CONTIG18    33321    33321    1  3.91
+6   mp050 hm_logN_6 CONTIG18    44611    44611    1  1.65
+7   mp050 hm_logN_6 CONTIG18   373112   373206   10  6.37
+8   mp050 hm_logN_6 CONTIG18   562165   562165    1  3.41
+9   mp050 hm_logN_6 CONTIG18   568808   568809    2  1.19
+10  mp050 hm_logN_6 CONTIG18   579929   579949    2  4.49
+11  mp050 hm_logN_6 CONTIG20   155498   155498    1  1.68
+12  mp050 hm_logN_6 CONTIG20   358905   358905    1  1.56
+13  mp050 hm_logN_6 CONTIG20   375060   375533    4  1.33
+14  mp050 hm_logN_6 CONTIG20   423272   423272    1  4.18
+15  mp050 hm_logN_6 CONTIG23   389634   389634    1  3.82
+16  mp050 hm_logN_6 CONTIG24   196190   196190    1  0.88
+17  mp050 hm_logN_6 CONTIG24   423766   423766    1  1.28
+18  mp050 hm_logN_6 CONTIG24   480773   480773    1  1.03
+19  mp050 hm_logN_6 CONTIG27    48700    48702    2  5.90
+20  mp050 hm_logN_6 CONTIG29   507520   507520    1  1.25
+21  mp050 hm_logN_6 CONTIG29  1025385  1025385    1  1.20
+22  mp050 hm_logN_6 CONTIG33   420275   420275    1  4.21
+23  mp050 hm_logN_6 CONTIG35   118420   118420    1  3.78
+24  mp050 hm_logN_6 CONTIG35   149658   149658    1  1.19
+25  mp050 hm_logN_6 CONTIG36  3036448  3036448    1  5.14
+26  mp050 hm_logN_6 CONTIG38  1738133  1738133    1  1.62
+27  mp050 hm_logN_6 CONTIG38  3540253  3540253    1  1.28
+28  mp050 hm_logN_6 CONTIG38  4097661  4097661    1  3.92
+29  mp050 hm_logN_6 CONTIG38  4281206  4281206    1  3.31
+30  mp050 hm_logN_6 CONTIG39  1202417  1202417    1  2.49
+31  mp050 hm_logN_6 CONTIG39  3289745  3289909    2  3.49
+32  mp050 hm_logN_6 CONTIG40   846415   846415    1  1.86
+33  mp050 hm_logN_6 CONTIG40  1198987  1198987    1  1.40
+34  mp050 hm_logN_6 CONTIG40  5279994  5279994    1  4.88
+35  mp050 hm_logN_6 CONTIG40  7013608  7013608    1  1.04
+36  mp050 hm_logN_6 CONTIG41  1233151  1233151    1  1.48
+37  mp050 hm_logN_6 CONTIG41  1390864  1390864    1  0.84
+38  mp050 hm_logN_6 CONTIG41  2166405  2166405    1  4.24
+39  mp050 hm_logN_6 CONTIG41  4105878  4105878    1  1.07
+40  mp050 hm_logN_6 CONTIG42   320809   320809    1  0.97
+41  mp050 hm_logN_6 CONTIG42   592101   592101    1  4.28
+42  mp050 hm_logN_6 CONTIG42   677546   677546    1  1.10
+43  mp050 hm_logN_6 CONTIG42  3104499  3104499    1  3.99
+44  mp050 hm_logN_6 CONTIG42  4156010  4156010    1  1.16
+45  mp050 hm_logN_6 CONTIG43  3206623  3206623    1  0.96
+46  mp050 hm_logN_6 CONTIG43  5286358  5286358    1  5.02
+47  mp050 hm_logN_6 CONTIG43  7448233  7448233    1  3.04
+48  mp050 hm_logN_6 CONTIG43  7456085  7456091    3  4.75
+49  mp050 hm_logN_6 CONTIG44   203908   203908    1  0.96
+50  mp050 hm_logN_6 CONTIG44  1169734  1169734    1  2.02
+51  mp050 hm_logN_6 CONTIG44  1184144  1184144    1  3.09
+52  mp050 hm_logN_6 CONTIG44  6121630  6121630    1  4.85
+53  mp050 hm_logN_6 CONTIG44  6124273  6125536    3  5.11
+54  mp050 hm_logN_6 CONTIG44 10294115 10294115    1  3.27
+55  mp050 hm_logN_6 CONTIG45  3164319  3164371    3  6.44
+56  mp050 hm_logN_6 CONTIG45  3944647  3944648    2  3.97
+57  mp050 hm_logN_6 CONTIG45 10001220 10001220    1  2.41
+58  mp050 hm_logN_6  CONTIG7    23944    23944    1  1.52
+59  mp050      logN CONTIG17   166180   166180    1  5.01
+60  mp050      logN CONTIG18   532438   532725    2  4.09
+61  mp050      logN CONTIG19   458929   458929    1  2.19
+62  mp050      logN CONTIG20   300404   300469    6  4.33
+63  mp050      logN CONTIG27   795929   795929    1  1.41
+64  mp050      logN CONTIG29   453054   453054    1  3.55
+65  mp050      logN CONTIG35   971142   971142    1  1.16
+66  mp050      logN CONTIG36  3026867  3026871    2  5.05
+67  mp050      logN CONTIG39  4267464  4267464    1  5.71
+68  mp050      logN CONTIG41   716276   716276    1  5.05
+69  mp050      logN CONTIG41  2182941  2182941    1  2.29
+70  mp050      logN CONTIG45  3162939  3163277    3  5.58
+71  mp050      logN CONTIG45  5573355  5573355    1  2.20
+72  mp050      logN CONTIG45  8989075  8989075    1  4.47
+73  mp050 logN_lag1 CONTIG15   311636   311636    1  1.40
+74  mp050 logN_lag1 CONTIG17   164068   164070    2  4.09
+75  mp050 logN_lag1 CONTIG18   575394   575394    1  3.76
+76  mp050 logN_lag1 CONTIG18   580826   580826    1  3.59
+77  mp050 logN_lag1 CONTIG28   602112   602112    1  2.27
+78  mp050 logN_lag1 CONTIG30   537980   537980    1  6.41
+79  mp050 logN_lag1 CONTIG36   718091   718091    1  3.42
+80  mp050 logN_lag1 CONTIG36  1639247  1639247    1  3.71
+81  mp050 logN_lag1 CONTIG37  3305078  3305078    1  1.47
+82  mp050 logN_lag1 CONTIG37  4302365  4302365    1  2.48
+83  mp050 logN_lag1 CONTIG38  1738277  1738277    1  1.89
+84  mp050 logN_lag1 CONTIG38  5943182  5943182    1  3.54
+85  mp050 logN_lag1 CONTIG39  3621778  3621980    5  5.05
+86  mp050 logN_lag1 CONTIG39  3623088  3623088    1  4.74
+87  mp050 logN_lag1 CONTIG39  3833531  3833531    1  2.32
+88  mp050 logN_lag1 CONTIG41  4594922  4594922    1  4.90
+89  mp050 logN_lag1 CONTIG42  4191300  4191300    1  3.30
+90  mp050 logN_lag1 CONTIG43  3039329  3039329    1  4.02
+91  mp050 logN_lag1 CONTIG44  1065549  1065549    1  3.55
+92  mp050 logN_lag1 CONTIG44 11058239 11058239    1  3.02
+93  mp050 logN_lag1 CONTIG44 12008330 12008355    2  4.33
+94  mp050 logN_lag1 CONTIG45  7499766  7499771    2  2.77
+95  mp075 hm_logN_6 CONTIG18    44611    44611    1  1.52
+96  mp075 hm_logN_6 CONTIG18   373112   373206   10  6.32
+97  mp075 hm_logN_6 CONTIG18   562165   562165    1  3.49
+98  mp075 hm_logN_6 CONTIG18   579929   579949    2  3.98
+99  mp075 hm_logN_6 CONTIG19   544942   544942    1  1.36
+100 mp075 hm_logN_6 CONTIG20   423272   423272    1  3.92
+101 mp075 hm_logN_6 CONTIG23   503140   503140    1  2.11
+102 mp075 hm_logN_6 CONTIG27    48700    48702    2  5.78
+103 mp075 hm_logN_6 CONTIG35   118420   118420    1  3.51
+104 mp075 hm_logN_6 CONTIG35   254650   254650    1  1.83
+105 mp075 hm_logN_6 CONTIG35   659008   659008    1  2.49
+106 mp075 hm_logN_6 CONTIG35   668791   668792    2  1.94
+107 mp075 hm_logN_6 CONTIG36  2270600  2270600    1  3.33
+108 mp075 hm_logN_6 CONTIG38  1736501  1736550    2  2.50
+109 mp075 hm_logN_6 CONTIG38  4281206  4281241    2  4.54
+110 mp075 hm_logN_6 CONTIG39   185759   185759    1  1.86
+111 mp075 hm_logN_6 CONTIG39  1166008  1166008    1  2.37
+112 mp075 hm_logN_6 CONTIG39  3289745  3289749    2  3.67
+113 mp075 hm_logN_6 CONTIG40   846415   846415    1  1.76
+114 mp075 hm_logN_6 CONTIG40  2486651  2486651    1  4.64
+115 mp075 hm_logN_6 CONTIG40  5279994  5279994    1  5.02
+116 mp075 hm_logN_6 CONTIG41  1873132  1873132    1  2.10
+117 mp075 hm_logN_6 CONTIG41  4342885  4342888    2  2.16
+118 mp075 hm_logN_6 CONTIG42  3104499  3104499    1  4.03
+119 mp075 hm_logN_6 CONTIG42  4710349  4710349    1  2.36
+120 mp075 hm_logN_6 CONTIG43   150268   150273    2  4.54
+121 mp075 hm_logN_6 CONTIG43  5286358  5286358    1  5.00
+122 mp075 hm_logN_6 CONTIG43  7456086  7456091    2  4.58
+123 mp075 hm_logN_6 CONTIG44  1184144  1184144    1  2.69
+124 mp075 hm_logN_6 CONTIG44  6121630  6121630    1  4.71
+125 mp075 hm_logN_6 CONTIG44  6124273  6125536    3  4.90
+126 mp075 hm_logN_6 CONTIG45  3164371  3164371    1  6.37
+127 mp075      logN CONTIG18   532725   532725    1  4.13
+128 mp075      logN CONTIG20   300404   300469    4  4.11
+129 mp075      logN CONTIG27   795893   795929    2  1.35
+130 mp075      logN CONTIG36  3026857  3026871    3  4.94
+131 mp075      logN CONTIG37  1689741  1689741    1  3.69
+132 mp075      logN CONTIG39  4267464  4267464    1  5.78
+133 mp075      logN CONTIG40   452563   452563    1  3.21
+134 mp075      logN CONTIG40  1674886  1674886    1  4.45
+135 mp075      logN CONTIG40  3481284  3481284    1  4.45
+136 mp075 logN_lag1 CONTIG13    72224    72224    1  2.65
+137 mp075 logN_lag1 CONTIG16    36307    36307    1  2.23
+138 mp075 logN_lag1 CONTIG18   143038   143038    1  0.98
+139 mp075 logN_lag1 CONTIG18   580826   580826    1  3.95
+140 mp075 logN_lag1 CONTIG20   369146   369146    1  1.03
+141 mp075 logN_lag1 CONTIG20   379010   379010    1  1.50
+142 mp075 logN_lag1 CONTIG21   448698   448698    1  1.25
+143 mp075 logN_lag1 CONTIG23   105680   105680    1  1.19
+144 mp075 logN_lag1 CONTIG31   225124   225124    1  1.74
+145 mp075 logN_lag1 CONTIG32  1199592  1199592    1  1.60
+146 mp075 logN_lag1 CONTIG35   510735   510735    1  0.95
+147 mp075 logN_lag1 CONTIG36   718091   718091    1  4.03
+148 mp075 logN_lag1 CONTIG37  4302365  4302365    1  2.25
+149 mp075 logN_lag1 CONTIG38  1738133  1738292    4  1.66
+150 mp075 logN_lag1 CONTIG38  5943182  5943182    1  3.45
+151 mp075 logN_lag1 CONTIG39  3621862  3623168    5  5.14
+152 mp075 logN_lag1 CONTIG39  3833531  3833531    1  1.69
+153 mp075 logN_lag1 CONTIG41  1641589  1641589    1  1.38
+154 mp075 logN_lag1 CONTIG41  4594922  4594922    1  4.96
+155 mp075 logN_lag1 CONTIG42   157804   157833    2  1.78
+156 mp075 logN_lag1 CONTIG42   182497   182497    1  1.57
+157 mp075 logN_lag1 CONTIG42   301082   301082    1  1.73
+158 mp075 logN_lag1 CONTIG42  4191300  4191300    1  3.32
+159 mp075 logN_lag1 CONTIG42  4680509  4680509    1  1.56
+160 mp075 logN_lag1 CONTIG43    55220    55221    2  1.41
+161 mp075 logN_lag1 CONTIG43  3039329  3039329    1  4.20
+162 mp075 logN_lag1 CONTIG43  7561810  7561810    1  1.63
+163 mp075 logN_lag1 CONTIG44    88593    88593    1  1.39
+164 mp075 logN_lag1 CONTIG44  7240188  7240188    1  1.68
+165 mp075 logN_lag1 CONTIG44 10441612 10441612    1  3.69
+166 mp075 logN_lag1 CONTIG44 11058239 11058239    1  2.50
+167 mp075 logN_lag1 CONTIG44 12008330 12008355    2  4.47
+168 mp075 logN_lag1 CONTIG44 12096976 12096976    1  2.35
+169 mp075 logN_lag1 CONTIG45  2812455  2812652    2  1.01
+170 mp075 logN_lag1 CONTIG45  3983879  3983879    1  0.98
+171 mp075 logN_lag1 CONTIG45  4390109  4390109    1  1.72
+172 mp075 logN_lag1 CONTIG45  5551108  5551108    1  1.38
+173 mp075 logN_lag1 CONTIG45  7360212  7360212    1  1.38
+174 mp075 logN_lag1 CONTIG45  7499766  7499766    1  3.19
+175 mp075 logN_lag1 CONTIG45 10642126 10642126    1  2.78
+176 mp100 hm_logN_6 CONTIG19   462107   462107    1  1.92
+177 mp100 hm_logN_6 CONTIG19   477275   477275    1  2.69
+178 mp100 hm_logN_6 CONTIG20   201246   201246    1  2.97
+179 mp100 hm_logN_6 CONTIG23   389634   389634    1  3.92
+180 mp100 hm_logN_6 CONTIG23   524637   524637    1  3.14
+181 mp100 hm_logN_6 CONTIG27    48700    48700    1  5.77
+182 mp100 hm_logN_6 CONTIG36   835923   835923    1  3.07
+183 mp100 hm_logN_6 CONTIG39  1166008  1166008    1  2.68
+184 mp100 hm_logN_6 CONTIG41  2576796  2576796    1  3.09
+185 mp100 hm_logN_6 CONTIG43   150268   150273    2  4.39
+186 mp100 hm_logN_6 CONTIG43  5286358  5286358    1  4.91
+187 mp100 hm_logN_6 CONTIG43  7456085  7456086    2  4.76
+188 mp100 hm_logN_6 CONTIG44  6121630  6121630    1  4.70
+189 mp100 hm_logN_6 CONTIG44  6123258  6123258    1  3.05
+190 mp100 hm_logN_6 CONTIG44  6124273  6125536    3  4.93
+191 mp100 hm_logN_6 CONTIG44  8112611  8112611    1  3.05
+192 mp100      logN CONTIG17   166180   166180    1  4.53
+193 mp100      logN CONTIG19   458929   458929    1  1.99
+194 mp100      logN CONTIG27   795929   795929    1  1.39
+195 mp100      logN CONTIG35   811775   811775    1  1.14
+196 mp100      logN CONTIG36  4318942  4318942    1  1.58
+197 mp100      logN CONTIG39  4267464  4267464    1  5.67
+198 mp100      logN CONTIG39  4597230  4597230    1  1.69
+199 mp100      logN CONTIG40  1674886  1674886    1  4.23
+200 mp100      logN CONTIG40  3481284  3481284    1  4.74
+201 mp100      logN CONTIG41   716276   716276    1  4.90
+202 mp100      logN CONTIG41  2075285  2075285    1  3.65
+203 mp100      logN CONTIG41  4564727  4564727    1  1.83
+204 mp100      logN CONTIG44   405052   405052    1  3.82
+205 mp100      logN CONTIG44   676368   676368    1  3.57
+206 mp100      logN CONTIG44  7571337  7571337    1  2.46
+207 mp100      logN CONTIG45  3104173  3104173    1  1.72
+208 mp100      logN CONTIG45  9605795  9605795    1  4.25
+209 mp100 logN_lag1 CONTIG13    72224    72224    1  2.33
+210 mp100 logN_lag1 CONTIG14   149897   149897    1  2.44
+211 mp100 logN_lag1 CONTIG20   379010   379010    1  1.85
+212 mp100 logN_lag1 CONTIG24   343881   343881    1  1.06
+213 mp100 logN_lag1 CONTIG27   172139   172139    1  1.11
+214 mp100 logN_lag1 CONTIG31   851499   851499    1  3.44
+215 mp100 logN_lag1 CONTIG33   297196   297200    2  3.86
+216 mp100 logN_lag1 CONTIG36   718091   718091    1  2.80
+217 mp100 logN_lag1 CONTIG38  4977395  4977395    1  4.62
+218 mp100 logN_lag1 CONTIG38  5943182  5943182    1  3.32
+219 mp100 logN_lag1 CONTIG39  3621820  3621976    3  5.08
+220 mp100 logN_lag1 CONTIG41  4111735  4111735    1  1.09
+221 mp100 logN_lag1 CONTIG41  4521580  4521580    1  1.57
+222 mp100 logN_lag1 CONTIG43  3039329  3039329    1  3.59
+223 mp100 logN_lag1 CONTIG44  4046236  4046272    2  4.27
+224 mp100 logN_lag1 CONTIG44 10441612 10441612    1  2.91
+225 mp100 logN_lag1 CONTIG45  3543903  3543903    1  1.07
+226 mp100 logN_lag1 CONTIG45  4390109  4390109    1  1.51
+227 mp100 logN_lag1 CONTIG45  7499766  7499771    2  3.25
 
 == Agreement between settings (same covariate)
   covariate     a     b tested_both top100_shared cor_bf
-1 hm_logN_6 mp050 mp075      964052            91  0.794
-2 hm_logN_6 mp050 mp100      596437            92  0.785
-3      logN mp050 mp075      964052            87  0.791
-4      logN mp050 mp100      596437            85  0.791
-5 logN_lag1 mp050 mp075      964052            86  0.722
-6 logN_lag1 mp050 mp100      596437            88  0.733
-7 hm_logN_6 mp075 mp100      596437            90  0.782
-8      logN mp075 mp100      596437            86  0.790
-9 logN_lag1 mp075 mp100      596437            89  0.731
+1 hm_logN_6 mp050 mp075      964052            82  0.794
+2 hm_logN_6 mp050 mp100      596437            84  0.785
+3      logN mp050 mp075      964052            77  0.791
+4      logN mp050 mp100      596437            83  0.791
+5 logN_lag1 mp050 mp075      964052            65  0.722
+6 logN_lag1 mp050 mp100      596437            76  0.733
+7 hm_logN_6 mp075 mp100      596437            79  0.782
+8      logN mp075 mp100      596437            84  0.790
+9 logN_lag1 mp075 mp100      596437            83  0.731
 
 == Agreement between covariates (same setting)
     tag         a         b tested_both top100_shared cor_bf
-1 mp050 hm_logN_6      logN     1019795             2  0.178
+1 mp050 hm_logN_6      logN     1019795             1  0.178
 2 mp050 hm_logN_6 logN_lag1     1019795             0  0.099
-3 mp050      logN logN_lag1     1019795             2  0.112
+3 mp050      logN logN_lag1     1019795             0  0.112
 4 mp075 hm_logN_6      logN      964052             2  0.168
 5 mp075 hm_logN_6 logN_lag1      964052             0  0.091
 6 mp075      logN logN_lag1      964052             0  0.101

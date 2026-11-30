@@ -671,9 +671,23 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         `_data/baypass-depth-check.txt`): the real top 0.1% by BF has 2-6x
         the POD's share of low-depth SNPs (median relative depth < 0.67:
         10-16% vs. 5-7%; all SNPs 5% in both), so the POD null is too
-        light for low-depth SNPs. Open (owner): whether to stratify the
-        null by depth or drop low-depth SNPs, and which regions get the
-        raw-read checks used for CONTIG18.
+        light for low-depth SNPs. Owner (2026-11-30): depth-stratified
+        null, now the primary rule (step 5 of
+        `_R/baypass-pod-threshold.R`; depths from `_R/baypass-snp-depth.R`):
+        real SNPs compared only with POD SNPs in the same bin of median
+        relative depth (8 bins at POD quantiles 1, 5, 25, 50, 75, 95, 99%),
+        plus the Δ shift. Still no SNP at q ≤ 0.10 in any pair (smallest
+        q 0.418; deciles 0.319; unstratified 0.110). The real excess of
+        small p is in the low-depth bins (observed/expected p ≤ 0.001 up
+        to 4.75 below relative depth 0.40) and real high-depth SNPs have
+        fewer than the null (0.3-0.6 above 1.24). Open: which regions get
+        the raw-read checks used for CONTIG18.
+      - Structural variants associated with covariates: not tested yet.
+        Options noted 2026-11-30: read depth in windows per pool (copy
+        number) vs. covariates; split-read / discordant-pair calls (BAMs
+        on staging, `dna/bwa/`, 309 GB; most reads merged by BBMerge, so
+        split reads more than discordant pairs); and SV alleles found in
+        the long-read individual and 2019 assemblies, counted in each pool.
       - **Closed 2026-11-21 (owner): CONTIG18 recorded as an exploratory
         finding, no further work.** Summary: a single old allele (B),
         ~15% divergent from the assembly over ~80 bp of AT runs in the
