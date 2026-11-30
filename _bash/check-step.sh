@@ -367,8 +367,19 @@ case "${STEP_PATH}" in
         done < ${ST}/baypass_pod_spike_info.txt ;;
 
     04-diversity/01-abc-sims)
+        # Batches rerun in parts (`abc_split.txt`; joined by
+        # `04-diversity/abc-combine-split.sh`): the parts' jobs replace the
+        # batch's held one; the expected output is still the batch's.
+        SPLIT=${BASH_DIR}/04-diversity/abc_split.txt
         while IFS=, read -r v m b s0 n; do
-            JOB_IDS+=(${v}-${m}-b${b})
+            parts=()
+            [ -f ${SPLIT} ] && [ "${m}" != "observed" ] \
+                && parts=($(grep "^${v},${m},${b}s[0-9]*," ${SPLIT} | cut -d, -f3))
+            if (( ${#parts[@]} > 0 )); then
+                for p in "${parts[@]}"; do JOB_IDS+=(${v}-${m}-b${p}); done
+            else
+                JOB_IDS+=(${v}-${m}-b${b})
+            fi
             if [ "${m}" == "observed" ]; then
                 FILES+=(${S}/dna/abc/abc-observed-stats.tsv)
             else

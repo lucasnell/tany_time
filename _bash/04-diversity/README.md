@@ -45,3 +45,22 @@ Then the rest (everything but the pilot batches and the observed job):
 grep -v -E '^main,(observed,0|M[1-5],1),' abc_info.txt > logs/01-abc-sims/rest.txt
 sed 's|^queue \(.*\) from .*|queue \1 from logs/01-abc-sims/rest.txt|' 01-abc-sims.sub | condor_submit -
 ```
+
+Batches held at CHTC's 72-h limit: add them to `abc_split` in
+`_R/make-job-lists.R` (a new round), run it locally, push, and `git pull`
+here. That writes `abc_split.txt` (all parts; `check-step.sh` counts the
+parts' jobs in place of the batch's) and `abc_split_submit.txt` (this
+round): each batch as 25 one-simulation jobs with the batch's seeds. Remove
+the held jobs, then submit the parts:
+```
+condor_rm <cluster>.<proc> ...
+sed 's|^queue \(.*\) from .*|queue \1 from abc_split_submit.txt|' 01-abc-sims.sub | condor_submit -
+```
+When they pass `check-step.sh`, join them into the batches' outputs
+(`sims/abc-<variant>-<model>-b<batch>.tsv.gz`; parts moved to
+`sims/parts/`):
+```
+./abc-combine-split.sh
+```
+Local check of both scripts (from the repo root):
+`bash _bash/tests/abc-split-check.sh`.

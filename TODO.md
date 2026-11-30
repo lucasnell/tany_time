@@ -551,7 +551,14 @@ Follow `_bash/RERUN-CHECKLIST.md`.
          `abc_info_main.txt`); local check `_bash/tests/abc-older-check.R`
          → `_data/abc-older-check.txt` (an expansion 1e5 generations
          before 1977 gives π / θ_W − 1 = −0.23 and rare share 0.29, vs.
-         0.05 and 0.14 without it). Not submitted yet.
+         0.05 and 0.14 without it). Submitted 2026-11-23 (cluster
+         12655753). `older` runs 3-8x slower per batch than `main`
+         (median 28 h for M1, single simulations up to 36.6 h); 10 M1
+         batches were held at the 72-h limit (2026-11-30) and are rerun as
+         one-simulation jobs with the same seeds (`abc_split` in
+         `_R/make-job-lists.R`, `_bash/04-diversity/abc-combine-split.sh`).
+         M5 (400 batches, not started; slowest model in `main`) will likely
+         have more.
        - posterior-predictive simulations from `_data/abc-ppc-params.csv`
          need a job mode that reads a parameter file (`abc-sim.py --fix`
          per simulation; not written yet);

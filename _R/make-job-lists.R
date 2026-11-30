@@ -21,6 +21,7 @@
 #'   _bash/03-select-time/baypass_pod_test_info.txt tag,variant,seed
 #'   _bash/03-select-time/baypass_pod_spike_info.txt run,seed
 #'   _bash/04-diversity/abc_info.txt               variant,model,batch,seed0,n_sims
+#'   _bash/04-diversity/abc_split.txt              variant,model,batch (<batch>s<part>),seed0,n_sims
 #'
 
 library(tidyverse)
@@ -196,3 +197,33 @@ iwalk(abc_lists, \(x, nm) {
 })
 write_csv(abc_rows(abc_lists[[abc_submit]]), "_bash/04-diversity/abc_info.txt",
           col_names = FALSE)
+
+#' Batches that hit CHTC's 72-h limit are rerun as 25 parts of one
+#' simulation each, with the batch's own seeds (part k: seed0 + k - 1), so
+#' they give the simulations the batch would have. One simulation per job
+#' because these batches hold the slowest draws (single `older`
+#' simulations took up to 36.6 h in batches that finished, 2026-11-30).
+#' `abc-combine-split.sh` then joins the parts into the batch's output.
+#' Dropping these batches instead would bias the reference table against
+#' slow parameter draws.
+#' `abc_split.txt` lists every part (`check-step.sh` reads it);
+#' `abc_split_submit.txt` only those of the latest round.
+#' Round 1 (2026-11-30): `older` M1 batches held at 72 h (cluster
+#' 12655753).
+abc_split <- bind_rows(
+    tibble(round = 1L, variant = "older", model = "M1",
+           batch = c(31L, 45L, 46L, 86L, 113L, 163L, 166L, 195L, 222L, 264L)))
+abc_split_rows <- abc_split |>
+    left_join(abc_rows(bind_rows(abc_lists)), by = c("variant", "model", "batch")) |>
+    crossing(part = 1:25) |>
+    mutate(seed0 = seed0 + part - 1L, n_sims = 1L,
+           batch = paste0(batch, "s", part)) |>
+    arrange(round, variant, model, as.integer(str_remove(batch, "s.*")), part)
+stopifnot(!anyNA(abc_split_rows$seed0))
+abc_split_rows |>
+    select(variant, model, batch, seed0, n_sims) |>
+    write_csv("_bash/04-diversity/abc_split.txt", col_names = FALSE)
+abc_split_rows |>
+    filter(round == max(round)) |>
+    select(variant, model, batch, seed0, n_sims) |>
+    write_csv("_bash/04-diversity/abc_split_submit.txt", col_names = FALSE)

@@ -159,7 +159,7 @@ are written by `_R/make-job-lists.R`.
 | `baypass-check-candidates.R` | Per setting x covariate: candidates, run consistency, BF ceiling, overlap among settings and covariates (from `baypass-bf.rds`) → `_data/baypass-check-candidates.txt` |
 | `make-time-series-data.R` | Builds `timeseries-data.csv` |
 | `make-time-series-plot.R` | Candidate frequency vs. abundance plots |
-| `make-job-lists.R` | Writes HTCondor job lists in `_bash/samples/` (all pools, candidate pools, coverage-30 sets), `_bash/03-select-time/` (BayPass; reproduces the 2025 seeds), and `_bash/04-diversity/abc_info.txt` (ABC simulation batches) |
+| `make-job-lists.R` | Writes HTCondor job lists in `_bash/samples/` (all pools, candidate pools, coverage-30 sets), `_bash/03-select-time/` (BayPass; reproduces the 2025 seeds), and `_bash/04-diversity/abc_info.txt` (ABC simulation batches; `abc_split.txt`, batches held at 72 h rerun in one-simulation parts) |
 | `pool-qc.R` | Chooses time-series pools from `03-pool-qc` metrics: missing-data limit (0.5), then ROBPCA (`alpha = 0.5`) outlier rule with bootstrap-calibrated threshold (blind to abundance and allele frequencies); spatial pools all included → `_bash/samples/{time,space}-pools.txt`, `_data/pool-qc.csv`, `_data/pool-qc-sensitivity.csv`, `_plots/pool-qc-time.pdf`; needs `rrcov` |
 | `baypass-covariates.R` | BayPass covariate files: `hm_logN_6` (primary), `logN`, `logN_lag1` → `_bash/03-select-time/covariates/`, `_data/baypass-covariates.csv` |
 | `crash-covariate-drafts.R` | Draft crash covariates for BayPass from abundances only (generations since crash, recovery phase, harmonic-mean logN over the preceding 6 or 10 generations; crash = N < 100), with offset sensitivity → `_data/crash-covariate-drafts.{csv,txt}` |
@@ -246,7 +246,9 @@ by site rule → `_data/abc-stats-check.txt`) and `abc-sim-check.R`
 (simulator and statistics with fixed parameters: constant size, a size
 drop, immigration, sequencing error → `_data/abc-sim-check.txt`; needs a
 python with msprime in `ABC_PYTHON`); `abc-older-check.R` (the `older`
-variant: pre-1977 expansion and contraction → `_data/abc-older-check.txt`).
+variant: pre-1977 expansion and contraction → `_data/abc-older-check.txt`);
+`abc-split-check.sh` (`04-diversity/abc-combine-split.sh` and
+`check-step.sh` on batches rerun in parts; fake staging, prints PASS/FAIL).
 Local checks of pipeline behavior: `npstat-maxcov.sh` (lowering npstat's
 `-maxcov` to the observed maximum leaves output unchanged; →
 `_data/npstat-maxcov-check.txt`) and `v2-tool-check.sh` (every tool call
