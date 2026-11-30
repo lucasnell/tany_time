@@ -655,6 +655,25 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         and 22 hm_logN_6 SNPs in mp050 and mp075, driven mostly by a lower
         π0 estimate. CONTIG18 cluster again beyond the null
         (`_bash/RERUN-CHECKLIST.md` K5, `_data/baypass-check-candidates.txt`).
+      - Exploratory screen of all 26 regions beyond the null in mp050 or
+        mp075 (owner, 2026-11-30; chosen after the results, so not
+        evidence of association; `_R/beyond-null-regions.R` →
+        `_data/beyond-null-regions.{txt,csv}`,
+        `_plots/beyond-null-regions.pdf`). 9 regions have median relative
+        depth 0.18-0.29, below all but 0.4% of mp050 SNPs, and most of
+        them lack reads in 5-8 pools; 8 regions have none of the six
+        artifact flags (CONTIG27:48,700-48,702, CONTIG39:3,623,088,
+        CONTIG39:4,267,464, CONTIG40:2,486,651, CONTIG43:150,268-150,273,
+        CONTIG43:5,286,358, CONTIG43:7,456,086-7,456,091,
+        CONTIG44:6,124,708). Beyond the null in mp100 too: CONTIG27,
+        CONTIG39:3,621,820-3,621,976, CONTIG39:4,267,464.
+        Genome-wide follow-up (`_R/baypass-depth-check.R` →
+        `_data/baypass-depth-check.txt`): the real top 0.1% by BF has 2-6x
+        the POD's share of low-depth SNPs (median relative depth < 0.67:
+        10-16% vs. 5-7%; all SNPs 5% in both), so the POD null is too
+        light for low-depth SNPs. Open (owner): whether to stratify the
+        null by depth or drop low-depth SNPs, and which regions get the
+        raw-read checks used for CONTIG18.
       - **Closed 2026-11-21 (owner): CONTIG18 recorded as an exploratory
         finding, no further work.** Summary: a single old allele (B),
         ~15% divergent from the assembly over ~80 bp of AT runs in the
