@@ -559,7 +559,9 @@ Follow `_bash/RERUN-CHECKLIST.md`.
          `_R/make-job-lists.R`, `_bash/04-diversity/abc-combine-split.sh`).
          All 400 M5 batches (slowest model in `main`) were removed before
          starting and resubmitted as 5 parts of 5 simulations each (owner,
-         2026-11-30).
+         2026-11-30). Parts submitted 2026-11-30 (cluster 12726829: 250 M1
+         + 2,000 M5 jobs); when they pass `check-step.sh`, run
+         `abc-combine-split.sh`.
        - posterior-predictive simulations from `_data/abc-ppc-params.csv`
          need a job mode that reads a parameter file (`abc-sim.py --fix`
          per simulation; not written yet);
