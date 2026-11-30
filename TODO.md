@@ -647,6 +647,14 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         works, the fitted null tail is heavy (shape 0.30-0.42), so the
         strongest real SNPs get p 3.5e-6 to 1.4e-5, not below the
         empirical floor; no SNP reaches q <= 0.10 (smallest q 0.62-0.95).
+      - 17-pool rerun (without SN-1-95; 2026-11-30): the P(δ) check
+        failed in 5 of 9 pairs, so the POD null is shifted up by Δ =
+        10 log10[odds(real P(δ)) / odds(POD P(δ))] (owner; up to 0.39 dB;
+        `_R/baypass-pdelta-tolerance.R`). Result: no candidates at
+        q ≤ 0.10 with Δ or 2Δ (smallest q 0.110); without the shift, 20
+        and 22 hm_logN_6 SNPs in mp050 and mp075, driven mostly by a lower
+        π0 estimate. CONTIG18 cluster again beyond the null
+        (`_bash/RERUN-CHECKLIST.md` K5, `_data/baypass-check-candidates.txt`).
       - **Closed 2026-11-21 (owner): CONTIG18 recorded as an exploratory
         finding, no further work.** Summary: a single old allele (B),
         ~15% divergent from the assembly over ~80 bp of AT runs in the

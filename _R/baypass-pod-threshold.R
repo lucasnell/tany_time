@@ -19,7 +19,9 @@
 #' applies the rule fixed by the owner (2026-11-07): empirical p-value of
 #' each real SNP's median BF against the POD medians of the same setting
 #' and covariate (no pooling), Storey's q-values (`qvalue`), and candidates
-#' at q <= 0.05 and q <= 0.10, both reported.
+#' at q <= 0.05 and q <= 0.10, both reported. With 17 pools, the POD null
+#' is first shifted up by each pair's Δ for P(δ) (owner, 2026-11-26; see
+#' step 5), with 2Δ and no shift as sensitivity analyses.
 #'
 #' Step 4: generalized Pareto fit to the POD tail (planned as a
 #' sensitivity analysis for p-values below 1 / (n_pod + 1)). In the
@@ -346,6 +348,22 @@ if (compare_real) {
     bf_df <- read_rds("_data/baypass-bf.rds")
     stopifnot(all(bf_df$n_runs == n_runs), "z" %in% names(bf_df))
     pod_null <- read_rds(file.path(pod_dir, "pod-null-stats.rds"))
+    #' Correction of the null for P(δ) (owner, 2026-11-26): BayPass's BF
+    #' scales with odds(P(δ)), and the real P(δ) is above the POD's in
+    #' some pairs (`_R/baypass-pdelta-check.R`), so POD BFs are raised by
+    #' Δ = 10 log10[odds(real P(δ)) / odds(POD P(δ))] dB (means over runs;
+    #' `_R/baypass-pdelta-tolerance.R` → `_data/baypass-pdelta-shift.csv`;
+    #' no shift where Δ <= 0). POD SNPs at the ceiling stay there, others
+    #' are capped at it. Primary: shift Δ; sensitivity: 2Δ (the mechanism's
+    #' slope at the POD's 99.9% quantile was 1.6, SE 0.19) and none.
+    shift_df <- read_csv("_data/baypass-pdelta-shift.csv", col_types = cols()) |>
+        mutate(delta = pmax(delta, 0))
+    #' BFs at the ceiling (real or POD) are set to exactly `bf_ceiling`, so
+    #' shifted POD SNPs that reach it tie with real SNPs there and the z
+    #' tie-break applies.
+    snap_ceiling <- function(bf) ifelse(bf >= bf_ceiling - 1e-3, bf_ceiling, bf)
+    shift_null <- function(nbf, d) snap_ceiling(pmin(snap_ceiling(nbf) + d, bf_ceiling))
+    shift_mult <- c(primary = 1, x2 = 2, none = 0)
     #' POD SNPs at least as extreme as each (bf, z): strictly larger BF,
     #' plus equal BF with z at least as large.
     count_ge <- function(bf, z, nbf, nz) {
@@ -369,22 +387,35 @@ if (compare_real) {
         map(\(x) {
             nl <- pod_null |>
                 filter(tag == x$tag[[1]], covariate == x$covariate[[1]])
-            cnt <- count_ge(x$bf_db, x$z, nl$bf, nl$z)
-            p <- (1 + cnt) / (nrow(nl) + 1)
-            qv <- qvalue::qvalue(p)
-            x |>
+            d <- shift_df$delta[shift_df$tag == x$tag[[1]] &
+                                    shift_df$covariate == x$covariate[[1]]]
+            stopifnot(length(d) == 1)
+            out <- x |>
                 select(tag, covariate, sub, mrk, contig, pos, bf_db, z,
                        n_runs_ceiling) |>
-                mutate(p_emp = p, q = qv$qvalues, pi0 = qv$pi0,
-                       beyond_null = cnt == 0)
+                mutate(delta = d)
+            for (k in names(shift_mult)) {
+                cnt <- count_ge(snap_ceiling(x$bf_db), x$z,
+                                shift_null(nl$bf, shift_mult[[k]] * d), nl$z)
+                p <- (1 + cnt) / (nrow(nl) + 1)
+                qv <- qvalue::qvalue(p)
+                sfx <- if (k == "primary") "" else paste0("_", k)
+                out[[paste0("p_emp", sfx)]] <- p
+                out[[paste0("q", sfx)]] <- qv$qvalues
+                out[[paste0("pi0", sfx)]] <- qv$pi0
+                out[[paste0("beyond_null", sfx)]] <- cnt == 0
+            }
+            out
         }) |>
         list_rbind()
     write_rds(q_df, "_data/baypass-qvalues.rds", compress = "gz")
 
-    cat("\n== 5. Candidates by Storey's q-value (empirical p; BF with z tie-break)\n")
+    cat("\n== 5. Candidates by Storey's q-value (empirical p; BF with z",
+        "tie-break; POD null shifted by delta dB)\n")
     q_df |>
         group_by(tag, covariate) |>
         summarize(snps = n(),
+                  delta = delta[[1]],
                   pi0 = pi0[[1]],
                   min_p = min(p_emp),
                   q05 = sum(q <= 0.05),
@@ -394,8 +425,25 @@ if (compare_real) {
                   min_bf_db_q05 = suppressWarnings(min(bf_db[q <= 0.05])),
                   min_bf_db_q10 = suppressWarnings(min(bf_db[q <= 0.10])),
                   .groups = "drop") |>
-        mutate(across(c(pi0, min_bf_db_q05, min_bf_db_q10), \(x) round(x, 3)),
+        mutate(across(c(delta, pi0, min_bf_db_q05, min_bf_db_q10),
+                      \(x) round(x, 3)),
                min_p = signif(min_p, 3)) |>
+        as.data.frame() |>
+        print()
+    cat("\nSensitivity to the shift (none, delta, 2 x delta): pi0, SNPs at",
+        "q <= 0.05 and q <= 0.10, beyond the null, smallest q\n")
+    q_df |>
+        group_by(tag, covariate) |>
+        summarize(across(c(pi0_none, pi0, pi0_x2), \(x) x[[1]]),
+                  q05_none = sum(q_none <= 0.05), q05 = sum(q <= 0.05),
+                  q05_x2 = sum(q_x2 <= 0.05),
+                  q10_none = sum(q_none <= 0.10), q10 = sum(q <= 0.10),
+                  q10_x2 = sum(q_x2 <= 0.10),
+                  beyond_none = sum(beyond_null_none),
+                  beyond = sum(beyond_null), beyond_x2 = sum(beyond_null_x2),
+                  minq_none = min(q_none), minq = min(q), minq_x2 = min(q_x2),
+                  .groups = "drop") |>
+        mutate(across(where(is.double), \(x) signif(x, 3))) |>
         as.data.frame() |>
         print()
     #' Share of real SNPs with p at or below a level vs. the level itself

@@ -622,7 +622,7 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       jobs (93) submitted 2026-11-22; PASS 2026-11-24 (longest 37.1 h,
       mp100-hm_logN_6-run2). Outputs (1.7 GB) copied to LAN_4TB_SSD
       (`tany_dir("baypass-pod")`, MD5s match).
-- [ ] **K5.** Local checks and results, as in I5 and J1b:
+- [x] **K5.** Local checks and results, as in I5 and J1b:
       `_R/baypass-pod-threshold.R`, `_R/baypass-pod-xtx.R`,
       `_R/baypass-pod-stat-compare.R`, `_R/baypass-pdelta-check.R`,
       `_R/baypass-read-bf.R`, step 5 of `_R/baypass-pod-threshold.R`,
@@ -648,4 +648,14 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       BFs 0.39 dB too low at most (mp050 hm_logN_6); the mechanism holds
       within the POD at the 99th percentile (slope 0.99); shifting the
       POD null by that much raises its tail counts at most 1.12-fold
-      (1.30 with twice the shift). Tolerance value: owner to decide.
+      (1.30 with twice the shift). Owner (2026-11-30): correct the null
+      by Δ instead of a tolerance (no shift where Δ <= 0; 2Δ and none as
+      sensitivity; `_data/baypass-pdelta-shift.csv`). Done 2026-11-30:
+      step 5, `_R/baypass-analysis.R`, `_R/baypass-check-candidates.R`.
+      No SNP at q <= 0.10 in any pair with Δ or 2Δ (smallest q 0.110,
+      mp075 hm_logN_6; π0 = 1 in all). Without the shift, 20 (mp050) and
+      22 (mp075) hm_logN_6 SNPs reach q <= 0.10 (smallest q 0.092),
+      mainly because Storey's π0 estimate drops to 0.73 and 0.84 (with
+      π0 = 1, smallest q 0.127 and 0.110). SNPs beyond the null: 1-22
+      per pair; the CONTIG18 cluster (373,124-373,206) again for
+      hm_logN_6 in mp050 and mp075.

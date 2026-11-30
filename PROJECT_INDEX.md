@@ -151,7 +151,7 @@ are written by `_R/make-job-lists.R`.
 | `contig18-flank.R`, `contig18-raw-assoc.R`, `contig18-indel.R`, `contig18-haplotype.R` | CONTIG18 indel haplotype: reads anchored at the locus, raw vs. mapped association, gene/repeat context and A vs. B alignment, BLAST against assemblies → `_data/contig18-*.txt` |
 | `baypass-read-bf.R` | Reads the 270 covariate runs: per-SNP median BF and abs(M_Beta)/SD_Beta → `_data/baypass-bf.rds` |
 | `baypass-pdelta-check.R` | Real vs. POD P(delta) (does the POD null hold for the real data?) → `_data/baypass-pdelta-check.txt` |
-| `baypass-pdelta-tolerance.R` | Predicted shift of null BFs from the real vs. POD P(delta) difference, check of that mechanism, and its effect on the POD tail → `_data/baypass-pdelta-tolerance.txt` |
+| `baypass-pdelta-tolerance.R` | Predicted shift of null BFs from the real vs. POD P(delta) difference, check of that mechanism, and its effect on the POD tail → `_data/baypass-pdelta-tolerance.txt`, and the per-pair shift Δ used in step 5 of `baypass-pod-threshold.R` → `_data/baypass-pdelta-shift.csv` |
 | `baypass-pod-xtx.R` | POD vs. real XtX under the same Ω (dispersion check of the POD null) → `_data/baypass-pod-xtx.txt` |
 | `baypass-pod-inputs.R` | Simulates PODs (null SNPs) per setting for BF cutoff calibration → `tany_dir("baypass-pod")`, checks in `_data/baypass-pod-inputs.txt` |
 | `baypass-pod-threshold.R` | From `04-baypass-pod`: null BF quantiles, expected false positives per cutoff, GPD tail fit (sensitivity), and, with `compare_real <- TRUE`, Storey's q-values for the real SNPs → `_data/baypass-pod-threshold.txt`, `_data/baypass-pod-{null,gpd}.csv`, `_data/baypass-qvalues.rds`, `_plots/baypass-pod-gpd-qq.pdf` |

@@ -30,9 +30,15 @@
 #'      p-values near those points would be too small without it).
 #' Uses only P(δ) from the real runs; no real BF is read.
 #'
+#' Owner's decision (2026-11-26): correct the null by Δ rather than set a
+#' tolerance. Step 5 of `_R/baypass-pod-threshold.R` shifts each pair's POD
+#' BFs up by its Δ (real mean vs. POD mean; no shift where Δ <= 0), with
+#' 2Δ as a sensitivity analysis.
+#'
 #' Reads `tany_dir("baypass-beta")`, `tany_dir("baypass-pod")`, and
 #' `pod-null-stats.rds` (`_R/baypass-pod-stat-compare.R`). Writes
-#' `_data/baypass-pdelta-tolerance.txt`.
+#' `_data/baypass-pdelta-tolerance.txt` and `_data/baypass-pdelta-shift.csv`
+#' (per pair: P(δ) means and Δ, read by `_R/baypass-pod-threshold.R`).
 #'
 
 library(tidyverse)
@@ -95,6 +101,10 @@ pairs <- real |>
     mutate(delta_vs_mean = shift_db(real_mean, pod_mean),
            delta_vs_max = shift_db(real_mean, pod_max),
            delta_pod_spread = shift_db(pod_max, pod_mean))
+
+pairs |>
+    select(tag, covariate, real_mean, pod_mean, delta = delta_vs_mean) |>
+    write_csv("_data/baypass-pdelta-shift.csv")
 
 cat("== 1. Predicted shift of null BFs (dB) from the P(δ) difference\n")
 cat("(delta_pod_spread: POD max vs. POD mean, i.e. run-to-run spread",
