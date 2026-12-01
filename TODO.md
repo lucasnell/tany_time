@@ -737,9 +737,9 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         on staging, `dna/bwa/`, 309 GB; most reads merged by BBMerge, so
         split reads more than discordant pairs); and SV alleles found in
         the long-read (nanopore) individual, counted in each pool (the 2019
-        flye/NECAT/NextDenovo/SMARTdenovo assemblies are presumably
-        assemblies of that same individual's reads, so they add no other
-        individuals).
+        flye/NECAT/NextDenovo/SMARTdenovo assemblies are built from that
+        same individual's nanopore reads (owner, 2026-12-01), so they add
+        no other individuals).
       - **Closed 2026-11-21 (owner): CONTIG18 recorded as an exploratory
         finding, no further work.** Summary: a single old allele (B),
         ~15% divergent from the assembly over ~80 bp of AT runs in the
