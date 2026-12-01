@@ -740,6 +740,21 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         flye/NECAT/NextDenovo/SMARTdenovo assemblies are built from that
         same individual's nanopore reads (owner, 2026-12-01), so they add
         no other individuals).
+        Option 1, copy number from read depth (owner, 2026-12-01;
+        `_R/cnv-depth-screen.R` → `_data/cnv-depth-screen.{txt,csv}`): 1-kb
+        windows, depth normalized per pool and GC-corrected, Pearson r with
+        each covariate across the 17 SN pools, null from 200 permutations of
+        the covariate among pools (the first rule, a rank-based genome null,
+        made p uniform by construction, so q was 1 everywhere; replaced
+        after that first run). hm_logN_6: none at q ≤ 0.10 (smallest q
+        0.24); logN_lag1: one region (CONTIG32:1,001,000-1,003,000, q
+        0.072); logN: 57,836 of 89,392 windows, because depth across the
+        whole genome shifts with logN (median r 0.13), a pool-level effect
+        (e.g., DNA quality), not copy-number variants. Not addressed;
+        options: remove leading principal components of the depth matrix,
+        or Efron's empirical null fitted to the bulk of windows.
+        Option 2, indels: design draft `_R/indel-design.md` (mpileup
+        parsing, BayPass with SNP Ω, indel PODs); decisions listed there.
       - **Closed 2026-11-21 (owner): CONTIG18 recorded as an exploratory
         finding, no further work.** Summary: a single old allele (B),
         ~15% divergent from the assembly over ~80 bp of AT runs in the

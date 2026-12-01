@@ -161,6 +161,8 @@ are written by `_R/make-job-lists.R`.
 | `beyond-null-regions.R` | Exploratory screen of the regions beyond the POD null in mp050 or mp075: BayPass statistics, read depth, haplotype, association, SNP density, genes, diversity, artifact flags → `_data/beyond-null-regions.{txt,csv}`, `_plots/beyond-null-regions.pdf` |
 | `baypass-snp-depth.R` | Median relative read depth of every real and POD BayPass SNP, for the low-depth filter in step 5 of `baypass-pod-threshold.R` → `_data/baypass-snp-depth.rds`, `tany_dir("baypass-pod", "pod-rel-depth.rds")` |
 | `baypass-depth-overdispersion.R` | XtX and between-pool frequency variance of real vs. POD SNPs by read-depth bin → `_data/baypass-depth-overdispersion.txt` |
+| `cnv-depth-screen.R` | Copy-number screen: 1-kb window read depth (GC-corrected) vs. covariates across the 17 SN pools, permutation null → `_data/cnv-depth-screen.{txt,csv}`, `_plots/cnv-depth-screen.pdf` (window cache `_data/cnv-windows/`, local) |
+| `indel-design.md` | Draft design for testing indels for association (structural-variant option 2) |
 | `regions-raw-reads.R` | Raw-read allele counts (anchored reads, no mapping) at the 8 unflagged regions beyond the null, vs. mapped counts; 17 SN and 18 spatial pools → `_data/regions-raw-reads.{txt,csv}` (read cache `_data/regions-reads/`, local) |
 | `regions-context.R` | Gene features, repeats, BLAST of both haplotypes to all assemblies, nanopore genotype, and GO terms (T. gracilentus annotation and D. melanogaster BLASTP hits) for the 8 regions → `_data/regions-context.txt`, `_data/regions-go.csv` |
 | `baypass-depth-check.R` | Share of low-depth SNPs among the top real vs. POD SNPs by BF → `_data/baypass-depth-check.txt` |
