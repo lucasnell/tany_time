@@ -1,0 +1,24 @@
+region,transcript,source,go,term
+CONTIG44:6124708-6124708,CONTIG44+_anno2.g12832.t1,T. gracilentus annotation,GO:0009058,biosynthetic process
+CONTIG27:48700-48702,CONTIG27+_anno1.g14330.t1,D. melanogaster Q9VI53,GO:0015031,protein transport
+CONTIG39:3623088-3623088,CONTIG39-_anno1.g7144.t1,D. melanogaster Q9W408,GO:0120009,intermembrane lipid transfer
+CONTIG39:4267464-4267464,CONTIG39-_anno1.g7240.t1,D. melanogaster A0A0B4K648,GO:0003341,cilium movement
+CONTIG39:4267464-4267464,CONTIG39-_anno1.g7240.t1,D. melanogaster A0A0B4K648,GO:0007018,microtubule-based movement
+CONTIG39:4267464-4267464,CONTIG39-_anno1.g7240.t1,D. melanogaster A0A0B4K648,GO:0007605,sensory perception of sound
+CONTIG39:4267464-4267464,CONTIG39-_anno1.g7240.t1,D. melanogaster A0A0B4K648,GO:0036158,outer dynein arm assembly
+CONTIG39:4267464-4267464,CONTIG39-_anno1.g7240.t1,D. melanogaster A0A0B4K648,GO:0060294,cilium movement involved in cell motility
+CONTIG39:4267464-4267464,CONTIG39-_anno2.g7581.t1,D. melanogaster A0A0B4K648,GO:0003341,cilium movement
+CONTIG39:4267464-4267464,CONTIG39-_anno2.g7581.t1,D. melanogaster A0A0B4K648,GO:0007018,microtubule-based movement
+CONTIG39:4267464-4267464,CONTIG39-_anno2.g7581.t1,D. melanogaster A0A0B4K648,GO:0007605,sensory perception of sound
+CONTIG39:4267464-4267464,CONTIG39-_anno2.g7581.t1,D. melanogaster A0A0B4K648,GO:0036158,outer dynein arm assembly
+CONTIG39:4267464-4267464,CONTIG39-_anno2.g7581.t1,D. melanogaster A0A0B4K648,GO:0060294,cilium movement involved in cell motility
+CONTIG43:150268-150273,CONTIG43+_anno1.g5261.t1,D. melanogaster Q8MLQ7,GO:0008643,carbohydrate transport
+CONTIG43:150268-150273,CONTIG43+_anno1.g5261.t1,D. melanogaster Q8MLQ7,GO:0015771,trehalose transport
+CONTIG43:150268-150273,CONTIG43+_anno1.g5261.t1,D. melanogaster Q8MLQ7,GO:0055085,transmembrane transport
+CONTIG43:150268-150273,CONTIG43+_anno1.g5261.t1,D. melanogaster Q8MLQ7,GO:1904659,D-glucose transmembrane transport
+CONTIG43:150268-150273,CONTIG43+_anno2.g411.t1,D. melanogaster Q8MLQ7,GO:0008643,carbohydrate transport
+CONTIG43:150268-150273,CONTIG43+_anno2.g411.t1,D. melanogaster Q8MLQ7,GO:0015771,trehalose transport
+CONTIG43:150268-150273,CONTIG43+_anno2.g411.t1,D. melanogaster Q8MLQ7,GO:0055085,transmembrane transport
+CONTIG43:150268-150273,CONTIG43+_anno2.g411.t1,D. melanogaster Q8MLQ7,GO:1904659,D-glucose transmembrane transport
+CONTIG43:5286358-5286358,CONTIG43-_anno1.g6048.t1,D. melanogaster Q9W086,GO:0032543,mitochondrial translation
+CONTIG44:6124708-6124708,CONTIG44+_anno2.g12832.t1,D. melanogaster Q7PLB8,GO:0006633,fatty acid biosynthetic process

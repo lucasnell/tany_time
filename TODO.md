@@ -696,8 +696,41 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         1.3, so the filter removes the worst SNPs but not the trend. The
         region screen now has 16 regions: the 10 with median relative depth
         < 0.5 (the 9 very-low-depth ones and CONTIG38:4,281,206) drop out;
-        the 8 unflagged regions remain. Open: which regions get the
-        raw-read checks used for CONTIG18.
+        the 8 unflagged regions remain.
+        Depth trend (`_R/baypass-depth-overdispersion.R` →
+        `_data/baypass-depth-overdispersion.txt`, 2026-12-01): real / POD
+        XtX rises as depth falls (99th percentile 1.11-1.14 below relative
+        depth 0.5, 0.93-0.95 above 1.3; overall ~1.00 in all settings), and
+        the same for between-pool frequency variance in mp100 (1.11 to
+        0.92). Real high-depth SNPs vary less than the model, which extra
+        read noise can't explain; fits the depth-dependent Ω (item on Ω and
+        depth below): one Ω for all SNPs is too narrow at low depth and too
+        wide at high depth. Not addressed in the null.
+        Raw-read and context checks of the 8 unflagged regions (owner,
+        2026-12-01; `_R/regions-raw-reads.R` → `_data/regions-raw-reads.txt`,
+        `_R/regions-context.R` → `_data/regions-context.txt`,
+        `_data/regions-go.csv`): reads anchored on unique 20-mers either
+        side, counted without mapping in all 35 pools. Four are simple
+        SNPs (≤ 3% of anchored reads with an indel): raw frequencies agree
+        with mapped (r 0.82-0.94) and keep the association, a little weaker
+        (CONTIG39:3,623,088 logN_lag1 raw r 0.71-0.77 vs. mapped 0.89;
+        CONTIG39:4,267,464 logN -0.78 vs. -0.82, in a dynein heavy chain
+        CDS, Dhc1 ortholog; CONTIG40:2,486,651 hm_logN_6 0.54-0.82 vs.
+        0.87, anchors disagree; CONTIG43:150,268-150,273 0.69-0.72 vs.
+        0.76, 5 kb from a trehalose transporter, pippin). The other four
+        tag an indel haplotype, as at CONTIG18: 24-58% of anchored reads
+        carry an indel vs. the assembly and reads without one nearly all
+        carry the same allele (79-100% by anchor), so the indel share is
+        roughly the haplotype's frequency; it
+        tracks the mapped frequency (|r| 0.60-0.89) and the covariate more
+        weakly than mapping (|r| 0.32-0.71 vs. 0.61-0.77) (CONTIG27:48,700,
+        intron of a thioredoxin-interacting-protein gene;
+        CONTIG43:5,286,358, intron of mRpL46; CONTIG43:7,456,086, 323 bp
+        from an unannotated gene; CONTIG44:6,124,708, 229 bp from a fatty
+        acid synthase, FASN3). No region has a paralog in the assembly
+        (BLAST of both haplotypes); all are polymorphic in the 2019
+        spatial pools. GO terms per gene are listed, not tested (8 genes).
+        Open: whether any of this goes further.
       - Structural variants associated with covariates: not tested yet.
         Options noted 2026-11-30: read depth in windows per pool (copy
         number) vs. covariates; split-read / discordant-pair calls (BAMs

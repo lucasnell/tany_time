@@ -1,0 +1,133 @@
+== 1. SNP positions relative to genes
+                     region   contig     pos      where
+1      CONTIG27:48700-48702 CONTIG27   48700     intron
+2      CONTIG27:48700-48702 CONTIG27   48702     intron
+3  CONTIG39:3623088-3623088 CONTIG39 3623088 intergenic
+4  CONTIG39:4267464-4267464 CONTIG39 4267464        CDS
+5  CONTIG39:4267464-4267464 CONTIG39 4267464        CDS
+6  CONTIG40:2486651-2486651 CONTIG40 2486651 intergenic
+7    CONTIG43:150268-150273 CONTIG43  150268 intergenic
+8    CONTIG43:150268-150273 CONTIG43  150273 intergenic
+9  CONTIG43:5286358-5286358 CONTIG43 5286358     intron
+10 CONTIG43:7456086-7456091 CONTIG43 7456086 intergenic
+11 CONTIG43:7456086-7456091 CONTIG43 7456091 intergenic
+12 CONTIG44:6124708-6124708 CONTIG44 6124708 intergenic
+                  transcript dist_bp edge_bp
+1  CONTIG27+_anno1.g14330.t1       0      40
+2  CONTIG27+_anno1.g14330.t1       0      42
+3   CONTIG39-_anno1.g7144.t1      18      NA
+4   CONTIG39-_anno1.g7240.t1       0    1405
+5   CONTIG39-_anno2.g7581.t1       0    1405
+6  CONTIG40-_anno1.g13137.t1    4522      NA
+7    CONTIG43+_anno2.g411.t1    5081      NA
+8    CONTIG43+_anno2.g411.t1    5076      NA
+9   CONTIG43-_anno1.g6048.t1       0      26
+10  CONTIG43+_anno2.g1556.t1     328      NA
+11  CONTIG43+_anno2.g1556.t1     323      NA
+12 CONTIG44+_anno2.g12832.t1     229      NA
+
+Annotated repeats within 1 kb of each region:
+                    region   start     end             motif overlaps
+1     CONTIG27:48700-48702   47929   47958            A-rich    FALSE
+2 CONTIG39:3623088-3623088      NA      NA              <NA>       NA
+3 CONTIG39:4267464-4267464      NA      NA              <NA>       NA
+4 CONTIG40:2486651-2486651 2485701 2485725             (GA)n    FALSE
+5   CONTIG43:150268-150273  150182  150206           (GAAT)n    FALSE
+6   CONTIG43:150268-150273  150317  150360        (AATTTAA)n    FALSE
+7 CONTIG43:5286358-5286358      NA      NA              <NA>       NA
+8 CONTIG43:7456086-7456091      NA      NA              <NA>       NA
+9 CONTIG44:6124708-6124708 6125141 6125195 rnd-5_family-1262    FALSE
+
+
+== 2. BLAST (e <= 1e-10) of A (assembly) and B (all non-assembly alleles), 150 bp either side
+T. gracilentus hits other than the region itself (paralogs), best 3:
+[1] region  hap     subject pident  length  sstart  evalue
+<0 rows> (or 0-length row.names)
+Best hit in each other assembly with >= 100 bp aligned:
+                region hap   assembly pident length   evalue
+1 CONTIG27:48700-48702   A Ctenta2023 83.333    108 1.06e-18
+2 CONTIG27:48700-48702   B Ctenta2023 84.259    108 2.27e-20
+Self hit: identity and aligned length (query length 303 301 306 bp):
+                     region hap  pident length mismatch gapopen
+1      CONTIG27:48700-48702   A 100.000    303        0       0
+2      CONTIG27:48700-48702   B  99.340    303        2       0
+3  CONTIG39:3623088-3623088   A 100.000    301        0       0
+4  CONTIG39:3623088-3623088   B  99.668    301        1       0
+5  CONTIG39:4267464-4267464   A 100.000    301        0       0
+6  CONTIG39:4267464-4267464   B  99.668    301        1       0
+7  CONTIG40:2486651-2486651   A 100.000    301        0       0
+8  CONTIG40:2486651-2486651   B  99.668    301        1       0
+9    CONTIG43:150268-150273   A 100.000    306        0       0
+10   CONTIG43:150268-150273   B  99.346    306        2       0
+11 CONTIG43:5286358-5286358   A 100.000    301        0       0
+12 CONTIG43:5286358-5286358   B  99.668    301        1       0
+13 CONTIG43:7456086-7456091   A 100.000    306        0       0
+14 CONTIG43:7456086-7456091   B  99.346    306        2       0
+15 CONTIG44:6124708-6124708   A 100.000    301        0       0
+16 CONTIG44:6124708-6124708   B  99.668    301        1       0
+
+
+== 3. Nanopore individual: genotype at region SNPs, and heterozygous SNP calls (QUAL >= 30) per kb within 1 kb (genome-wide 7.1 per kb)
+                    region                         genotype het_per_kb
+1     CONTIG27:48700-48702                    ref (no call)        3.5
+2 CONTIG39:3623088-3623088                    ref (no call)       14.0
+3 CONTIG39:4267464-4267464                 4267464:1/1 q238        2.5
+4 CONTIG40:2486651-2486651                 2486651:1/1 q238        3.0
+5   CONTIG43:150268-150273 150268:1/1 q238; 150273:1/1 q238        7.5
+6 CONTIG43:5286358-5286358                 5286358:0/1 q232       11.5
+7 CONTIG43:7456086-7456091                    ref (no call)        6.5
+8 CONTIG44:6124708-6124708                 6124708:0/1 q203       11.5
+
+
+== 4. Genes overlapping each region, or nearest within 10 kb
+                     region                transcript dist
+1      CONTIG27:48700-48702 CONTIG27+_anno1.g14330.t1    0
+2  CONTIG39:3623088-3623088  CONTIG39-_anno1.g7144.t1   18
+3  CONTIG39:4267464-4267464  CONTIG39-_anno1.g7240.t1    0
+4  CONTIG39:4267464-4267464  CONTIG39-_anno2.g7581.t1    0
+5  CONTIG40:2486651-2486651 CONTIG40-_anno1.g13137.t1 4522
+6    CONTIG43:150268-150273   CONTIG43+_anno2.g411.t1 5076
+7    CONTIG43:150268-150273  CONTIG43+_anno1.g5261.t1 5076
+8  CONTIG43:5286358-5286358  CONTIG43-_anno1.g6048.t1    0
+9  CONTIG43:7456086-7456091  CONTIG43+_anno2.g1556.t1  323
+10 CONTIG44:6124708-6124708 CONTIG44+_anno2.g12832.t1  229
+                                                           desc   dmel
+1                               thioredoxin-interacting protein CG1105
+2                                              CRAL/TRIO domain CG3823
+3                                   dynein axonemal heavy chain   Dhc1
+4                                   dynein axonemal heavy chain   Dhc1
+5                                                          <NA>   <NA>
+6                             facilitated trehalose transporter pippin
+7                             facilitated trehalose transporter pippin
+8  39S mitochondrial ribosomal protein L46; NUDIX domain; la... mRpL46
+9                                                          <NA>   <NA>
+10 Acyl transferase domain; Beta-ketoacyl synthase, C-termin...  FASN3
+                             dmel_name pident   evalue
+1              uncharacterized protein 24.784 1.39e-18
+2              uncharacterized protein 31.655 1.98e-48
+3                 Dynein heavy chain 1 76.752 0.00e+00
+4                 Dynein heavy chain 1 76.757 0.00e+00
+5                                 <NA>     NA       NA
+6                               pippin 26.543 8.73e-50
+7                               pippin 25.397 3.05e-39
+8  mitochondrial ribosomal protein L46 47.674 1.05e-80
+9                                 <NA>     NA       NA
+10               Fatty acid synthase 3 46.905 0.00e+00
+
+GO biological-process terms per region (all in `_data/regions-go.csv`):
+                    region                     source n
+1     CONTIG27:48700-48702     D. melanogaster Q9VI53 1
+2 CONTIG39:3623088-3623088     D. melanogaster Q9W408 1
+3 CONTIG39:4267464-4267464 D. melanogaster A0A0B4K648 5
+4   CONTIG43:150268-150273     D. melanogaster Q8MLQ7 4
+5 CONTIG43:5286358-5286358     D. melanogaster Q9W086 1
+6 CONTIG44:6124708-6124708     D. melanogaster Q7PLB8 1
+7 CONTIG44:6124708-6124708  T. gracilentus annotation 1
+                                                                                                                                           terms
+1                                                                                                                              protein transport
+2                                                                                                                   intermembrane lipid transfer
+3 cilium movement; microtubule-based movement; sensory perception of sound; outer dynein arm assembly; cilium movement involved in cell motility
+4                                        carbohydrate transport; trehalose transport; transmembrane transport; D-glucose transmembrane transport
+5                                                                                                                      mitochondrial translation
+6                                                                                                                fatty acid biosynthetic process
+7                                                                                                                           biosynthetic process

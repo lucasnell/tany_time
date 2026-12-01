@@ -160,6 +160,9 @@ are written by `_R/make-job-lists.R`.
 | `baypass-pdelta-check.R` | Real vs. POD P(delta) (does the POD null hold for the real data?) → `_data/baypass-pdelta-check.txt` |
 | `beyond-null-regions.R` | Exploratory screen of the regions beyond the POD null in mp050 or mp075: BayPass statistics, read depth, haplotype, association, SNP density, genes, diversity, artifact flags → `_data/beyond-null-regions.{txt,csv}`, `_plots/beyond-null-regions.pdf` |
 | `baypass-snp-depth.R` | Median relative read depth of every real and POD BayPass SNP, for the low-depth filter in step 5 of `baypass-pod-threshold.R` → `_data/baypass-snp-depth.rds`, `tany_dir("baypass-pod", "pod-rel-depth.rds")` |
+| `baypass-depth-overdispersion.R` | XtX and between-pool frequency variance of real vs. POD SNPs by read-depth bin → `_data/baypass-depth-overdispersion.txt` |
+| `regions-raw-reads.R` | Raw-read allele counts (anchored reads, no mapping) at the 8 unflagged regions beyond the null, vs. mapped counts; 17 SN and 18 spatial pools → `_data/regions-raw-reads.{txt,csv}` (read cache `_data/regions-reads/`, local) |
+| `regions-context.R` | Gene features, repeats, BLAST of both haplotypes to all assemblies, nanopore genotype, and GO terms (T. gracilentus annotation and D. melanogaster BLASTP hits) for the 8 regions → `_data/regions-context.txt`, `_data/regions-go.csv` |
 | `baypass-depth-check.R` | Share of low-depth SNPs among the top real vs. POD SNPs by BF → `_data/baypass-depth-check.txt` |
 | `baypass-pdelta-tolerance.R` | Predicted shift of null BFs from the real vs. POD P(delta) difference, check of that mechanism, and its effect on the POD tail → `_data/baypass-pdelta-tolerance.txt`, and the per-pair shift Δ used in step 5 of `baypass-pod-threshold.R` → `_data/baypass-pdelta-shift.csv` |
 | `baypass-pod-xtx.R` | POD vs. real XtX under the same Ω (dispersion check of the POD null) → `_data/baypass-pod-xtx.txt` |

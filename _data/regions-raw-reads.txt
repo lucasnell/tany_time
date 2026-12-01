@@ -1,0 +1,665 @@
+== 1. Anchors (unique in the assembly, no tested SNP)
+No suitable anchor: CONTIG43:7456086-7456091 left
+                     region  side   start               anchor  seg_lo  seg_hi
+1      CONTIG27:48700-48702  left   48640 AGGCGGCGACAAAAATTGAA   48660   48717
+2      CONTIG27:48700-48702 right   48777 TCAAGAAATTCACATCAACG   48685   48776
+3  CONTIG39:3623088-3623088  left 3623028 CACTCAATGATTCTGCAGAA 3623048 3623103
+4  CONTIG39:3623088-3623088 right 3623128 AAATGACTGTGCAGTCACAA 3623073 3623127
+5  CONTIG39:4267464-4267464  left 4267385 CAACCAACATGCAATTTCCT 4267405 4267479
+6  CONTIG39:4267464-4267464 right 4267504 TGCAGTAAAAACATTTTCAA 4267449 4267503
+7  CONTIG40:2486651-2486651  left 2486591 ATGTGATTTGCGAGTCTTAC 2486611 2486666
+8  CONTIG40:2486651-2486651 right 2486691 AAGATGACGGAATGTGTCAA 2486636 2486690
+9    CONTIG43:150268-150273  left  150203 GAATATTTCGCTCATTTTCC  150223  150288
+10   CONTIG43:150268-150273 right  150313 AGGTAATATTAAAATATAAA  150253  150312
+11 CONTIG43:5286358-5286358  left 5286298 AGACTGCCCTCGAATTCTAT 5286318 5286373
+12 CONTIG43:5286358-5286358 right 5286398 CTTCATTTTCGATTTCATTG 5286343 5286397
+13 CONTIG43:7456086-7456091 right 7456163 AAATACCCTCAATGAAAGGC 7456071 7456162
+14 CONTIG44:6124708-6124708  left 6124625 AAGAGTCTCTCGTTAATAAT 6124645 6124723
+15 CONTIG44:6124708-6124708 right 6124748 TTTCGTTATGCTAATTTTTG 6124693 6124747
+
+
+==================== CONTIG27:48700-48702 (beyond the null in: mp050 hm_logN_6; mp075 hm_logN_6; flagged covariate hm_logN_6)
+
+Anchored reads with a full segment, by anchor: left 1878; right 1018; with an indel vs. the assembly: left 0.329; right 0.438
+Most common segments (all pools; edit = edits vs. assembly):
+   side
+1  left
+2  left
+3  left
+4  left
+5 right
+6 right
+7 right
+8 right
+                                                                                           seg
+1                                   GGTTGGAAAATTTTTAAAAATTAATTTTAGAAATTTAAAACAGTTTTAAAAATTTAAA
+2                                   GGTTGGAAAATTTTAAAATATTTTTAAAAATTAATTTTAAAAAAATATTTTAATTATT
+3                                   GGTTGGAAAATTTTTAAAAATTAATTTTTAAATATATTTAAAAATTTATTTTAAATAT
+4                                   AGTTGGAAAATTTTTAAAAATTAATTTTAGAAATTTAAAACAGTTTTAAAAATTTAAA
+5 TTTAGAAATTTAAAACAGTTTTAAAAATTTAAAAATATTTAAAAAATTTTAAAATTTGATTTTTTTAAATTTTAAAACTATTTTTTAAACCC
+6 TAAAAATATTTAAAAATTTTTAAAATTTAAAAATATTTAAAAATTTTTAAAATTTGATTTTTTTTAAATTTTTAAGATTATTTTTTAAACCT
+7 TAGAAATTTAAAATAATTTTAAAAATTTAAAAATATTTAAAAAATTTTAAAATTTGATTTTTTTAAAATTTTTAAAACTATTTTTTAAACCC
+8 TAGAAATTTAAAACAGTTTTAAAAATTTAAAAATATTTAAAAATTTTTAAAATTTGATTTTTTTTAAATTTTTAAGATTATTTTTTAAACCT
+  indel edit    n share
+1 FALSE    0 1090 0.689
+2  TRUE   19  473 0.299
+3  TRUE   13   11 0.007
+4 FALSE    1    8 0.005
+5 FALSE    0  466 0.630
+6  TRUE   13  204 0.276
+7  TRUE    6   60 0.081
+8  TRUE    8   10 0.014
+
+17 SN pools, per SNP and anchor: reads (ref + alt), other-base share, r of raw with mapped alt frequency, and r and slope of each with hm_logN_6
+    pos  side reads other mean_raw mean_map r_raw_map r_raw_cov r_map_cov
+1 48700  left   646 0.003    0.992    0.676      0.28     -0.11      0.76
+2 48700 right   282 0.007    1.000    0.676        NA        NA      0.76
+3 48702  left   644 0.006    0.992    0.683      0.33     -0.11      0.76
+4 48702 right   283 0.004    1.000    0.683        NA        NA      0.76
+     b_raw b_map
+1 -1.3e-03 0.054
+2  2.5e-17 0.054
+3 -1.3e-03 0.052
+4  2.5e-17 0.052
+Indel reads: share per pool vs. mapped alt frequency (first SNP) and hm_logN_6
+   side reads mean_indel r_indel_map r_indel_cov b_indel
+1  left  1045      0.380       -0.87       -0.70  -0.056
+2 right   532      0.466       -0.61       -0.32  -0.022
+Per pool (first SNP of the region; raw alt frequency (reads) by anchor; mapped alt frequency and depth)
+          pool map_f m_depth  cov  raw_left raw_right
+1  SN-1-07_S23  0.41     163 1.33 1.00 (60) 1.00 (31)
+2  SN-2-07_S31  0.58      74 1.72 1.00 (25) 1.00 (13)
+3  SN-1-14_S27  0.70      64 2.92 1.00 (26) 1.00 (23)
+4  SN-1-13_S56  0.48      25 2.93  1.00 (7)  1.00 (7)
+5  SN-1-08_S24  0.63      83 4.32 1.00 (30) 1.00 (29)
+6  SN-2-99_S38  0.81      98 4.72 1.00 (57) 1.00 (23)
+7  SN-1-99_S28  0.63      43 4.73 1.00 (19) 1.00 (13)
+8  SN-2-00_S29  0.69      42 4.74 1.00 (20) 1.00 (13)
+9  SN-2-08_S32  0.53     104 5.02 1.00 (50) 1.00 (14)
+10 SN-2-92_S35  0.40      63 6.19 0.88 (17)  1.00 (8)
+11 SN-2-15_S34  0.66      41 6.28 1.00 (23)  1.00 (7)
+12 SN-1-09_S25  0.89      66 7.28 0.95 (56) 1.00 (15)
+13 SN-1-10_S26  0.93      70 7.87 1.00 (44) 1.00 (20)
+14 SN-2-97_S37  0.95      19 8.31 1.00 (11)  1.00 (8)
+15 SN-1-02_S55  0.84      64 8.91 1.00 (75) 1.00 (17)
+16 SN-2-02_S30  0.93      56 9.29 1.00 (57) 1.00 (16)
+17 SN-1-97_S61  0.92      74 9.87 1.00 (69) 1.00 (25)
+
+18 spatial pools (2019): share of anchored reads with an indel, by anchor: left 0.265 (range over pools 0.12-0.34); right 0.407 (range over pools 0.23-0.77)
+Raw alt frequency (reads) by anchor, first SNP of the region
+             pool  raw_left raw_right
+1       Ash-19_S5 1.00 (35) 1.00 (16)
+2      Blik-19_S6 1.00 (37) 0.90 (21)
+3       Blo-19_S7 1.00 (38) 1.00 (21)
+4     Ellid-19_S8 1.00 (23) 1.00 (16)
+5  Hrisatjorn_S11 1.00 (28) 1.00 (10)
+6      Lei-19_S13 1.00 (37) 0.93 (28)
+7      Lys-19_S14 1.00 (43) 1.00 (17)
+8      Mik-19_S15 0.92 (39) 1.00 (21)
+9     MikW-19_S16 1.00 (33) 1.00 (14)
+10    MyBR-19_S17 1.00 (40) 1.00 (15)
+11  MyKS-19-B_S18 1.00 (48) 1.00 (18)
+12    MySN-19_S19 1.00 (26) 1.00 (23)
+13     Ola-19_S20 1.00 (29) 1.00 (13)
+14  Pernuvatn_S21 1.00 (28)  1.00 (6)
+15     Skj-19_S22 1.00 (35)  1.00 (6)
+16     Sva-19_S39 1.00 (35) 1.00 (21)
+17    Tjornin_S40 1.00 (34)  1.00 (7)
+18     Vik-19_S41 1.00 (21) 1.00 (14)
+
+
+==================== CONTIG39:3623088-3623088 (beyond the null in: mp050 logN_lag1; mp075 logN_lag1; flagged covariate logN_lag1)
+
+Anchored reads with a full segment, by anchor: left 2901; right 2947; with an indel vs. the assembly: left 0.012; right 0.014
+Most common segments (all pools; edit = edits vs. assembly):
+   side                                                      seg indel edit
+1  left ATTTCATTTTTATCGTCACTCATTCTAAGTTCAAAAAACTTTTTAATTATTTTTAT FALSE    0
+2  left ATTTCATTTTTATCGTCACTCATTCTAAGTTCAAAAAACTCTTTAATTATTTTTAT FALSE    1
+3  left ATTTTATTTTTATCGTCACTCATTCTAAGTTCAAAAAACTTTTTAATTATTTTTAT FALSE    1
+4  left ATTTCATTTTTATCGTCACTCATTCTAAGTTCAAAAAAATTTTTAATTATTTTTAT FALSE    1
+5 right  TAAGTTCAAAAAACTTTTTAATTATTTTTATGATCCGATCAAAATTAAAGCTACC FALSE    0
+6 right  TAAGTTCAAAAAACTTTTTAATTATTTTTATGATCCGAACAAAATTAAAGCTACC FALSE    1
+7 right  TAAGTTCAAAAAACTCTTTAATTATTTTTATGATCCGATCAAAATTAAAGCTACC FALSE    1
+8 right  TAATTTCAAAAAACTTTTTAATTATTTTTATGATCCGAACAAAATTAAAGCTACC FALSE    2
+     n share
+1 2206 0.850
+2  368 0.142
+3   13 0.005
+4    8 0.003
+5 1670 0.631
+6  513 0.194
+7  455 0.172
+8    7 0.003
+
+17 SN pools, per SNP and anchor: reads (ref + alt), other-base share, r of raw with mapped alt frequency, and r and slope of each with logN_lag1
+      pos  side reads other mean_raw mean_map r_raw_map r_raw_cov r_map_cov
+1 3623088  left  1152 0.001    0.155    0.153      0.86      0.77      0.89
+2 3623088 right  1167 0.000    0.175    0.153      0.89      0.71      0.89
+  b_raw b_map
+1 0.037  0.05
+2 0.042  0.05
+Indel reads: share per pool vs. mapped alt frequency (first SNP) and logN_lag1
+   side reads mean_indel r_indel_map r_indel_cov b_indel
+1  left  1178      0.021        0.05        0.01 0.00014
+2 right  1197      0.025        0.42        0.30 0.00470
+Per pool (first SNP of the region; raw alt frequency (reads) by anchor; mapped alt frequency and depth)
+          pool map_f m_depth   cov   raw_left  raw_right
+1  SN-1-13_S56  0.00      26  4.91  0.00 (26)  0.00 (18)
+2  SN-1-99_S28  0.04      67  6.11  0.10 (60)  0.12 (52)
+3  SN-1-14_S27  0.07      80  6.29  0.09 (64)  0.07 (67)
+4  SN-1-10_S26  0.09      91  6.45  0.02 (60)  0.06 (48)
+5  SN-2-97_S37  0.07      43  6.75  0.07 (46)  0.17 (18)
+6  SN-1-07_S23  0.06      82  6.81  0.03 (59)  0.07 (54)
+7  SN-1-09_S25  0.11      98  8.06  0.09 (80)  0.14 (71)
+8  SN-2-99_S38  0.10     112  8.10  0.15 (87)  0.12 (86)
+9  SN-1-08_S24  0.15     125  8.56  0.18 (82) 0.14 (101)
+10 SN-2-15_S34  0.19      47  8.84  0.29 (34)  0.38 (39)
+11 SN-1-97_S61  0.10     146  9.48 0.12 (133) 0.14 (133)
+12 SN-2-08_S32  0.26      92  9.52  0.30 (64)  0.29 (70)
+13 SN-1-02_S55  0.30     103  9.69  0.28 (98) 0.26 (120)
+14 SN-2-02_S30  0.18      83 10.02  0.12 (69)  0.17 (75)
+15 SN-2-07_S31  0.24      97 11.04  0.27 (63)  0.32 (57)
+16 SN-2-92_S35    NA       0 11.86  0.19 (86) 0.13 (118)
+17 SN-2-00_S29  0.42      55 12.11  0.29 (41)  0.47 (40)
+
+18 spatial pools (2019): share of anchored reads with an indel, by anchor: left 0.006 (range over pools 0.00-0.03); right 0.006 (range over pools 0.00-0.04)
+Raw alt frequency (reads) by anchor, first SNP of the region
+             pool   raw_left  raw_right
+1       Ash-19_S5 0.20 (106) 0.26 (121)
+2      Blik-19_S6 0.12 (117)  0.16 (94)
+3       Blo-19_S7  0.12 (96)  0.09 (82)
+4     Ellid-19_S8  0.04 (73)  0.11 (76)
+5  Hrisatjorn_S11  0.28 (69)  0.20 (65)
+6      Lei-19_S13 0.12 (124) 0.16 (129)
+7      Lys-19_S14 0.09 (125) 0.08 (134)
+8      Mik-19_S15  0.07 (80)  0.07 (74)
+9     MikW-19_S16  0.20 (91)  0.17 (93)
+10    MyBR-19_S17 0.09 (106) 0.17 (111)
+11  MyKS-19-B_S18 0.11 (110) 0.23 (125)
+12    MySN-19_S19  0.11 (91)  0.10 (82)
+13     Ola-19_S20  0.16 (76)  0.16 (88)
+14  Pernuvatn_S21  0.35 (63)  0.41 (58)
+15     Skj-19_S22 0.18 (129) 0.20 (127)
+16     Sva-19_S39  0.10 (78)  0.15 (93)
+17    Tjornin_S40  0.03 (77)  0.04 (70)
+18     Vik-19_S41  0.20 (90) 0.25 (109)
+
+
+==================== CONTIG39:4267464-4267464 (beyond the null in: mp050 logN; mp075 logN; flagged covariate logN)
+
+Anchored reads with a full segment, by anchor: left 1617; right 2445; with an indel vs. the assembly: left 0.026; right 0.016
+Most common segments (all pools; edit = edits vs. assembly):
+   side
+1  left
+2  left
+3  left
+4  left
+5 right
+6 right
+7 right
+8 right
+                                                                          seg
+1 TTCGGGTGTCTAATGGTTCGTGAAATTTTCACCAAATGGCACATGGCGTCGGGGAAAAAAACTAAATCCATTCCG
+2 TTCGGGTGTCTAATGGTTCGTGAAATTTTCACCAAATGGCACATGGCGTCGGGGAAAAATACTAAATCCATTCCG
+3 CTCGGGTGTCTAATGGTTCGTGAAATTTTCACCAAATGGCACATGGCGTCGGGGAAAAATACTAAATCCATTCCG
+4 TTCGGGTGTCTAATGGTTCGTGAAATTTTCACCAAATGGCACATAGCGTCGGGGAAAAATACTAAATCCATTCCG
+5                     GGCGTCGGGGAAAAAAACTAAATCCATTCCGACACCTCTAACCATCTCATTAAAT
+6                     GGCGTCGGGGAAAAATACTAAATCCATTCCGACACCTCTAACCATCTCATTAAAT
+7                     AGCGTCGGGGAAAAATACTAAATCCATTCCGACACCTCTAACCATCTCATTAAAT
+8                     GGCGTCGGGGAAAAAAACTAAATCCAGTCCGACACCTCTAACCATCTCATTAAAT
+  indel edit    n share
+1 FALSE    1  657 0.483
+2 FALSE    0  334 0.245
+3 FALSE    1  279 0.205
+4 FALSE    1   91 0.067
+5 FALSE    1 1033 0.487
+6 FALSE    0  881 0.416
+7 FALSE    1  198 0.093
+8 FALSE    2    8 0.004
+
+17 SN pools, per SNP and anchor: reads (ref + alt), other-base share, r of raw with mapped alt frequency, and r and slope of each with logN
+      pos  side reads other mean_raw mean_map r_raw_map r_raw_cov r_map_cov
+1 4267464  left   500 0.000    0.582     0.57      0.88     -0.78     -0.82
+2 4267464 right   742 0.003    0.562     0.57      0.94     -0.79     -0.82
+  b_raw b_map
+1 -0.12  -0.1
+2 -0.10  -0.1
+Indel reads: share per pool vs. mapped alt frequency (first SNP) and logN
+   side reads mean_indel r_indel_map r_indel_cov b_indel
+1  left   516      0.031       -0.10        0.03  0.0020
+2 right   754      0.013        0.25       -0.30 -0.0057
+Per pool (first SNP of the region; raw alt frequency (reads) by anchor; mapped alt frequency and depth)
+          pool map_f m_depth   cov  raw_left raw_right
+1  SN-2-97_S37  0.95      20  5.51 1.00 (12) 0.86 (14)
+2  SN-1-13_S56  0.85      26  6.66 0.90 (20) 0.86 (22)
+3  SN-1-97_S61  0.58      66  6.75 0.74 (42) 0.51 (55)
+4  SN-2-99_S38  0.74      69  7.87 0.73 (44) 0.86 (36)
+5  SN-2-15_S34  0.67      24  7.99  0.50 (4) 0.75 (28)
+6  SN-2-08_S32  0.81      85  8.06 0.83 (42) 0.84 (58)
+7  SN-1-99_S28  0.63      19  8.10  1.00 (1) 0.63 (19)
+8  SN-1-10_S26  0.74     108  8.28 0.71 (48) 0.72 (72)
+9  SN-2-02_S30  0.54      56  8.36 0.45 (31) 0.58 (38)
+10 SN-2-07_S31  0.64      74  8.56 0.72 (29) 0.56 (48)
+11 SN-1-09_S25  0.46      84  9.08 0.43 (30) 0.56 (66)
+12 SN-1-08_S24  0.39     132  9.52 0.37 (67) 0.36 (86)
+13 SN-2-92_S35  0.65      48  9.88 0.74 (23) 0.58 (36)
+14 SN-1-02_S55  0.46      56 10.02 0.40 (25) 0.36 (53)
+15 SN-2-00_S29  0.31      39 10.10 0.32 (19) 0.30 (30)
+16 SN-1-07_S23  0.25      53 11.04 0.28 (29) 0.32 (34)
+17 SN-1-14_S27  0.42      60 11.61 0.35 (34) 0.34 (47)
+
+18 spatial pools (2019): share of anchored reads with an indel, by anchor: left 0.024 (range over pools 0.00-0.08); right 0.017 (range over pools 0.00-0.05)
+Raw alt frequency (reads) by anchor, first SNP of the region
+             pool  raw_left  raw_right
+1       Ash-19_S5 0.55 (78)  0.41 (90)
+2      Blik-19_S6 0.48 (92) 0.50 (102)
+3       Blo-19_S7 0.37 (41)  0.45 (76)
+4     Ellid-19_S8 0.71 (45)  0.68 (81)
+5  Hrisatjorn_S11 0.47 (34)  0.49 (84)
+6      Lei-19_S13 0.28 (82) 0.34 (130)
+7      Lys-19_S14 0.63 (81) 0.60 (148)
+8      Mik-19_S15 0.53 (60)  0.55 (78)
+9     MikW-19_S16 0.40 (65)  0.34 (87)
+10    MyBR-19_S17 0.52 (66) 0.49 (104)
+11  MyKS-19-B_S18 0.48 (71) 0.35 (111)
+12    MySN-19_S19 0.55 (53)  0.69 (95)
+13     Ola-19_S20 0.54 (54)  0.56 (88)
+14  Pernuvatn_S21 0.44 (32)  0.37 (68)
+15     Skj-19_S22 0.47 (64)  0.46 (96)
+16     Sva-19_S39 0.55 (65) 0.52 (103)
+17    Tjornin_S40 0.49 (49)  0.49 (65)
+18     Vik-19_S41 0.57 (42)  0.65 (51)
+
+
+==================== CONTIG40:2486651-2486651 (beyond the null in: mp075 hm_logN_6; flagged covariate hm_logN_6)
+
+Anchored reads with a full segment, by anchor: left 2501; right 2446; with an indel vs. the assembly: left 0.015; right 0.020
+Most common segments (all pools; edit = edits vs. assembly):
+   side                                                      seg indel edit
+1  left ATAACGATTGTGGAATATTTTAAAAATGCGATTTATGAGCTGTATCGTAAGGCAAA FALSE    0
+2  left ATAACGACTGTGGAATATTTTAAAAATGCGATTTATGAGCCGTATCGTAAGGCGAA FALSE    3
+3  left ATAACGATTGTGGAATATTTTAAAAATGCGATTTATGAGCCGTATCGTAAGGCAAA FALSE    1
+4  left ATAACGATTGTGGAATATTTTAAAAATGCGATTTATGAGCCGTATCGTAAGGCGAA FALSE    2
+5 right  ATGCGATTTATGAGCTGTATCGTAAGGCAAAAATAACTAGAAAACTGACACGCAA FALSE    0
+6 right  ATGCGATTTATGAGCCGTATCGTAAGGCGAAAATAACTAGAAAACTGACACGCAA FALSE    2
+7 right  ATGCGATTTATGAGCCGTATCGTAAGGCAAAAATAACTAGAAAACTGACACGCAA FALSE    1
+8 right  ACTTTATCCGAGAAATAAATTATATTTTATTTTAAAACAGAAAACTGACACGCAA  TRUE   23
+     n share
+1 1185 0.537
+2  560 0.254
+3  439 0.199
+4   21 0.010
+5 1230 0.563
+6  657 0.301
+7  292 0.134
+8    6 0.003
+
+17 SN pools, per SNP and anchor: reads (ref + alt), other-base share, r of raw with mapped alt frequency, and r and slope of each with hm_logN_6
+      pos  side reads other mean_raw mean_map r_raw_map r_raw_cov r_map_cov
+1 2486651  left   949 0.000    0.444    0.453      0.84      0.54      0.87
+2 2486651 right   935 0.001    0.433    0.453      0.88      0.82      0.87
+  b_raw b_map
+1 0.027 0.051
+2 0.053 0.051
+Indel reads: share per pool vs. mapped alt frequency (first SNP) and hm_logN_6
+   side reads mean_indel r_indel_map r_indel_cov b_indel
+1  left   962      0.014        0.09       -0.07 -0.0004
+2 right   959      0.024       -0.15       -0.23 -0.0018
+Per pool (first SNP of the region; raw alt frequency (reads) by anchor; mapped alt frequency and depth)
+          pool map_f m_depth  cov  raw_left raw_right
+1  SN-1-07_S23  0.16      68 1.33 0.14 (50) 0.18 (44)
+2  SN-2-07_S31  0.31      98 1.72 0.44 (62) 0.30 (56)
+3  SN-1-14_S27  0.46      71 2.92 0.50 (58) 0.27 (51)
+4  SN-1-13_S56  0.22      27 2.93 0.31 (13) 0.29 (17)
+5  SN-1-08_S24  0.30     112 4.32 0.32 (81) 0.23 (82)
+6  SN-2-99_S38  0.32     102 4.72 0.41 (78) 0.25 (69)
+7  SN-1-99_S28  0.44      32 4.73 0.50 (20) 0.28 (18)
+8  SN-2-00_S29  0.44      57 4.74 0.41 (37) 0.52 (50)
+9  SN-2-08_S32  0.51      84 5.02 0.55 (58) 0.42 (66)
+10 SN-2-92_S35  0.48      83 6.19 0.53 (59) 0.44 (54)
+11 SN-2-15_S34  0.49      41 6.28 0.49 (39) 0.53 (34)
+12 SN-1-09_S25    NA       0 7.28 0.35 (92) 0.49 (87)
+13 SN-1-10_S26  0.54     107 7.87 0.44 (52) 0.62 (76)
+14 SN-2-97_S37  0.67      27 8.31 0.53 (19) 0.67 (18)
+15 SN-1-02_S55  0.62      86 8.91 0.51 (90) 0.58 (79)
+16 SN-2-02_S30  0.73      78 9.29 0.75 (60) 0.77 (48)
+17 SN-1-97_S61  0.56      96 9.87 0.41 (81) 0.45 (86)
+
+18 spatial pools (2019): share of anchored reads with an indel, by anchor: left 0.016 (range over pools 0.00-0.04); right 0.017 (range over pools 0.00-0.05)
+Raw alt frequency (reads) by anchor, first SNP of the region
+             pool   raw_left  raw_right
+1       Ash-19_S5  0.50 (80)  0.34 (96)
+2      Blik-19_S6  0.55 (95)  0.46 (89)
+3       Blo-19_S7  0.37 (78)  0.24 (78)
+4     Ellid-19_S8  0.54 (63)  0.35 (65)
+5  Hrisatjorn_S11  0.48 (85)  0.24 (58)
+6      Lei-19_S13  0.49 (96)  0.37 (75)
+7      Lys-19_S14 0.44 (127) 0.39 (114)
+8      Mik-19_S15 0.44 (100)  0.37 (94)
+9     MikW-19_S16  0.46 (81)  0.41 (80)
+10    MyBR-19_S17  0.58 (99)  0.62 (92)
+11  MyKS-19-B_S18 0.45 (118) 0.55 (119)
+12    MySN-19_S19  0.40 (58)  0.57 (56)
+13     Ola-19_S20  0.30 (70)  0.26 (91)
+14  Pernuvatn_S21  0.59 (71)  0.63 (59)
+15     Skj-19_S22  0.49 (82)  0.65 (91)
+16     Sva-19_S39  0.41 (75)  0.47 (81)
+17    Tjornin_S40  0.48 (75)  0.45 (56)
+18     Vik-19_S41  0.53 (58)  0.56 (64)
+
+
+==================== CONTIG43:150268-150273 (beyond the null in: mp075 hm_logN_6; flagged covariate hm_logN_6)
+
+Anchored reads with a full segment, by anchor: left 2104; right 2497; with an indel vs. the assembly: left 0.024; right 0.028
+Most common segments (all pools; edit = edits vs. assembly):
+   side                                                                seg
+1  left TTGCAATTGTTGAGGAAGATAATTTCATGCATCATGCAAGGTAGATTTATCCCAAAAAAATGTCCA
+2  left ATGCAATTGTTGAGGAAGATAATTTCATGCATCATGCAAGGTAGAGTTATAACAAAAAAATGTCCA
+3  left TTGCAATTGTTGAGGAAGATAATTTCATGCATCATGCAAGGTAGAGTTATAACAAAAAAATGTCCA
+4  left TTGCAATTGTTGAGGAAGATAATTTCATGCATCATGCAAGGTAGATTTATCACAAAAAAATGTCCA
+5 right       ATCATGCAAGGTAGATTTATCCCAAAAAAATGTCCAGGTAGTGAAAAATAAATTATTTAC
+6 right       ATCATGCAAGGTAGAGTTATAACAAAAAAATGTCCAGGTAGTGAAAAATAAATTATTTAC
+7 right       ATCATGCAAGGTAGATTTATCACAAAAAAATGTCCAGGTAGTGAAAAATAAATTATTTAC
+8 right       ATCATGCAAGGTAGAGTTATAACAAAAAAATGTCCAGGTAGTGAAAAATAAATTATTTCC
+  indel edit    n share
+1 FALSE    0  900 0.500
+2 FALSE    4  357 0.198
+3 FALSE    3  346 0.192
+4 FALSE    1  198 0.110
+5 FALSE    0 1084 0.509
+6 FALSE    3  792 0.372
+7 FALSE    1  231 0.108
+8 FALSE    4   24 0.011
+
+17 SN pools, per SNP and anchor: reads (ref + alt), other-base share, r of raw with mapped alt frequency, and r and slope of each with hm_logN_6
+     pos  side reads other mean_raw mean_map r_raw_map r_raw_cov r_map_cov
+1 150268  left   800 0.002    0.429    0.383      0.90      0.69      0.76
+2 150268 right  1003 0.006    0.419    0.383      0.82      0.72      0.76
+3 150273  left   801 0.001    0.571    0.622      0.89     -0.70     -0.77
+4 150273 right  1007 0.002    0.575    0.622      0.82     -0.72     -0.77
+   b_raw b_map
+1  0.038  0.04
+2  0.038  0.04
+3 -0.038 -0.04
+4 -0.038 -0.04
+Indel reads: share per pool vs. mapped alt frequency (first SNP) and hm_logN_6
+   side reads mean_indel r_indel_map r_indel_cov b_indel
+1  left   828      0.031        0.15        0.19  0.0034
+2 right  1045      0.034        0.00       -0.10 -0.0013
+Per pool (first SNP of the region; raw alt frequency (reads) by anchor; mapped alt frequency and depth)
+          pool map_f m_depth  cov  raw_left raw_right
+1  SN-1-07_S23  0.24     108 1.33 0.28 (60) 0.26 (72)
+2  SN-2-07_S31  0.19      98 1.72 0.26 (46) 0.27 (70)
+3  SN-1-14_S27  0.16      95 2.92 0.18 (61) 0.21 (66)
+4  SN-1-13_S56  0.32      25 2.93 0.32 (19) 0.57 (23)
+5  SN-1-08_S24  0.38     102 4.32 0.49 (51) 0.42 (78)
+6  SN-2-99_S38  0.36     109 4.72 0.56 (73) 0.35 (83)
+7  SN-1-99_S28  0.36      44 4.73 0.39 (33) 0.38 (29)
+8  SN-2-00_S29  0.43      58 4.74 0.41 (39) 0.34 (32)
+9  SN-2-08_S32  0.37      91 5.02 0.30 (56) 0.29 (68)
+10 SN-2-92_S35  0.45      66 6.19 0.50 (54) 0.43 (54)
+11 SN-2-15_S34  0.54      48 6.28 0.57 (21) 0.46 (39)
+12 SN-1-09_S25  0.42     117 7.28 0.38 (52) 0.46 (98)
+13 SN-1-10_S26  0.28      72 7.87 0.29 (41) 0.39 (57)
+14 SN-2-97_S37  0.55      31 8.31 0.58 (12) 0.67 (24)
+15 SN-1-02_S55  0.60      85 8.91 0.58 (65) 0.59 (74)
+16 SN-2-02_S30  0.38      87 9.29 0.48 (56) 0.47 (49)
+17 SN-1-97_S61  0.67      92 9.87 0.69 (61) 0.69 (87)
+
+18 spatial pools (2019): share of anchored reads with an indel, by anchor: left 0.019 (range over pools 0.00-0.05); right 0.023 (range over pools 0.00-0.08)
+Raw alt frequency (reads) by anchor, first SNP of the region
+             pool  raw_left  raw_right
+1       Ash-19_S5 0.32 (71)  0.18 (82)
+2      Blik-19_S6 0.33 (85)  0.39 (99)
+3       Blo-19_S7 0.38 (77)  0.50 (64)
+4     Ellid-19_S8 0.40 (57)  0.36 (59)
+5  Hrisatjorn_S11 0.20 (44)  0.21 (47)
+6      Lei-19_S13 0.44 (98) 0.43 (108)
+7      Lys-19_S14 0.36 (97) 0.30 (122)
+8      Mik-19_S15 0.46 (57)  0.42 (89)
+9     MikW-19_S16 0.39 (54)  0.42 (83)
+10    MyBR-19_S17 0.46 (84)  0.51 (87)
+11  MyKS-19-B_S18 0.39 (93)  0.37 (99)
+12    MySN-19_S19 0.52 (63)  0.44 (63)
+13     Ola-19_S20 0.19 (75)  0.18 (77)
+14  Pernuvatn_S21 0.26 (35)  0.28 (50)
+15     Skj-19_S22 0.40 (65)  0.28 (82)
+16     Sva-19_S39 0.43 (86)  0.45 (86)
+17    Tjornin_S40 0.07 (58)  0.08 (52)
+18     Vik-19_S41 0.48 (50)  0.40 (63)
+
+
+==================== CONTIG43:5286358-5286358 (beyond the null in: mp050 hm_logN_6; mp075 hm_logN_6; flagged covariate hm_logN_6)
+
+Anchored reads with a full segment, by anchor: left 2468; right 2384; with an indel vs. the assembly: left 0.440; right 0.578
+Most common segments (all pools; edit = edits vs. assembly):
+   side                                                      seg indel edit   n
+1  left TTTCTTCAAAAGTGTCTAAAATATATTGAATTATTTAATTGAATAAGAAATTTGTG FALSE    1 902
+2  left TTTCTTCAAAAGTGTCTAAAATATATATTATTATTTAATTAAATAAGAAATTTGCG  TRUE    4 870
+3  left TTTCTTCAAAAGAGTCTAAAATATATTGAATTATTTAATTAAATAAGAAATTTCCG FALSE    3 182
+4  left TTTCTTCAAAAGTGTCTAAAATATATTGAATTATTTAATTGAATAAGAAATTTGCG FALSE    2  29
+5 right  TTGAATTATTTAATTGAATAAGAAATTTGTGATTGAAAACAAATTCTCACCATAA FALSE    1 889
+6 right  TATTATTATTTAATTAAATAAGAAATTTGCGATTAAAAAAAATTTCTCACCATAA  TRUE    7 884
+7 right  TTGAATTATTTAATTAAATAAGAAATTTCCGATTAAAAAAAATTTCTCACCATAA  TRUE    5 193
+8 right  TTGAATTATTTAATTGAATAAGAAATTTGCGATTAAAAAAAATTTCTCACCATAA  TRUE    5  41
+  share
+1 0.455
+2 0.439
+3 0.092
+4 0.015
+5 0.443
+6 0.440
+7 0.096
+8 0.020
+
+17 SN pools, per SNP and anchor: reads (ref + alt), other-base share, r of raw with mapped alt frequency, and r and slope of each with hm_logN_6
+      pos  side reads other mean_raw mean_map r_raw_map r_raw_cov r_map_cov
+1 5286358  left   597 0.007    0.789    0.483      0.68      0.77      0.77
+2 5286358 right   386 0.010    1.000    0.483        NA        NA      0.77
+    b_raw b_map
+1 3.7e-02 0.043
+2 2.5e-17 0.043
+Indel reads: share per pool vs. mapped alt frequency (first SNP) and hm_logN_6
+   side reads mean_indel r_indel_map r_indel_cov b_indel
+1  left   973      0.382       -0.79       -0.49  -0.024
+2 right   861      0.547       -0.89       -0.71  -0.044
+Per pool (first SNP of the region; raw alt frequency (reads) by anchor; mapped alt frequency and depth)
+          pool map_f m_depth  cov  raw_left raw_right
+1  SN-1-07_S23  0.46      26 1.33 0.77 (13)  1.00 (6)
+2  SN-2-07_S31  0.36      94 1.72 0.55 (38) 1.00 (23)
+3  SN-1-14_S27  0.30      77 2.92 0.57 (30) 1.00 (12)
+4  SN-1-13_S56  0.40      48 2.93 0.68 (19) 1.00 (11)
+5  SN-1-08_S24  0.44     120 4.32 0.62 (47) 1.00 (32)
+6  SN-2-99_S38  0.41      91 4.72 0.84 (37) 1.00 (32)
+7  SN-1-99_S28  0.42      45 4.73 0.80 (20) 1.00 (11)
+8  SN-2-00_S29  0.34      65 4.74 0.76 (25)  1.00 (8)
+9  SN-2-08_S32  0.41      83 5.02 0.71 (35) 1.00 (23)
+10 SN-2-92_S35  0.38      79 6.19 0.79 (38) 1.00 (21)
+11 SN-2-15_S34  0.32      84 6.28 0.86 (28) 1.00 (25)
+12 SN-1-09_S25  0.68      87 7.28 0.80 (55) 1.00 (37)
+13 SN-1-10_S26  0.69      80 7.87 0.91 (46) 1.00 (30)
+14 SN-2-97_S37  0.59      27 8.31 0.95 (20) 1.00 (10)
+15 SN-1-02_S55  0.75      75 8.91 1.00 (48) 1.00 (45)
+16 SN-2-02_S30  0.65      82 9.29 0.84 (62) 1.00 (28)
+17 SN-1-97_S61  0.66      71 9.87 0.86 (36) 1.00 (32)
+
+18 spatial pools (2019): share of anchored reads with an indel, by anchor: left 0.478 (range over pools 0.20-0.64); right 0.596 (range over pools 0.30-0.75)
+Raw alt frequency (reads) by anchor, first SNP of the region
+             pool  raw_left raw_right
+1       Ash-19_S5 0.83 (41) 1.00 (46)
+2      Blik-19_S6 0.76 (62) 1.00 (55)
+3       Blo-19_S7 0.95 (42) 1.00 (41)
+4     Ellid-19_S8 0.78 (46) 1.00 (25)
+5  Hrisatjorn_S11 0.76 (25) 1.00 (20)
+6      Lei-19_S13 0.85 (59) 1.00 (43)
+7      Lys-19_S14 0.94 (65) 0.96 (57)
+8      Mik-19_S15 0.77 (30) 1.00 (33)
+9     MikW-19_S16 0.77 (31) 1.00 (28)
+10    MyBR-19_S17 0.81 (52) 1.00 (39)
+11  MyKS-19-B_S18 0.76 (71) 0.95 (40)
+12    MySN-19_S19 0.64 (36) 0.86 (29)
+13     Ola-19_S20 0.81 (37) 1.00 (22)
+14  Pernuvatn_S21 1.00 (23) 1.00 (30)
+15     Skj-19_S22 0.90 (41) 1.00 (32)
+16     Sva-19_S39 0.69 (36) 1.00 (30)
+17    Tjornin_S40 0.84 (37) 1.00 (28)
+18     Vik-19_S41 0.83 (30) 1.00 (18)
+
+
+==================== CONTIG43:7456086-7456091 (beyond the null in: mp075 hm_logN_6; flagged covariate hm_logN_6)
+
+Anchored reads with a full segment, by anchor: right 967; with an indel vs. the assembly: right 0.517
+Most common segments (all pools; edit = edits vs. assembly):
+   side
+1 right
+2 right
+3 right
+4 right
+                                                                                           seg
+1 AAATTTAATTTTTACGTTAAAATTTTTAAAATTTAATTTTTAGGTTAAAATTTTCAAAATTTAATTTTTAAAAATTTATCTCAAGCCACCTC
+2 AATTAATATTTTTTAAATTTAATTTTTAAATTAATATTTTTAAAATTTAATTTTTAATTTAATATTTTTAAAAAATTAACTTAAGCCCGCTT
+3 AAATTAATATTTTTAAAATTTAATTTTTAAATTAATATTTTTAAAATTTATTTTTAATTTAATATTTTTAAAAAATTAACTTAAGCCAACTT
+4 AAATTAATATTTNTAAAATTTAATTTTTAAATTAATATTTTTAAAATTTATTTTTAATTTAATATTTTTAAAAAATTAACTTAAGCCAACTT
+  indel edit   n share
+1 FALSE    0 399 0.515
+2  TRUE   27 261 0.337
+3  TRUE   25 111 0.143
+4  TRUE   26   4 0.005
+
+17 SN pools, per SNP and anchor: reads (ref + alt), other-base share, r of raw with mapped alt frequency, and r and slope of each with hm_logN_6
+      pos  side reads other mean_raw mean_map r_raw_map r_raw_cov r_map_cov
+1 7456086 right   240     0        1    0.603        NA        NA      0.61
+2 7456091 right   240     0        0    0.376        NA        NA     -0.59
+    b_raw  b_map
+1 2.5e-17  0.047
+2 0.0e+00 -0.046
+Indel reads: share per pool vs. mapped alt frequency (first SNP) and hm_logN_6
+   side reads mean_indel r_indel_map r_indel_cov b_indel
+1 right   440      0.455       -0.89       -0.62  -0.052
+Per pool (first SNP of the region; raw alt frequency (reads) by anchor; mapped alt frequency and depth)
+          pool map_f m_depth  cov raw_right
+1  SN-1-07_S23  0.52      80 1.33 1.00 (23)
+2  SN-2-07_S31  0.63      75 1.72 1.00 (12)
+3  SN-1-14_S27  0.52      44 2.92  1.00 (7)
+4  SN-1-13_S56  0.35      17 2.93  1.00 (3)
+5  SN-1-08_S24  0.58      84 4.32 1.00 (21)
+6  SN-2-99_S38  0.56      96 4.72 1.00 (15)
+7  SN-1-99_S28  0.35      46 4.73  1.00 (9)
+8  SN-2-00_S29  0.62      56 4.74 1.00 (15)
+9  SN-2-08_S32  0.53      74 5.02  1.00 (9)
+10 SN-2-92_S35  0.22      72 6.19  1.00 (3)
+11 SN-2-15_S34  0.40      45 6.28  1.00 (9)
+12 SN-1-09_S25  0.83      47 7.28 1.00 (20)
+13 SN-1-10_S26  0.83      41 7.87  1.00 (7)
+14 SN-2-97_S37  0.75      24 8.31  1.00 (7)
+15 SN-1-02_S55  0.79      67 8.91 1.00 (27)
+16 SN-2-02_S30  0.83      53 9.29 1.00 (26)
+17 SN-1-97_S61  0.93      69 9.87 1.00 (27)
+
+18 spatial pools (2019): share of anchored reads with an indel, by anchor: right 0.569 (range over pools 0.10-0.90)
+Raw alt frequency (reads) by anchor, first SNP of the region
+             pool raw_right
+1       Ash-19_S5 1.00 (12)
+2      Blik-19_S6 1.00 (12)
+3       Blo-19_S7 1.00 (11)
+4     Ellid-19_S8 1.00 (11)
+5  Hrisatjorn_S11 1.00 (10)
+6      Lei-19_S13  1.00 (5)
+7      Lys-19_S14 1.00 (17)
+8      Mik-19_S15 1.00 (17)
+9     MikW-19_S16  1.00 (8)
+10    MyBR-19_S17 1.00 (12)
+11  MyKS-19-B_S18 1.00 (25)
+12    MySN-19_S19  1.00 (8)
+13     Ola-19_S20  1.00 (2)
+14  Pernuvatn_S21 1.00 (13)
+15     Skj-19_S22 1.00 (16)
+16     Sva-19_S39 1.00 (18)
+17    Tjornin_S40 1.00 (18)
+18     Vik-19_S41 1.00 (10)
+
+
+==================== CONTIG44:6124708-6124708 (beyond the null in: mp050 hm_logN_6; mp075 hm_logN_6; flagged covariate hm_logN_6)
+
+Anchored reads with a full segment, by anchor: left 2018; right 3027; with an indel vs. the assembly: left 0.248; right 0.237
+Most common segments (all pools; edit = edits vs. assembly):
+   side
+1  left
+2  left
+3  left
+4  left
+5 right
+6 right
+7 right
+8 right
+                                                                              seg
+1 TATTTTCAATTTTCTTGATCAATTAACAAACTTATTATTAGGTCAACAGATTTTTTTTCTTCAATCCTCTAAAAAGAAG
+2 AACTTCCAATTTTCTTGATCAATTAACAAACTTATTATTAGGTCAACAGATTTTTTTTCTTCAATCCTCTAAAAAGAAG
+3 AATTTCCAATTTTCTTGATCAATTAACAAACTTATTATTAGGTCAACAGATTTTTTTCTTAAGTCCTCTAAAAAGAAGA
+4 AACTTCCAATTTTCTTGATCAATTAACAAACTTATTATTAGGTCAACAGATTTTTTTTCTTAAATCCTCTAAAAAGAAG
+5                         GATTTTTTTTCTTCAATCCTCTAAAAAGAAGAAAATTGACGACGATCGTGTGTAA
+6                         TAAGTCCTCTAAAAAGAAGAAAATTGACGACGATCGTGTGTAATTTCTCAAATAA
+7                         GATTTTTTTTCTTAAATCCTCTAAAAAGAAGAAAATTGACGACGATCGTGTGTAA
+8                         AGATTTTTTTCTTAAGTCCTCTAAAAAGAAGAAAATTGACGACGATCGTGTGTAA
+  indel edit    n share
+1 FALSE    0  617 0.389
+2 FALSE    3  555 0.350
+3  TRUE    6  302 0.190
+4 FALSE    4  112 0.071
+5 FALSE    0 1890 0.720
+6  TRUE   26  554 0.211
+7 FALSE    1  154 0.059
+8  TRUE    4   27 0.010
+
+17 SN pools, per SNP and anchor: reads (ref + alt), other-base share, r of raw with mapped alt frequency, and r and slope of each with hm_logN_6
+      pos  side reads other mean_raw mean_map r_raw_map r_raw_cov r_map_cov
+1 6124708  left   624 0.000        0    0.212        NA        NA     -0.75
+2 6124708 right   900 0.004        0    0.212        NA        NA     -0.75
+  b_raw  b_map
+1     0 -0.032
+2     0 -0.032
+Indel reads: share per pool vs. mapped alt frequency (first SNP) and hm_logN_6
+   side reads mean_indel r_indel_map r_indel_cov b_indel
+1  left   846      0.262        0.60       -0.49  -0.026
+2 right  1193      0.242        0.86       -0.50  -0.027
+Per pool (first SNP of the region; raw alt frequency (reads) by anchor; mapped alt frequency and depth)
+          pool map_f m_depth  cov  raw_left  raw_right
+1  SN-1-07_S23  0.34      92 1.33 0.00 (24)  0.00 (51)
+2  SN-2-07_S31  0.33      99 1.72 0.00 (33)  0.00 (35)
+3  SN-1-14_S27  0.34      76 2.92 0.00 (24)  0.00 (38)
+4  SN-1-13_S56  0.12      25 2.93  0.00 (9)  0.00 (16)
+5  SN-1-08_S24  0.33     125 4.32 0.00 (46)  0.00 (73)
+6  SN-2-99_S38  0.32      90 4.72 0.00 (32)  0.00 (50)
+7  SN-1-99_S28  0.24      62 4.73 0.00 (22)  0.00 (38)
+8  SN-2-00_S29  0.22      54 4.74 0.00 (18)  0.00 (37)
+9  SN-2-08_S32  0.26      84 5.02 0.00 (33)  0.00 (45)
+10 SN-2-92_S35  0.12     100 6.19 0.00 (47)  0.00 (78)
+11 SN-2-15_S34  0.12      25 6.28 0.00 (10)  0.00 (19)
+12 SN-1-09_S25  0.27      99 7.28 0.00 (49)  0.00 (56)
+13 SN-1-10_S26  0.16      81 7.87 0.00 (44)  0.00 (47)
+14 SN-2-97_S37  0.00      41 8.31 0.00 (26)  0.00 (34)
+15 SN-1-02_S55  0.10     120 8.91 0.00 (82) 0.00 (103)
+16 SN-2-02_S30  0.10      96 9.29 0.00 (44)  0.00 (67)
+17 SN-1-97_S61  0.06     134 9.87 0.00 (81) 0.00 (113)
+
+18 spatial pools (2019): share of anchored reads with an indel, by anchor: left 0.238 (range over pools 0.10-0.38); right 0.234 (range over pools 0.09-0.42)
+Raw alt frequency (reads) by anchor, first SNP of the region
+             pool  raw_left  raw_right
+1       Ash-19_S5 0.03 (39)  0.00 (92)
+2      Blik-19_S6 0.00 (65)  0.00 (91)
+3       Blo-19_S7 0.00 (33)  0.00 (72)
+4     Ellid-19_S8 0.00 (55)  0.00 (86)
+5  Hrisatjorn_S11 0.00 (30)  0.00 (35)
+6      Lei-19_S13 0.00 (56)  0.00 (78)
+7      Lys-19_S14 0.00 (60) 0.00 (123)
+8      Mik-19_S15 0.00 (57)  0.00 (68)
+9     MikW-19_S16 0.00 (46)  0.00 (77)
+10    MyBR-19_S17 0.00 (55)  0.00 (77)
+11  MyKS-19-B_S18 0.00 (83) 0.00 (107)
+12    MySN-19_S19 0.00 (30)  0.00 (73)
+13     Ola-19_S20 0.00 (44)  0.00 (59)
+14  Pernuvatn_S21 0.00 (31)  0.00 (55)
+15     Skj-19_S22 0.00 (67) 0.00 (106)
+16     Sva-19_S39 0.00 (50)  0.00 (81)
+17    Tjornin_S40 0.00 (45)  0.00 (70)
+18     Vik-19_S41 0.00 (46)  0.00 (54)
