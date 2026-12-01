@@ -20,9 +20,8 @@
 #' each real SNP's median BF against the POD medians of the same setting
 #' and covariate (no pooling), Storey's q-values (`qvalue`), and candidates
 #' at q <= 0.05 and q <= 0.10, both reported. With 17 pools, the POD null
-#' is first shifted up by each pair's Δ for P(δ) (owner, 2026-11-26), and
-#' each real SNP is compared only with POD SNPs of similar read depth
-#' (owner, 2026-11-30); see step 5 for both and the sensitivity variants.
+#' is first shifted up by each pair's Δ for P(δ) (owner, 2026-11-26; see
+#' step 5), with 2Δ and no shift as sensitivity analyses.
 #'
 #' Step 4: generalized Pareto fit to the POD tail (planned as a
 #' sensitivity analysis for p-values below 1 / (n_pod + 1)). In the
@@ -32,10 +31,8 @@
 #' instead. With 17 pools it fails in 5 of 9 (2026-11-24).
 #'
 #' Reads `tany_dir("baypass-pod")` (and, for step 5, `_data/baypass-bf.rds`
-#' from `_R/baypass-read-bf.R`, `pod-null-stats.rds` from
-#' `_R/baypass-pod-stat-compare.R`, `_data/baypass-pdelta-shift.csv` from
-#' `_R/baypass-pdelta-tolerance.R`, and `_data/baypass-snp-depth.rds` and
-#' `pod-rel-depth.rds` from `_R/baypass-snp-depth.R`). Run step 5 with
+#' from `_R/baypass-read-bf.R` and `pod-null-stats.rds` from
+#' `_R/baypass-pod-stat-compare.R`). Run step 5 with
 #' `Rscript -e 'compare_real <- TRUE; source("_R/baypass-pod-threshold.R")'`.
 #' Writes `_data/baypass-pod-threshold.txt`, `_data/baypass-pod-null.csv`
 #' (step 3 table), `_data/baypass-pod-gpd.csv` (step 4 fits),
@@ -366,39 +363,7 @@ if (compare_real) {
     #' tie-break applies.
     snap_ceiling <- function(bf) ifelse(bf >= bf_ceiling - 1e-3, bf_ceiling, bf)
     shift_null <- function(nbf, d) snap_ceiling(pmin(snap_ceiling(nbf) + d, bf_ceiling))
-    #' Depth-stratified null (owner, 2026-11-30): the real top SNPs hold
-    #' 2-6x the POD's share of low-depth SNPs (`_R/baypass-depth-check.R`),
-    #' so each real SNP is compared only with POD SNPs of similar median
-    #' relative depth (depth / pool median; `_R/baypass-snp-depth.R`).
-    #' Strata: bins between quantiles 0.01, 0.05, 0.25, 0.5, 0.75, 0.95,
-    #' and 0.99 of the POD's relative depth in each setting, narrow in the
-    #' tails where the mismatch is and holding >= 4,000 POD SNPs each (so
-    #' the smallest p is 1 / 4,001 in the end bins). Real SNPs outside the
-    #' POD's range go to the end bins. p = (1 + POD SNPs of the stratum at
-    #' least as extreme) / (POD SNPs of the stratum + 1); Storey's q over
-    #' all SNPs of the pair. Sensitivity: deciles of POD relative depth.
-    #' Variants (primary first): stratified with shift Δ; stratified with
-    #' 2Δ and with no shift; deciles with Δ; unstratified with Δ (the
-    #' primary before 2026-11-30) and with no shift (the rule of
-    #' 2026-11-19).
-    strata_probs <- list(strata = c(0.01, 0.05, 0.25, 0.5, 0.75, 0.95, 0.99),
-                         deciles = seq(0.1, 0.9, 0.1),
-                         none = numeric(0))
-    variants <- tribble(
-        ~name,          ~strata,   ~mult,
-        "primary",      "strata",  1,
-        "strat_x2",     "strata",  2,
-        "strat_none",   "strata",  0,
-        "deciles",      "deciles", 1,
-        "unstrat",      "none",    1,
-        "unstrat_none", "none",    0)
-    snp_depth <- read_rds("_data/baypass-snp-depth.rds")
-    pod_depth <- read_rds(file.path(pod_dir, "pod-rel-depth.rds"))
-    bf_df <- bf_df |>
-        mutate(contig = as.character(contig)) |>
-        left_join(snp_depth |> select(tag, sub, contig, pos, rel_depth),
-                  by = c("tag", "sub", "contig", "pos"))
-    stopifnot(!anyNA(bf_df$rel_depth))
+    shift_mult <- c(primary = 1, x2 = 2, none = 0)
     #' POD SNPs at least as extreme as each (bf, z): strictly larger BF,
     #' plus equal BF with z at least as large.
     count_ge <- function(bf, z, nbf, nz) {
@@ -429,36 +394,16 @@ if (compare_real) {
                 select(tag, covariate, sub, mrk, contig, pos, bf_db, z,
                        n_runs_ceiling) |>
                 mutate(delta = d)
-            pd <- pod_depth$rel_depth[pod_depth$tag == x$tag[[1]]]
-            stopifnot(length(pd) == nrow(nl))
-            out$stratum <- NA_integer_
-            for (v in seq_len(nrow(variants))) {
-                k <- variants$name[[v]]
-                edges <- unname(quantile(pd, strata_probs[[variants$strata[[v]]]]))
-                s_real <- findInterval(x$rel_depth, edges) + 1L
-                s_pod <- findInterval(pd, edges) + 1L
-                nbf <- shift_null(nl$bf, variants$mult[[v]] * d)
-                cnt <- integer(nrow(x))
-                n_s <- integer(nrow(x))
-                for (j in unique(s_real)) {
-                    i <- which(s_real == j)
-                    pj <- which(s_pod == j)
-                    cnt[i] <- count_ge(snap_ceiling(x$bf_db[i]), x$z[i],
-                                       nbf[pj], nl$z[pj])
-                    n_s[i] <- length(pj)
-                }
-                p <- (1 + cnt) / (n_s + 1)
+            for (k in names(shift_mult)) {
+                cnt <- count_ge(snap_ceiling(x$bf_db), x$z,
+                                shift_null(nl$bf, shift_mult[[k]] * d), nl$z)
+                p <- (1 + cnt) / (nrow(nl) + 1)
                 qv <- qvalue::qvalue(p)
                 sfx <- if (k == "primary") "" else paste0("_", k)
                 out[[paste0("p_emp", sfx)]] <- p
                 out[[paste0("q", sfx)]] <- qv$qvalues
                 out[[paste0("pi0", sfx)]] <- qv$pi0
                 out[[paste0("beyond_null", sfx)]] <- cnt == 0
-                if (k == "primary") {
-                    out$stratum <- s_real
-                    out$rel_depth <- x$rel_depth
-                    out$n_pod_stratum <- n_s
-                }
             }
             out
         }) |>
@@ -466,8 +411,7 @@ if (compare_real) {
     write_rds(q_df, "_data/baypass-qvalues.rds", compress = "gz")
 
     cat("\n== 5. Candidates by Storey's q-value (empirical p; BF with z",
-        "tie-break; POD null shifted by delta dB and stratified by read",
-        "depth)\n")
+        "tie-break; POD null shifted by delta dB)\n")
     q_df |>
         group_by(tag, covariate) |>
         summarize(snps = n(),
@@ -486,36 +430,20 @@ if (compare_real) {
                min_p = signif(min_p, 3)) |>
         as.data.frame() |>
         print()
-    cat("\nSensitivity (variants in the step-5 notes): SNPs at q <= 0.10,",
-        "beyond the null, smallest q, and pi0\n")
-    sens <- map(variants$name, \(k) {
-        sfx <- if (k == "primary") "" else paste0("_", k)
-        q_df |>
-            group_by(tag, covariate) |>
-            summarize(variant = k,
-                      q10 = sum(.data[[paste0("q", sfx)]] <= 0.10),
-                      beyond = sum(.data[[paste0("beyond_null", sfx)]]),
-                      min_q = min(.data[[paste0("q", sfx)]]),
-                      pi0 = .data[[paste0("pi0", sfx)]][[1]],
-                      .groups = "drop")
-    }) |>
-        list_rbind() |>
-        mutate(across(c(min_q, pi0), \(x) signif(x, 3)))
-    sens |>
-        pivot_wider(names_from = variant, values_from = c(q10, beyond, min_q, pi0)) |>
-        select(tag, covariate, starts_with("q10"), starts_with("beyond"),
-               starts_with("min_q")) |>
-        as.data.frame() |>
-        print()
-    cat("\nPrimary (stratified, shift delta), by depth stratum: real SNPs,",
-        "POD SNPs, and observed / expected share of p <= 0.001 (1 = null)\n")
+    cat("\nSensitivity to the shift (none, delta, 2 x delta): pi0, SNPs at",
+        "q <= 0.05 and q <= 0.10, beyond the null, smallest q\n")
     q_df |>
-        group_by(tag, covariate, stratum) |>
-        summarize(depth_from = round(min(rel_depth), 2),
-                  depth_to = round(max(rel_depth), 2),
-                  real = n(), pod = n_pod_stratum[[1]],
-                  oe_p001 = round(mean(p_emp <= 0.001) / 0.001, 2),
-                  beyond = sum(beyond_null), .groups = "drop") |>
+        group_by(tag, covariate) |>
+        summarize(across(c(pi0_none, pi0, pi0_x2), \(x) x[[1]]),
+                  q05_none = sum(q_none <= 0.05), q05 = sum(q <= 0.05),
+                  q05_x2 = sum(q_x2 <= 0.05),
+                  q10_none = sum(q_none <= 0.10), q10 = sum(q <= 0.10),
+                  q10_x2 = sum(q_x2 <= 0.10),
+                  beyond_none = sum(beyond_null_none),
+                  beyond = sum(beyond_null), beyond_x2 = sum(beyond_null_x2),
+                  minq_none = min(q_none), minq = min(q), minq_x2 = min(q_x2),
+                  .groups = "drop") |>
+        mutate(across(where(is.double), \(x) signif(x, 3))) |>
         as.data.frame() |>
         print()
     #' Share of real SNPs with p at or below a level vs. the level itself

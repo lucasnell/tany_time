@@ -671,17 +671,19 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         `_data/baypass-depth-check.txt`): the real top 0.1% by BF has 2-6x
         the POD's share of low-depth SNPs (median relative depth < 0.67:
         10-16% vs. 5-7%; all SNPs 5% in both), so the POD null is too
-        light for low-depth SNPs. Owner (2026-11-30): depth-stratified
-        null, now the primary rule (step 5 of
-        `_R/baypass-pod-threshold.R`; depths from `_R/baypass-snp-depth.R`):
-        real SNPs compared only with POD SNPs in the same bin of median
-        relative depth (8 bins at POD quantiles 1, 5, 25, 50, 75, 95, 99%),
-        plus the Δ shift. Still no SNP at q ≤ 0.10 in any pair (smallest
-        q 0.418; deciles 0.319; unstratified 0.110). The real excess of
-        small p is in the low-depth bins (observed/expected p ≤ 0.001 up
-        to 4.75 below relative depth 0.40) and real high-depth SNPs have
-        fewer than the null (0.3-0.6 above 1.24). Open: which regions get
-        the raw-read checks used for CONTIG18.
+        light for low-depth SNPs.
+        Tried and removed: a depth-stratified null (2026-11-30, commit
+        `2420dad`), comparing each real SNP only with POD SNPs in the same
+        bin of median relative depth (8 bins at POD quantiles 1, 5, 25,
+        50, 75, 95, 99%). No SNP reached q ≤ 0.10 (smallest q 0.418);
+        within bins, real SNPs had up to 4.75x the expected share of
+        p ≤ 0.001 below relative depth 0.40 and 0.3-0.6x above 1.24.
+        Removed by the owner (2026-12-01): the end bins hold ~4,000 POD
+        SNPs, so low-depth SNPs could never get strong evidence, and a
+        depth filter does the same with less complexity. Step 5 is back to
+        the unstratified null shifted by Δ. Open: the depth filter (cutoff
+        not yet chosen), and which regions get the raw-read checks used for
+        CONTIG18.
       - Structural variants associated with covariates: not tested yet.
         Options noted 2026-11-30: read depth in windows per pool (copy
         number) vs. covariates; split-read / discordant-pair calls (BAMs

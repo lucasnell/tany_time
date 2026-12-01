@@ -659,7 +659,5 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       π0 = 1, smallest q 0.127 and 0.110). SNPs beyond the null: 1-22
       per pair; the CONTIG18 cluster (373,124-373,206) again for
       hm_logN_6 in mp050 and mp075.
-      Then (owner, 2026-11-30) the null is also stratified by read depth
-      (`_R/baypass-depth-check.R`: real top SNPs hold 2-6x the POD's
-      share of low-depth SNPs); primary = stratified + Δ: no SNP at
-      q <= 0.10 (smallest q 0.418). Details in `TODO.md`.
+      A depth-stratified null (2026-11-30) was tried and removed
+      (2026-12-01); a depth filter is planned instead (`TODO.md`).

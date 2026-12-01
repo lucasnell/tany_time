@@ -323,87 +323,87 @@ rel_depth: median depth / pool median (rd_pct: its percentile among all mp050 SN
 26    7   NA       14   0.13
 
 Genes and diversity:
-                     region min_q min_p_strat min_q_strat beyond_strat
-1    CONTIG17:164068-164068 0.255     2.5e-04       0.927         TRUE
-2      CONTIG18:33321-33321 0.134     2.5e-04       0.765         TRUE
-3    CONTIG18:373124-373206 0.110     1.3e-05       0.556         TRUE
-4    CONTIG18:575394-575394 0.255     2.5e-04       0.927         TRUE
-5      CONTIG27:48700-48702 0.110     1.3e-05       0.556         TRUE
-6    CONTIG30:537980-537980 0.255     2.5e-04       0.927         TRUE
-7  CONTIG36:1639247-1639247 0.255     2.5e-04       0.927         TRUE
-8  CONTIG36:3026867-3026871 0.425     2.5e-04       0.941         TRUE
-9  CONTIG36:3036448-3036448 0.134     2.5e-04       0.765         TRUE
-10 CONTIG38:4097661-4097661 0.134     2.5e-04       0.765         TRUE
-11 CONTIG38:4281206-4281206 0.110     6.3e-05       0.602         TRUE
-12 CONTIG39:3621820-3621976 0.255     1.0e-05       0.418         TRUE
-13 CONTIG39:3623088-3623088 0.255     1.0e-05       0.418         TRUE
-14 CONTIG39:4267464-4267464 0.425     1.3e-05       0.941         TRUE
-15 CONTIG40:2486651-2486651 0.110     1.0e-05       0.602         TRUE
-16 CONTIG40:5279994-5279994 0.110     1.3e-05       0.556         TRUE
-17 CONTIG41:4594922-4594922 0.255     1.0e-05       0.418         TRUE
-18 CONTIG42:4191300-4191300 0.255     2.5e-04       0.924         TRUE
-19   CONTIG43:150268-150273 0.110     9.9e-06       0.602         TRUE
-20 CONTIG43:5286358-5286358 0.110     9.9e-06       0.556         TRUE
-21 CONTIG43:7456086-7456091 0.110     1.3e-05       0.556         TRUE
-22 CONTIG44:6121630-6121630 0.110     1.3e-05       0.556         TRUE
-23 CONTIG44:6124708-6124708 0.110     1.0e-05       0.556         TRUE
-24 CONTIG45:3163276-3163277 0.425     1.3e-05       0.808         TRUE
-25 CONTIG45:3164341-3164371 0.110     9.9e-06       0.556         TRUE
-26 CONTIG45:8989075-8989075 0.425     1.0e-05       0.963         TRUE
-        mp100                                                gene gene_dist
-1  not tested                            CONTIG17+_anno1.g5111.t1      7114
-2  not tested                            CONTIG18-_anno1.g4081.t1      1575
-3  not tested                            CONTIG18+_anno1.g4149.t1         0
-4  not tested                            CONTIG18+_anno1.g4209.t1      8065
-5      beyond                           CONTIG27+_anno1.g14330.t1         0
-6  not tested                            CONTIG30-_anno1.g4683.t1         0
-7  not tested                           CONTIG36-_anno1.g11506.t1       201
-8  not tested                           CONTIG36+_anno1.g11735.t1      1366
-9  not tested                           CONTIG36+_anno1.g11738.t1         0
-10 not tested CONTIG38+_anno1.g8064.t1, CONTIG38+_anno2.g10404.t1         0
-11 not tested                            CONTIG38-_anno1.g8100.t1         0
-12     beyond                            CONTIG39-_anno1.g7144.t1        34
-13 not tested                            CONTIG39-_anno1.g7144.t1        18
-14     beyond  CONTIG39-_anno1.g7240.t1, CONTIG39-_anno2.g7581.t1         0
-15 not tested                           CONTIG40-_anno1.g13137.t1      4522
-16 not tested                           CONTIG40-_anno1.g13568.t1       174
-17 not tested                           CONTIG41-_anno1.g12751.t1         0
-18 not tested                            CONTIG42+_anno1.g8952.t1         0
-19     tested   CONTIG43+_anno2.g411.t1, CONTIG43+_anno1.g5261.t1      5076
-20     tested                            CONTIG43-_anno1.g6048.t1         0
-21     tested                            CONTIG43+_anno2.g1556.t1       323
-22     tested                            CONTIG44+_anno1.g2740.t1        51
-23     tested                           CONTIG44+_anno2.g12832.t1       229
-24 not tested                                                            NA
-25 not tested                                                            NA
-26 not tested                           CONTIG45+_anno1.g10279.t1      3578
-   pi_time d_time pi_space d_space
-1       87     54       88      45
-2       95     87       95      83
-3       81     66       79      61
-4       NA     NA       NA      NA
-5       93     90       92      94
-6       97     71       89      25
-7        0      2        0      14
-8       33     69       32      80
-9       65     84       67      84
-10      67     44       66      22
-11      35     61       33      70
-12      98     88       98      70
-13      98     88       98      70
-14      95     97       95      97
-15      60     35       50      35
-16       3     10        3       8
-17      99     88       99      83
-18      23     40       26      53
-19      19     17       18      21
-20      73     79       75      86
-21      93     96       93      97
-22      71     83       72      77
-23      71     83       72      77
-24      37     13       32      13
-25      37     13       32      13
-26      70     58       73      68
+                     region min_q      mp100
+1    CONTIG17:164068-164068 0.255 not tested
+2      CONTIG18:33321-33321 0.134 not tested
+3    CONTIG18:373124-373206 0.110 not tested
+4    CONTIG18:575394-575394 0.255 not tested
+5      CONTIG27:48700-48702 0.110     beyond
+6    CONTIG30:537980-537980 0.255 not tested
+7  CONTIG36:1639247-1639247 0.255 not tested
+8  CONTIG36:3026867-3026871 0.425 not tested
+9  CONTIG36:3036448-3036448 0.134 not tested
+10 CONTIG38:4097661-4097661 0.134 not tested
+11 CONTIG38:4281206-4281206 0.110 not tested
+12 CONTIG39:3621820-3621976 0.255     beyond
+13 CONTIG39:3623088-3623088 0.255 not tested
+14 CONTIG39:4267464-4267464 0.425     beyond
+15 CONTIG40:2486651-2486651 0.110 not tested
+16 CONTIG40:5279994-5279994 0.110 not tested
+17 CONTIG41:4594922-4594922 0.255 not tested
+18 CONTIG42:4191300-4191300 0.255 not tested
+19   CONTIG43:150268-150273 0.110     tested
+20 CONTIG43:5286358-5286358 0.110     tested
+21 CONTIG43:7456086-7456091 0.110     tested
+22 CONTIG44:6121630-6121630 0.110     tested
+23 CONTIG44:6124708-6124708 0.110     tested
+24 CONTIG45:3163276-3163277 0.425 not tested
+25 CONTIG45:3164341-3164371 0.110 not tested
+26 CONTIG45:8989075-8989075 0.425 not tested
+                                                  gene gene_dist pi_time d_time
+1                             CONTIG17+_anno1.g5111.t1      7114      87     54
+2                             CONTIG18-_anno1.g4081.t1      1575      95     87
+3                             CONTIG18+_anno1.g4149.t1         0      81     66
+4                             CONTIG18+_anno1.g4209.t1      8065      NA     NA
+5                            CONTIG27+_anno1.g14330.t1         0      93     90
+6                             CONTIG30-_anno1.g4683.t1         0      97     71
+7                            CONTIG36-_anno1.g11506.t1       201       0      2
+8                            CONTIG36+_anno1.g11735.t1      1366      33     69
+9                            CONTIG36+_anno1.g11738.t1         0      65     84
+10 CONTIG38+_anno1.g8064.t1, CONTIG38+_anno2.g10404.t1         0      67     44
+11                            CONTIG38-_anno1.g8100.t1         0      35     61
+12                            CONTIG39-_anno1.g7144.t1        34      98     88
+13                            CONTIG39-_anno1.g7144.t1        18      98     88
+14  CONTIG39-_anno1.g7240.t1, CONTIG39-_anno2.g7581.t1         0      95     97
+15                           CONTIG40-_anno1.g13137.t1      4522      60     35
+16                           CONTIG40-_anno1.g13568.t1       174       3     10
+17                           CONTIG41-_anno1.g12751.t1         0      99     88
+18                            CONTIG42+_anno1.g8952.t1         0      23     40
+19   CONTIG43+_anno2.g411.t1, CONTIG43+_anno1.g5261.t1      5076      19     17
+20                            CONTIG43-_anno1.g6048.t1         0      73     79
+21                            CONTIG43+_anno2.g1556.t1       323      93     96
+22                            CONTIG44+_anno1.g2740.t1        51      71     83
+23                           CONTIG44+_anno2.g12832.t1       229      71     83
+24                                                            NA      37     13
+25                                                            NA      37     13
+26                           CONTIG45+_anno1.g10279.t1      3578      70     58
+   pi_space d_space
+1        88      45
+2        95      83
+3        79      61
+4        NA      NA
+5        92      94
+6        89      25
+7         0      14
+8        32      80
+9        67      84
+10       66      22
+11       33      70
+12       98      70
+13       98      70
+14       95      97
+15       50      35
+16        3       8
+17       99      83
+18       26      53
+19       18      21
+20       75      86
+21       93      97
+22       72      77
+23       72      77
+24       32      13
+25       32      13
+26       73      68
 
 Gene descriptions:
                      region

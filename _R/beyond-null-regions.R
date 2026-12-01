@@ -7,15 +7,14 @@
 #' to see which signals look like artifacts and which might be worth a
 #' closer look.
 #'
-#' Regions: SNPs beyond the null (`beyond_null_unstrat` in
-#' `_data/baypass-qvalues.rds`: unstratified, shifted by Δ for P(δ)) in mp050 or
+#' Regions: SNPs beyond the null (`beyond_null` in
+#' `_data/baypass-qvalues.rds`; null shifted by Δ for P(δ)) in mp050 or
 #' mp075, any covariate, merged when within 1 kb on the same contig.
 #'
 #' Per region:
 #'   1. BayPass: which setting x covariate pairs put SNPs beyond the null;
 #'      SNPs tested in each setting (mp100 too); smallest p and q, largest
-#'      median BF, runs at the ceiling; and the smallest p and q under the
-#'      depth-stratified null (`min_p_strat`, `min_q_strat`).
+#'      median BF, runs at the ceiling.
 #'   2. Read counts (mp050 BayPass inputs, 17 SN pools): depth relative to
 #'      each pool's median depth over its SNPs (collapsed paralogs show
 #'      high depth), pools with no reads, and whether frequency tracks depth
@@ -74,14 +73,6 @@ gene_flank <- 10000
 
 q_df <- read_rds("_data/baypass-qvalues.rds")
 
-#' Regions as chosen 2026-11-30, before the depth-stratified null: beyond
-#' the unstratified null shifted by Δ (`beyond_null_unstrat`); the
-#' stratified null's `beyond_null` compares SNPs with fewer POD SNPs, so it
-#' would pick a different set.
-q_df <- q_df |>
-    rename(p_strat = p_emp, q_strat = q, beyond_strat = beyond_null) |>
-    mutate(beyond_null = beyond_null_unstrat, p_emp = p_emp_unstrat,
-           q = q_unstrat)
 beyond <- q_df |>
     filter(tag %in% c("mp050", "mp075"), beyond_null) |>
     select(tag, covariate, contig, pos)
@@ -123,7 +114,7 @@ in_region <- function(df) {
 }
 reg_q <- q_df |>
     select(tag, covariate, sub, contig, pos, bf_db, z, n_runs_ceiling, p_emp,
-           q, beyond_null, p_strat, q_strat, beyond_strat) |>
+           q, beyond_null) |>
     in_region()
 
 flagged_by <- beyond |>
@@ -388,11 +379,6 @@ summ <- reg_stats |>
     left_join(reg_q |>
                   group_by(region) |>
                   summarize(min_q = min(q[tag %in% c("mp050", "mp075")]),
-                            #' Under the depth-stratified null (primary
-                            #' since 2026-11-30), mp050 and mp075:
-                            min_p_strat = min(p_strat[tag %in% c("mp050", "mp075")]),
-                            min_q_strat = min(q_strat[tag %in% c("mp050", "mp075")]),
-                            beyond_strat = any(beyond_strat & tag %in% c("mp050", "mp075")),
                             tested_mp100 = any(tag == "mp100"),
                             beyond_mp100 = any(beyond_null & tag == "mp100"),
                             .groups = "drop"),
@@ -413,9 +399,7 @@ summ <- reg_stats |>
                paste(str_remove(names(x)[x], "^f_"), collapse = ",")
            }))
 
-write_csv(summ |>
-              mutate(across(c(from, to), as.integer),
-                     across(where(is.double), \(x) signif(x, 4))),
+write_csv(summ |> mutate(across(where(is.double), \(x) signif(x, 4))),
           "_data/beyond-null-regions.csv")
 
 cat("\n\n== 2-7. Summary per region (genome order)\n")
@@ -439,9 +423,7 @@ summ |>
     print()
 cat("\nGenes and diversity:\n")
 summ |>
-    transmute(region, min_q = signif(min_q, 3),
-              min_p_strat = signif(min_p_strat, 2), min_q_strat = signif(min_q_strat, 3),
-              beyond_strat, mp100 = ifelse(tested_mp100,
+    transmute(region, min_q = signif(min_q, 3), mp100 = ifelse(tested_mp100,
                                                               ifelse(beyond_mp100, "beyond", "tested"),
                                                               "not tested"),
               gene, gene_dist, pi_time = round(pi_pct_time), d_time = round(d_pct_time),
