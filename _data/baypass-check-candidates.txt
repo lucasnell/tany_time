@@ -1,103 +1,92 @@
 == Per setting x covariate
     tag covariate    snps pi0 q05 q10 min_q beyond_null median_at_ceiling
-1 mp050 hm_logN_6 1019795   1   0   0 0.134          19                15
-2 mp050      logN 1019795   1   0   0 0.425           6                 9
-3 mp050 logN_lag1 1019795   1   0   0 0.255          10                 4
-4 mp075 hm_logN_6  964052   1   0   0 0.110          22                12
-5 mp075      logN  964052   1   0   0 0.742           1                 6
-6 mp075 logN_lag1  964052   1   0   0 0.402           3                 2
-7 mp100 hm_logN_6  596437   1   0   0 0.373           1                 1
-8 mp100      logN  596437   1   0   0 0.746           1                 1
-9 mp100 logN_lag1  596437   1   0   0 0.249           4                 1
+1 mp050 hm_logN_6 1001912   1   0   0 0.159          16                13
+2 mp050      logN 1001912   1   0   0 0.637           4                 5
+3 mp050 logN_lag1 1001912   1   0   0 0.510           5                 1
+4 mp075 hm_logN_6  949012   1   0   0 0.115          21                12
+5 mp075      logN  949012   1   0   0 0.925           1                 2
+6 mp075 logN_lag1  949012   1   0   0 0.482           2                 1
+7 mp100 hm_logN_6  593677   1   0   0 0.373           1                 1
+8 mp100      logN  593677   1   0   0 0.745           1                 1
+9 mp100 logN_lag1  593677   1   0   0 0.248           4                 1
 
 == Median BF >= 30 dB: real SNPs vs. expected under the POD null
     tag covariate real_ge30 expected_null ratio
-1 mp050 hm_logN_6        90          38.2  2.36
-2 mp050      logN        89          86.7  1.03
-3 mp050 logN_lag1        34          28.0  1.21
-4 mp075 hm_logN_6        72          38.6  1.87
-5 mp075      logN        80          67.5  1.19
-6 mp075 logN_lag1        30          12.1  2.48
+1 mp050 hm_logN_6        78          38.2  2.04
+2 mp050      logN        69          86.7  0.80
+3 mp050 logN_lag1        24          28.0  0.86
+4 mp075 hm_logN_6        67          38.6  1.74
+5 mp075      logN        66          67.5  0.98
+6 mp075 logN_lag1        26          12.1  2.15
 7 mp100 hm_logN_6        28          16.4  1.71
 8 mp100      logN        39          32.8  1.19
 9 mp100 logN_lag1        17           6.0  2.83
 
 == SNPs beyond the null, by number of runs at the BF ceiling
     tag covariate 0 1 2 3 4 5 6 7 8 9 10
-1 mp050 hm_logN_6 0 1 0 0 2 1 1 1 1 0 12
-2 mp050      logN 0 0 0 0 0 0 1 1 1 1  2
-3 mp050 logN_lag1 1 1 0 1 2 1 2 0 2 0  0
-4 mp075 hm_logN_6 4 3 1 0 1 1 0 1 0 3  8
+1 mp050 hm_logN_6 0 1 0 0 1 1 1 0 1 0 11
+2 mp050      logN 0 0 0 0 0 0 0 0 1 1  2
+3 mp050 logN_lag1 1 1 0 1 1 0 1 0 0 0  0
+4 mp075 hm_logN_6 4 3 1 0 1 0 0 1 0 3  8
 5 mp075      logN 0 0 0 0 0 0 0 0 0 0  1
-6 mp075 logN_lag1 0 0 0 0 0 1 0 2 0 0  0
+6 mp075 logN_lag1 0 0 0 0 0 1 0 1 0 0  0
 7 mp100 hm_logN_6 0 0 0 0 0 0 0 0 0 1  0
 8 mp100      logN 0 0 0 0 0 0 0 0 0 1  0
 9 mp100 logN_lag1 1 0 2 0 0 0 1 0 0 0  0
 
 == SNPs beyond the null, grouped into regions (SNPs within 1 kb)
      tag covariate   contig    from      to snps max_z
-1  mp050 hm_logN_6 CONTIG18   33321   33321    1  3.91
-2  mp050 hm_logN_6 CONTIG18  373124  373206    9  6.37
-3  mp050 hm_logN_6 CONTIG27   48700   48702    2  5.90
-4  mp050 hm_logN_6 CONTIG36 3036448 3036448    1  5.14
-5  mp050 hm_logN_6 CONTIG38 4097661 4097661    1  3.92
-6  mp050 hm_logN_6 CONTIG40 5279994 5279994    1  4.88
-7  mp050 hm_logN_6 CONTIG43 5286358 5286358    1  5.02
-8  mp050 hm_logN_6 CONTIG44 6124708 6124708    1  5.11
-9  mp050 hm_logN_6 CONTIG45 3164341 3164371    2  6.44
-10 mp050      logN CONTIG36 3026867 3026871    2  5.05
-11 mp050      logN CONTIG39 4267464 4267464    1  5.71
-12 mp050      logN CONTIG45 3163276 3163277    2  5.58
-13 mp050      logN CONTIG45 8989075 8989075    1  4.47
-14 mp050 logN_lag1 CONTIG17  164068  164068    1  4.09
-15 mp050 logN_lag1 CONTIG18  575394  575394    1  3.76
-16 mp050 logN_lag1 CONTIG30  537980  537980    1  6.41
-17 mp050 logN_lag1 CONTIG36 1639247 1639247    1  3.71
-18 mp050 logN_lag1 CONTIG39 3621820 3621976    3  5.05
-19 mp050 logN_lag1 CONTIG39 3623088 3623088    1  4.74
-20 mp050 logN_lag1 CONTIG41 4594922 4594922    1  4.90
-21 mp050 logN_lag1 CONTIG42 4191300 4191300    1  3.30
-22 mp075 hm_logN_6 CONTIG18  373124  373206    9  6.32
-23 mp075 hm_logN_6 CONTIG27   48700   48702    2  5.78
-24 mp075 hm_logN_6 CONTIG38 4281206 4281206    1  4.54
-25 mp075 hm_logN_6 CONTIG40 2486651 2486651    1  4.64
-26 mp075 hm_logN_6 CONTIG40 5279994 5279994    1  5.02
-27 mp075 hm_logN_6 CONTIG43  150268  150273    2  4.54
-28 mp075 hm_logN_6 CONTIG43 5286358 5286358    1  5.00
-29 mp075 hm_logN_6 CONTIG43 7456086 7456091    2  4.58
-30 mp075 hm_logN_6 CONTIG44 6121630 6121630    1  4.71
-31 mp075 hm_logN_6 CONTIG44 6124708 6124708    1  4.90
-32 mp075 hm_logN_6 CONTIG45 3164371 3164371    1  6.37
-33 mp075      logN CONTIG39 4267464 4267464    1  5.78
-34 mp075 logN_lag1 CONTIG39 3621862 3621862    1  5.14
-35 mp075 logN_lag1 CONTIG39 3623088 3623088    1  4.82
-36 mp075 logN_lag1 CONTIG42 4191300 4191300    1  3.32
-37 mp100 hm_logN_6 CONTIG27   48700   48700    1  5.77
-38 mp100      logN CONTIG39 4267464 4267464    1  5.67
-39 mp100 logN_lag1 CONTIG38 4977395 4977395    1  4.62
-40 mp100 logN_lag1 CONTIG39 3621820 3621862    2  5.08
-41 mp100 logN_lag1 CONTIG44 4046272 4046272    1  4.27
+1  mp050 hm_logN_6 CONTIG18  373124  373206    9  6.37
+2  mp050 hm_logN_6 CONTIG27   48700   48702    2  5.90
+3  mp050 hm_logN_6 CONTIG40 5279994 5279994    1  4.88
+4  mp050 hm_logN_6 CONTIG43 5286358 5286358    1  5.02
+5  mp050 hm_logN_6 CONTIG44 6124708 6124708    1  5.11
+6  mp050 hm_logN_6 CONTIG45 3164341 3164371    2  6.44
+7  mp050      logN CONTIG39 4267464 4267464    1  5.71
+8  mp050      logN CONTIG45 3163276 3163277    2  5.58
+9  mp050      logN CONTIG45 8989075 8989075    1  4.47
+10 mp050 logN_lag1 CONTIG39 3621820 3621976    3  5.05
+11 mp050 logN_lag1 CONTIG39 3623088 3623088    1  4.74
+12 mp050 logN_lag1 CONTIG41 4594922 4594922    1  4.90
+13 mp075 hm_logN_6 CONTIG18  373124  373206    9  6.32
+14 mp075 hm_logN_6 CONTIG27   48700   48702    2  5.78
+15 mp075 hm_logN_6 CONTIG40 2486651 2486651    1  4.64
+16 mp075 hm_logN_6 CONTIG40 5279994 5279994    1  5.02
+17 mp075 hm_logN_6 CONTIG43  150268  150273    2  4.54
+18 mp075 hm_logN_6 CONTIG43 5286358 5286358    1  5.00
+19 mp075 hm_logN_6 CONTIG43 7456086 7456091    2  4.58
+20 mp075 hm_logN_6 CONTIG44 6121630 6121630    1  4.71
+21 mp075 hm_logN_6 CONTIG44 6124708 6124708    1  4.90
+22 mp075 hm_logN_6 CONTIG45 3164371 3164371    1  6.37
+23 mp075      logN CONTIG39 4267464 4267464    1  5.78
+24 mp075 logN_lag1 CONTIG39 3621862 3621862    1  5.14
+25 mp075 logN_lag1 CONTIG39 3623088 3623088    1  4.82
+26 mp100 hm_logN_6 CONTIG27   48700   48700    1  5.77
+27 mp100      logN CONTIG39 4267464 4267464    1  5.67
+28 mp100 logN_lag1 CONTIG38 4977395 4977395    1  4.62
+29 mp100 logN_lag1 CONTIG39 3621820 3621862    2  5.08
+30 mp100 logN_lag1 CONTIG44 4046272 4046272    1  4.27
 
 == Agreement between settings (same covariate)
   covariate     a     b tested_both top100_shared cor_bf
-1 hm_logN_6 mp050 mp075      964052            91  0.794
-2 hm_logN_6 mp050 mp100      596437            92  0.785
-3      logN mp050 mp075      964052            87  0.791
-4      logN mp050 mp100      596437            85  0.791
-5 logN_lag1 mp050 mp075      964052            86  0.722
-6 logN_lag1 mp050 mp100      596437            88  0.733
-7 hm_logN_6 mp075 mp100      596437            90  0.782
-8      logN mp075 mp100      596437            86  0.790
-9 logN_lag1 mp075 mp100      596437            89  0.731
+1 hm_logN_6 mp050 mp075      948822            90  0.793
+2 hm_logN_6 mp050 mp100      592741            92  0.785
+3      logN mp050 mp075      948822            87  0.791
+4      logN mp050 mp100      592741            85  0.791
+5 logN_lag1 mp050 mp075      948822            87  0.721
+6 logN_lag1 mp050 mp100      592741            90  0.733
+7 hm_logN_6 mp075 mp100      592833            90  0.781
+8      logN mp075 mp100      592833            87  0.790
+9 logN_lag1 mp075 mp100      592833            89  0.731
 
 == Agreement between covariates (same setting)
     tag         a         b tested_both top100_shared cor_bf
-1 mp050 hm_logN_6      logN     1019795             2  0.178
-2 mp050 hm_logN_6 logN_lag1     1019795             0  0.099
-3 mp050      logN logN_lag1     1019795             2  0.112
-4 mp075 hm_logN_6      logN      964052             2  0.168
-5 mp075 hm_logN_6 logN_lag1      964052             0  0.091
-6 mp075      logN logN_lag1      964052             0  0.101
-7 mp100 hm_logN_6      logN      596437             1  0.158
-8 mp100 hm_logN_6 logN_lag1      596437             0  0.083
-9 mp100      logN logN_lag1      596437             0  0.094
+1 mp050 hm_logN_6      logN     1001912             2  0.174
+2 mp050 hm_logN_6 logN_lag1     1001912             0  0.095
+3 mp050      logN logN_lag1     1001912             0  0.108
+4 mp075 hm_logN_6      logN      949012             2  0.165
+5 mp075 hm_logN_6 logN_lag1      949012             0  0.088
+6 mp075      logN logN_lag1      949012             0  0.099
+7 mp100 hm_logN_6      logN      593677             1  0.158
+8 mp100 hm_logN_6 logN_lag1      593677             0  0.082
+9 mp100      logN logN_lag1      593677             0  0.094

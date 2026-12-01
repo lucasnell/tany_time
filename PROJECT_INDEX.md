@@ -90,14 +90,16 @@ are written by `_R/make-job-lists.R`.
    `_R/baypass-pod-threshold.R` (run with `compare_real <- TRUE`):
    empirical p against the POD null (BF, ties at the ceiling broken by
    z), the null shifted by Δ for P(δ) (`baypass-pdelta-tolerance.R` →
-   `_data/baypass-pdelta-shift.csv`), Storey q, `beyond_null`, with 2Δ and
-   no shift as sensitivity → `_data/baypass-qvalues.rds`. (POD null
+   `_data/baypass-pdelta-shift.csv`), SNPs with median relative depth
+   < 0.5 dropped from real data and POD (`baypass-snp-depth.R`), Storey q,
+   `beyond_null`, with 2Δ and no shift as sensitivity →
+   `_data/baypass-qvalues.rds`. (POD null
    checks: `baypass-pod-diagnose.R`, `baypass-pod-correct.R`,
    `baypass-pod-xtx.R`, `baypass-pod-stat-compare.R`,
    `baypass-pod-spike.R`, `baypass-pdelta-check.R`,
    `baypass-depth-check.R`.)
    `_R/baypass-analysis.R`: candidates at q ≤ 0.10 (flag for q ≤ 0.05) →
-   `_data/baypass-candidates.rds` (none, 17 pools, 2026-11-30);
+   `_data/baypass-candidates.rds` (none, 17 pools, 2026-12-01);
    exploratory screen of the regions beyond the null:
    `_R/beyond-null-regions.R`; nearest gene within
    5 kb → `_data/baypass-candidate-genes.rds`. BLASTP against
@@ -157,6 +159,7 @@ are written by `_R/make-job-lists.R`.
 | `baypass-read-bf.R` | Reads the 270 covariate runs: per-SNP median BF and abs(M_Beta)/SD_Beta → `_data/baypass-bf.rds` |
 | `baypass-pdelta-check.R` | Real vs. POD P(delta) (does the POD null hold for the real data?) → `_data/baypass-pdelta-check.txt` |
 | `beyond-null-regions.R` | Exploratory screen of the regions beyond the POD null in mp050 or mp075: BayPass statistics, read depth, haplotype, association, SNP density, genes, diversity, artifact flags → `_data/beyond-null-regions.{txt,csv}`, `_plots/beyond-null-regions.pdf` |
+| `baypass-snp-depth.R` | Median relative read depth of every real and POD BayPass SNP, for the low-depth filter in step 5 of `baypass-pod-threshold.R` → `_data/baypass-snp-depth.rds`, `tany_dir("baypass-pod", "pod-rel-depth.rds")` |
 | `baypass-depth-check.R` | Share of low-depth SNPs among the top real vs. POD SNPs by BF → `_data/baypass-depth-check.txt` |
 | `baypass-pdelta-tolerance.R` | Predicted shift of null BFs from the real vs. POD P(delta) difference, check of that mechanism, and its effect on the POD tail → `_data/baypass-pdelta-tolerance.txt`, and the per-pair shift Δ used in step 5 of `baypass-pod-threshold.R` → `_data/baypass-pdelta-shift.csv` |
 | `baypass-pod-xtx.R` | POD vs. real XtX under the same Ω (dispersion check of the POD null) → `_data/baypass-pod-xtx.txt` |

@@ -655,7 +655,8 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         and 22 hm_logN_6 SNPs in mp050 and mp075, driven mostly by a lower
         π0 estimate. CONTIG18 cluster again beyond the null
         (`_bash/RERUN-CHECKLIST.md` K5, `_data/baypass-check-candidates.txt`).
-      - Exploratory screen of all 26 regions beyond the null in mp050 or
+      - Exploratory screen of all 26 regions (16 after the depth filter of
+        2026-12-01, below) beyond the null in mp050 or
         mp075 (owner, 2026-11-30; chosen after the results, so not
         evidence of association; `_R/beyond-null-regions.R` →
         `_data/beyond-null-regions.{txt,csv}`,
@@ -680,10 +681,23 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         p ≤ 0.001 below relative depth 0.40 and 0.3-0.6x above 1.24.
         Removed by the owner (2026-12-01): the end bins hold ~4,000 POD
         SNPs, so low-depth SNPs could never get strong evidence, and a
-        depth filter does the same with less complexity. Step 5 is back to
-        the unstratified null shifted by Δ. Open: the depth filter (cutoff
-        not yet chosen), and which regions get the raw-read checks used for
-        CONTIG18.
+        depth filter does the same with less complexity. Stratification also
+        couldn't fix the mismatches, which were within depth bins.
+        Depth filter (owner, 2026-12-01; step 5 of
+        `_R/baypass-pod-threshold.R`, depths from `_R/baypass-snp-depth.R`):
+        SNPs with median relative depth < 0.5 dropped from the real data and
+        the POD alike (1.8% in mp050, 1.6% mp075, 0.5% mp100, same shares in
+        the POD); Δ shift kept; no cutoff sensitivity (owner). Result: no
+        SNP at q ≤ 0.10 in any pair (smallest q 0.115, mp075 hm_logN_6;
+        without the shift, 21 hm_logN_6 SNPs in mp075 at q ≤ 0.10, smallest
+        q 0.097). Diagnostic (not part of the rule): observed / expected
+        share of p ≤ 0.001 still falls steadily with depth, 1.1-3.1x at
+        0.5-0.67, 1.2-1.5x at 0.67-0.9, 0.9-1.1x at 0.9-1.1, 0.3-0.9x above
+        1.3, so the filter removes the worst SNPs but not the trend. The
+        region screen now has 16 regions: the 10 with median relative depth
+        < 0.5 (the 9 very-low-depth ones and CONTIG38:4,281,206) drop out;
+        the 8 unflagged regions remain. Open: which regions get the
+        raw-read checks used for CONTIG18.
       - Structural variants associated with covariates: not tested yet.
         Options noted 2026-11-30: read depth in windows per pool (copy
         number) vs. covariates; split-read / discordant-pair calls (BAMs

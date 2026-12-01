@@ -660,4 +660,6 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       per pair; the CONTIG18 cluster (373,124-373,206) again for
       hm_logN_6 in mp050 and mp075.
       A depth-stratified null (2026-11-30) was tried and removed
-      (2026-12-01); a depth filter is planned instead (`TODO.md`).
+      (2026-12-01). Instead SNPs with median relative depth < 0.5 are
+      dropped from real data and POD (owner, 2026-12-01): no SNP at
+      q <= 0.10 (smallest q 0.115). Details in `TODO.md`.

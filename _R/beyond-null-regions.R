@@ -8,7 +8,8 @@
 #' closer look.
 #'
 #' Regions: SNPs beyond the null (`beyond_null` in
-#' `_data/baypass-qvalues.rds`; null shifted by Δ for P(δ)) in mp050 or
+#' `_data/baypass-qvalues.rds`; null shifted by Δ for P(δ), SNPs with
+#' median relative depth < 0.5 dropped since 2026-12-01) in mp050 or
 #' mp075, any covariate, merged when within 1 kb on the same contig.
 #'
 #' Per region:
@@ -399,7 +400,9 @@ summ <- reg_stats |>
                paste(str_remove(names(x)[x], "^f_"), collapse = ",")
            }))
 
-write_csv(summ |> mutate(across(where(is.double), \(x) signif(x, 4))),
+write_csv(summ |>
+              mutate(across(c(from, to), as.integer),
+                     across(where(is.double), \(x) signif(x, 4))),
           "_data/beyond-null-regions.csv")
 
 cat("\n\n== 2-7. Summary per region (genome order)\n")

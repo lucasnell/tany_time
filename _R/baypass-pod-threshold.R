@@ -21,7 +21,9 @@
 #' and covariate (no pooling), Storey's q-values (`qvalue`), and candidates
 #' at q <= 0.05 and q <= 0.10, both reported. With 17 pools, the POD null
 #' is first shifted up by each pair's Δ for P(δ) (owner, 2026-11-26; see
-#' step 5), with 2Δ and no shift as sensitivity analyses.
+#' step 5), with 2Δ and no shift as sensitivity analyses, and SNPs with
+#' median relative depth < 0.5 are dropped from both the real data and the
+#' POD (owner, 2026-12-01; see step 5).
 #'
 #' Step 4: generalized Pareto fit to the POD tail (planned as a
 #' sensitivity analysis for p-values below 1 / (n_pod + 1)). In the
@@ -31,13 +33,16 @@
 #' instead. With 17 pools it fails in 5 of 9 (2026-11-24).
 #'
 #' Reads `tany_dir("baypass-pod")` (and, for step 5, `_data/baypass-bf.rds`
-#' from `_R/baypass-read-bf.R` and `pod-null-stats.rds` from
-#' `_R/baypass-pod-stat-compare.R`). Run step 5 with
+#' from `_R/baypass-read-bf.R`, `pod-null-stats.rds` from
+#' `_R/baypass-pod-stat-compare.R`, `_data/baypass-pdelta-shift.csv` from
+#' `_R/baypass-pdelta-tolerance.R`, and `_data/baypass-snp-depth.rds` and
+#' `pod-rel-depth.rds` from `_R/baypass-snp-depth.R`). Run step 5 with
 #' `Rscript -e 'compare_real <- TRUE; source("_R/baypass-pod-threshold.R")'`.
 #' Writes `_data/baypass-pod-threshold.txt`, `_data/baypass-pod-null.csv`
 #' (step 3 table), `_data/baypass-pod-gpd.csv` (step 4 fits),
 #' `_plots/baypass-pod-gpd-qq.pdf`, and `_data/baypass-qvalues.rds` (step
-#' 5: per real SNP, empirical p and q, and `beyond_null`).
+#' 5: per real SNP passing the depth filter, empirical p and q, and
+#' `beyond_null`).
 #'
 
 library(tidyverse)
@@ -364,6 +369,44 @@ if (compare_real) {
     snap_ceiling <- function(bf) ifelse(bf >= bf_ceiling - 1e-3, bf_ceiling, bf)
     shift_null <- function(nbf, d) snap_ceiling(pmin(snap_ceiling(nbf) + d, bf_ceiling))
     shift_mult <- c(primary = 1, x2 = 2, none = 0)
+    #' Low-depth filter (owner, 2026-12-01): SNPs whose median relative
+    #' depth (depth / pool median, pools with reads; `_R/baypass-snp-depth.R`)
+    #' is below half the typical depth are dropped from the real data and
+    #' the POD alike. Real low-depth SNPs reach extreme BFs far more often
+    #' than POD SNPs of the same depth (`_data/baypass-depth-check.txt`),
+    #' and their frequencies can be distorted by mapping (CONTIG18). The
+    #' cutoff is a data-quality choice, not tuned to results. Δ is unchanged:
+    #' P(δ) is estimated in the BayPass runs, before any filter. A depth-
+    #' stratified null was tried and removed (`TODO.md`).
+    min_rel_depth <- 0.5
+    snp_depth <- read_rds("_data/baypass-snp-depth.rds")
+    pod_depth <- read_rds(file.path(pod_dir, "pod-rel-depth.rds"))
+    n_before <- bf_df |> count(tag, covariate, name = "snps_all")
+    bf_df <- bf_df |>
+        mutate(contig = as.character(contig)) |>
+        left_join(snp_depth |> select(tag, sub, contig, pos, rel_depth),
+                  by = c("tag", "sub", "contig", "pos"))
+    stopifnot(!anyNA(bf_df$rel_depth))
+    bf_df <- bf_df |> filter(rel_depth >= min_rel_depth)
+    pod_null <- pod_null |>
+        group_by(tag, covariate) |>
+        mutate(rel_depth = pod_depth$rel_depth[pod_depth$tag == tag[[1]]]) |>
+        ungroup()
+    stopifnot(nrow(pod_null) == 9 * 400000)
+    n_pod_before <- pod_null |> count(tag, covariate, name = "pod_all")
+    pod_null <- pod_null |> filter(rel_depth >= min_rel_depth)
+    cat("\n== 5. Low-depth filter (median relative depth >=", min_rel_depth,
+        "): SNPs kept\n")
+    n_before |>
+        left_join(bf_df |> count(tag, covariate, name = "snps_kept"),
+                  by = c("tag", "covariate")) |>
+        left_join(n_pod_before, by = c("tag", "covariate")) |>
+        left_join(pod_null |> count(tag, covariate, name = "pod_kept"),
+                  by = c("tag", "covariate")) |>
+        mutate(real_dropped = round(1 - snps_kept / snps_all, 4),
+               pod_dropped = round(1 - pod_kept / pod_all, 4)) |>
+        as.data.frame() |>
+        print()
     #' POD SNPs at least as extreme as each (bf, z): strictly larger BF,
     #' plus equal BF with z at least as large.
     count_ge <- function(bf, z, nbf, nz) {
@@ -392,7 +435,7 @@ if (compare_real) {
             stopifnot(length(d) == 1)
             out <- x |>
                 select(tag, covariate, sub, mrk, contig, pos, bf_db, z,
-                       n_runs_ceiling) |>
+                       n_runs_ceiling, rel_depth) |>
                 mutate(delta = d)
             for (k in names(shift_mult)) {
                 cnt <- count_ge(snap_ceiling(x$bf_db), x$z,
@@ -410,7 +453,7 @@ if (compare_real) {
         list_rbind()
     write_rds(q_df, "_data/baypass-qvalues.rds", compress = "gz")
 
-    cat("\n== 5. Candidates by Storey's q-value (empirical p; BF with z",
+    cat("\nCandidates by Storey's q-value (empirical p; BF with z",
         "tie-break; POD null shifted by delta dB)\n")
     q_df |>
         group_by(tag, covariate) |>
@@ -458,6 +501,20 @@ if (compare_real) {
                   p_1e4 = mean(p_emp <= 1e-4) / 1e-4,
                   .groups = "drop") |>
         mutate(across(where(is.double), \(x) round(x, 2))) |>
+        as.data.frame() |>
+        print()
+    #' Diagnostic only (owner, 2026-12-01; not part of the rule): does the
+    #' filtered null fit at every depth? Above 1 = more small p-values than
+    #' the null gives at that depth.
+    cat("\nObserved / expected share of p <= 0.001 by median relative depth",
+        "(diagnostic; real SNPs per bin in parentheses)\n")
+    q_df |>
+        mutate(depth_bin = cut(rel_depth, c(min_rel_depth, 0.67, 0.9, 1.1, 1.3, Inf),
+                               right = FALSE)) |>
+        group_by(tag, covariate, depth_bin) |>
+        summarize(x = sprintf("%.2f (%d)", mean(p_emp <= 0.001) / 0.001, n()),
+                  .groups = "drop") |>
+        pivot_wider(names_from = depth_bin, values_from = x) |>
         as.data.frame() |>
         print()
     cat("\nReal SNPs beyond the null (no POD SNP at least as extreme):\n")
