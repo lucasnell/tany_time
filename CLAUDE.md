@@ -94,7 +94,8 @@ See `PROJECT_INDEX.md` for the file map and `TODO.md` for open items.
   `_bash/zzz-old/` (git-ignored, local only) holds old assembly scripts.
   Conda envs: `main-env`, `qc-env`, `gatk-env`, `gatk3-env`, `baypass-env`,
   `kraken-env`, `mito-env`, `sim-env` (msprime; v2.6.0), `indel-env`
-  (freebayes; v2.7.0, not yet built).
+  (freebayes; v2.7.0, not yet built; built as `tany_time_v2.7.0.sif` until
+  the ABC jobs finish, then renamed, `TODO.md`).
   Pins updated to v2.0.0 on 2026-10-09 (BayPass 3.1, fastp 1.4.0, samtools
   1.24, …); all existing outputs were made with v1.0.0 (BayPass 2.31).
   bbmap stays at 39.28: 40.02's BBMerge silently drops or hangs on paired

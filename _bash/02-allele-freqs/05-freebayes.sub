@@ -2,7 +2,9 @@
 
 # indel calls from pooled reads, one region per job
 
-container_image = file:///staging/l/lnell/tany_time.sif
+#' Container v2.7.0 (`indel-env`), under its own name until the ABC jobs
+#' finish (`_apptainer/_build.sh`); then back to `tany_time.sif`.
+container_image = file:///staging/l/lnell/tany_time_v2.7.0.sif
 
 log = logs/05-freebayes/$(Chunk).log
 error = logs/05-freebayes/$(Chunk).err

@@ -774,6 +774,12 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         `01-variant-calling/06-nodups` (35 jobs), `02-allele-freqs/05-freebayes`
         (77 chunks; one first). Check staging space for the duplicate-free
         BAMs first. Combine/filter, BayPass, and POD steps come after.
+      - [ ] **Container name back to `tany_time.sif`** after the `older` ABC
+        jobs (and their split parts) finish and are joined: v2.7.0 is built as
+        `tany_time_v2.7.0.sif` so queued ABC jobs keep v2.6.0 (owner,
+        2026-12-02). Then `mv` it over `tany_time.sif` on staging, and set
+        `OUT_SIF` in `_bash/_apptainer/_build.sh` and `container_image` in
+        `06-nodups.sub` and `05-freebayes.sub` back.
       - **Closed 2026-11-21 (owner): CONTIG18 recorded as an exploratory
         finding, no further work.** Summary: a single old allele (B),
         ~15% divergent from the assembly over ~80 bp of AT runs in the

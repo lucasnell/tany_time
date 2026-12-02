@@ -15,8 +15,15 @@ cd /home/lnell/tany_time/_bash/_apptainer
 mkdir -p /staging/l/lnell/_apptainer/
 cp -r *.yml *.def _build.sh /staging/l/lnell/_apptainer/
 # On the cluster, in an interactive build job:
-cd /staging/l/lnell/_apptainer && chmod +x ./_build.sh && ./_build.sh     # moves tany_time.sif to /staging/l/lnell/
+cd /staging/l/lnell/_apptainer && chmod +x ./_build.sh && ./_build.sh     # moves the image to /staging/l/lnell/
 ```
+
+v2.7.0 is built as `tany_time_v2.7.0.sif` (used only by
+`01-variant-calling/06-nodups` and `02-allele-freqs/05-freebayes`) while the
+ABC jobs still run on v2.6.0 (`tany_time.sif`), so no job switches image
+mid-run (owner, 2026-12-02). After the ABC jobs finish: rename it to
+`tany_time.sif` on staging, and set `OUT_SIF` in `_build.sh` and the two
+`.sub` files back to `tany_time.sif`.
 
 ## Conda environments
 

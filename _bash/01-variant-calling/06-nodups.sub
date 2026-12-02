@@ -2,7 +2,9 @@
 
 # duplicate-free BAMs on T. gracilentus contigs, for indel calling
 
-container_image = file:///staging/l/lnell/tany_time.sif
+#' Container v2.7.0 (`indel-env`), under its own name until the ABC jobs
+#' finish (`_apptainer/_build.sh`); then back to `tany_time.sif`.
+container_image = file:///staging/l/lnell/tany_time_v2.7.0.sif
 
 log = logs/06-nodups/$(readbase).log
 error = logs/06-nodups/$(readbase).err
