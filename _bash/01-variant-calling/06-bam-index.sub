@@ -20,10 +20,11 @@ transfer_input_files = ../bin
 when_to_transfer_output = ON_EXIT
 requirements = (HasCHTCStaging == true)
 
-#' Reads the BAM (up to ~16 GB) in place; writes only the index.
+#' Reads the BAM (up to ~16 GB) in place; writes only the index. Disk is
+#' mostly the container image (4.5 GB); 2 GB got jobs held (2026-12-02).
 request_cpus = 2
 request_memory = 4GB
-request_disk = 2GB
+request_disk = 8GB
 
 #' The 17 SN pools and 18 spatial pools (`../samples/indel-pools.txt`,
 #' written by `_R/make-job-lists.R`).
