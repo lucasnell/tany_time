@@ -1,0 +1,100 @@
+== 1. 100-bp bins, CONTIG32:985000-1020000 (17 SN pools): median relative depth, share of bases with zero depth, and r of log2 relative depth with logN_lag1
+Bins with |r| >= 0.6 (the region is 1001000 - 1003000 ):
+       bin med_rel zero r_lag1
+1   988100    1.04    0   0.78
+2   988200    1.10    0   0.76
+3   989900    0.91    0   0.63
+4   999500    1.02    0   0.67
+5  1000300    1.17    0   0.66
+6  1001100    1.03    0   0.64
+7  1001300    1.12    0   0.67
+8  1001400    1.19    0   0.62
+9  1001500    1.15    0   0.67
+10 1001600    1.13    0   0.66
+11 1001900    0.91    0   0.84
+12 1002000    0.96    0   0.78
+13 1002400    0.99    0   0.61
+14 1002500    1.00    0   0.68
+15 1002800    0.97    0   0.63
+16 1004700    1.03    0   0.73
+17 1004800    0.99    0   0.67
+18 1005100    0.99    0   0.70
+19 1007100    1.11    0   0.65
+20 1008300    0.87    0   0.62
+21 1008400    0.90    0   0.64
+22 1010700    0.93    0   0.64
+23 1010800    1.08    0   0.72
+24 1014200    0.81    0   0.64
+25 1018700    0.88    0   0.61
+26 1019000    0.96    0   0.68
+27 1019100    1.01    0   0.71
+Summary by stretch:
+                   stretch bins med_rel  zero median_r max_abs_r
+1  left flank (> 5 kb out)  110    1.00 0.060     0.25      0.78
+2        left, within 5 kb   50    0.99 0.000     0.25      0.67
+3                   region   20    1.00 0.000     0.58      0.84
+4 right flank (> 5 kb out)  120    0.97 0.044     0.27      0.72
+5       right, within 5 kb   50    0.99 0.000     0.24      0.73
+
+== 2. Region depth / flank depth (flanks: > 2 kb either side within 985000 - 1020000 )
+    set           pool logN_lag1 region  flank ratio
+1  2019      Ash-19_S5        NA 222.25 189.33  1.17
+2  2019     Blik-19_S6        NA 220.36 205.03  1.07
+3  2019      Blo-19_S7        NA 209.95 163.85  1.28
+4  2019    Ellid-19_S8        NA 155.64 128.52  1.21
+5  2019 Hrisatjorn_S11        NA 156.44 128.47  1.22
+6  2019     Lei-19_S13        NA 243.61 222.00  1.10
+7  2019     Lys-19_S14        NA 240.41 224.00  1.07
+8  2019     Mik-19_S15        NA 179.70 159.10  1.13
+9  2019    MikW-19_S16        NA 198.48 171.32  1.16
+10 2019    MyBR-19_S17        NA 185.18 178.82  1.04
+11 2019  MyKS-19-B_S18        NA 225.12 208.36  1.08
+12 2019    MySN-19_S19        NA 176.65 156.99  1.13
+13 2019     Ola-19_S20        NA 163.98 151.36  1.08
+14 2019  Pernuvatn_S21        NA 134.88 109.69  1.23
+15 2019     Skj-19_S22        NA 207.60 185.61  1.12
+16 2019     Sva-19_S39        NA 182.64 169.27  1.08
+17 2019    Tjornin_S40        NA 150.42 121.86  1.23
+18 2019     Vik-19_S41        NA 138.11 124.28  1.11
+19   SN    SN-1-13_S56      4.91  34.58  34.87  0.99
+20   SN    SN-1-99_S28      6.11  63.61  62.81  1.01
+21   SN    SN-1-14_S27      6.29  92.95  80.93  1.15
+22   SN    SN-1-10_S26      6.45 106.92 103.43  1.03
+23   SN    SN-2-97_S37      6.75  40.21  37.38  1.08
+24   SN    SN-1-07_S23      6.81  73.62  62.37  1.18
+25   SN    SN-1-09_S25      8.06 135.88 125.36  1.08
+26   SN    SN-2-99_S38      8.10 139.47 127.08  1.10
+27   SN    SN-1-08_S24      8.56 159.78 137.53  1.16
+28   SN    SN-2-15_S34      8.84  66.66  63.79  1.05
+29   SN    SN-1-97_S61      9.48 170.30 151.79  1.12
+30   SN    SN-2-08_S32      9.52 123.49 104.25  1.18
+31   SN    SN-1-02_S55      9.69 159.81 138.79  1.15
+32   SN    SN-2-02_S30     10.02 150.94 129.67  1.16
+33   SN    SN-2-07_S31     11.04 142.54 120.55  1.18
+34   SN    SN-2-92_S35     11.86 138.31 121.75  1.14
+35   SN    SN-2-00_S29     12.11  86.07  70.54  1.22
+SN pools: r of ratio with logN_lag1 0.69 ; ratio range 0.99-1.22
+2019 pools: ratio range 1.04-1.28
+
+== 3. Context. CONTIG32:1000500-1003500: GC 0.31; longest A/T-only run 22 bp; N 0
+Transcripts within 15 kb:
+               transcript   start     end strand                       desc
+1 CONTIG32-_anno1.g460.t1  966997  994287      - broad-complex core protein
+2 CONTIG32+_anno1.g461.t2 1016464 1019728      +                       <NA>
+Annotated repeats within 2 kb: 1
+    start     end                      target
+1 1001875 1001906 Target "Motif:GA-rich" 1 29
+
+BLAST of the 3 kb (e <= 1e-10), hits >= 100 bp, best 10 by bit score:
+    assembly    subject  pident length qstart qend   sstart  self
+1     Tgraci   CONTIG32 100.000   3001      1 3001  1000500  TRUE
+2 Ctenta2023 OY754303.1  82.540    126    723  845 41609774 FALSE
+3     Cripar OU895878.1  84.762    105    723  825  8406462 FALSE
+4     Ctenta HG432550.1  84.762    105    723  825     7385 FALSE
+
+== 4. Nanopore SNP and indel calls within 5 kb (QUAL >= 30):
+  in_region  gt  n
+1     FALSE 0/1 47
+2     FALSE 1/1  1
+3      TRUE 0/1  3
+4      TRUE 1/1  2

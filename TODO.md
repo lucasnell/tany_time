@@ -754,6 +754,19 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         histogram isn't normal, so its null is shaky); logN_lag1 one region,
         CONTIG32:1,001,000-1,003,000 (2 windows, q 0.079, near
         CONTIG32-_anno1.g460).
+        CONTIG32 check (`_R/cnv-contig32.R` → `_data/cnv-contig32.txt`,
+        2026-12-02): no sign of a discrete copy-number variant. Depth in
+        100-bp bins has no step or zero-depth stretch (breakpoints); the
+        correlation with logN_lag1 is spread over the whole 35 kb examined
+        (median r 0.25 in the flanks, 0.58 in the region), not confined to
+        it. Region / flank depth 0.99-1.22 in SN pools (r 0.69 with
+        logN_lag1) and 1.04-1.28 in the 2019 lakes, so the region reads a
+        little deep everywhere. Single copy in the assembly (BLAST), no
+        long A/T runs, one short GA-rich repeat; 126 bp of it conserved in
+        Chironomus. Nearest gene g460 (broad-complex core protein; ends
+        6.7 kb away). Reads as a local, gradual depth pattern tied to
+        pool-level effects more than a polymorphic deletion or duplication;
+        a duplication at ~20% can't be ruled out from depth alone.
         Option 2, indels: design draft `_R/indel-design.md` (mpileup
         parsing, BayPass with SNP Ω, indel PODs); decisions listed there.
       - **Closed 2026-11-21 (owner): CONTIG18 recorded as an exploratory
