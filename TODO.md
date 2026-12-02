@@ -561,7 +561,9 @@ Follow `_bash/RERUN-CHECKLIST.md`.
          starting and resubmitted as 5 parts of 5 simulations each (owner,
          2026-11-30). Parts submitted 2026-11-30 (cluster 12726829: 250 M1
          + 2,000 M5 jobs); when they pass `check-step.sh`, run
-         `abc-combine-split.sh`.
+         `abc-combine-split.sh`. Round 3 (2026-12-02): 4 more batches held
+         at 72 h (M1 366, M2 375, M3 53 and 216), rerun as 100
+         one-simulation jobs.
        - posterior-predictive simulations from `_data/abc-ppc-params.csv`
          need a job mode that reads a parameter file (`abc-sim.py --fix`
          per simulation; not written yet);

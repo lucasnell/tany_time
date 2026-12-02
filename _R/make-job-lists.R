@@ -215,12 +215,17 @@ write_csv(abc_rows(abc_lists[[abc_submit]]), "_bash/04-diversity/abc_info.txt",
 #' Round 2 (2026-11-30; owner): all 400 `older` M5 batches, before any
 #' started (M5 was the slowest model in `main`: batches up to 56.6 h), 5
 #' simulations per job.
+#' Round 3 (2026-12-02): `older` batches held at 72 h (cluster 12655753):
+#' M1 366, M2 375, M3 53 and 216; one simulation per job.
 abc_split <- bind_rows(
     tibble(round = 1L, variant = "older", model = "M1", n_part = 1L,
            batch = c(31L, 45L, 46L, 86L, 113L, 163L, 166L, 195L, 222L, 264L)),
     tibble(round = 2L, variant = "older", model = "M5", n_part = 5L,
-           batch = 1:400))
-abc_split_submit_rounds <- 1:2
+           batch = 1:400),
+    tibble(round = 3L, variant = "older", n_part = 1L,
+           model = c("M1", "M2", "M3", "M3"),
+           batch = c(366L, 375L, 53L, 216L)))
+abc_split_submit_rounds <- 3L
 abc_split_rows <- abc_split |>
     left_join(abc_rows(bind_rows(abc_lists)), by = c("variant", "model", "batch")) |>
     mutate(part = map2(n_sims, n_part, \(n, k) seq_len(n %/% k))) |>
