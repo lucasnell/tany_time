@@ -743,16 +743,17 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         Option 1, copy number from read depth (owner, 2026-12-01;
         `_R/cnv-depth-screen.R` → `_data/cnv-depth-screen.{txt,csv}`): 1-kb
         windows, depth normalized per pool and GC-corrected, Pearson r with
-        each covariate across the 17 SN pools, null from 200 permutations of
-        the covariate among pools (the first rule, a rank-based genome null,
-        made p uniform by construction, so q was 1 everywhere; replaced
-        after that first run). hm_logN_6: none at q ≤ 0.10 (smallest q
-        0.24); logN_lag1: one region (CONTIG32:1,001,000-1,003,000, q
-        0.072); logN: 57,836 of 89,392 windows, because depth across the
-        whole genome shifts with logN (median r 0.13), a pool-level effect
-        (e.g., DNA quality), not copy-number variants. Not addressed;
-        options: remove leading principal components of the depth matrix,
-        or Efron's empirical null fitted to the bulk of windows.
+        each covariate across the 17 SN pools, as Fisher z. Null: Efron's
+        empirical null (owner, 2026-12-02; `locfdr`, maximum likelihood)
+        fitted to the bulk of windows. Earlier rules, replaced: a
+        rank-based genome null (p uniform by construction), then 200
+        permutations of the covariate, which didn't absorb a genome-wide
+        depth shift with logN (median r 0.13; 57,836 windows at q ≤ 0.10).
+        Result: hm_logN_6 none at q ≤ 0.10 (fitted null SD 1.29); logN none
+        (null mean 0.30, SD 1.62; locfdr warns the middle of the z
+        histogram isn't normal, so its null is shaky); logN_lag1 one region,
+        CONTIG32:1,001,000-1,003,000 (2 windows, q 0.079, near
+        CONTIG32-_anno1.g460).
         Option 2, indels: design draft `_R/indel-design.md` (mpileup
         parsing, BayPass with SNP Ω, indel PODs); decisions listed there.
       - **Closed 2026-11-21 (owner): CONTIG18 recorded as an exploratory

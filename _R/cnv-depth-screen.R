@@ -19,14 +19,21 @@
 #'      corrected log2 depth (degraded archival DNA can bias depth by GC).
 #'   4. Association, per window and covariate (hm_logN_6, logN, logN_lag1,
 #'      `_data/baypass-covariates.csv`): Pearson r of corrected log2 depth
-#'      with the covariate across the 17 SN pools. Null: the covariate's
-#'      values permuted among pools, 200 permutations (seed 1729), the
-#'      same for all windows; p = (1 + null |r| values at least as large) /
-#'      (null values + 1), pooling all windows x permutations; Storey's q
-#'      per covariate. Candidates: q <= 0.10. Candidate windows within 1 kb
-#'      are merged into regions. (Corrected 2026-12-01 after the first run:
-#'      the first rule took p as the rank of |r| among all windows, which
-#'      makes p uniform by construction, so it could never find anything.)
+#'      with the covariate across the 17 SN pools, as Fisher's
+#'      z = atanh(r) sqrt(17 - 3), which is standard normal for a window with
+#'      no association if pools were independent draws. Null: Efron's
+#'      empirical null (owner, 2026-12-02; `locfdr`, maximum-likelihood fit
+#'      to the central z values): a normal with mean and SD estimated from
+#'      the bulk of windows, so a shift or spread shared by all windows
+#'      (pool-level effects such as DNA quality varying with the
+#'      covariate) is absorbed while windows in the tails can still stand
+#'      out. p = two-sided tail of that normal; Storey's q per covariate.
+#'      Candidates: q <= 0.10. Candidate windows within 1 kb are merged into
+#'      regions.
+#'      History: the first rule (p = rank of |r| among all windows) made p
+#'      uniform by construction; the second (200 permutations of the
+#'      covariate among pools) didn't absorb a genome-wide depth shift with
+#'      logN (median r 0.13; 57,836 windows at q <= 0.10 for logN).
 #'   5. Descriptive, for candidate regions: r leaving out each pool;
 #'      variability of depth among pools (SD of corrected log2 depth, as a
 #'      robust z against all windows), in the 17 SN pools and in the 18
@@ -143,8 +150,18 @@ gc_correct <- function(m) {
         y - predict(fit, gc)
     })
 }
-c_time <- gc_correct(d_time)
-c_space <- gc_correct(d_space)
+#' Corrected matrices are cached (local) so the association step can be
+#' rerun quickly; delete `corrected.rds` to rebuild.
+cc_file <- file.path(cache_dir, "corrected.rds")
+if (file.exists(cc_file)) {
+    cc <- read_rds(cc_file)
+    stopifnot(identical(cc$keep, keep))
+} else {
+    cc <- list(keep = keep, time = gc_correct(d_time), space = gc_correct(d_space))
+    write_rds(cc, cc_file, compress = "gz")
+}
+c_time <- cc$time
+c_space <- cc$space
 kw <- windows[keep, ]
 cat("Pool medians of depth (SN pools):",
     paste(round(apply(d_time[keep, ], 2, median), 1), collapse = " "), "\n")
@@ -168,25 +185,33 @@ row_cor <- function(m, x) {
     xc <- x - mean(x)
     as.vector(mc %*% xc) / (sqrt(rowSums(mc^2)) * sqrt(sum(xc^2)))
 }
-n_perm <- 200L
-set.seed(1729)
-perms <- replicate(n_perm, sample(length(time_pools)))
-#' Pearson r of each window with each column of a matrix of covariate
-#' vectors.
-row_cor_m <- function(m, xm) {
-    mc <- m - rowMeans(m)
-    xc <- sweep(xm, 2, colMeans(xm))
-    (mc %*% xc) / outer(sqrt(rowSums(mc^2)), sqrt(colSums(xc^2)))
-}
+n_pools <- length(time_pools)
+null_fits <- list()
 res <- map(covariates, \(cv) {
     x <- cov_m[, cv]
     r <- row_cor(c_time, x)
-    null <- sort(abs(as.vector(row_cor_m(c_time, matrix(x[perms], ncol = n_perm)))))
-    p <- (1 + length(null) - findInterval(abs(r), null, left.open = TRUE)) /
-        (length(null) + 1)
+    z <- atanh(r) * sqrt(n_pools - 3)
+    #' locfdr warns when its fit of the overall z density is poor; kept
+    #' and reported.
+    warn <- character(0)
+    fit <- withCallingHandlers(
+        locfdr::locfdr(z, nulltype = 1, plot = 0),
+        warning = \(w) {
+            warn <<- c(warn, conditionMessage(w))
+            invokeRestart("muffleWarning")
+        })
+    d0 <- fit$fp0["mlest", "delta"]
+    s0 <- fit$fp0["mlest", "sigma"]
+    null_fits[[cv]] <<- tibble(covariate = cv, delta = d0, sigma = s0,
+                               p0 = fit$fp0["mlest", "p0"],
+                               z_q25 = quantile(z, 0.25), z_q50 = median(z),
+                               z_q75 = quantile(z, 0.75),
+                               warnings = paste(unique(str_squish(warn)),
+                                                collapse = " | "))
+    p <- 2 * pnorm(-abs(z - d0) / s0)
     qv <- qvalue::qvalue(p)
     kw |>
-        mutate(covariate = cv, r = r, p = p, q = qv$qvalues, pi0 = qv$pi0)
+        mutate(covariate = cv, r = r, z = z, p = p, q = qv$qvalues, pi0 = qv$pi0)
 }) |>
     list_rbind()
 
@@ -208,9 +233,15 @@ res |>
               .groups = "drop") |>
     as.data.frame() |>
     print()
-cat("(median_r away from 0 points to a pool-level effect shared by all",
-    "windows, e.g., DNA quality varying with the covariate; the permutation",
-    "null doesn't absorb it.)\n")
+cat("Empirical null fitted to the central z values (theoretical: mean 0, SD 1):\n")
+nf <- list_rbind(null_fits)
+nf |>
+    select(-warnings) |>
+    mutate(across(where(is.double), \(x) round(x, 3))) |>
+    as.data.frame() |>
+    print()
+cat("locfdr warnings:\n")
+walk2(nf$covariate, nf$warnings, \(k, w) cat(" ", k, ":", if (w == "") "none" else w, "\n"))
 
 cand <- res |> filter(q <= 0.10)
 if (nrow(cand) > 0) {
