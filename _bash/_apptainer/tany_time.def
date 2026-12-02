@@ -11,6 +11,7 @@ From: condaforge/miniforge3:26.7.2-0
     kraken-env.yml /app/kraken-env.yml
     mito-env.yml /app/mito-env.yml
     sim-env.yml /app/sim-env.yml
+    indel-env.yml /app/indel-env.yml
 
 %post -c /bin/bash
     export HOME=/app
@@ -49,6 +50,9 @@ From: condaforge/miniforge3:26.7.2-0
         conda clean --all -y
     conda env create -q -f /app/sim-env.yml && \
         rm /app/sim-env.yml && \
+        conda clean --all -y
+    conda env create -q -f /app/indel-env.yml && \
+        rm /app/indel-env.yml && \
         conda clean --all -y
     # medaka downloads models at run time; jobs may lack internet, so fetch
     # the model for the nanopore reads (R9.4.1, Dorado 0.9.6 sup v3.6; medaka
@@ -98,4 +102,4 @@ From: condaforge/miniforge3:26.7.2-0
     Author Lucas Nell
     ContactEmail lucnell@gmail.com
     Name tany_time
-    Version v2.6.0
+    Version v2.7.0

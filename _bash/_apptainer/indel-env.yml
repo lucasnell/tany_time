@@ -1,0 +1,10 @@
+name: indel-env
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - bcftools=1.24
+  - freebayes=1.3.10  # pulls vcflib 1.0.15; dry-run solved 2026-12-02
+  - htslib=1.24
+  - samtools=1.24
+prefix: /opt/conda/envs/indel-env

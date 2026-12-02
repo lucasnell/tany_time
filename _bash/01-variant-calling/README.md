@@ -19,6 +19,7 @@ only *T. gracilentus* contigs.
 | `03-mpileup` | Remove duplicates (`gatk MarkDuplicates`); realign around indels (GATK 3 `RealignerTargetCreator` + `IndelRealigner`, 9+ h), both on the combined reference; `samtools mpileup -B -Q 25` on *T. gracilentus* contigs only | `bwa/`, `hologenome.tar` | `mpileup/<pool>_mpileup.txt.gz`, `mpileup/<pool>_mpileup.tar.gz` |
 | `04-bam-cov` | Per-base coverage (`bedtools genomecov -bga`) on *T. gracilentus* contigs, used in `_R/sample-qc.R` | `bwa/`, `hologenome.tar` | `bwa/<pool>_bwa_cov.bed.gz` |
 | `05-kraken` | Diagnostic, not used for pool inclusion. Kraken2 (`kraken-env`; confidence 0.1) on each pool's unmapped reads: PlusPF-16 on a random 1M (overall composition, endosymbiotic bacteria, viruses) and SILVA on all of them (eukaryotic parasites: fungi, oomycetes, microsporidia, mermithids, mites, ...). Summarized by `_R/kraken-summary.R` | `bwa/`, `kraken2-db/` (PlusPF-16 from https://benlangmead.github.io/aws-indexes/k2; SILVA from `../00-references/03-silva-db`) | `kraken/kraken.tar` |
+| `06-nodups` | For indel calling (`../02-allele-freqs/05-freebayes`; `_R/indel-design.md`): Picard MarkDuplicates (removing duplicates, as `03-mpileup`), then only reads on T. gracilentus contigs; indexed | one per pool in `../samples/indel-pools.txt` (17 SN + 18 spatial) | `nodups/<pool>_nodups.bam` (+ `.bai`) |
 
 ## Notes
 

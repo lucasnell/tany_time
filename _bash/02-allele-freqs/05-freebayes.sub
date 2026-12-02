@@ -1,0 +1,30 @@
+# freebayes.sub
+
+# indel calls from pooled reads, one region per job
+
+container_image = file:///staging/l/lnell/tany_time.sif
+
+log = logs/05-freebayes/$(Chunk).log
+error = logs/05-freebayes/$(Chunk).err
+output = logs/05-freebayes/$(Chunk).out
+
+executable = 05-freebayes.sh
+arguments = $(Chunk) $(Contig) $(Start) $(End)
+
+batch_name = "freebayes"
+
+should_transfer_files = YES
+transfer_input_files = ../bin, ../samples/indel-pools.txt
+when_to_transfer_output = ON_EXIT
+requirements = (HasCHTCStaging == true)
+
+#' freebayes is single-threaded. Run one job first (the largest chunk) and
+#' check run time, memory, and disk: 35 pools' reads for a 2-Mb region are
+#' a few GB.
+request_cpus = 1
+request_memory = 16GB
+request_disk = 30GB
+
+#' `freebayes_regions.txt` (chunk,contig,start,end) is written by
+#' `_R/make-job-lists.R`.
+queue Chunk,Contig,Start,End from freebayes_regions.txt

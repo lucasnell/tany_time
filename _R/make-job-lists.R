@@ -22,6 +22,8 @@
 #'   _bash/03-select-time/baypass_pod_spike_info.txt run,seed
 #'   _bash/04-diversity/abc_info.txt               variant,model,batch,seed0,n_sims
 #'   _bash/04-diversity/abc_split.txt              variant,model,batch (<batch>s<part>),seed0,n_sims
+#'   _bash/samples/indel-pools.txt                 pools for indel calling (17 SN + 18 spatial)
+#'   _bash/02-allele-freqs/freebayes_regions.txt   chunk,contig,start,end (1-based, inclusive)
 #'
 
 library(tidyverse)
@@ -235,3 +237,26 @@ abc_split_rows |>
     filter(round %in% abc_split_submit_rounds) |>
     select(variant, model, batch, seed0, n_sims) |>
     write_csv("_bash/04-diversity/abc_split_submit.txt", col_names = FALSE)
+
+#' Indel calling (structural-variant option 2; design `_R/indel-design.md`,
+#' owner 2026-12-02): the pools used for SNPs, time then space, and the
+#' nuclear T. gracilentus contigs in chunks of up to 2 Mb (whole contigs
+#' if shorter), one `02-allele-freqs/05-freebayes` job each.
+c(read_lines("_bash/samples/time-pools.txt"),
+  read_lines("_bash/samples/space-pools.txt")) |>
+    write_lines("_bash/samples/indel-pools.txt")
+chunk_mb <- 2e6
+contig_len <- seqinr::read.fasta("~/_data/midgenomes/assemblies/Tgraci_assembly.fasta.gz",
+                                 seqtype = "DNA", as.string = TRUE) |>
+    map_int(\(x) nchar(x[[1]]))
+#' CONTIG34 is the mitochondrial contig, left out of the hologenome
+#' (`00-references/02-hologenome`), so the BAMs have no reads on it.
+tibble(contig = names(contig_len), len = contig_len) |>
+    filter(contig != "CONTIG34") |>
+    mutate(start = map(len, \(l) seq(1, l, by = chunk_mb))) |>
+    unnest(start) |>
+    mutate(end = pmin(start + chunk_mb - 1, len),
+           chunk = sprintf("%s_%03d", contig, (start - 1) %/% chunk_mb + 1)) |>
+    select(chunk, contig, start, end) |>
+    mutate(across(c(start, end), \(x) format(x, scientific = FALSE, trim = TRUE))) |>
+    write_csv("_bash/02-allele-freqs/freebayes_regions.txt", col_names = FALSE)

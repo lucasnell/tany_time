@@ -767,8 +767,13 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         6.7 kb away). Reads as a local, gradual depth pattern tied to
         pool-level effects more than a polymorphic deletion or duplication;
         a duplication at ~20% can't be ruled out from depth alone.
-        Option 2, indels: design draft `_R/indel-design.md` (mpileup
-        parsing, BayPass with SNP Ω, indel PODs); decisions listed there.
+        Option 2, indels (`_R/indel-design.md`; owner's decisions
+        2026-12-02: freebayes pooled-continuous, homopolymer indels reported
+        separately, Ω fixed from SNPs, spatial pools called too). Written,
+        not run: container v2.7.0 with `indel-env` (build job needed),
+        `01-variant-calling/06-nodups` (35 jobs), `02-allele-freqs/05-freebayes`
+        (77 chunks; one first). Check staging space for the duplicate-free
+        BAMs first. Combine/filter, BayPass, and POD steps come after.
       - **Closed 2026-11-21 (owner): CONTIG18 recorded as an exploratory
         finding, no further work.** Summary: a single old allele (B),
         ~15% divergent from the assembly over ~80 bp of AT runs in the

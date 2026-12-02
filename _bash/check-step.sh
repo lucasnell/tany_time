@@ -231,6 +231,22 @@ case "${STEP_PATH}" in
         JOB_IDS=($(pools))
         for p in ${JOB_IDS[@]}; do FILES+=(${S}/dna/bwa/${p}_bwa_cov.bed.gz); done ;;
 
+    01-variant-calling/06-nodups)
+        JOB_IDS=($(cat ${SAMPLES}/indel-pools.txt))
+        for p in ${JOB_IDS[@]}; do
+            FILES+=(${S}/dna/nodups/${p}_nodups.bam ${S}/dna/nodups/${p}_nodups.bam.bai)
+        done
+        extra () {
+            # Reads kept (bamtools stats after duplicate removal, T.
+            # gracilentus contigs only), per pool:
+            local p n
+            for p in ${JOB_IDS[@]}; do
+                n=$(grep -h "Total reads:" ${LOG_DIR}/${p}.out 2> /dev/null | tail -n 1 | grep -oE "[0-9]+")
+                printf "%-16s %12s\n" ${p} ${n:-NA}
+                [ -z "${n}" ] && problem "${p}: no read count in log"
+            done
+        } ;;
+
     01-variant-calling/05-kraken)
         JOB_IDS=(kraken)
         FILES=(${S}/dna/kraken/kraken.tar)
@@ -365,6 +381,24 @@ case "${STEP_PATH}" in
             JOB_IDS+=(run${r})
             FILES+=(${S}/dna/baypass/pod/baypass-podspike-run${r}.tar)
         done < ${ST}/baypass_pod_spike_info.txt ;;
+
+    02-allele-freqs/05-freebayes)
+        while IFS=, read -r ch ctg st en; do
+            JOB_IDS+=(${ch})
+            FILES+=(${S}/dna/freebayes/indels_${ch}.vcf.gz ${S}/dna/freebayes/indels_${ch}.vcf.gz.csi)
+        done < ${BASH_DIR}/02-allele-freqs/freebayes_regions.txt
+        extra () {
+            # Indel records per chunk (from each job's log), total:
+            local n tot=0 none=""
+            for ch in ${JOB_IDS[@]}; do
+                n=$(grep -h "Indel records after splitting:" ${LOG_DIR}/${ch}.out 2> /dev/null | grep -oE "[0-9]+$")
+                [ -z "${n}" ] && continue
+                tot=$((tot + n))
+                (( n == 0 )) && none+=" ${ch}"
+            done
+            echo "Indel records over all chunks with logs: ${tot}"
+            [ -n "${none}" ] && warn "chunks with no indels:${none}"
+        } ;;
 
     04-diversity/01-abc-sims)
         # Batches rerun in parts (`abc_split.txt`; joined by
