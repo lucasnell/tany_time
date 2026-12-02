@@ -56,16 +56,35 @@ pool-aware).
    depths (`simulate.baypass`, as `_R/baypass-pod-inputs.R`), same filters,
    same runs. Empirical p and Storey's q as for SNPs, the Δ shift for P(δ)
    if the indel P(δ) exceeds the POD's.
-5. **Check**: real vs. POD XtX by depth (as `_R/baypass-depth-overdispersion.R`),
-   raw-read counts at any candidate (as `_R/regions-raw-reads.R`).
+5. **Check**: real vs. POD XtX by depth (as `_R/baypass-depth-overdispersion.R`).
+6. **Reference bias** (owner, 2026-12-02; see Known problems):
+   - *Measure it*: at the 4 regions where a SNP tags an indel haplotype
+     (`_data/regions-raw-reads.csv`: CONTIG27:48,700, CONTIG43:5,286,358,
+     CONTIG43:7,456,086, CONTIG44:6,124,708), compare freebayes's per-pool
+     indel frequencies with the raw-read (unmapped) indel shares; report
+     the difference and its correlation across pools.
+   - *Report by length*: all indel results (counts, null fit, q-values)
+     also split by indel length, <= 5 bp, 6-20 bp, > 20 bp, so a
+     length-dependent bias shows rather than being averaged away.
+   - *Raw reads for candidates*: any indel candidate gets the raw-read
+     check (anchored reads, no mapping; as `_R/regions-raw-reads.R`) before
+     it is interpreted.
+   Recovering long indels (local-assembly caller using soft-clipped bases,
+   or remapping without the `02-bwa` filters) only if the first two show a
+   large bias.
 
 ## Known problems
 
 - **Reference bias.** Reads carrying the non-reference indel allele map
   less well (CONTIG18: mapped frequency of the indel haplotype was far
-  below the raw-read frequency). This lowers indel frequencies and, where
-  bias varies with coverage or DNA quality among pools, adds noise. The
-  null doesn't model it.
+  below the raw-read frequency). The `02-bwa` BAMs keep primary alignments
+  with MAPQ >= 20, and bwa ran with `-M`, so the second part of a split
+  read is secondary and dropped; bwa mem often soft-clips or splits reads
+  at indels longer than ~10-20 bp, and freebayes ignores soft-clipped
+  bases. So longer indels and divergent haplotypes are undercounted. This
+  lowers indel frequencies and, where the bias varies among pools (read
+  length, DNA quality), adds noise. The null doesn't model it; step 6
+  measures it.
 - **Homopolymers.** Indel calls in homopolymer runs are often sequencing
   errors, and the genome is ~70% AT with long A/T runs; hence reported
   separately.
