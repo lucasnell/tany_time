@@ -1,0 +1,30 @@
+# bam-index.sub
+
+# index the 02-bwa BAMs for region-by-region indel calling
+
+#' Container v2.7.0 (`indel-env`), under its own name until the ABC jobs
+#' finish (`_apptainer/_build.sh`); then back to `tany_time.sif`.
+container_image = file:///staging/l/lnell/tany_time_v2.7.0.sif
+
+log = logs/06-bam-index/$(readbase).log
+error = logs/06-bam-index/$(readbase).err
+output = logs/06-bam-index/$(readbase).out
+
+executable = 06-bam-index.sh
+arguments = $(readbase)
+
+batch_name = "bam-index"
+
+should_transfer_files = YES
+transfer_input_files = ../bin
+when_to_transfer_output = ON_EXIT
+requirements = (HasCHTCStaging == true)
+
+#' Reads the BAM (up to ~16 GB) in place; writes only the index.
+request_cpus = 2
+request_memory = 4GB
+request_disk = 2GB
+
+#' The 17 SN pools and 18 spatial pools (`../samples/indel-pools.txt`,
+#' written by `_R/make-job-lists.R`).
+queue readbase from ../samples/indel-pools.txt

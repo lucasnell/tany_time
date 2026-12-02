@@ -20,9 +20,9 @@ transfer_input_files = ../bin, ../samples/indel-pools.txt
 when_to_transfer_output = ON_EXIT
 requirements = (HasCHTCStaging == true)
 
-#' freebayes is single-threaded. Run one job first (the largest chunk) and
-#' check run time, memory, and disk: 35 pools' reads for a 2-Mb region are
-#' a few GB.
+#' freebayes is single-threaded. Run one job first (a 2-Mb chunk) and
+#' check run time, memory, and disk: each pool's slice is held twice
+#' (before and after duplicate removal), roughly 35 x 2 x 0.2 GB.
 request_cpus = 1
 request_memory = 16GB
 request_disk = 30GB

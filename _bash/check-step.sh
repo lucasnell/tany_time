@@ -231,20 +231,18 @@ case "${STEP_PATH}" in
         JOB_IDS=($(pools))
         for p in ${JOB_IDS[@]}; do FILES+=(${S}/dna/bwa/${p}_bwa_cov.bed.gz); done ;;
 
-    01-variant-calling/06-nodups)
+    01-variant-calling/06-bam-index)
         JOB_IDS=($(cat ${SAMPLES}/indel-pools.txt))
-        for p in ${JOB_IDS[@]}; do
-            FILES+=(${S}/dna/nodups/${p}_nodups.bam ${S}/dna/nodups/${p}_nodups.bam.bai)
-        done
+        for p in ${JOB_IDS[@]}; do FILES+=(${S}/dna/bwa/${p}_bwa.bam.bai); done
         extra () {
-            # Reads kept (bamtools stats after duplicate removal, T.
-            # gracilentus contigs only), per pool:
+            # Each job checks its index by counting reads on CONTIG1:
             local p n
             for p in ${JOB_IDS[@]}; do
-                n=$(grep -h "Total reads:" ${LOG_DIR}/${p}.out 2> /dev/null | tail -n 1 | grep -oE "[0-9]+")
-                printf "%-16s %12s\n" ${p} ${n:-NA}
+                n=$(grep -h "Reads on CONTIG1:" ${LOG_DIR}/${p}.out 2> /dev/null | grep -oE "[0-9]+$")
                 [ -z "${n}" ] && problem "${p}: no read count in log"
+                [ "${n}" == "0" ] && problem "${p}: no reads on CONTIG1 via the index"
             done
+            echo "Index checks read for ${#JOB_IDS[@]} pools"
         } ;;
 
     01-variant-calling/05-kraken)

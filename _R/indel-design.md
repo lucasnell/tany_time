@@ -12,9 +12,12 @@ themselves are never tested.
 
 freebayes 1.3.10 in pooled-continuous mode (`indel-env`, container v2.7.0),
 called jointly on all 35 pools (17 SN, 18 spatial of 2019) in 2-Mb chunks
-(`02-allele-freqs/05-freebayes`), from duplicate-free BAMs restricted to
-T. gracilentus contigs (`01-variant-calling/06-nodups`; Picard
-MarkDuplicates as in `03-mpileup`). freebayes realigns reads into local
+(`02-allele-freqs/05-freebayes`). Each job reads the chunk (plus 1 kb either
+side) from the `02-bwa` BAMs via their indexes (`01-variant-calling/06-bam-index`)
+and removes duplicates in that slice (Picard MarkDuplicates, as in
+`03-mpileup`). Owner, 2026-12-02: no second set of BAMs, since staging had
+~150 GB free; whole-BAM duplicate removal would also catch pairs whose mate
+lies outside the slice, which is minor since most reads were merged. freebayes realigns reads into local
 haplotypes, so the GATK indel realignment isn't needed. Settings: an allele
 is considered with >= 2 reads and >= 1% of a pool's reads; mapping quality
 >= 20 and base quality >= 25 (as for SNPs); <= 4 alleles per site; sites
@@ -29,7 +32,7 @@ pool-aware).
 
 ## Steps
 
-1. **Call** (cluster): `06-nodups` (35 jobs), then `05-freebayes` (77
+1. **Call** (cluster): `06-bam-index` (35 jobs), then `05-freebayes` (77
    chunks).
 2. **Combine** (local) the 17 SN pools: per position, the most common indel allele
    vs. all other reads (biallelic, like the SNPs). Filters, mirroring the
@@ -68,8 +71,9 @@ pool-aware).
   separately.
 - **Representation.** One indel can be written at several positions; the
   5-bp rule above merges most, not all.
-- **Cost.** Step 1 rereads the 309 GB of `02-bwa` BAMs once (35 jobs) and
-  then region slices of the duplicate-free BAMs (77 jobs); steps 3-4 are about as large as the SNP beta and POD runs if indels
+- **Cost.** Step 1 reads each `02-bwa` BAM once to index it (35 jobs), then
+  region slices of them (77 jobs, each removing duplicates per slice);
+  steps 3-4 are about as large as the SNP beta and POD runs if indels
   number in the hundreds of thousands, less if fewer.
 
 ## Decisions (owner, 2026-12-02)
@@ -79,7 +83,5 @@ pool-aware).
 3. Ω fixed from SNPs.
 4. Spatial pools called too (descriptive, as for SNPs).
 
-Open: staging space for the duplicate-free BAMs (the `02-bwa` BAMs are
-309 GB; restricted to T. gracilentus contigs, less); the steps after
-calling (combine, filter, BayPass inputs, PODs) are written once calls
-exist.
+Open: the steps after calling (combine, filter, BayPass inputs, PODs) are
+written once calls exist.

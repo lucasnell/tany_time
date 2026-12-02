@@ -19,7 +19,7 @@ cd /staging/l/lnell/_apptainer && chmod +x ./_build.sh && ./_build.sh     # move
 ```
 
 v2.7.0 is built as `tany_time_v2.7.0.sif` (used only by
-`01-variant-calling/06-nodups` and `02-allele-freqs/05-freebayes`) while the
+`01-variant-calling/06-bam-index` and `02-allele-freqs/05-freebayes`) while the
 ABC jobs still run on v2.6.0 (`tany_time.sif`), so no job switches image
 mid-run (owner, 2026-12-02). After the ABC jobs finish: rename it to
 `tany_time.sif` on staging, and set `OUT_SIF` in `_build.sh` and the two
@@ -39,7 +39,7 @@ channel priority; channels conda-forge then bioconda).
 | `baypass-env` | BayPass 3.1, R with poolfstat and tidyverse | `03-select-time/` |
 | `kraken-env` | Kraken2 2.17.2, samtools, seqtk | `00-references/03-silva-db`, `01-variant-calling/05-kraken` |
 | `sim-env` | msprime 1.4.4, tskit 1.0.3 | `04-diversity/01-abc-sims` |
-| `indel-env` | freebayes 1.3.10 (vcflib 1.0.15), bcftools, samtools, htslib 1.24 | `02-allele-freqs/05-freebayes` |
+| `indel-env` | freebayes 1.3.10 (vcflib 1.0.15), bcftools, samtools, htslib 1.24 | `01-variant-calling/06-bam-index`, `02-allele-freqs/05-freebayes` (also uses `gatk-env`) |
 | `mito-env` | Flye 2.9.6, medaka 2.2.2 (R9.4.1 model `r941_min_sup_g507` downloaded at build), minimap2, bwa, polypolish 0.7.1, samtools, seqtk | `00-references/01-mitogenome` |
 
 Also built from source: `snape-pooled` (DEST-bio fork, commit `284bfe0`;
