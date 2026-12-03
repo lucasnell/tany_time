@@ -564,7 +564,8 @@ Follow `_bash/RERUN-CHECKLIST.md`.
          `abc-combine-split.sh`. Round 3 (2026-12-02): 4 more batches held
          at 72 h (M1 366, M2 375, M3 53 and 216), rerun as 100
          one-simulation jobs; round 4: M3 357 (25 jobs); round 5
-         (2026-12-03): M4 22, 40, 42, 90, 199, 260, 271 (175 jobs).
+         (2026-12-03): M4 22, 40, 42, 90, 199, 260, 271 (175 jobs); round 6: M4 147
+         (25 jobs).
        - posterior-predictive simulations from `_data/abc-ppc-params.csv`
          need a job mode that reads a parameter file (`abc-sim.py --fix`
          per simulation; not written yet);

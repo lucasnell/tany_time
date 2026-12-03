@@ -231,8 +231,10 @@ abc_split <- bind_rows(
     tibble(round = 4L, variant = "older", model = "M3", n_part = 1L,
            batch = 357L),
     tibble(round = 5L, variant = "older", model = "M4", n_part = 1L,
-           batch = c(22L, 40L, 42L, 90L, 199L, 260L, 271L)))
-abc_split_submit_rounds <- 5L
+           batch = c(22L, 40L, 42L, 90L, 199L, 260L, 271L)),
+    tibble(round = 6L, variant = "older", model = "M4", n_part = 1L,
+           batch = 147L))
+abc_split_submit_rounds <- 6L
 abc_split_rows <- abc_split |>
     left_join(abc_rows(bind_rows(abc_lists)), by = c("variant", "model", "batch")) |>
     mutate(part = map2(n_sims, n_part, \(n, k) seq_len(n %/% k))) |>
