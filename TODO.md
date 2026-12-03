@@ -773,11 +773,13 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         a duplication at ~20% can't be ruled out from depth alone.
         Option 2, indels (`_R/indel-design.md`; owner's decisions
         2026-12-02: freebayes pooled-continuous, homopolymer indels reported
-        separately, Ω fixed from SNPs, spatial pools called too). Written,
-        not run: container v2.7.0 with `indel-env` (build job needed),
-        `01-variant-calling/06-bam-index` (35 jobs), `02-allele-freqs/05-freebayes`
-        (77 chunks; one first; duplicates removed per chunk slice, so no
-        second set of BAMs: staging had ~150 GB free, owner 2026-12-02).
+        separately, Ω fixed from SNPs, spatial pools called too). Container
+        v2.7.0 built; `01-variant-calling/06-bam-index` done (35 jobs);
+        `02-allele-freqs/05-freebayes` (77 chunks; duplicates removed per
+        chunk slice, so no second set of BAMs: staging had ~150 GB free,
+        owner 2026-12-02): test chunk CONTIG45_002 running (cluster
+        12738424; ~20 h expected). When it finishes, review it, then submit
+        the other 76 at 4 GB memory and 15 GB disk (owner, 2026-12-03).
         Combine/filter, BayPass, and POD steps come after.
       - [ ] **Container name back to `tany_time.sif`** after the `older` ABC
         jobs (and their split parts) finish and are joined: v2.7.0 is built as

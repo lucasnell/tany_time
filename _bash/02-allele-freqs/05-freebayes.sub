@@ -20,12 +20,13 @@ transfer_input_files = ../bin, ../samples/indel-pools.txt
 when_to_transfer_output = ON_EXIT
 requirements = (HasCHTCStaging == true)
 
-#' freebayes is single-threaded. Run one job first (a 2-Mb chunk) and
-#' check run time, memory, and disk: each pool's slice is held twice
-#' (before and after duplicate removal), roughly 35 x 2 x 0.2 GB.
+#' freebayes is single-threaded. Test chunk CONTIG45_002 (2026-12-03),
+#' seen mid-run: 0.64 GB memory; 8.2 GB disk (4.5 GB container, 3.6 GB
+#' deduplicated slices, raw VCF ~0.85 GB at the end); ~100 kb/h, so ~20 h
+#' per 2-Mb chunk.
 request_cpus = 1
-request_memory = 16GB
-request_disk = 30GB
+request_memory = 4GB
+request_disk = 15GB
 
 #' `freebayes_regions.txt` (chunk,contig,start,end) is written by
 #' `_R/make-job-lists.R`.
