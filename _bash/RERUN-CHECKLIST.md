@@ -663,3 +663,7 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       (2026-12-01). Instead SNPs with median relative depth < 0.5 are
       dropped from real data and POD (owner, 2026-12-01): no SNP at
       q <= 0.10 (smallest q 0.115). Details in `TODO.md`.
+      These q-values are limited by the POD's size (smallest p 2.5e-6);
+      until a larger POD is run (not now, owner 2026-12-03; costs in
+      `TODO.md`), results are reported as median BFs and `beyond_null`,
+      not q-values.

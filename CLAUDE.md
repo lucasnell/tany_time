@@ -31,7 +31,13 @@ data's higher P(δ) (owner, 2026-11-30); with the 17 pools there are none
 at q ≤ 0.10 in any setting or covariate (`_bash/RERUN-CHECKLIST.md` K5,
 `TODO.md`), after dropping SNPs with median relative read depth < 0.5
 from the real data and the POD (owner, 2026-12-01; low-depth SNPs reach
-extreme BFs more often than the null predicts).
+extreme BFs more often than the null predicts). These q-values are
+limited by the POD's size as much as by the evidence (smallest empirical
+p 2.5e-6 against ~1 million tests; a larger POD is a possible next step,
+`TODO.md`). Until it's run, report median BFs (dB) and whether a SNP is
+beyond the null, not q-values (owner, 2026-12-03).
+Indels (structural-variant option 2, `_R/indel-design.md`) are being
+called with freebayes on the cluster (2026-12-03).
 The ABC test of crashes vs. immigration (`_R/abc-design.md`; main run
 2026-11-23) supports immigration by the design's rule, but only through an
 excess of rare alleles that a pre-1977 expansion could also explain; the
@@ -94,7 +100,7 @@ See `PROJECT_INDEX.md` for the file map and `TODO.md` for open items.
   `_bash/zzz-old/` (git-ignored, local only) holds old assembly scripts.
   Conda envs: `main-env`, `qc-env`, `gatk-env`, `gatk3-env`, `baypass-env`,
   `kraken-env`, `mito-env`, `sim-env` (msprime; v2.6.0), `indel-env`
-  (freebayes; v2.7.0, not yet built; built as `tany_time_v2.7.0.sif` until
+  (freebayes; v2.7.0, built as `tany_time_v2.7.0.sif` until
   the ABC jobs finish, then renamed, `TODO.md`).
   Pins updated to v2.0.0 on 2026-10-09 (BayPass 3.1, fastp 1.4.0, samtools
   1.24, …); all existing outputs were made with v1.0.0 (BayPass 2.31).

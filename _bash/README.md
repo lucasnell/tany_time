@@ -29,8 +29,9 @@ Step-by-step checklist for a full rerun: `RERUN-CHECKLIST.md`.
    reads from one pool).
 4. `00-references/`: `01-mitogenome` → `02-hologenome`; `03-silva-db` and
    `04-ont-pi` (optional) are independent.
-5. `01-variant-calling/`: `02-bwa` → `03-mpileup`; `04-bam-cov` and
-   `05-kraken` after `02-bwa`.
+5. `01-variant-calling/`: `02-bwa` → `03-mpileup`; `04-bam-cov`,
+   `05-kraken`, and `06-bam-index` (→ `02-allele-freqs/05-freebayes`,
+   indels) after `02-bwa`.
 6. `02-allele-freqs/`: `01-snape` → `03-pool-qc` → locally, `_R/pool-qc.R`
    (choose pools from QC metrics; writes `samples/{time,space}-pools.txt`)
    → `04-combine-syncs`. `02-npstat` runs any time after `01-snape`.

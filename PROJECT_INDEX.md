@@ -98,7 +98,9 @@ are written by `_R/make-job-lists.R`.
    `baypass-pod-xtx.R`, `baypass-pod-stat-compare.R`,
    `baypass-pod-spike.R`, `baypass-pdelta-check.R`,
    `baypass-depth-check.R`.)
-   `_R/baypass-analysis.R`: candidates at q ≤ 0.10 (flag for q ≤ 0.05) →
+   `_R/baypass-analysis.R`: candidates at q ≤ 0.10 (flag for q ≤ 0.05;
+   q is limited by the POD's size, so BFs are reported instead for now,
+   `TODO.md`) →
    `_data/baypass-candidates.rds` (none, 17 pools, 2026-12-01);
    exploratory screen of the regions beyond the null:
    `_R/beyond-null-regions.R`; nearest gene within
@@ -163,7 +165,7 @@ are written by `_R/make-job-lists.R`.
 | `baypass-depth-overdispersion.R` | XtX and between-pool frequency variance of real vs. POD SNPs by read-depth bin → `_data/baypass-depth-overdispersion.txt` |
 | `cnv-depth-screen.R` | Copy-number screen: 1-kb window read depth (GC-corrected) vs. covariates across the 17 SN pools, Efron's empirical null (`locfdr`) → `_data/cnv-depth-screen.{txt,csv}`, `_plots/cnv-depth-screen.pdf` (window cache `_data/cnv-windows/`, local) |
 | `cnv-contig32.R` | Fine-scale depth, copy-number ratio, context, and BLAST of the one copy-number candidate (CONTIG32:1,001,000-1,003,000) → `_data/cnv-contig32.txt`, `_plots/cnv-contig32.pdf` |
-| `indel-design.md` | Draft design for testing indels for association (structural-variant option 2) |
+| `indel-design.md` | Design for testing indels for association (structural-variant option 2); calling running on the cluster (2026-12-03) |
 | `regions-raw-reads.R` | Raw-read allele counts (anchored reads, no mapping) at the 8 unflagged regions beyond the null, vs. mapped counts; 17 SN and 18 spatial pools → `_data/regions-raw-reads.{txt,csv}` (read cache `_data/regions-reads/`, local) |
 | `regions-context.R` | Gene features, repeats, BLAST of both haplotypes to all assemblies, nanopore genotype, and GO terms (T. gracilentus annotation and D. melanogaster BLASTP hits) for the 8 regions → `_data/regions-context.txt`, `_data/regions-go.csv` |
 | `baypass-depth-check.R` | Share of low-depth SNPs among the top real vs. POD SNPs by BF → `_data/baypass-depth-check.txt` |
@@ -175,7 +177,7 @@ are written by `_R/make-job-lists.R`.
 | `baypass-check-candidates.R` | Per setting x covariate: candidates, run consistency, BF ceiling, overlap among settings and covariates (from `baypass-bf.rds`) → `_data/baypass-check-candidates.txt` |
 | `make-time-series-data.R` | Builds `timeseries-data.csv` |
 | `make-time-series-plot.R` | Candidate frequency vs. abundance plots |
-| `make-job-lists.R` | Writes HTCondor job lists in `_bash/samples/` (all pools, candidate pools, coverage-30 sets), `_bash/03-select-time/` (BayPass; reproduces the 2025 seeds), and `_bash/04-diversity/abc_info.txt` (ABC simulation batches; `abc_split.txt`, batches rerun in parts: held `older` M1 batches and all `older` M5) |
+| `make-job-lists.R` | Writes HTCondor job lists in `_bash/samples/` (all pools, candidate pools, coverage-30 sets), `_bash/03-select-time/` (BayPass; reproduces the 2025 seeds), and `_bash/04-diversity/abc_info.txt` (ABC simulation batches; `abc_split.txt`, batches rerun in parts: all `older` M5 and `older` batches held at the 72-h limit, rounds 1-6), and `_bash/02-allele-freqs/freebayes_regions.txt` and `_bash/samples/indel-pools.txt` (indel calling) |
 | `pool-qc.R` | Chooses time-series pools from `03-pool-qc` metrics: missing-data limit (0.5), then ROBPCA (`alpha = 0.5`) outlier rule with bootstrap-calibrated threshold (blind to abundance and allele frequencies); spatial pools all included → `_bash/samples/{time,space}-pools.txt`, `_data/pool-qc.csv`, `_data/pool-qc-sensitivity.csv`, `_plots/pool-qc-time.pdf`; needs `rrcov` |
 | `baypass-covariates.R` | BayPass covariate files: `hm_logN_6` (primary), `logN`, `logN_lag1` → `_bash/03-select-time/covariates/`, `_data/baypass-covariates.csv` |
 | `crash-covariate-drafts.R` | Draft crash covariates for BayPass from abundances only (generations since crash, recovery phase, harmonic-mean logN over the preceding 6 or 10 generations; crash = N < 100), with offset sensitivity → `_data/crash-covariate-drafts.{csv,txt}` |

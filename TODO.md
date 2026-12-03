@@ -565,7 +565,9 @@ Follow `_bash/RERUN-CHECKLIST.md`.
          at 72 h (M1 366, M2 375, M3 53 and 216), rerun as 100
          one-simulation jobs; round 4: M3 357 (25 jobs); round 5
          (2026-12-03): M4 22, 40, 42, 90, 199, 260, 271 (175 jobs); round 6: M4 147
-         (25 jobs).
+         (25 jobs) (cluster 12745595). Still running in cluster 12655753:
+         M3 47 restarted ~2026-12-03 09:30 (evicted), so it may reach 72 h
+         again ~2026-12-06; split any new holds as round 7.
        - posterior-predictive simulations from `_data/abc-ppc-params.csv`
          need a job mode that reads a parameter file (`abc-sim.py --fix`
          per simulation; not written yet);
@@ -735,6 +737,85 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         (BLAST of both haplotypes); all are polymorphic in the 2019
         spatial pools. GO terms per gene are listed, not tested (8 genes).
         Open: whether any of this goes further.
+        Median BF (dB; * = beyond the null) of the region SNPs in their
+        covariate, mp050 / mp075 / mp100 (`_data/baypass-qvalues.rds`;
+        ceiling 59.96): CONTIG27:48,700 hm_logN_6 60.0* / 60.0* / 60.0*;
+        CONTIG39:3,623,088 logN_lag1 47.3* / 58.5* / -;
+        CONTIG39:4,267,464 (Dhc1) logN 60.0* / 60.0* / 60.0* (no evidence
+        with the other two covariates, p 0.2-0.4); CONTIG40:2,486,651
+        hm_logN_6 48.3 / 42.9* / -; CONTIG43:150,268 41.4 at most outside
+        mp075 (43.5*); CONTIG43:5,286,358 (mRpL46) 52.2* / 53.9* / 47.0;
+        CONTIG43:7,456,086 48.2 / 45.4* / 50.4; CONTIG44:6,124,708 (FASN3)
+        58.5* / 46.2* / 46.3. Where "beyond the null" falls differs by run
+        (smallest BF beyond / largest not beyond: mp050 hm_logN_6 52.2 /
+        48.3, mp075 hm_logN_6 42.6 / 40.3; logN at the ceiling in mp050 and
+        mp075, ties broken by z).
+        **Fertility annotations (owner's observation, 2026-12-03; not
+        tested).** 4 of the 6 genes with a fly match (Dhc1, mRpL46, FASN3,
+        CG1105) relate to fertility in FlyBase: Dhc1 and FASN3 directly;
+        mRpL46 and CG1105 through trichogen cells, with expression changed
+        by exposure to rival males in *D. melanogaster* (RNA 23:1048,
+        https://rnajournal.cshlp.org/content/23/7/1048). Owner's idea:
+        mating (possibly sperm) competition may be fiercer in high-abundance
+        years; scarce mates in low-abundance years seem less likely to
+        matter. Problems with reading it as evidence:
+        (a) The evidence per gene is weak where it matters. Only Dhc1 is
+        clean (simple coding SNP, raw r -0.78/-0.79 vs. mapped -0.82, 77%
+        identity), and it's from the logN sensitivity analysis. mRpL46 is
+        mixed (one anchor agrees, r 0.77; on the other the SNP looks fixed
+        and an indel carries the signal; 48% identity). FASN3's SNP isn't
+        in raw reads (alt share 0); it tags an indel whose share
+        correlates -0.49 with hm_logN_6 vs. -0.75 mapped, and flies have
+        three FASN paralogs. CG1105 doesn't reproduce in raw reads (r -0.11
+        vs. 0.76 mapped) and its match is poor (25% identity, e 1e-18, an
+        arrestin-like family with many paralogs).
+        (b) Emergence traps catch males before they mate, so mating
+        competition in generation t can't change frequencies in the males
+        trapped in t; it acts through which parents reproduce, and for a
+        locus not on a sex chromosome the shift appears equally in sons and
+        daughters. Sampling only males doesn't make the design more
+        sensitive to it (exception: loci linked to sex determination, not
+        known for *Tanytarsus*). A covariate summed over 6 earlier
+        generations is consistent with selection through parents.
+        (c) No base rate: a large share of fly genes are expressed in
+        testis, have a male-sterile phenotype, or respond in some
+        social or mating experiment; 4 of 6 isn't enrichment, and 6 genes
+        give no power to test it.
+        (d) Direction isn't settled in theory: density can raise mate
+        competition or make mates scarce (Kokko and Rankin 2006, Phil.
+        Trans. R. Soc. B 361:319-334, "Lonely hearts or sex in the city?";
+        not in Zotero). In swarm-mating insects the operational sex ratio
+        and swarm structure may matter more than census density.
+        - [ ] Possible next steps, none decided: (1) base rate: the share of
+          all *T. gracilentus* genes with a fly match whose fly gene has a
+          fertility-related FlyBase phenotype or GO term (needs a FlyBase
+          phenotype file locally), compared with 4 of 6; (2) a gene-set test
+          of fertility genes against the BayPass evidence of all SNPs, with
+          the gene set fixed before looking (weak, since no SNP has strong
+          evidence after calibration); (3) nothing beyond this note.
+      - [ ] **Larger POD (potential next step; owner, 2026-12-03: not
+        now).** The POD's resolution, not just the evidence, limits the
+        q-values. Empirical p can't go below 1 / (n_pod + 1) = 2.5e-6, and
+        with π0 = 1 the smallest q is about m / (n_pod × k) (m real SNPs,
+        k real SNPs at the floor). E.g. Dhc1 (logN, mp050): beyond the null
+        in all 3 settings, yet q = 1,001,912 × 2.5e-6 / 4 = 0.64, since ~2.5
+        null SNPs would reach the floor by chance and 4 did. Cost, from the
+        `04-baypass-pod` logs: each job (400,000 SNPs, one covariate run,
+        8 cores) took ~36 h wall and ~270 core-hours (1.2 GB memory, 4 GB
+        disk). An extra 400,000-SNP batch for all settings and covariates
+        is 3 × 3 × 10 = 90 jobs, ~24,000 core-hours (core-model runs not
+        needed; new inputs from `_R/baypass-pod-inputs.R` with new seeds;
+        Ω is fixed, so batches pool). Options: 2 extra batches (180 jobs,
+        ~49,000 core-hours; n_pod 1.2M ≥ m, so the null resolves 1/m;
+        smallest q for k = 4 ~0.21); 6 (540 jobs, ~146,000 core-hours;
+        ~0.09 for k = 4); 24 (2,160 jobs; q 0.10 for k = 1). Best case
+        only: SNPs at today's floor may not stay there. Δ must be
+        recomputed over the pooled POD. Larger jobs save no core-hours
+        (BayPass time ~linear in SNPs), and ~750,000-SNP jobs would run
+        near the 72 h limit. If run, for every setting and covariate, with
+        the target fixed beforehand.
+        **Reporting rule until then (owner, 2026-12-03):** state BFs
+        (median, dB) and whether a SNP is beyond the null, not q-values.
       - Structural variants associated with covariates: not tested yet.
         Options noted 2026-11-30: read depth in windows per pool (copy
         number) vs. covariates; split-read / discordant-pair calls (BAMs
