@@ -21,13 +21,15 @@ when_to_transfer_output = ON_EXIT
 requirements = (HasCHTCStaging == true)
 
 #' freebayes is single-threaded. Test chunk CONTIG45_002 (2026-12-03),
-#' seen mid-run: 0.64 GB memory; 8.2 GB disk (4.5 GB container, 3.6 GB
-#' deduplicated slices, raw VCF ~0.85 GB at the end); ~100 kb/h, so ~20 h
-#' per 2-Mb chunk.
+#' finished: 19.1 h; peak memory 2.7 GB (0.64 GB seen mid-run); disk
+#' 9.0 GB (4.5 GB container, 3.6 GB deduplicated slices, raw VCF).
 request_cpus = 1
-request_memory = 4GB
+request_memory = 6GB
 request_disk = 15GB
 
+#' Memory 6 GB, 2.2x the test chunk's peak (owner, 2026-12-04).
 #' `freebayes_regions.txt` (chunk,contig,start,end) is written by
-#' `_R/make-job-lists.R`.
-queue Chunk,Contig,Start,End from freebayes_regions.txt
+#' `_R/make-job-lists.R`. To submit a subset, give another list:
+#' `condor_submit RegionFile=<file> 05-freebayes.sub`.
+RegionFile = freebayes_regions.txt
+queue Chunk,Contig,Start,End from $(RegionFile)

@@ -101,6 +101,8 @@ pool-aware).
 2. Homopolymer indels: reported separately.
 3. Ω fixed from SNPs.
 4. Spatial pools called too (descriptive, as for SNPs).
+5. One set of indels, not thinned into subsamples (owner, 2026-12-04;
+   ~320,000 projected from the test chunk, `_data/freebayes-test-chunk.txt`).
 
 Open: the steps after calling (combine, filter, BayPass inputs, PODs) are
 written once calls exist.

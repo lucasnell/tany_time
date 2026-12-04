@@ -920,9 +920,24 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         v2.7.0 built; `01-variant-calling/06-bam-index` done (35 jobs);
         `02-allele-freqs/05-freebayes` (77 chunks; duplicates removed per
         chunk slice, so no second set of BAMs: staging had ~150 GB free,
-        owner 2026-12-02): test chunk CONTIG45_002 running (cluster
-        12738424; ~20 h expected). When it finishes, review it, then submit
-        the other 76 at 4 GB memory and 15 GB disk (owner, 2026-12-03).
+        owner 2026-12-02): test chunk CONTIG45_002 finished 2026-12-03
+        (cluster 12738424): 19.1 h, peak memory 2.7 GB, disk 9.0 GB;
+        duplicates removed 16-37% per pool slice; output copied to
+        `tany_dir("freebayes")` (MD5 matches). Review
+        (`_R/freebayes-test-chunk.R` → `_data/freebayes-test-chunk.txt`):
+        43,616 indel records at 38,611 positions; 837 records duplicate
+        another (pos, ref, alt) after splitting complex alleles (the
+        combine step must sum their alternate counts per pool); 4.5% in
+        soft-masked repeats; 8.0% at homopolymer runs >= 8 bp. With the
+        design's allele (>= 2 SN pools with >= 2 reads), MAF >= 0.05, and
+        repeat filters: 6,942 (3.5 per kb), 5,713 non-homopolymer (78% of
+        them 1-5 bp, 109 > 20 bp), median SN frequency 0.17. Scaled to the
+        92 Mb in the 77 chunks: ~320,000 indels (~260,000 non-homopolymer),
+        about as many as one SNP subsample, so BayPass and POD costs are
+        about those of the SNP runs. Sample names in the VCF carry the
+        barcode (`SN-1-02_S55_CTGTACCAAC`). Owner, 2026-12-04: other 76
+        chunks submitted at 6 GB memory; indels analysed as one set, not
+        thinned into subsamples.
         Combine/filter, BayPass, and POD steps come after.
       - [ ] **Container name back to `tany_time.sif`** after the `older` ABC
         jobs (and their split parts) finish and are joined: v2.7.0 is built as

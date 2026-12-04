@@ -1,0 +1,42 @@
+freebayes test chunk CONTIG45:2,000,001-4,000,000 (_R/freebayes-test-chunk.R)
+
+Indel records: 43616 at 38611 positions; duplicated (pos, ref, alt) after splitting: 837
+TYPE field of the source allele (split records keep it):
+
+  complex complex,.       del       ins
+     3559      7090     21794     11173
+
+Deletions 25203, insertions 17911; length (bp):
+      del(-1)/ins(1)
+length    -1     0     1
+  1-5  20097     0 14525
+  6-20  4591     0  3205
+  >20    515     0   181
+
+In soft-masked repeats: 1981 (4.5%)
+Next to a homopolymer run >= 8 bp: 3469 (8.0%)
+
+SN pool depth per indel record (DP), median over records:
+SN-1-02_S55 SN-1-07_S23 SN-1-08_S24 SN-1-09_S25 SN-1-10_S26 SN-1-13_S56
+         89          66         114         102          82          26
+SN-1-14_S27 SN-1-97_S61 SN-1-99_S28 SN-2-00_S29 SN-2-02_S30 SN-2-07_S31
+         74         107          53          53          93          98
+SN-2-08_S32 SN-2-15_S34 SN-2-92_S35 SN-2-97_S37 SN-2-99_S38
+         87          46          83          31         102
+
+Summed SN depth: median 1341, 5% 927, 95% 1700
+
+Records with alt reads in >= 2 SN pools (>= 2 reads each): 13523
+  and SN minor allele frequency >= 0.05: 7278
+  and not in repeats: 6942 (3.5 per kb)
+    of which homopolymer: 1229; non-homopolymer: 5713
+  by length (non-homopolymer):
+
+ 1-5 6-20  >20
+4477 1127  109
+
+SN frequency of passing non-homopolymer indels (deciles):
+   0%   10%   20%   30%   40%   50%   60%   70%   80%   90%  100%
+0.050 0.065 0.084 0.109 0.138 0.172 0.213 0.260 0.315 0.385 0.939
+
+Scaled to the genome (77 chunks, 92 Mb), if this chunk is typical: ~318562 passing indels, ~262165 non-homopolymer
