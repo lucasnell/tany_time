@@ -17,6 +17,7 @@
 #'   _bash/03-select-time/baypass_inputs_info.txt  tag,min_prop_pools
 #'   _bash/03-select-time/baypass_init_info.txt    tag,subsample
 #'   _bash/03-select-time/baypass_beta_info.txt    ising_beta,run,seed,tag,subsample,covariate
+#'   _bash/03-select-time/baypass_beta_env_info.txt  same columns; covariate timing by mechanism
 #'   _bash/03-select-time/baypass_pod_info.txt     run,seed,tag,covariate,covariate_file
 #'   _bash/03-select-time/baypass_pod_test_info.txt tag,variant,seed
 #'   _bash/03-select-time/baypass_pod_spike_info.txt run,seed
@@ -120,6 +121,19 @@ crossing(as_tibble(x), tag = mp_df$tag, subsample = 1:3,
     filter(beta == 0) |>
     arrange(tag, subsample, covariate, run, beta) |>
     write_csv("_bash/03-select-time/baypass_beta_info.txt", col_names = FALSE)
+
+#' Covariate timing by mechanism (`_R/env-design.md`; owner, 2026-12-04):
+#' the new covariates of `_R/baypass-covariates.R`, mp075 only for now
+#' (other settings are a to-do), 3 subsamples, 10 runs with the beta-0
+#' seeds above. `logN` and `logN_lag1` (larval and adult abundance at
+#' w = 1) are already in `baypass_beta_info.txt`.
+crossing(as_tibble(x), tag = "mp075", subsample = 1:3,
+         covariate = c("logN_adult6", "logN_larval6", "wtemp_1", "wtemp_6",
+                       "d13C_1", "d13C_6", "cohort")) |>
+    filter(beta == 0) |>
+    arrange(tag, subsample, covariate, run, beta) |>
+    write_csv("_bash/03-select-time/baypass_beta_env_info.txt",
+              col_names = FALSE)
 
 #' POD runs (`04-baypass-pod`, BF cutoff calibration; 2026-11-07): for each
 #' setting, the covariate model on that setting's POD for every covariate,

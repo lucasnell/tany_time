@@ -55,11 +55,17 @@ export MP_TAG=$4
 #' subsample.
 export SUBSAMPLE=$5
 #' Covariate: name of a file in `covariates/` (transferred with the job;
-#' written by `_R/baypass-covariates.R`): `hm_logN_6` (primary), `logN`,
-#' or `logN_lag1`. One covariate per job: the AUX model with several
-#' covariates in one file fits a multiple regression (manual v3.1, 6.2).
+#' written by `_R/baypass-covariates.R`): `hm_logN_6`, `logN`, `logN_lag1`
+#' (2026-11 rerun), or `logN_adult6`, `logN_larval6`, `wtemp_1`, `wtemp_6`,
+#' `d13C_1`, `d13C_6`, `cohort` (timing by mechanism, `_R/env-design.md`,
+#' 2026-12). One covariate per job: the AUX model with several covariates
+#' in one file fits a multiple regression (manual v3.1, 6.2).
+#' `covariates/<covariate>.pools` marks the pools the covariate uses
+#' (`d13C_1` drops SN-1-02_S55); the others are removed from the inputs
+#' and Ω by `bin/baypass-drop-pools.sh`.
 export COV=$6
 export E_FILE=$(pwd)/${COV}.txt
+export P_FILE=$(pwd)/${COV}.pools
 export INPUTS_TAR_FULL_PATH="${INPUTS_PARENT_DIR}/baypass-inputs_${MP_TAG}_3.tar.gz"
 export BP_INIT_TAR_FULL_PATH="${INPUTS_PARENT_DIR}/init/baypass-init-${MP_TAG}-sub${SUBSAMPLE}.tar.gz"
 export OMEGA_FILE="tany-init-${MP_TAG}-sub${SUBSAMPLE}_mat_omega.out"
@@ -81,7 +87,7 @@ if [[ ! "${SUBSAMPLE}" =~ ^[1-3]$ ]]; then
     echo "SUBSAMPLE must be 1, 2, or 3." 1>&2
     safe_exit 4
 fi
-if [[ ! "${COV}" =~ ^(hm_logN_6|logN|logN_lag1)$ ]]; then
+if [[ ! "${COV}" =~ ^(hm_logN_6|logN|logN_lag1|logN_adult6|logN_larval6|wtemp_1|wtemp_6|d13C_1|d13C_6|cohort)$ ]]; then
     echo "Unknown covariate: ${COV}" 1>&2
     safe_exit 5
 fi
@@ -95,7 +101,7 @@ fi
 #' ========================================================================
 
 
-require_files ${INPUTS_TAR_FULL_PATH} ${BP_INIT_TAR_FULL_PATH} ${E_FILE}
+require_files ${INPUTS_TAR_FULL_PATH} ${BP_INIT_TAR_FULL_PATH} ${E_FILE} ${P_FILE}
 
 
 # The `_3` tar holds a folder named without `_3`:
@@ -130,6 +136,16 @@ export G_FILE=$(find ${INPUTS_DIR} -type f -name '*.genobaypass.sub'${SUBSAMPLE}
 export S_FILE=$(find ${INPUTS_DIR} -type f -name '*.poolsize')
 # (The inputs' own `tany-log_n.txt` is the same as `covariates/logN.txt`.)
 cp ${E_FILE} ./
+
+# Keep only the pools this covariate uses (no change if all are used):
+baypass-drop-pools.sh ${P_FILE} ${G_FILE} ${S_FILE} ${OMEGA_FILE}
+check_exit_status "drop pools" $?
+N_POOLS=$(awk '{ print NF }' ${S_FILE})
+if [ "$(awk '{ print NF }' ${COV}.txt)" -ne "${N_POOLS}" ]; then
+    echo "Covariate has $(awk '{ print NF }' ${COV}.txt) values for ${N_POOLS} pools" 1>&2
+    safe_exit 6
+fi
+echo "Pools used: ${N_POOLS}"
 
 
 # Covariates are scaled (mean 0, SD 1) by default since BayPass 2.4

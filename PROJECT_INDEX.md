@@ -73,7 +73,10 @@ are written by `_R/make-job-lists.R`.
      covariate per job (`covariates/`: `hm_logN_6` primary, `logN`,
      `logN_lag1`); 5,000 retained MCMC samples; covariates scaled (3.1
      default). The 2025 runs used Ω from all SNPs, raw logN, β = 0, and
-     1,000 samples.
+     1,000 samples. Second job list `baypass_beta_env_info.txt` (2026-12-04,
+     `_R/env-design.md`): covariates timed by mechanism, mp075 only, 210
+     jobs; pools a covariate lacks are dropped by
+     `_bash/bin/baypass-drop-pools.sh`.
 7. `_R/baypass-check-omegas.R`: FMD distance between the 9 Ω matrices
    from the 2026-11 rerun (`tany_dir("baypass-init")`), within and across
    missing-data settings → `_data/baypass-omega-fmd.csv`. Within settings
@@ -174,6 +177,10 @@ are written by `_R/make-job-lists.R`.
 | `sexsel-gene-sets.R` | Male- and female-fertility sets (FlyBase allele phenotypes) and bristle-shaft sets (2009 notum RNAi screen), base rate, genes with SNPs → `_data/sexsel-gene-sets.{csv,txt}` (inputs in `~/_data/flybase/`) |
 | `sexsel-geneset-test.R` | Circular-permutation gene-set test of the sets against BayPass empirical p, all settings, covariates, and subsamples; null and power checks → `_data/sexsel-geneset-test.{csv,txt}` |
 | `sexsel-covariates.R` | Confound check: abundance covariates vs. water-temperature and δ13C anomalies over the same generations, 17 SN pools (Dryad data of Botsch et al., copied verbatim to `_data/midge-size-dryad.csv`) → `_data/sexsel-covariates.txt` |
+| `env-covariate-check.R` | Candidate environmental BayPass covariates from Botsch et al. 2024 (water temperature, δ13C, cohort, time trend; same generation, lag 1, 6-generation mean): missingness, correlations with each other and the abundance covariates, VIFs of candidate joint models, 17 SN pools → `_data/env-covariate-check.txt` |
+| `abundance-averaging-check.R` | `hm_logN_6` vs. other summaries of abundance before each pool (arithmetic mean and minimum of log(1 + N) over t−6..t−1, exponentially weighted means, `logN`, `logN_lag1`), 17 SN pools → `_data/abundance-averaging-check.txt` |
+| `env-window-check.R` | Autocorrelation of log(1 + N), water-temperature anomaly, and δ13C anomaly (lags 1–12 generations, 1977–2015) and abundance of generations missing δ13C, for choosing covariate windows → `_data/env-window-check.txt` |
+| `env-design.md` | Design of covariate timing by mechanism (decisions 2026-12-04): arithmetic-mean abundance windows ending at t−1 (adult) or t (larval), water temperature, δ13C, and cohort, each its own scan at w = 1 and 6, mp075 only; BF-only reporting without PODs |
 | `baypass-depth-check.R` | Share of low-depth SNPs among the top real vs. POD SNPs by BF → `_data/baypass-depth-check.txt` |
 | `baypass-pdelta-tolerance.R` | Predicted shift of null BFs from the real vs. POD P(delta) difference, check of that mechanism, and its effect on the POD tail → `_data/baypass-pdelta-tolerance.txt`, and the per-pair shift Δ used in step 5 of `baypass-pod-threshold.R` → `_data/baypass-pdelta-shift.csv` |
 | `baypass-pod-xtx.R` | POD vs. real XtX under the same Ω (dispersion check of the POD null) → `_data/baypass-pod-xtx.txt` |
@@ -185,7 +192,7 @@ are written by `_R/make-job-lists.R`.
 | `make-time-series-plot.R` | Candidate frequency vs. abundance plots |
 | `make-job-lists.R` | Writes HTCondor job lists in `_bash/samples/` (all pools, candidate pools, coverage-30 sets), `_bash/03-select-time/` (BayPass; reproduces the 2025 seeds), and `_bash/04-diversity/abc_info.txt` (ABC simulation batches; `abc_split.txt`, batches rerun in parts: all `older` M5 and `older` batches held at the 72-h limit, rounds 1-6), and `_bash/02-allele-freqs/freebayes_regions.txt` and `_bash/samples/indel-pools.txt` (indel calling) |
 | `pool-qc.R` | Chooses time-series pools from `03-pool-qc` metrics: missing-data limit (0.5), then ROBPCA (`alpha = 0.5`) outlier rule with bootstrap-calibrated threshold (blind to abundance and allele frequencies); spatial pools all included → `_bash/samples/{time,space}-pools.txt`, `_data/pool-qc.csv`, `_data/pool-qc-sensitivity.csv`, `_plots/pool-qc-time.pdf`; needs `rrcov` |
-| `baypass-covariates.R` | BayPass covariate files: `hm_logN_6` (primary), `logN`, `logN_lag1` → `_bash/03-select-time/covariates/`, `_data/baypass-covariates.csv` |
+| `baypass-covariates.R` | BayPass covariate (`.txt`) and pool-mask (`.pools`) files: `hm_logN_6`, `logN`, `logN_lag1` (2026-11 rerun) and `logN_adult6`, `logN_larval6`, `wtemp_1`, `wtemp_6`, `d13C_1` (16 pools), `d13C_6`, `cohort` (`env-design.md`) → `_bash/03-select-time/covariates/`, `_data/baypass-covariates.csv` |
 | `crash-covariate-drafts.R` | Draft crash covariates for BayPass from abundances only (generations since crash, recovery phase, harmonic-mean logN over the preceding 6 or 10 generations; crash = N < 100), with offset sensitivity → `_data/crash-covariate-drafts.{csv,txt}` |
 | `pool-qc-diagnose.R` | Why the first pool-QC run kept degraded time pools: counts extreme pools per metric and refits ROBPCA with `alpha = 0.5` (diagnostic; doesn't change the lists) → `_data/pool-qc-diagnose.txt` |
 | `pool-qc-rule-sim-alpha.R` | Calibrated ROBPCA rule at `alpha` 0.75 vs. 0.5 on clean, planted, and heavily contaminated (30% outliers) simulated data, n = 21 and 30 → `_data/pool-qc-rule-sim-alpha.csv` |
@@ -273,7 +280,10 @@ python with msprime in `ABC_PYTHON`); `abc-older-check.R` (the `older`
 variant: pre-1977 expansion and contraction → `_data/abc-older-check.txt`);
 `abc-split-check.sh` (`04-diversity/abc-combine-split.sh` and
 `check-step.sh` on batches rerun in parts; fake staging, prints PASS/FAIL).
-Local checks of pipeline behavior: `npstat-maxcov.sh` (lowering npstat's
+Local checks of pipeline behavior: `baypass-drop-pools-test.sh`
+(`bin/baypass-drop-pools.sh` on toy inputs and, with `INPUTS_DIR` and
+`OMEGA_FILE` set, on real inputs; PASS 2026-12-04 on mp075 subsample 1),
+`npstat-maxcov.sh` (lowering npstat's
 `-maxcov` to the observed maximum leaves output unchanged; →
 `_data/npstat-maxcov-check.txt`) and `v2-tool-check.sh` (every tool call
 runs with the versions pinned in `_apptainer/*.yml`, and outputs that could

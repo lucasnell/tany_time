@@ -14,7 +14,7 @@ arguments = $(IsingBeta) $(RunNumber) $(RNGSeed) $(MpTag) $(Subsample) $(Covaria
 batch_name = "baypass-beta"
 
 should_transfer_files = YES
-transfer_input_files = ../bin, covariates/$(Covariate).txt
+transfer_input_files = ../bin, covariates/$(Covariate).txt, covariates/$(Covariate).pools
 when_to_transfer_output = ON_EXIT
 requirements = (HasCHTCStaging == true)
 
@@ -25,7 +25,10 @@ request_cpus = 8
 request_memory = 4GB
 request_disk = 10GB
 
-#' `baypass_beta_info.txt` (ising_beta,run,seed,tag) is written by
-#' `_R/make-job-lists.R`.
-queue IsingBeta,RunNumber,RNGSeed,MpTag,Subsample,Covariate from baypass_beta_info.txt
+#' Job lists (ising_beta,run,seed,tag,subsample,covariate) are written by
+#' `_R/make-job-lists.R`: `baypass_beta_info.txt` (2026-11 rerun, the
+#' default) and `baypass_beta_env_info.txt` (timing by mechanism,
+#' `_R/env-design.md`), submitted with
+#' `condor_submit InfoFile=baypass_beta_env_info.txt 03-baypass-beta.sub`.
+queue IsingBeta,RunNumber,RNGSeed,MpTag,Subsample,Covariate from $(InfoFile:baypass_beta_info.txt)
 

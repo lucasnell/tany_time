@@ -11,6 +11,16 @@
       and `_R/sexsel-geneset-test.R`. Context: the sexual-selection
       gene-set test (results under the fertility-annotation note below).
 
+- [ ] **Covariate timing and environmental covariates in BayPass
+      (`_R/env-design.md`; decisions 2026-12-04).** Covariate files, job
+      list (`baypass_beta_env_info.txt`, 210 jobs, mp075), and job-script
+      changes written and tested locally; next: commit, push, submit
+      (`_bash/RERUN-CHECKLIST.md`, L2), then BF-only summaries (L3). No
+      PODs before the January 2027 talk.
+- [ ] **Later:** run the new covariates for mp050 and mp100 (owner,
+      2026-12-04: mp075 only for now); PODs for them if any result is to
+      be called beyond the null.
+
 ## Other items
 
 Items 1–6 come from the 2026-10-09 code review (three independent reviewers;

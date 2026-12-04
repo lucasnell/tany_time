@@ -8,11 +8,16 @@
 #' Reports:
 #' 1. Jobs: finished with exit code 0, failed, still running or held, and
 #'    expected jobs with no HTCondor log (not submitted).
-#' 2. Run time: longest job (or longest so far), with a warning above
-#'    WARN_H hours (CHTC's default limit is 72 h).
+#' 2. Run time: min, median, and max of finished jobs (by setting and
+#'    covariate for `03-baypass-beta`), and the longest job (or longest so
+#'    far), with a warning above WARN_H hours (CHTC's default limit is
+#'    72 h).
 #' 3. Expected outputs missing from staging.
 #' 4. A step-specific summary (e.g., COI check, reads per species, SNPs
 #'    kept by BayPass input filters, Ω consistency).
+#'
+#' For `03-select-time/03-baypass-beta`, set BETA_INFO to check another job
+#' list, e.g. `BETA_INFO=baypass_beta_env_info.txt _bash/check-step.sh ...`.
 #'
 #' Ends with `RESULT: PASS` (exit 0) or `RESULT: <n> problem(s)` (exit 1).
 #' Warnings don't count as problems. Uses GNU `date` (or python3) to read
@@ -64,6 +69,8 @@ event_secs () {
 JOB_IDS=()
 FILES=()
 extra () { :; }
+# Group label for the run-time table (section 1-2); steps may redefine it.
+rt_group () { echo "all"; }
 
 case "${STEP_PATH}" in
 
@@ -360,7 +367,9 @@ case "${STEP_PATH}" in
         while IFS=, read -r b r seed t k cv; do
             JOB_IDS+=(${t}-sub${k}-${cv}-beta${b}-run${r})
             FILES+=(${S}/dna/baypass/beta/baypass-${t}-sub${k}-${cv}-beta${b}-run${r}.tar)
-        done < ${ST}/baypass_beta_info.txt ;;
+        done < ${ST}/${BETA_INFO:-baypass_beta_info.txt}
+        # Run times by setting and covariate (job IDs <tag>-sub<k>-<cov>-...):
+        rt_group () { echo "$1" | awk -F- '{print $1 "-" $3}'; } ;;
 
     03-select-time/04-baypass-pod)
         while IFS=, read -r r seed t cv cf; do
@@ -457,6 +466,7 @@ esac
 echo "== ${STEP_PATH}: ${#JOB_IDS[@]} expected jobs"
 
 n_ok=0; n_fail=0; n_run=0; n_missing=0
+RT_LIST=""
 max_h=0; max_id=""
 now=$(date +%s)
 for id in "${JOB_IDS[@]}"; do
@@ -479,6 +489,7 @@ for id in "${JOB_IDS[@]}"; do
         t1=${now}; [ -n "${end}" ] && t1=$(event_secs "${end}")
         if [ -n "${t0}" ] && [ -n "${t1}" ]; then
             h=$(awk -v a=${t0} -v b=${t1} 'BEGIN {printf "%.1f", (b - a) / 3600}')
+            [ -n "${end}" ] && RT_LIST+="$(rt_group ${id}) ${h}"$'\n'
             if awk -v h=${h} -v m=${max_h} 'BEGIN {exit !(h > m)}'; then
                 max_h=${h}; max_id=${id}
             fi
@@ -490,6 +501,19 @@ echo "Finished OK: ${n_ok}; failed: ${n_fail}; running or held: ${n_run}; no log
 (( n_fail > 0 )) && problem "failed jobs:${fail_ids}"
 (( n_missing > 0 )) && problem "jobs with no log (not submitted?):${missing_ids}"
 (( n_run > 0 )) && echo "Running or held:${run_ids}"
+if [ -n "${RT_LIST}" ]; then
+    # Finished jobs only, from the last execute (001) to terminate (005)
+    # event, so time in the queue isn't counted.
+    echo "Run time of finished jobs (h):"
+    printf '%s' "${RT_LIST}" | sort -k1,1 -k2,2n | awk '
+        $1 != g { if (g != "") out(); g = $1; n = 0 }
+        { x[++n] = $2 }
+        END { out() }
+        function out() {
+            med = (n % 2) ? x[(n + 1) / 2] : (x[n / 2] + x[n / 2 + 1]) / 2
+            printf "  %-24s n %3d  min %5.1f  median %5.1f  max %5.1f\n", g, n, x[1], med, x[n]
+        }'
+fi
 if [ -n "${max_id}" ]; then
     echo "Longest run time: ${max_h} h (${max_id})"
     awk -v h=${max_h} -v w=${WARN_H} 'BEGIN {exit !(h > w)}' \

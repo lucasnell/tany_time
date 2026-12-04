@@ -1,0 +1,145 @@
+Candidate environmental covariates for BayPass, 17 SN pools
+(_R/env-covariate-check.R; Botsch et al. 2024 Dryad data,
+_data/midge-size-dryad.csv)
+
+Water temperature and d13C at t describe the sampled generation's larval period;
+lag1 is the parents' (t-1); _6 is the mean over t-6..t-1. wtemp is z within cohort;
+d13C is centered within cohort; wtemp_raw_t is not centered.
+
+Cohort means of raw water temperature (deg C), all 78 generations:
+ gen  mean   sd
+   a  8.94 1.15
+   b 11.80 1.22
+
+Pools missing each covariate (the BayPass manual
+describes no handling of missing covariate values):
+   covariate pools_missing                 pools_missing_which
+ wtemp_raw_t             0                                   -
+     wtemp_t             0                                   -
+    wtemp_w2             0                                   -
+    wtemp_w6             0                                   -
+  wtemp_lag1             0                                   -
+     wtemp_6             0                                   -
+      d13C_t             1                         SN-1-02_S55
+   d13C_lag1             3 SN-1-07_S23 SN-1-97_S61 SN-2-02_S30
+      d13C_6             0                                   -
+      year_t             0                                   -
+      cohort             0                                   -
+
+Generations missing d13C within the 6-generation window (sum over pools): 27 of 102
+
+Pearson correlations (pairwise complete pools):
+            hm_logN_6 am_logN_6  logN logN_lag1 wtemp_raw_t wtemp_t wtemp_w2
+hm_logN_6        1.00      0.97 -0.39      0.20       -0.03   -0.10     0.00
+am_logN_6        0.97      1.00 -0.41      0.36        0.10   -0.12    -0.03
+logN            -0.39     -0.41  1.00      0.22       -0.52   -0.44    -0.41
+logN_lag1        0.20      0.36  0.22      1.00        0.35   -0.29    -0.32
+wtemp_raw_t     -0.03      0.10 -0.52      0.35        1.00    0.44     0.26
+wtemp_t         -0.10     -0.12 -0.44     -0.29        0.44    1.00     0.87
+wtemp_w2         0.00     -0.03 -0.41     -0.32        0.26    0.87     1.00
+wtemp_w6        -0.01     -0.09 -0.36     -0.55        0.05    0.45     0.54
+wtemp_lag1       0.16      0.12 -0.15     -0.20       -0.14    0.21     0.67
+wtemp_6         -0.29     -0.38  0.06     -0.56       -0.42   -0.29    -0.08
+d13C_t           0.36      0.27 -0.65     -0.54       -0.05    0.08     0.15
+d13C_lag1       -0.10     -0.14 -0.39     -0.41        0.17    0.29     0.00
+d13C_6          -0.50     -0.49  0.05     -0.13        0.00   -0.04    -0.18
+year_t          -0.40     -0.50  0.18     -0.42       -0.12    0.19     0.16
+cohort           0.04      0.19 -0.23      0.59        0.74   -0.28    -0.37
+            wtemp_w6 wtemp_lag1 wtemp_6 d13C_t d13C_lag1 d13C_6 year_t cohort
+hm_logN_6      -0.01       0.16   -0.29   0.36     -0.10  -0.50  -0.40   0.04
+am_logN_6      -0.09       0.12   -0.38   0.27     -0.14  -0.49  -0.50   0.19
+logN           -0.36      -0.15    0.06  -0.65     -0.39   0.05   0.18  -0.23
+logN_lag1      -0.55      -0.20   -0.56  -0.54     -0.41  -0.13  -0.42   0.59
+wtemp_raw_t     0.05      -0.14   -0.42  -0.05      0.17   0.00  -0.12   0.74
+wtemp_t         0.45       0.21   -0.29   0.08      0.29  -0.04   0.19  -0.28
+wtemp_w2        0.54       0.67   -0.08   0.15      0.00  -0.18   0.16  -0.37
+wtemp_w6        1.00       0.39    0.55   0.24      0.04  -0.37   0.41  -0.28
+wtemp_lag1      0.39       1.00    0.26   0.17     -0.42  -0.29   0.02  -0.31
+wtemp_6         0.55       0.26    1.00   0.27     -0.20  -0.02   0.40  -0.24
+d13C_t          0.24       0.17    0.27   1.00      0.41   0.17  -0.28  -0.12
+d13C_lag1       0.04      -0.42   -0.20   0.41      1.00   0.70  -0.29  -0.05
+d13C_6         -0.37      -0.29   -0.02   0.17      0.70   1.00  -0.33   0.03
+year_t          0.41       0.02    0.40  -0.28     -0.29  -0.33   1.00  -0.28
+cohort         -0.28      -0.31   -0.24  -0.12     -0.05   0.03  -0.28   1.00
+
+VIF in candidate joint models (pools with complete covariates):
+                                                model n_pools  covariate  vif
+                am_logN_6 + wtemp_w2 (design draft J)      17  am_logN_6 1.00
+                am_logN_6 + wtemp_w2 (design draft J)      17   wtemp_w2 1.00
+                                 am_logN_6 + wtemp_w6      17  am_logN_6 1.01
+                                 am_logN_6 + wtemp_w6      17   wtemp_w6 1.01
+                   hm_logN_6 + wtemp_lag1 + d13C_lag1      14  hm_logN_6 1.07
+                   hm_logN_6 + wtemp_lag1 + d13C_lag1      14 wtemp_lag1 1.28
+                   hm_logN_6 + wtemp_lag1 + d13C_lag1      14  d13C_lag1 1.21
+                         hm_logN_6 + wtemp_6 + d13C_6      17  hm_logN_6 1.51
+                         hm_logN_6 + wtemp_6 + d13C_6      17    wtemp_6 1.14
+                         hm_logN_6 + wtemp_6 + d13C_6      17     d13C_6 1.39
+                         hm_logN_6 + wtemp_t + d13C_t      16  hm_logN_6 1.18
+                         hm_logN_6 + wtemp_t + d13C_t      16    wtemp_t 1.03
+                         hm_logN_6 + wtemp_t + d13C_t      16     d13C_t 1.17
+ hm_logN_6 + wtemp_lag1 + d13C_lag1 + year_t + cohort      14  hm_logN_6 1.24
+ hm_logN_6 + wtemp_lag1 + d13C_lag1 + year_t + cohort      14 wtemp_lag1 1.58
+ hm_logN_6 + wtemp_lag1 + d13C_lag1 + year_t + cohort      14  d13C_lag1 1.59
+ hm_logN_6 + wtemp_lag1 + d13C_lag1 + year_t + cohort      14     year_t 1.64
+ hm_logN_6 + wtemp_lag1 + d13C_lag1 + year_t + cohort      14     cohort 1.54
+            logN + wtemp_t + d13C_t + year_t + cohort      16       logN 3.69
+            logN + wtemp_t + d13C_t + year_t + cohort      16    wtemp_t 2.08
+            logN + wtemp_t + d13C_t + year_t + cohort      16     d13C_t 2.75
+            logN + wtemp_t + d13C_t + year_t + cohort      16     year_t 1.28
+            logN + wtemp_t + d13C_t + year_t + cohort      16     cohort 1.88
+
+Per pool:
+        pool hm_logN_6 am_logN_6  logN logN_lag1 wtemp_raw_t wtemp_t wtemp_w2
+ SN-1-02_S55      8.91      9.79 10.00      9.69        9.01  0.0515   0.1600
+ SN-1-07_S23      1.33      3.35 11.00      6.81        8.68 -0.2330   0.0234
+ SN-1-08_S24      4.32      6.50  9.52      8.56        8.67 -0.2390   0.5970
+ SN-1-09_S25      7.28      8.33  9.08      8.06        9.36  0.3450   0.5390
+ SN-1-10_S26      7.87      8.78  8.28      6.45        9.16  0.1810   0.6840
+ SN-1-13_S56      2.93      4.79  6.66      4.91       11.70  2.3700   1.8500
+ SN-1-14_S27      2.92      4.23 11.60      6.29        8.63 -0.2710  -0.1570
+ SN-1-97_S61      9.87     10.20  6.75      9.48       10.00  0.9360   0.6660
+ SN-1-99_S28      4.73      6.96  8.10      6.11        8.92 -0.0252  -0.3520
+ SN-2-00_S29      4.74      7.13 10.10     12.10       11.00 -0.6430  -0.2410
+ SN-2-02_S30      9.29     10.10  8.36     10.00       12.00  0.2320   0.1420
+ SN-2-07_S31      1.72      5.07  8.56     11.00       13.40  1.4300   0.6000
+ SN-2-08_S32      5.02      7.55  8.06      9.52       12.60  0.7340   0.2470
+ SN-2-15_S34      6.28      7.61  7.99      8.84       10.10 -1.4400  -0.8300
+ SN-2-92_S35      6.19      8.71  9.88     11.90       10.50 -1.0600  -0.0583
+ SN-2-97_S37      8.31      9.44  5.51      6.75       12.10  0.2970   0.6160
+ SN-2-99_S38      4.72      6.51  7.87      8.10       10.90 -0.7280  -0.3770
+ wtemp_w6 wtemp_lag1 wtemp_6  d13C_t d13C_lag1  d13C_6 year_t cohort
+  -0.2460     0.2690 -0.2590      NA   -0.4010 -0.2660 2002.0      0
+  -0.1200     0.2800  0.5060  0.3680        NA  1.9200 2007.0      0
+  -0.1100     1.4300  0.2080 -1.2800   -2.2300  0.0198 2008.0      0
+   0.3870     0.7340  0.0622 -0.5070   -0.0709 -0.8040 2009.0      0
+   0.6070     1.1900  0.5380  0.5730   -1.4700 -0.8660 2010.0      0
+   0.7240     1.3400  0.3600  1.1400   -0.0709  0.0670 2013.0      0
+   0.3980    -0.0429  0.4160 -1.0000   -0.1910  0.1430 2014.0      0
+   0.2110     0.3960 -0.0668  1.1700        NA  0.2660 1997.0      0
+   0.0745    -0.6780  0.2390  0.7480    2.0500  1.4400 1999.0      0
+  -0.3980     0.1620 -0.2420 -0.7410   -0.9170  1.0400 2000.5      1
+  -0.0859     0.0515 -0.2460 -0.7410        NA -0.4680 2002.5      1
+   0.2080    -0.2330 -0.1200 -2.2300    0.3680  1.1500 2007.5      1
+   0.0622    -0.2390 -0.1100 -0.0709   -1.2800 -1.0500 2008.5      1
+   0.2260    -0.2230  0.6880  0.0991   -1.5600 -0.5690 2015.5      1
+   0.2430     0.9460  0.4030 -0.4410   -1.7600 -0.3590 1992.5      1
+   0.2700     0.9360  0.2110  2.1000    1.1700  0.9060 1997.5      1
+  -0.1130    -0.0252  0.0745  1.1600    0.7480  1.4400 1999.5      1
+ d13C_6_miss
+           0
+           5
+           3
+           2
+           0
+           3
+           2
+           1
+           1
+           0
+           1
+           4
+           3
+           0
+           0
+           1
+           1

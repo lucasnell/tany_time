@@ -667,3 +667,21 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       until a larger POD is run (not now, owner 2026-12-03; costs in
       `TODO.md`), results are reported as median BFs and `beyond_null`,
       not q-values.
+
+## L. Covariates timed by mechanism (`_R/env-design.md`, owner 2026-12-04)
+
+- [x] **L1.** Local: `_R/baypass-covariates.R` (covariate and `.pools`
+      files), `_R/make-job-lists.R` (`baypass_beta_env_info.txt`, 210
+      jobs: mp075 x 3 subsamples x 7 covariates x 10 runs),
+      `_bash/tests/baypass-drop-pools-test.sh` (PASS 2026-12-04, also on
+      the real mp075 subsample-1 inputs with `d13C_1`: 321,351 SNPs, 16
+      pools). Commit and push, then `git pull` on the submit server.
+- [ ] **L2.** `03-baypass-beta` with the new list:
+      `condor_submit InfoFile=baypass_beta_env_info.txt 03-baypass-beta.sub`
+      (from `_bash/03-select-time/`). Check the first `d13C_1` job's
+      `.out` reports "Pools used: 16" and the others 17. Check with
+      `BETA_INFO=baypass_beta_env_info.txt ./check-step.sh 03-select-time/03-baypass-beta`.
+      Copy outputs to `tany_dir("baypass-beta")` on both drives.
+- [ ] **L3.** Local BF-only summaries (no PODs; `_R/env-design.md`,
+      section 7): extend `_R/baypass-read-bf.R` and
+      `_R/baypass-analysis.R` to the new covariates.

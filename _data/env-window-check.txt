@@ -1,0 +1,37 @@
+Series used for covariate windows, 78 generations 1977-2015 (_R/env-window-check.R)
+
+Autocorrelation by lag (generations; acf with NA passed):
+ lag  logN wtemp  d13C
+   1  0.76  0.08  0.40
+   2  0.52 -0.02  0.11
+   3  0.19 -0.09 -0.01
+   4 -0.09  0.01 -0.10
+   5 -0.27  0.03 -0.11
+   6 -0.39 -0.07  0.04
+   7 -0.35  0.03  0.03
+   8 -0.29  0.10 -0.12
+   9 -0.16  0.01  0.01
+  10  0.01  0.02  0.00
+  11  0.11  0.14 -0.22
+  12  0.20 -0.07 -0.11
+
+Generations missing d13C:
+ year gen     N
+ 1984   a    26
+ 1984   b    57
+ 1996   b 13068
+ 2002   a 22420
+ 2003   a    18
+ 2004   a     1
+ 2004   b     0
+ 2005   b    27
+ 2006   a   411
+ 2006   b   908
+ 2010   b  3082
+ 2011   a     6
+ 2012   a    36
+
+log(1 + N) in generations with and without d13C:
+ d13C_missing  n median_logN min_logN
+        FALSE 65        8.84     1.39
+         TRUE 13        3.61     0.00
