@@ -31,5 +31,4 @@ request_disk = 15GB
 #' `freebayes_regions.txt` (chunk,contig,start,end) is written by
 #' `_R/make-job-lists.R`. To submit a subset, give another list:
 #' `condor_submit RegionFile=<file> 05-freebayes.sub`.
-RegionFile = freebayes_regions.txt
-queue Chunk,Contig,Start,End from $(RegionFile)
+queue Chunk,Contig,Start,End from $(RegionFile:freebayes_regions.txt)
