@@ -37,7 +37,9 @@ p 2.5e-6 against ~1 million tests; a larger POD is a possible next step,
 `TODO.md`). Until it's run, report median BFs (dB) and whether a SNP is
 beyond the null, not q-values (owner, 2026-12-03).
 Indels (structural-variant option 2, `_R/indel-design.md`) are being
-called with freebayes on the cluster (2026-12-03).
+called with freebayes on the cluster: test chunk reviewed
+(`_data/freebayes-test-chunk.txt`), the other 76 chunks submitted
+2026-12-04; indels will be analysed as one set (no subsamples).
 The ABC test of crashes vs. immigration (`_R/abc-design.md`; main run
 2026-11-23) supports immigration by the design's rule, but only through an
 excess of rare alleles that a pre-1977 expansion could also explain; the

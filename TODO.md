@@ -1,5 +1,18 @@
 # TODO
 
+## Next
+
+- [ ] **Auditory / swarm-detection gene-set test (owner, 2026-12-04: next
+      item, not started yet).** Prompted by Dhc1's FlyBase auditory
+      phenotypes (Johnston's organ, chordotonal neurons; male midges find
+      females in swarms by sound). Exploratory, since the idea came from
+      looking at a region gene. Fix the set definition in an addendum to
+      `_R/sexsel-design.md` before running; reuse `_R/sexsel-gene-sets.R`
+      and `_R/sexsel-geneset-test.R`. Context: the sexual-selection
+      gene-set test (results under the fertility-annotation note below).
+
+## Other items
+
 Items 1–6 come from the 2026-10-09 code review (three independent reviewers;
 key claims checked in `_R/review-checks.R` → `_data/review-checks.txt`).
 On hold until the owner says to run them. Listed in dependency order.
@@ -844,14 +857,8 @@ Follow `_bash/RERUN-CHECKLIST.md`.
             and past food (δ13C) are partly confounded, so an association
             of a set with `hm_logN_6` can't be credited to density alone;
             temperature is less of a concern.
-          - [ ] **Next, after discussing the finished freebayes (indel)
-            job (owner, 2026-12-04):** gene-set test of auditory /
-            swarm-detection genes (Johnston's organ, chordotonal neurons),
-            prompted by Dhc1's FlyBase auditory phenotypes. Exploratory
-            (the idea came from looking at a region gene); set definition
-            to be fixed in an addendum to `_R/sexsel-design.md` before
-            running, reusing `_R/sexsel-gene-sets.R` and
-            `_R/sexsel-geneset-test.R`.
+          - [ ] Auditory / swarm-detection gene-set test: see **Next** at
+            the top of this file.
           - [ ] Direct test, needs fieldwork: males in copula vs. unmated
             males from the same swarms across densities (wing length;
             pool-seq of both groups).

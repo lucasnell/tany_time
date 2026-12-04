@@ -165,7 +165,7 @@ are written by `_R/make-job-lists.R`.
 | `baypass-depth-overdispersion.R` | XtX and between-pool frequency variance of real vs. POD SNPs by read-depth bin → `_data/baypass-depth-overdispersion.txt` |
 | `cnv-depth-screen.R` | Copy-number screen: 1-kb window read depth (GC-corrected) vs. covariates across the 17 SN pools, Efron's empirical null (`locfdr`) → `_data/cnv-depth-screen.{txt,csv}`, `_plots/cnv-depth-screen.pdf` (window cache `_data/cnv-windows/`, local) |
 | `cnv-contig32.R` | Fine-scale depth, copy-number ratio, context, and BLAST of the one copy-number candidate (CONTIG32:1,001,000-1,003,000) → `_data/cnv-contig32.txt`, `_plots/cnv-contig32.pdf` |
-| `indel-design.md` | Design for testing indels for association (structural-variant option 2); calling running on the cluster (2026-12-03) |
+| `indel-design.md` | Design for testing indels for association (structural-variant option 2); test chunk reviewed, other 76 chunks submitted 2026-12-04; indels as one set |
 | `regions-raw-reads.R` | Raw-read allele counts (anchored reads, no mapping) at the 8 unflagged regions beyond the null, vs. mapped counts; 17 SN and 18 spatial pools → `_data/regions-raw-reads.{txt,csv}` (read cache `_data/regions-reads/`, local) |
 | `regions-context.R` | Gene features, repeats, BLAST of both haplotypes to all assemblies, nanopore genotype, and GO terms (T. gracilentus annotation and D. melanogaster BLASTP hits) for the 8 regions → `_data/regions-context.txt`, `_data/regions-go.csv` |
 | `freebayes-test-chunk.R` | Review of the freebayes test chunk (CONTIG45_002): record types, duplicates from splitting, lengths, repeats, homopolymers, SN depth, counts passing the design's per-indel filters, genome-scale projection → `_data/freebayes-test-chunk.txt` |
