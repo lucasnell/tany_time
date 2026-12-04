@@ -936,8 +936,12 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         about as many as one SNP subsample, so BayPass and POD costs are
         about those of the SNP runs. Sample names in the VCF carry the
         barcode (`SN-1-02_S55_CTGTACCAAC`). Owner, 2026-12-04: other 76
-        chunks submitted at 6 GB memory; indels analysed as one set, not
-        thinned into subsamples.
+        chunks submitted at 6 GB memory (cluster 12750509; list
+        `logs/05-freebayes/regions_rest.txt` on the submit server, all
+        chunks but CONTIG45_002); indels analysed as one set, not thinned
+        into subsamples. When they finish: `check-step.sh
+        02-allele-freqs/05-freebayes`, copy the VCFs to
+        `tany_dir("freebayes")`, then write the combine/filter step.
         Combine/filter, BayPass, and POD steps come after.
       - [ ] **Container name back to `tany_time.sif`** after the `older` ABC
         jobs (and their split parts) finish and are joined: v2.7.0 is built as
