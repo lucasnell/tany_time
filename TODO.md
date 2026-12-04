@@ -769,14 +769,20 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         three FASN paralogs. CG1105 doesn't reproduce in raw reads (r -0.11
         vs. 0.76 mapped) and its match is poor (25% identity, e 1e-18, an
         arrestin-like family with many paralogs).
-        (b) Emergence traps catch males before they mate, so mating
+        (b) Whether trapped males had mated is unknown (owner,
+        2026-12-03), but genotypes are fixed at conception, so mating
         competition in generation t can't change frequencies in the males
-        trapped in t; it acts through which parents reproduce, and for a
+        trapped in t (unless the chance of being trapped depends on mating
+        behaviour; emergence traps catch males on emergence, so assumed
+        small). It acts through which parents reproduce, and for a
         locus not on a sex chromosome the shift appears equally in sons and
         daughters. Sampling only males doesn't make the design more
         sensitive to it (exception: loci linked to sex determination, not
-        known for *Tanytarsus*). A covariate summed over 6 earlier
-        generations is consistent with selection through parents.
+        known for *Tanytarsus*). A covariate of earlier generations
+        (`hm_logN_6`, t−6 to t−1; `logN_lag1`) is consistent with selection
+        through parents; `logN` (generation t) isn't, so Dhc1, whose
+        evidence is only with `logN`, doesn't count as a case (owner,
+        2026-12-03).
         (c) No base rate: a large share of fly genes are expressed in
         testis, have a male-sterile phenotype, or respond in some
         social or mating experiment; 4 of 6 isn't enrichment, and 6 genes
@@ -786,13 +792,69 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         Trans. R. Soc. B 361:319-334, "Lonely hearts or sex in the city?";
         not in Zotero). In swarm-mating insects the operational sex ratio
         and swarm structure may matter more than census density.
-        - [ ] Possible next steps, none decided: (1) base rate: the share of
-          all *T. gracilentus* genes with a fly match whose fly gene has a
-          fertility-related FlyBase phenotype or GO term (needs a FlyBase
-          phenotype file locally), compared with 4 of 6; (2) a gene-set test
-          of fertility genes against the BayPass evidence of all SNPs, with
-          the gene set fixed before looking (weak, since no SNP has strong
-          evidence after calibration); (3) nothing beyond this note.
+        - [x] **Gene-set test (owner chose the density-dependent version,
+          2026-12-03; design approved 2026-12-04, `_R/sexsel-design.md`).**
+          Sets from phenotypes and screens, not GO (owner): male and female
+          fertility from FlyBase FB2026_03 allele phenotypes; genes changed
+          in the same direction in both replicates after rival exposure
+          (Mohorianu et al. 2017, RNA 23:1048, Tables S3A–B; owner's copy
+          in `~/_data/flybase/`); bristle-shaft genes from the notum RNAi
+          screen of Mummery-Widmer et al. 2009 (Nature 458:987, Suppl.
+          Table 2; its `Homozygous` "steril" column is the insertion line's
+          fertility, not a knockdown phenotype). One-way best BLASTP hits
+          to *D. melanogaster* (owner, 2026-12-04). Circular-permutation
+          test of mean −log10(`p_emp`) per gene ± 2 kb; `hm_logN_6`
+          primary, `logN` negative control.
+          - Orthologs (`_R/sexsel-orthologs.R` → `_data/sexsel-orthologs.{csv,txt}`):
+            10,779 of 14,548 genes have a best hit (7,387 reciprocal).
+          - Sets and base rate (`_R/sexsel-gene-sets.R` →
+            `_data/sexsel-gene-sets.{csv,txt}`): male fertility 565 genes
+            (5.2% of genes with a hit), female fertility 1,000 (9.3%),
+            rival 334 (3.1%), bristle 651 (8.0% of screened). Of the 6
+            region genes, none is in the male set; FASN3 is in the female
+            and rival sets; CG1105 and mRpL46 are in the bristle set; Dhc1's
+            FlyBase phenotypes are auditory and neurophysiological.
+            mRpL46's rival link is from Ellis and Carney 2011 (Mohorianu et
+            al. Table S8B), not Mohorianu et al.'s own DE.
+          - Result (`_R/sexsel-geneset-test.R` →
+            `_data/sexsel-geneset-test.{csv,txt}`, 2026-12-04; medians over
+            3 subsamples, mp050 / mp075 / mp100): support rule not met.
+            Male fertility with `hm_logN_6`: enrichment 1.026 / 1.026 /
+            1.038, p 0.051 / 0.052 / 0.030 (1 of 3 settings ≤ 0.05; 2 of 3
+            with the 8 regions' genes removed, p 0.048 / 0.048 / 0.030).
+            Not with `logN_lag1` (p 0.42–0.59) or `logN` (0.59–0.81).
+            Male − female difference > 0 but p 0.24–0.31: the female set is
+            also enriched (`hm_logN_6` 1.013–1.026, p 0.04–0.14; `logN`
+            p 0.03–0.05, the negative control). Rival and bristle sets: no
+            enrichment (p ≥ 0.11). Same with `p_emp_x2`, `p_emp_none`; the
+            max-gene-score version is weaker. Checks: random background sets
+            give calibrated p (3% ≤ 0.05; KS p 0.75); replacing 1% of
+            set-window SNP statistics with top-1% draws gives enrichment
+            1.07, always detected, so the observed 1.03 would be a small
+            effect. Read: at most a weak, borderline signal for fertility
+            genes in general, not specific to males or to rival response,
+            and `hm_logN_6` is partly confounded with past δ13C (below).
+          - [x] Confound check (`_R/sexsel-covariates.R` →
+            `_data/sexsel-covariates.txt`, 2026-12-03): over the 17 pools,
+            `hm_logN_6` vs. mean δ13C anomaly over t−6 to t−1 r = −0.50
+            (Spearman −0.50, p 0.04; 27 of 102 generation values missing,
+            SN-1-07's mean from 1 of 6), vs. water-temperature anomaly
+            −0.29; `logN_lag1` −0.41 (δ13C, n 14), −0.20 (temperature);
+            `logN` −0.65 (δ13C, n 16), −0.44 (temperature). Past abundance
+            and past food (δ13C) are partly confounded, so an association
+            of a set with `hm_logN_6` can't be credited to density alone;
+            temperature is less of a concern.
+          - [ ] **Next, after discussing the finished freebayes (indel)
+            job (owner, 2026-12-04):** gene-set test of auditory /
+            swarm-detection genes (Johnston's organ, chordotonal neurons),
+            prompted by Dhc1's FlyBase auditory phenotypes. Exploratory
+            (the idea came from looking at a region gene); set definition
+            to be fixed in an addendum to `_R/sexsel-design.md` before
+            running, reusing `_R/sexsel-gene-sets.R` and
+            `_R/sexsel-geneset-test.R`.
+          - [ ] Direct test, needs fieldwork: males in copula vs. unmated
+            males from the same swarms across densities (wing length;
+            pool-seq of both groups).
       - [ ] **Larger POD (potential next step; owner, 2026-12-03: not
         now).** The POD's resolution, not just the evidence, limits the
         q-values. Empirical p can't go below 1 / (n_pod + 1) = 2.5e-6, and

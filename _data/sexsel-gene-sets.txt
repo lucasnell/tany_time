@@ -1,0 +1,58 @@
+Gene sets for the sexual-selection test (_R/sexsel-gene-sets.R; FlyBase FB2026_03; design _R/sexsel-design.md)
+
+T. gracilentus genes with a fly best hit: 10779 (no FBgn for the hit's UniProt entry: 271)
+Phenotype rows used: 8050 (male 2851, female 5199); genotypes with symbol/ID count mismatch, dropped: 1
+Fly genes: male fertility 950, female fertility (not male) 1448, bristle 693 (all lines 351) of 10078 scored in the screen
+Screen CG numbers not found in current annotation IDs: 542
+Rival exposure: 433 fly genes DE in both replicates, 2175 listed at all; 2017 FBgn IDs not found now: 5
+
+Set sizes (T. gracilentus genes; window +/- 2000 bp; sets with < 30 genes with SNPs in any setting are not tested):
+                set tg_genes fly_genes snps_mp050 snps_mp075 snps_mp100 tested
+      all_orthologs    10779      7854      10739      10739      10712   TRUE
+            bristle      651       524        647        647        646   TRUE
+  bristle_all_lines      313       281        312        312        312   TRUE
+ bristle_background     8128      5846       8105       8105       8086   TRUE
+   female_fertility     1000       721        998        998        994   TRUE
+     male_fertility      565       429        562        562        560   TRUE
+              rival      334       220        334        334        333   TRUE
+          rival_any     1706      1099       1703       1703       1698   TRUE
+
+Overlap among the four main sets (T. gracilentus genes):
+ male_fertility female_fertility bristle rival   n
+          FALSE            FALSE   FALSE  TRUE 293
+          FALSE            FALSE    TRUE FALSE 518
+          FALSE            FALSE    TRUE  TRUE   5
+          FALSE             TRUE   FALSE FALSE 894
+          FALSE             TRUE   FALSE  TRUE  31
+          FALSE             TRUE    TRUE FALSE  74
+          FALSE             TRUE    TRUE  TRUE   1
+           TRUE            FALSE   FALSE FALSE 509
+           TRUE            FALSE   FALSE  TRUE   3
+           TRUE            FALSE    TRUE FALSE  52
+           TRUE            FALSE    TRUE  TRUE   1
+
+Base rate:
+               set share                                    of
+    male_fertility 0.052              all genes with a fly hit
+  female_fertility 0.093              all genes with a fly hit
+           bristle 0.080 genes with a hit tested in the screen
+ bristle_all_lines 0.039 genes with a hit tested in the screen
+             rival 0.031              all genes with a fly hit
+         rival_any 0.158              all genes with a fly hit
+      any_of_these 0.221              all genes with a fly hit
+
+The 6 region genes with a fly match:
+   gene           tg_gene        fbgn male_fertility female_fertility in_screen
+ CG1105 CONTIG27+_g_14091 FBgn0037465          FALSE            FALSE      TRUE
+ CG3823  CONTIG39-_g_7012 FBgn0029863          FALSE            FALSE      TRUE
+   Dhc1  CONTIG39-_g_7105 FBgn0287844          FALSE            FALSE     FALSE
+ pippin  CONTIG43+_g_5158 FBgn0034909          FALSE            FALSE      TRUE
+ mRpL46  CONTIG43-_g_5934 FBgn0035272          FALSE            FALSE      TRUE
+  FASN3  CONTIG44+_g_2694 FBgn0287184          FALSE             TRUE     FALSE
+ bristle bristle_all_lines rival rival_any
+    TRUE             FALSE FALSE     FALSE
+   FALSE             FALSE FALSE     FALSE
+   FALSE             FALSE FALSE     FALSE
+   FALSE             FALSE FALSE     FALSE
+    TRUE              TRUE FALSE     FALSE
+   FALSE             FALSE  TRUE      TRUE

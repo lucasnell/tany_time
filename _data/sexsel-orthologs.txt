@@ -1,0 +1,18 @@
+Best D. melanogaster hits of T. gracilentus genes (_R/sexsel-orthologs.R; BLASTP 2.17.0+, e <= 1e-10)
+
+T. gracilentus genes: 14548 (proteins: 15561)
+D. melanogaster genes: 14322 (isoforms: 21999)
+T. gracilentus genes with any hit: 10779
+  of which reciprocal best hits: 7387
+Fly genes that are the best hit of >= 1 gene: 7854
+Genes whose top bit score is shared by > 1 fly gene: 212
+
+Region genes:
+ expected                transcript           tg_gene best_hit pident   rbh
+   CG1105 CONTIG27+_anno1.g14330.t1 CONTIG27+_g_14091   CG1105 24.784 FALSE
+   CG3823  CONTIG39-_anno1.g7144.t1  CONTIG39-_g_7012   CG3823 31.655 FALSE
+     Dhc1  CONTIG39-_anno1.g7240.t1  CONTIG39-_g_7105     Dhc1 76.757  TRUE
+     Dhc1  CONTIG39-_anno2.g7581.t1  CONTIG39-_g_7105     Dhc1 76.757  TRUE
+   pippin  CONTIG43+_anno1.g5261.t1  CONTIG43+_g_5158   pippin 26.543 FALSE
+   mRpL46  CONTIG43-_anno1.g6048.t1  CONTIG43-_g_5934   mRpL46 47.674  TRUE
+    FASN3 CONTIG44+_anno2.g12832.t1  CONTIG44+_g_2694    FASN3 46.905 FALSE
