@@ -588,9 +588,18 @@ Follow `_bash/RERUN-CHECKLIST.md`.
          at 72 h (M1 366, M2 375, M3 53 and 216), rerun as 100
          one-simulation jobs; round 4: M3 357 (25 jobs); round 5
          (2026-12-03): M4 22, 40, 42, 90, 199, 260, 271 (175 jobs); round 6: M4 147
-         (25 jobs) (cluster 12745595). Still running in cluster 12655753:
-         M3 47 restarted ~2026-12-03 09:30 (evicted), so it may reach 72 h
-         again ~2026-12-06; split any new holds as round 7.
+         (25 jobs) (cluster 12745595). 2026-12-04: all idle `abc-sims`
+         jobs held (owner: BayPass covariate runs first; release with
+         `condor_release -constraint 'JobBatchName == "abc-sims" &&
+         HoldReasonCode == 1'`). Round 7: M2 12, M4 20, 281, 395 held at
+         72 h (100 one-simulation jobs). Since 2026-12-04, simulations
+         are saved to staging as they finish and restarted jobs resume
+         (owner chose this over splitting all idle M5 parts;
+         `_bash/04-diversity/README.md`), so held jobs can be released
+         instead of split. Still running in
+         cluster 12655753 on 2026-12-04: 9 batches (M1 247; M3 47, 232,
+         239, 302; M4 152, 200, 218, 345) at 31-55 h, restarted 2-5
+         times (old code until they restart).
        - posterior-predictive simulations from `_data/abc-ppc-params.csv`
          need a job mode that reads a parameter file (`abc-sim.py --fix`
          per simulation; not written yet);

@@ -21,6 +21,11 @@
 #'                      column per pool with the second-allele read count
 #'   abc-priors.csv     priors for `abc-sim.py`
 #'
+#' `sims` appends one row per simulation to <out.tsv> as each finishes
+#' and resumes from an existing <out.tsv> (`resume_rows`), so a run that
+#' is evicted or held keeps the simulations it finished (owner,
+#' 2026-12-04; `01-abc-sims.sh` keeps the file on staging).
+#'
 #' `sims` calls `abc-sim.py` (next to this script, or `ABC_SIM_PY`) with
 #' the python in `ABC_PYTHON` (default `python3`), then adds pool-seq
 #' sampling: reads at each site ~ Binomial(depth, p (1 - e) + (1 - p) e / 3),
@@ -346,6 +351,42 @@ sim_reads <- function(prefix, setup, e, tmpl = NULL) {
     list(alt = alt, dep = dep)
 }
 
+#' Rows of `out_file` already finished by an earlier run of the same
+#' simulations. A last line cut short (the run stopped while writing it)
+#' is removed. Fails if any other line has the wrong number of fields, or
+#' the seeds aren't seed0, seed0 + 1, ... in order (a file from different
+#' simulations). Returns the number of finished simulations.
+resume_rows <- function(out_file, seed0, n_sims) {
+    if (!file.exists(out_file) || file.size(out_file) == 0) return(0L)
+    con <- file(out_file, "rb")
+    seek(con, file.size(out_file) - 1)
+    complete <- identical(readBin(con, "raw", n = 1L), as.raw(10L))
+    close(con)
+    x <- readLines(out_file, warn = FALSE)
+    if (!complete) x <- x[-length(x)]
+    if (length(x) == 0) {
+        file.remove(out_file)
+        return(0L)
+    }
+    head_f <- strsplit(x[1], "\t")[[1]]
+    n_f <- lengths(strsplit(x, "\t"))
+    if (any(n_f != length(head_f))) {
+        stop(out_file, ": lines with the wrong number of fields")
+    }
+    rows <- x[-1]
+    seeds <- as.integer(vapply(strsplit(rows, "\t"),
+                               \(r) r[match("seed", head_f)], ""))
+    if (length(rows) > n_sims ||
+        !identical(seeds, seed0 + seq_along(rows) - 1L)) {
+        stop(out_file, ": rows are not simulations seed0 = ", seed0,
+             " onward; not resuming")
+    }
+    if (!complete) writeLines(x, out_file)
+    message("Resuming ", out_file, ": ", length(rows), " of ", n_sims,
+            " simulations already done")
+    length(rows)
+}
+
 run_sims <- function(in_dir, setup, model, seed0, n_sims, out_file,
                      extra = character(0)) {
     py <- Sys.getenv("ABC_PYTHON", "python3")
@@ -355,8 +396,9 @@ run_sims <- function(in_dir, setup, model, seed0, n_sims, out_file,
     tmp <- tempfile("abc")
     write_lines <- function(x) cat(paste(x, collapse = "\t"), "\n", sep = "",
                                    file = out_file, append = TRUE)
+    n_done <- resume_rows(out_file, seed0, n_sims)
     header_done <- file.exists(out_file) && file.size(out_file) > 0
-    for (i in seq_len(n_sims) - 1L) {
+    for (i in seq.int(n_done, length.out = n_sims - n_done)) {
         seed <- seed0 + i
         set.seed(seed)
         t0 <- proc.time()[["elapsed"]]

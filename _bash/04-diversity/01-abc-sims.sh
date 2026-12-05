@@ -46,6 +46,20 @@ if [[ ! "${VARIANT}" =~ ^(main|holdout|power|widen|older|mu)$ ]]; then
     safe_exit 2
 fi
 
+#' Simulation rows go straight to `sims/partial/` on staging as each
+#' simulation finishes, so an evicted or held run keeps them, and the next
+#' run of the same job resumes after the last finished seed (`abc-stats.R`,
+#' `resume_rows`; owner, 2026-12-04). When all are done, the file is
+#' gzipped to `sims/` and the partial file removed. A job whose output is
+#' already in `sims/` does nothing.
+if [[ "${MODEL}" != "observed" ]]; then
+    FINAL=${PARENT_DIR_OUT}/abc-${VARIANT}-${MODEL}-b${BATCH}.tsv.gz
+    if [ -f ${FINAL} ]; then
+        echo "Output exists, nothing to do: ${FINAL}"
+        safe_exit 0
+    fi
+fi
+
 require_files ${INPUTS_TAR}
 tar -xzf ${INPUTS_TAR}
 check_exit_status "extract inputs" $?
@@ -74,12 +88,17 @@ if [[ "${MODEL}" == "observed" ]]; then
     mv ${OUT} ${PARENT_DIR_OUT%/sims}/
     check_exit_status "move output to staging" $?
 else
-    OUT=abc-${VARIANT}-${MODEL}-b${BATCH}.tsv
+    mkdir -p ${PARENT_DIR_OUT}/partial
+    OUT=${PARENT_DIR_OUT}/partial/abc-${VARIANT}-${MODEL}-b${BATCH}.tsv
     Rscript bin/abc-stats.R sims abc-inputs ${MODEL} ${SEED0} ${N_SIMS} \
         ${OUT} ${EXTRA}
     check_exit_status "simulations" $?
-    gzip ${OUT}
-    mv ${OUT}.gz ${PARENT_DIR_OUT}/
+    ROWS=$(wc -l < ${OUT})
+    if (( ROWS != N_SIMS + 1 )); then
+        echo "${OUT}: ${ROWS} lines (expected $((N_SIMS + 1)))" 1>&2
+        safe_exit 3
+    fi
+    gzip -c ${OUT} > ${FINAL}.tmp && mv ${FINAL}.tmp ${FINAL} && rm ${OUT}
     check_exit_status "move output to staging" $?
 fi
 

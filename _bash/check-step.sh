@@ -448,6 +448,13 @@ case "${STEP_PATH}" in
                     { n++; s += $c; if ($c > mx) mx = $c }
                     END { if (n) printf "%s: %d simulations, mean %.0f s, max %.0f s each\n", m, n, s / n, mx }'
             done
+            # Batches in progress or stopped partway (rows kept on
+            # staging until the batch finishes; `01-abc-sims.sh`):
+            local pd=${S}/dna/abc/sims/partial
+            if ls ${pd}/*.tsv > /dev/null 2>&1; then
+                echo "Partial batches on staging: $(ls ${pd}/*.tsv | wc -l)" \
+                    "($(cat ${pd}/*.tsv | grep -vc '^model') finished simulations)"
+            fi
             local obs=${S}/dna/abc/abc-observed-stats.tsv
             [ -f "${obs}" ] && echo "Observed statistics: $(($(wc -l < ${obs}) - 1)) (expected 258)"
         } ;;

@@ -46,6 +46,19 @@ grep -v -E '^main,(observed,0|M[1-5],1),' abc_info.txt > logs/01-abc-sims/rest.t
 sed 's|^queue \(.*\) from .*|queue \1 from logs/01-abc-sims/rest.txt|' 01-abc-sims.sub | condor_submit -
 ```
 
+Simulations are saved as they finish (since 2026-12-04): each row goes
+to `sims/partial/abc-<variant>-<model>-b<batch>.tsv` on staging, a
+restarted job resumes after the last finished seed, and the finished
+batch is gzipped to `sims/` (`01-abc-sims.sh`; `abc-stats.R`,
+`resume_rows`; local check `../tests/abc-resume-check.R`). So a batch
+evicted or held at CHTC's 72-h limit loses at most the simulation in
+progress; release a held one to continue it:
+```
+condor_release <cluster>.<proc>
+```
+Splitting (below) is still useful to run one batch's simulations in
+parallel.
+
 Batches held at CHTC's 72-h limit: add them to `abc_split` in
 `_R/make-job-lists.R` (a new round), run it locally, push, and `git pull`
 here. That writes `abc_split.txt` (all parts; `check-step.sh` counts the

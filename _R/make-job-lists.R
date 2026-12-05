@@ -234,6 +234,9 @@ write_csv(abc_rows(abc_lists[[abc_submit]]), "_bash/04-diversity/abc_info.txt",
 #' Round 4 (2026-12-02): `older` M3 357, held at 72 h.
 #' Round 5 (2026-12-03): `older` M4 22, 40, 42, 90, 199, 260, 271, held at
 #' 72 h.
+#' Round 6: `older` M4 147, held at 72 h.
+#' Round 7 (2026-12-04): `older` M2 12 and M4 20, 281, 395, held at 72 h;
+#' one simulation per job.
 abc_split <- bind_rows(
     tibble(round = 1L, variant = "older", model = "M1", n_part = 1L,
            batch = c(31L, 45L, 46L, 86L, 113L, 163L, 166L, 195L, 222L, 264L)),
@@ -247,8 +250,11 @@ abc_split <- bind_rows(
     tibble(round = 5L, variant = "older", model = "M4", n_part = 1L,
            batch = c(22L, 40L, 42L, 90L, 199L, 260L, 271L)),
     tibble(round = 6L, variant = "older", model = "M4", n_part = 1L,
-           batch = 147L))
-abc_split_submit_rounds <- 6L
+           batch = 147L),
+    tibble(round = 7L, variant = "older", n_part = 1L,
+           model = c("M2", "M4", "M4", "M4"),
+           batch = c(12L, 20L, 281L, 395L)))
+abc_split_submit_rounds <- 7L
 abc_split_rows <- abc_split |>
     left_join(abc_rows(bind_rows(abc_lists)), by = c("variant", "model", "batch")) |>
     mutate(part = map2(n_sims, n_part, \(n, k) seq_len(n %/% k))) |>

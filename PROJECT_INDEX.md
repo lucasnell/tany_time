@@ -278,6 +278,8 @@ by site rule → `_data/abc-stats-check.txt`) and `abc-sim-check.R`
 drop, immigration, sequencing error → `_data/abc-sim-check.txt`; needs a
 python with msprime in `ABC_PYTHON`); `abc-older-check.R` (the `older`
 variant: pre-1977 expansion and contraction → `_data/abc-older-check.txt`);
+`abc-resume-check.R` (simulation batches resume after a run stops
+partway: seeds, kept rows, cut-short last line; stand-in simulator),
 `abc-split-check.sh` (`04-diversity/abc-combine-split.sh` and
 `check-step.sh` on batches rerun in parts; fake staging, prints PASS/FAIL).
 Local checks of pipeline behavior: `baypass-drop-pools-test.sh`
