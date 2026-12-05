@@ -967,7 +967,19 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         chunks submitted at 6 GB memory (cluster 12750509; list
         `logs/05-freebayes/regions_rest.txt` on the submit server, all
         chunks but CONTIG45_002); indels analysed as one set, not thinned
-        into subsamples. When they finish: `check-step.sh
+        into subsamples. 2026-12-04: CONTIG37_002 held at 6 GB memory
+        after 5.8 h (other finished chunks peaked at ~1.5 GB); memory
+        raised to 16 GB with `condor_qedit` and released. CONTIG39_003
+        failed (exit 8): freebayes exited 0, but `bcftools norm` found a
+        record at CONTIG39:4114804 with 8 columns instead of 35 (no
+        FORMAT or sample columns) and stopped; raw.vcf was in job scratch
+        and is gone. Cause unknown (the job also disconnected and
+        reconnected once). Owner (2026-12-04): `05-freebayes.sh` now logs
+        records with the wrong number of fields and, if `bcftools` fails,
+        keeps raw.vcf and norm.err in `/staging/l/lnell/dna/freebayes/failed/`
+        (local check `_bash/tests/freebayes-norm-fail-test.sh`, PASS);
+        CONTIG39_003 resubmitted with it (first logs kept as
+        `logs/05-freebayes/CONTIG39_003.*.fail1`). When they finish: `check-step.sh
         02-allele-freqs/05-freebayes`, copy the VCFs to
         `tany_dir("freebayes")`, then write the combine/filter step.
         Combine/filter, BayPass, and POD steps come after.

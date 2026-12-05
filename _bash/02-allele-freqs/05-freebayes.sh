@@ -109,9 +109,26 @@ freebayes -f ${GENOME} -r ${REGION} \
     > raw.vcf
 check_exit_status "freebayes" $?
 
+#' Records whose number of tab-separated fields differs from the header's
+#' (CONTIG39_003 failed in `bcftools norm` on a record with 8 fields
+#' instead of 35, 2026-12-04): count and first 5, for the log.
+awk -F'\t' '/^#CHROM/ { n = NF; next } /^#/ { next }
+    NF != n { bad++; if (bad <= 5) print "  " $1 ":" $2 " has " NF " fields (header " n ")" }
+    END { print "Records with the wrong number of fields: " bad + 0 }' raw.vcf
+
 bcftools norm -f ${GENOME} -a -m -any raw.vcf 2> norm.err \
     | bcftools view -v indels -Oz -o ${OUT_VCF}
-check_exit_status "bcftools norm/view" $?
+#' On failure, keep raw.vcf and norm.err on staging (`failed/`) so the
+#' records bcftools rejects can be inspected (owner, 2026-12-04).
+NORM_STATUS=("${PIPESTATUS[@]}")
+if [ "${NORM_STATUS[0]}" != "0" ] || [ "${NORM_STATUS[1]}" != "0" ]; then
+    echo "bcftools norm/view exit statuses: ${NORM_STATUS[*]}" 1>&2
+    mkdir -p ${PARENT_DIR_OUT}/failed
+    gzip -c raw.vcf > ${PARENT_DIR_OUT}/failed/raw_${CHUNK}.vcf.gz
+    cp norm.err ${PARENT_DIR_OUT}/failed/norm_${CHUNK}.err
+    echo "Kept ${PARENT_DIR_OUT}/failed/raw_${CHUNK}.vcf.gz and norm_${CHUNK}.err" 1>&2
+fi
+check_exit_status "bcftools norm/view" $(( NORM_STATUS[0] + NORM_STATUS[1] ))
 bcftools index ${OUT_VCF}
 check_exit_status "bcftools index" $?
 

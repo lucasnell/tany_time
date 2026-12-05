@@ -278,6 +278,9 @@ by site rule → `_data/abc-stats-check.txt`) and `abc-sim-check.R`
 drop, immigration, sequencing error → `_data/abc-sim-check.txt`; needs a
 python with msprime in `ABC_PYTHON`); `abc-older-check.R` (the `older`
 variant: pre-1977 expansion and contraction → `_data/abc-older-check.txt`);
+`freebayes-norm-fail-test.sh` (the `bcftools norm/view` step of
+`05-freebayes.sh` keeps raw.vcf and norm.err on failure and reports
+records with the wrong number of fields; stand-in `bcftools`),
 `abc-resume-check.R` (simulation batches resume after a run stops
 partway: seeds, kept rows, cut-short last line; stand-in simulator),
 `abc-split-check.sh` (`04-diversity/abc-combine-split.sh` and
