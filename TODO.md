@@ -591,8 +591,10 @@ Follow `_bash/RERUN-CHECKLIST.md`.
          (25 jobs) (cluster 12745595). 2026-12-04: all idle `abc-sims`
          jobs held (owner: BayPass covariate runs first; release with
          `condor_release -constraint 'JobBatchName == "abc-sims" &&
-         HoldReasonCode == 1'`). Round 7: M2 12, M4 20, 281, 395 held at
-         72 h (100 one-simulation jobs). Since 2026-12-04, simulations
+         (HoldReasonCode == 1 || HoldReasonCode == 15)'`; 15 = submitted
+         on hold). Round 7: M2 12, M4 20, 281, 395 held at 72 h, removed,
+         and resubmitted on hold as 100 one-simulation jobs (cluster
+         12755963). Since 2026-12-04, simulations
          are saved to staging as they finish and restarted jobs resume
          (owner chose this over splitting all idle M5 parts;
          `_bash/04-diversity/README.md`), so held jobs can be released
