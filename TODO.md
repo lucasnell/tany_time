@@ -591,8 +591,9 @@ Follow `_bash/RERUN-CHECKLIST.md`.
          (25 jobs) (cluster 12745595). 2026-12-04: all idle `abc-sims`
          jobs held (owner: BayPass covariate runs first; release with
          `condor_release -constraint 'JobBatchName == "abc-sims" &&
-         (HoldReasonCode == 1 || HoldReasonCode == 15)'`; 15 = submitted
-         on hold). Round 7: M2 12, M4 20, 281, 395 held at 72 h, removed,
+         (HoldReasonCode == 1 || HoldReasonCode == 15 || HoldReasonCode ==
+         21)'`; 15 = submitted on hold, 21 = held at 72 h: M1 247 and M3
+         47 on 2026-12-07, run with the old code, so nothing saved). Round 7: M2 12, M4 20, 281, 395 held at 72 h, removed,
          and resubmitted on hold as 100 one-simulation jobs (cluster
          12755963). Since 2026-12-04, simulations
          are saved to staging as they finish and restarted jobs resume
@@ -979,7 +980,12 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         keeps raw.vcf and norm.err in `/staging/l/lnell/dna/freebayes/failed/`
         (local check `_bash/tests/freebayes-norm-fail-test.sh`, PASS);
         CONTIG39_003 resubmitted with it (first logs kept as
-        `logs/05-freebayes/CONTIG39_003.*.fail1`). When they finish: `check-step.sh
+        `logs/05-freebayes/CONTIG39_003.*.fail1`); the rerun passed
+        2026-12-05 (15.3 h; 0 records with the wrong number of fields;
+        31,116 indel records), so the first failure was probably a
+        one-off write problem. ap2001's schedd was down 2026-12-06 to
+        12-07 after an unannounced restart; CONTIG37_002 (16 GB) restarted
+        from scratch 2026-12-07. When they finish: `check-step.sh
         02-allele-freqs/05-freebayes`, copy the VCFs to
         `tany_dir("freebayes")`, then write the combine/filter step.
         Combine/filter, BayPass, and POD steps come after.
