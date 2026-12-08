@@ -985,7 +985,21 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         31,116 indel records), so the first failure was probably a
         one-off write problem. ap2001's schedd was down 2026-12-06 to
         12-07 after an unannounced restart; CONTIG37_002 (16 GB) restarted
-        from scratch 2026-12-07. When they finish: `check-step.sh
+        from scratch 2026-12-07 and passed 2026-12-08 (15.6 h in its last
+        run; peak 11.9 GB; 0 records with the wrong number of fields;
+        41,136 indel records). `check-step.sh` 2026-12-08: 76 of 77
+        chunks pass (1,943,323 indel records). CONTIG38_003 had also
+        failed, on 2026-12-04 with the old script (exit 8; `bcftools
+        norm`: "Extreme FORMAT/AO value encountered and set to missing"
+        at CONTIG38:4124215, then 1 of 35 sample columns), so no raw.vcf
+        was kept. Since the identical CONTIG39_003 rerun passed, both
+        failures look non-deterministic. CONTIG38_003 resubmitted with the
+        current script 2026-12-08 at priority 10 (cluster 12783492; first
+        logs kept as `CONTIG38_003.*.fail1`; a duplicate submission,
+        12783493, was removed before it started, and its submit and abort
+        events share the log). Then copy the VCFs to
+        `tany_dir("freebayes")` and sync both drives (owner approved; no
+        data drive connected 2026-12-08). When they finish: `check-step.sh
         02-allele-freqs/05-freebayes`, copy the VCFs to
         `tany_dir("freebayes")`, then write the combine/filter step.
         Combine/filter, BayPass, and POD steps come after.
