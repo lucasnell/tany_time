@@ -14,8 +14,9 @@
 - [ ] **Covariate timing and environmental covariates in BayPass
       (`_R/env-design.md`; decisions 2026-12-04).** Covariate files, job
       list (`baypass_beta_env_info.txt`, 210 jobs, mp075), and job-script
-      changes written and tested locally; next: commit, push, submit
-      (`_bash/RERUN-CHECKLIST.md`, L2), then BF-only summaries (L3). No
+      changes written and tested locally; all 210 jobs passed
+      2026-12-08 and the outputs are on both drives
+      (`_bash/RERUN-CHECKLIST.md`, L2). Next: BF-only summaries (L3). No
       PODs before the January 2027 talk.
 - [ ] **Later:** run the new covariates for mp050 and mp100 (owner,
       2026-12-04: mp075 only for now); PODs for them if any result is to
@@ -999,8 +1000,8 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         12783493, was removed before it started, and its submit and abort
         events share the log). The 76 finished chunks (152 VCF and index
         files, 1.3 GB) copied to LAN_4TB_SSD `tany_time/freebayes/`
-        2026-12-08 (MD5s match staging); still to do: CONTIG38_003 when
-        it finishes, and sync to lan_images4 when it's connected. When they finish: `check-step.sh
+        2026-12-08 (MD5s match staging) and synced to lan_images4 (MD5s
+        match); still to do: CONTIG38_003 when it finishes. When they finish: `check-step.sh
         02-allele-freqs/05-freebayes`, copy the VCFs to
         `tany_dir("freebayes")`, then write the combine/filter step.
         Combine/filter, BayPass, and POD steps come after.

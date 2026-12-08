@@ -676,12 +676,18 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       `_bash/tests/baypass-drop-pools-test.sh` (PASS 2026-12-04, also on
       the real mp075 subsample-1 inputs with `d13C_1`: 321,351 SNPs, 16
       pools). Commit and push, then `git pull` on the submit server.
-- [ ] **L2.** `03-baypass-beta` with the new list:
+- [x] **L2.** `03-baypass-beta` with the new list:
       `condor_submit InfoFile=baypass_beta_env_info.txt 03-baypass-beta.sub`
       (from `_bash/03-select-time/`). Check the first `d13C_1` job's
       `.out` reports "Pools used: 16" and the others 17. Check with
       `BETA_INFO=baypass_beta_env_info.txt ./check-step.sh 03-select-time/03-baypass-beta`.
       Copy outputs to `tany_dir("baypass-beta")` on both drives.
+      Submitted 2026-12-04 (cluster 12755990); PASS 2026-12-08 (210 of
+      210; per-covariate medians 27.4-28.8 h, longest 39.6 h,
+      mp075-sub1-d13C_6-run2; 7 jobs restarted after the ap2001 outage
+      of 2026-12-06/07). `d13C_1` jobs used 16 pools, the rest 17.
+      Outputs (210 x ~238 MB) copied to both drives via `transfer.chtc`
+      2026-12-08 (MD5s match staging).
 - [ ] **L3.** Local BF-only summaries (no PODs; `_R/env-design.md`,
       section 7): extend `_R/baypass-read-bf.R` and
       `_R/baypass-analysis.R` to the new covariates.
