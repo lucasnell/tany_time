@@ -31,7 +31,10 @@ mechanism (larval selection windows end at t, mating at t−1; w = 1 and
 temperature and δ13C (Botsch et al. 2024 data), and cohort, each its own
 scan, mp075 only (210 jobs, all passed 2026-12-08); no new PODs before the
 January 2027 talk, so these runs report median BFs only
-(`_data/baypass-env-summary.txt`).
+(`_data/baypass-env-summary.txt`; report `_plots/baypass-env-report.html`).
+`hm_logN_6` is no longer used (owner, 2026-12-08); in reports, `logN`
+and `logN_lag1` are named `logN_larval1` and `logN_adult1` to match the
+2026-12 convention (BayPass file names unchanged).
 Candidates are called by Storey q-values from empirical p-values against
 pseudo-observed null data (PODs), the POD null shifted for the real
 data's higher P(δ) (owner, 2026-11-30); with the 17 pools there are none

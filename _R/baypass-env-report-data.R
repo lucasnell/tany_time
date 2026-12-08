@@ -2,7 +2,8 @@
 #' Data for the HTML report of the BayPass covariates timed by mechanism
 #' (`_plots/baypass-env-report.html`): the same numbers as
 #' `_R/baypass-env-summary.R`, plus the genome positions of each
-#' covariate's top 50 SNPs. Sources `_R/baypass-env-summary.R`.
+#' covariate's top 50 SNPs, with the covariates renamed and defined
+#' (below). Sources `_R/baypass-env-summary.R`.
 #'
 #' Output: `_data/baypass-env-report.json` and the page,
 #' `_plots/baypass-env-report.html` (from `_R/baypass-env-report.html.in`).
@@ -35,6 +36,30 @@ top_snps <- bf_df |>
               bf = round(bf_db, 2), z = round(z, 2),
               rel_depth = round(rel_depth, 2))
 
+#' Names in the report follow the 2026-12 convention (`<agent>_<w>`, with
+#' `adult`/`larval` for abundance; owner, 2026-12-08): the 2026-11 runs
+#' `logN` and `logN_lag1` are shown as `logN_larval1` and `logN_adult1`.
+#' `hm_logN_6` is left out (no longer used; owner, 2026-12-08). BayPass
+#' file names are unchanged.
+rpt_names <- c(logN_lag1 = "logN_adult1", logN_adult6 = "logN_adult6",
+               logN = "logN_larval1", logN_larval6 = "logN_larval6",
+               wtemp_1 = "wtemp_1", wtemp_6 = "wtemp_6",
+               d13C_1 = "d13C_1", d13C_6 = "d13C_6", cohort = "cohort")
+rn <- \(x) unname(rpt_names[as.character(x)])
+defs <- tribble(
+    ~covariate,     ~agent,                        ~value,                                       ~window,       ~pools, ~pod,
+    "logN_adult1",  "Abundance at mating",         "log(1 + N), N = SN trap count",              "t-1",         17L,    TRUE,
+    "logN_adult6",  "Abundance at mating",         "log(1 + N), arithmetic mean",                "t-6 to t-1",  17L,    FALSE,
+    "logN_larval1", "Abundance during larval growth", "log(1 + N), N = SN trap count",           "t",           17L,    TRUE,
+    "logN_larval6", "Abundance during larval growth", "log(1 + N), arithmetic mean",             "t-5 to t",    17L,    FALSE,
+    "wtemp_1",      "Water temperature during larval growth", "mean water temperature, z within cohort", "t",  17L,    FALSE,
+    "wtemp_6",      "Water temperature during larval growth", "the same, mean over generations", "t-5 to t",    17L,    FALSE,
+    "d13C_1",       "Food quality during larval growth", "δ13C of adults minus cohort mean",     "t",           16L,    FALSE,
+    "d13C_6",       "Food quality during larval growth", "the same, mean over measured generations", "t-5 to t", 17L,  FALSE,
+    "cohort",       "Season (seasonally fluctuating selection)", "1 = after mid-July (b), 0 = before (a)", "t", 17L, FALSE)
+stopifnot(setequal(defs$covariate, rpt_names))
+keep <- names(rpt_names)
+
 exp_tab <- dist_tab |>
     filter(covariate %in% old_covs) |>
     left_join(pod_tab |> select(covariate, pod_snps = snps,
@@ -47,22 +72,29 @@ exp_tab <- dist_tab |>
 out <- list(
     snps_before = n_all,
     snps_after = n_distinct(bf_df$sub, bf_df$mrk),
-    covariates = tibble(covariate = cov_levels,
-                        label = unname(cov_labels[cov_levels])),
+    covariates = defs,
     dist = dist_tab |>
+        filter(covariate %in% keep) |>
         mutate(covariate = as.character(covariate),
                across(c(q50, q99, q999, q9999, max), \(x) round(x, 2))) |>
-        left_join(exp_tab, by = "covariate"),
+        left_join(exp_tab, by = "covariate") |>
+        mutate(covariate = rn(covariate)),
     pod = pod_tab |>
-        mutate(covariate = as.character(covariate),
+        filter(covariate %in% keep) |>
+        mutate(covariate = rn(covariate),
                across(c(q50, q99, q999, q9999, max), \(x) round(x, 2))),
     top_regions = top_regions |>
-        mutate(covariate = as.character(covariate),
+        filter(covariate %in% keep) |>
+        mutate(covariate = rn(covariate),
                contig = as.character(contig),
                across(c(max_bf, max_z, min_rel_depth), \(x) round(x, 2))),
     beyond_null = bn_wide |>
-        mutate(across(all_of(cov_levels), \(x) round(x, 2))),
-    top_snps = top_snps,
+        select(region, snps_mp075, all_of(keep)) |>
+        rename_with(rn, all_of(keep)) |>
+        mutate(across(all_of(unname(rpt_names)), \(x) round(x, 2))),
+    top_snps = top_snps |>
+        filter(covariate %in% keep) |>
+        mutate(covariate = rn(covariate)),
     contigs = contig_len |>
         mutate(contig = as.character(contig)) |>
         select(contig, offset, len))

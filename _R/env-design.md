@@ -157,7 +157,15 @@ sizes, and Ω in the job (`_bash/tests/baypass-drop-pools-test.sh`).
   `hm_logN_6`; whether to rerun it with `logN_adult6` is the owner's
   call after these runs.
 
-## 8. Files
+## 8. Changes
+
+- 2026-12-08 (owner): `hm_logN_6` is no longer used. In reports the
+  2026-11 covariates `logN` and `logN_lag1` are named `logN_larval1`
+  and `logN_adult1`; BayPass files keep their names. Most of the 16
+  beyond-null regions were called with `hm_logN_6`'s POD; they're still
+  shown as a fixed set of regions.
+
+## 9. Files
 
 - `_R/baypass-covariates.R`: covariate (`.txt`) and pool-mask (`.pools`)
   files for all ten covariates; `_data/baypass-covariates.csv`. The three

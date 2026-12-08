@@ -87,15 +87,21 @@ code { font: 12.5px var(--font-mono); }
   <header>
     <div class="eyebrow">T. gracilentus · BayPass AUX · mp075 · 2026-12-08</div>
     <h1>BayPass covariates timed by mechanism</h1>
-    <p class="lede">Median Bayes factors (dB, over 10 runs) for seven new covariates: abundance during mating and during larval growth over 6 generations, water temperature and δ13C over 1 and 6 generations, and cohort. The three 2026-11 covariates are shown beside them for comparison.</p>
+    <p class="lede">Median Bayes factors (dB, over 10 runs) of nine BayPass covariates, each timed by when its selective agent would act: abundance at mating and during larval growth, water temperature, δ13C, and cohort. Two of them, <code>logN_adult1</code> and <code>logN_larval1</code>, come from the 2026-11 runs and have a POD null.</p>
     <div class="facts" id="facts"></div>
-    <p class="note"><b>Uncalibrated.</b> No pseudo-observed null data (PODs) were simulated for the 2026-12 covariates, so no SNP is called beyond the null, and the BFs aren't comparable across covariates as evidence for one mechanism over another (<code>_R/env-design.md</code>, section 6). Only the 2026-11 covariates have a null to compare with.</p>
+    <p class="note"><b>Uncalibrated.</b> No pseudo-observed null data (PODs) were simulated for the seven covariates added in 2026-12, so no SNP is called beyond the null, and the BFs aren't comparable across covariates as evidence for one mechanism over another (<code>_R/env-design.md</code>, section 6). Only <code>logN_adult1</code> and <code>logN_larval1</code> have a null to compare with.</p>
   </header>
 
   <section>
+    <h2>Covariates</h2>
+    <p class="caption">t is the sampled generation (two per year: a before mid-July, b after). Windows for selection on larvae end at t, the sampled adults' own larval period; windows for selection at mating end at t−1, since mating success shows up only in the next generation. A window's value is the mean over its generations. Temperature and δ13C are from Botsch et al. 2024 (Dryad); N is the SN trap count.</p>
+    <div class="scroll"><table id="defs"></table></div>
+  </section>
+
+  <section>
     <h2>How many SNPs reach high BFs</h2>
-    <p class="caption">SNPs whose median BF is at least 20 dB (left) or 30 dB (right). For the 2026-11 covariates, the black tick is the count expected from their POD null alone: the POD's count scaled to 949,012 real SNPs.</p>
-    <div class="legend"><span><span class="swatch" style="background:var(--bar)"></span>Real SNPs</span><span><span class="tick-key"></span>Expected under the POD null (2026-11 covariates only)</span></div>
+    <p class="caption">SNPs whose median BF is at least 20 dB (left) or 30 dB (right). For <code>logN_adult1</code> and <code>logN_larval1</code>, the black tick is the count expected from their POD null alone: the POD's count scaled to 949,012 real SNPs.</p>
+    <div class="legend"><span><span class="swatch" style="background:var(--bar)"></span>Real SNPs</span><span><span class="tick-key"></span>Expected under the POD null (covariates with a POD only)</span></div>
     <div class="figs2">
       <div class="fig"><h3>Median BF ≥ 20 dB</h3><div class="scroll"><svg id="bar20" role="img" aria-label="SNPs with median BF of at least 20 dB, by covariate"></svg></div></div>
       <div class="fig"><h3>Median BF ≥ 30 dB</h3><div class="scroll"><svg id="bar30" role="img" aria-label="SNPs with median BF of at least 30 dB, by covariate"></svg></div></div>
@@ -104,7 +110,7 @@ code { font: 12.5px var(--font-mono); }
 
   <section>
     <h2>Distribution of median BF</h2>
-    <p class="caption">Percentiles of the median BF per SNP (dB). Ceiling: SNPs at the BF ceiling (59.96 dB) in all 10 runs. Bottom rows: the POD null of the 2026-11 covariates (393,799 simulated SNPs after the same depth filter); each covariate has its own null.</p>
+    <p class="caption">Percentiles of the median BF per SNP (dB). Ceiling: SNPs at the BF ceiling (59.96 dB) in all 10 runs. Bottom rows: the POD nulls of <code>logN_adult1</code> and <code>logN_larval1</code> (393,799 simulated SNPs after the same depth filter); each covariate has its own null.</p>
     <div class="scroll"><table id="dist"></table></div>
   </section>
 
@@ -116,8 +122,8 @@ code { font: 12.5px var(--font-mono); }
   </section>
 
   <section>
-    <h2>The 16 regions beyond the null in 2026-11</h2>
-    <p class="caption">Maximum median BF (dB) over each region's mp075 SNPs, for every covariate. The regions were called beyond the null for the covariate listed in the 2026-11 runs (mp050 or mp075). Two regions have no mp075 SNP passing the depth filter (blank).</p>
+    <h2>The 16 regions beyond the null in the 2026-11 runs</h2>
+    <p class="caption">Maximum median BF (dB) over each region's mp075 SNPs, for every covariate. The regions are those whose SNPs were beyond the POD null in the 2026-11 runs (mp050 or mp075). Two regions have no mp075 SNP passing the depth filter (blank).</p>
     <div class="legend"><span>BF below 0 dB<span class="ramp"></span>60 dB</span></div>
     <div class="scroll"><table class="heat" id="heat"></table></div>
   </section>
@@ -140,9 +146,9 @@ code { font: 12.5px var(--font-mono); }
 <script>
 (function () {
   const D = JSON.parse(document.getElementById("data").textContent);
-  const OLD = ["hm_logN_6", "logN", "logN_lag1"];
+  const OLD = D.covariates.filter(c => c.pod).map(c => c.covariate);
   const covs = D.covariates.map(c => c.covariate);
-  const label = Object.fromEntries(D.covariates.map(c => [c.covariate, c.label]));
+  const label = Object.fromEntries(D.covariates.map(c => [c.covariate, `${c.agent}, ${c.window}`]));
   const dist = Object.fromEntries(D.dist.map(r => [r.covariate, r]));
   const fmtInt = n => n.toLocaleString("en-US");
   const NS = "http://www.w3.org/2000/svg";
@@ -177,8 +183,8 @@ code { font: 12.5px var(--font-mono); }
   function bars(id, key, ekey) {
     const svg = document.getElementById(id);
     svg.innerHTML = "";
-    const W = 440, lw = 190, rh = 22, top = 8, groupGap = 18;
-    const H = top + covs.length * rh + groupGap + 26;
+    const W = 440, lw = 110, rh = 22, top = 8;
+    const H = top + covs.length * rh + 26;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.setAttribute("width", W); svg.style.maxWidth = "100%"; svg.style.height = "auto";
     const vals = covs.map(c => Math.max(dist[c][key], dist[c][ekey] || 0));
@@ -186,12 +192,11 @@ code { font: 12.5px var(--font-mono); }
     const step = max > 300 ? 200 : max > 60 ? 20 : 10;
     const xmax = Math.ceil(max / step) * step;
     const x = v => lw + (W - lw - 40) * v / xmax;
-    const yOf = i => top + i * rh + (i >= OLD.length ? groupGap : 0);
+    const yOf = i => top + i * rh;
     for (let v = 0; v <= xmax; v += step) {
       el("line", { x1: x(v), x2: x(v), y1: top - 4, y2: H - 22, class: "grid" }, svg);
       el("text", { x: x(v), y: H - 8, "text-anchor": "middle" }, svg, fmtInt(v));
     }
-    el("text", { x: 0, y: top + OLD.length * rh + groupGap / 2 + 4, class: "lab", style: "font-size:10.5px;letter-spacing:.06em" }, svg, "2026-12 (NO POD)");
     covs.forEach((c, i) => {
       const y = yOf(i), r = dist[c];
       el("text", { x: lw - 8, y: y + rh / 2 + 4, "text-anchor": "end", class: "lab" }, svg, c);
@@ -210,16 +215,14 @@ code { font: 12.5px var(--font-mono); }
 
   function distTable() {
     const t = document.getElementById("dist");
-    const head = `<tr><th class="l">Covariate</th><th class="l">Mechanism, window</th><th>50%</th><th>99%</th><th>99.9%</th><th>99.99%</th><th>Max</th><th>≥ 20 dB</th><th>≥ 30 dB</th><th>Ceiling</th></tr>`;
+    const head = `<tr><th class="l">Covariate</th><th class="l">POD null</th><th>50%</th><th>99%</th><th>99.9%</th><th>99.99%</th><th>Max</th><th>≥ 20 dB</th><th>≥ 30 dB</th><th>Ceiling</th></tr>`;
     const row = (r, lab) => `<tr><td class="l">${r.covariate}</td><td class="l lbl">${lab}</td>` +
       ["q50", "q99", "q999", "q9999", "max"].map(k => `<td>${r[k].toFixed(1)}</td>`).join("") +
       `<td>${fmtInt(r.n_ge20)}</td><td>${fmtInt(r.n_ge30)}</td><td>${r.n_ceiling == null ? "" : r.n_ceiling}</td></tr>`;
-    let html = head + `<tr class="grp"><td colspan="10">2026-11 covariates</td></tr>`;
-    OLD.forEach(c => html += row(dist[c], label[c]));
-    html += `<tr class="grp"><td colspan="10">2026-12 covariates (no POD)</td></tr>`;
-    covs.filter(c => !OLD.includes(c)).forEach(c => html += row(dist[c], label[c]));
-    html += `<tr class="grp"><td colspan="10">POD null of the 2026-11 covariates</td></tr>`;
-    D.pod.forEach(r => html += row(r, "POD null"));
+    let html = head;
+    covs.forEach(c => html += row(dist[c], OLD.includes(c) ? "yes" : "none"));
+    html += `<tr class="grp"><td colspan="10">POD null (simulated SNPs)</td></tr>`;
+    D.pod.forEach(r => html += row(r, "null"));
     t.innerHTML = html;
   }
 
@@ -260,18 +263,15 @@ code { font: 12.5px var(--font-mono); }
   function heat() {
     const t = document.getElementById("heat");
     const lum = c => { const m = c.match(/\d+/g).map(Number); return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255; };
-    let html = `<tr><th class="l">Region</th><th class="l">Called for</th><th>SNPs</th>` + covs.map(c => `<th class="v" title="${label[c]}">${c}</th>`).join("") + `</tr>`;
+    let html = `<tr><th class="l">Region</th><th>SNPs</th>` + covs.map(c => `<th class="v" title="${label[c]}">${c}</th>`).join("") + `</tr>`;
     D.beyond_null.forEach(r => {
-      const called = r.beyond_in.split("; ").map(s => s.split(" ")[1]);
-      const calledU = [...new Set(called)].join(", ");
-      html += `<tr><td class="l">${r.region}</td><td class="l lbl">${calledU}</td><td>${r.snps_mp075}</td>`;
+      html += `<tr><td class="l">${r.region}</td><td>${r.snps_mp075}</td>`;
       covs.forEach(c => {
         const v = r[c];
         if (v == null) { html += `<td class="c"></td>`; return; }
         const bgc = seq(v / 60);
         const fg = lum(bgc) > 0.5 ? "#16181a" : "#f4f6f5";
-        const w = called.includes(c) ? "font-weight:600;" : "";
-        html += `<td class="c" style="background:${bgc};color:${fg};${w}" title="${r.region}, ${c}: ${v.toFixed(1)} dB">${v.toFixed(0)}</td>`;
+        html += `<td class="c" style="background:${bgc};color:${fg};" title="${r.region}, ${c}: ${v.toFixed(1)} dB">${v.toFixed(0)}</td>`;
       });
       html += `</tr>`;
     });
@@ -291,7 +291,12 @@ code { font: 12.5px var(--font-mono); }
   sel.addEventListener("change", () => { try { localStorage.setItem("bp-cov", sel.value); } catch (e) {} topTable(); });
 
   function render() { bars("bar20", "n_ge20", "exp_ge20"); bars("bar30", "n_ge30", "exp_ge30"); strip(); heat(); }
-  distTable(); topTable(); render();
+  function defsTable() {
+    let html = `<tr><th class="l">Name</th><th class="l">Selective agent</th><th class="l">Value per generation</th><th class="l">Generations</th><th>Pools</th><th class="l">POD null</th></tr>`;
+    D.covariates.forEach(c => html += `<tr><td class="l">${c.covariate}</td><td class="l lbl">${c.agent}</td><td class="l lbl">${c.value}</td><td class="l">${c.window}</td><td>${c.pools}</td><td class="l lbl">${c.pod ? "yes (2026-11 runs)" : "no"}</td></tr>`);
+    document.getElementById("defs").innerHTML = html;
+  }
+  defsTable(); distTable(); topTable(); render();
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 })();
