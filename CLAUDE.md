@@ -30,7 +30,8 @@ mechanism (larval selection windows end at t, mating at t−1; w = 1 and
 6 generations), abundance as the arithmetic mean of log(1 + N), water
 temperature and δ13C (Botsch et al. 2024 data), and cohort, each its own
 scan, mp075 only (210 jobs, all passed 2026-12-08); no new PODs before the
-January 2027 talk, so these runs report median BFs only.
+January 2027 talk, so these runs report median BFs only
+(`_data/baypass-env-summary.txt`).
 Candidates are called by Storey q-values from empirical p-values against
 pseudo-observed null data (PODs), the POD null shifted for the real
 data's higher P(δ) (owner, 2026-11-30); with the 17 pools there are none

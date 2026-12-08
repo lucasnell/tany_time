@@ -9,6 +9,12 @@
 #' Writes `_data/baypass-bf.rds`, read by `_R/baypass-pod-threshold.R`
 #' (q-values), `_R/baypass-analysis.R`, and `_R/baypass-check-candidates.R`.
 #'
+#' With `bf_set <- "env"` set before sourcing, reads instead the covariates
+#' timed by mechanism (`_R/env-design.md`; mp075 only, 2026-12) and writes
+#' `_data/baypass-bf-env.rds` (same columns), read by
+#' `_R/baypass-env-summary.R`:
+#'   Rscript -e 'bf_set <- "env"; source("_R/baypass-read-bf.R")'
+#'
 
 library(tidyverse)
 
@@ -34,10 +40,20 @@ source("_R/data-dir.R")
 #'
 
 if (!exists("allow_partial")) allow_partial <- FALSE
+if (!exists("bf_set")) bf_set <- "rerun"
+stopifnot(bf_set %in% c("rerun", "env"))
 
 beta_dir <- tany_dir("baypass-beta")
-mp_tags <- c("mp050", "mp075", "mp100")
-covariates <- c("hm_logN_6", "logN", "logN_lag1")
+if (bf_set == "rerun") {
+    mp_tags <- c("mp050", "mp075", "mp100")
+    covariates <- c("hm_logN_6", "logN", "logN_lag1")
+    out_rds <- "_data/baypass-bf.rds"
+} else {
+    mp_tags <- "mp075"
+    covariates <- c("logN_adult6", "logN_larval6", "wtemp_1", "wtemp_6",
+                    "d13C_1", "d13C_6", "cohort")
+    out_rds <- "_data/baypass-bf-env.rds"
+}
 n_runs <- 10
 #' Largest possible BF: PIP = 1 in all NVAL = 5,000 samples, with prior
 #' P(delta = 1) mean 0.01 (BayPass reports 59.96 dB).
@@ -124,4 +140,4 @@ bf_df <- job_df |>
     arrange(tag, covariate, contig, pos)
 
 # For use in other analyses (all SNPs):
-write_rds(bf_df, "_data/baypass-bf.rds", compress = "gz")
+write_rds(bf_df, out_rds, compress = "gz")

@@ -16,8 +16,16 @@
       list (`baypass_beta_env_info.txt`, 210 jobs, mp075), and job-script
       changes written and tested locally; all 210 jobs passed
       2026-12-08 and the outputs are on both drives
-      (`_bash/RERUN-CHECKLIST.md`, L2). Next: BF-only summaries (L3). No
-      PODs before the January 2027 talk.
+      (`_bash/RERUN-CHECKLIST.md`, L2). BF-only summaries done
+      2026-12-08 (`_data/baypass-env-summary.txt`): the new covariates'
+      BF tails are about as large as those of the 2026-11 covariates,
+      which are near their POD null at >= 20 dB (e.g. `hm_logN_6` 449
+      SNPs vs. 424 expected; at >= 30 dB 67 vs. 39). `logN_adult6`
+      repeats `hm_logN_6`'s top regions (r 0.97); temperature, δ13C at
+      w = 6, and cohort don't reach high BFs in the 16 beyond-null
+      regions. No PODs before the January 2027 talk.
+- [ ] **ABC jobs released 2026-12-08** after the BayPass runs (all
+      `abc-sims` holds, including the 72-h holds M1 247 and M3 47).
 - [ ] **Later:** run the new covariates for mp050 and mp100 (owner,
       2026-12-04: mp075 only for now); PODs for them if any result is to
       be called beyond the null.

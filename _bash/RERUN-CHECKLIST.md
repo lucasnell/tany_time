@@ -688,6 +688,7 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       of 2026-12-06/07). `d13C_1` jobs used 16 pools, the rest 17.
       Outputs (210 x ~238 MB) copied to both drives via `transfer.chtc`
       2026-12-08 (MD5s match staging).
-- [ ] **L3.** Local BF-only summaries (no PODs; `_R/env-design.md`,
-      section 7): extend `_R/baypass-read-bf.R` and
-      `_R/baypass-analysis.R` to the new covariates.
+- [x] **L3.** Local BF-only summaries (no PODs; `_R/env-design.md`,
+      section 6): `bf_set <- "env"; source("_R/baypass-read-bf.R")`
+      (210 of 210 outputs) → `_R/baypass-env-summary.R`
+      (`_data/baypass-env-summary.txt`; 2026-12-08).

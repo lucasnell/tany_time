@@ -167,5 +167,8 @@ sizes, and Ω in the job (`_bash/tests/baypass-drop-pools-test.sh`).
   `.pools` transfer and pool dropping; job list chosen with
   `condor_submit InfoFile=baypass_beta_env_info.txt 03-baypass-beta.sub`.
 - `_bash/check-step.sh`: `BETA_INFO=baypass_beta_env_info.txt`.
-- To do after the runs: BF-only summaries in `_R/baypass-read-bf.R` and
-  `_R/baypass-analysis.R` (`_bash/RERUN-CHECKLIST.md`, L3).
+- BF-only summaries (2026-12-08): `_R/baypass-read-bf.R` with
+  `bf_set <- "env"` → `_data/baypass-bf-env.rds`; `_R/baypass-env-summary.R`
+  → `_data/baypass-env-summary.txt`, `baypass-env-top-regions.csv`,
+  `baypass-env-beyond-null.csv` (a separate script rather than
+  `_R/baypass-analysis.R`, which calls candidates from q-values).
