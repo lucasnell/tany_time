@@ -2,8 +2,9 @@
 #' Data for the HTML report of the BayPass covariates timed by mechanism
 #' (`_plots/baypass-env-report.html`): the same numbers as
 #' `_R/baypass-env-summary.R`, plus the genome positions of each
-#' covariate's top 50 SNPs, with the covariates renamed and defined
-#' (below). Sources `_R/baypass-env-summary.R`.
+#' covariate's top 50 SNPs and the genes and FlyBase hits at each top
+#' region, with the covariates renamed and defined (below). Sources
+#' `_R/baypass-env-summary.R` and `_R/baypass-env-top-genes.R`.
 #'
 #' Output: `_data/baypass-env-report.json` and the page,
 #' `_plots/baypass-env-report.html` (from `_R/baypass-env-report.html.in`).
@@ -13,6 +14,8 @@ library(tidyverse)
 library(jsonlite)
 
 source("_R/baypass-env-summary.R")
+#' Genes and FlyBase hits at the top regions (`_data/baypass-env-top-genes.csv`):
+source("_R/baypass-env-top-genes.R")
 
 #' Genome axis: contigs in assembly order, each as long as its last BayPass
 #' SNP (mp075), laid end to end.
@@ -92,6 +95,14 @@ out <- list(
         select(region, snps_mp075, all_of(keep)) |>
         rename_with(rn, all_of(keep)) |>
         mutate(across(all_of(unname(rpt_names)), \(x) round(x, 2))),
+    top_genes = genes |>
+        filter(covariate %in% keep) |>
+        mutate(covariate = rn(covariate),
+               fly = coalesce(fb_symbol, dmel_gene),
+               pident = round(pident, 1),
+               evalue = signif(evalue, 2)) |>
+        select(covariate, rank, tg_gene, dist, fly, fbgn, pident, evalue,
+               rbh),
     top_snps = top_snps |>
         filter(covariate %in% keep) |>
         mutate(covariate = rn(covariate)),
