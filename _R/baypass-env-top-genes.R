@@ -14,6 +14,8 @@
 #' gene (FBgn, current symbol): FlyBase FB2026_03
 #' `fbgn_NAseq_Uniprot` (`~/_data/flybase/`); where a UniProt entry maps to
 #' several FBgn, the lowest FBgn ID is kept, as in `_R/sexsel-gene-sets.R`.
+#' Full gene names: FlyBase FB2026_03 `fb_synonym` (`current_fullname`;
+#' downloaded 2026-12-08 from s3ftp.flybase.org, owner approved).
 #'
 #' Output: `_data/baypass-env-top-genes.csv` (one row per region and gene;
 #' regions with no gene within 10 kb have one row with no gene).
@@ -42,12 +44,22 @@ uni <- read_tsv(I(fb_lines), col_names = FALSE, col_select = 1:6,
     filter(org == "Dmel", !is.na(uniprot)) |>
     distinct(uniprot, fbgn, fb_symbol)
 
+syn_lines <- read_lines("~/_data/flybase/fb_synonym_fb_2026_03.tsv.gz")
+syn_lines <- syn_lines[!str_starts(syn_lines, "#") & syn_lines != ""]
+fullname <- read_tsv(I(syn_lines), col_names = FALSE, col_select = 1:4,
+                     col_types = cols(.default = "c"), quote = "") |>
+    set_names(c("fbgn", "org", "symbol", "fb_fullname")) |>
+    filter(org == "Dmel", str_starts(fbgn, "FBgn")) |>
+    distinct(fbgn, fb_fullname)
+stopifnot(!anyDuplicated(fullname$fbgn))
+
 orth <- read_csv("_data/sexsel-orthologs.csv", show_col_types = FALSE) |>
     left_join(uni, by = "uniprot", relationship = "many-to-many") |>
     arrange(tg_gene, fbgn) |>
     distinct(tg_gene, .keep_all = TRUE) |>
-    select(tg_gene, dmel_gene, uniprot, fbgn, fb_symbol, pident, evalue,
-           bitscore, rbh)
+    left_join(fullname, by = "fbgn") |>
+    select(tg_gene, dmel_gene, uniprot, fbgn, fb_symbol, fb_fullname,
+           pident, evalue, bitscore, rbh)
 
 genes <- regions |>
     mutate(g = pmap(list(contig, from, to), \(ctg, lo, hi) {
@@ -65,7 +77,8 @@ genes <- regions |>
     unnest(g) |>
     left_join(orth, by = "tg_gene") |>
     select(covariate, rank, contig, from, to, tg_gene, dist, dmel_gene,
-           fb_symbol, fbgn, uniprot, pident, evalue, bitscore, rbh)
+           fb_symbol, fb_fullname, fbgn, uniprot, pident, evalue, bitscore,
+           rbh)
 
 write_csv(genes, "_data/baypass-env-top-genes.csv")
 

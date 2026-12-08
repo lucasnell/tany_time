@@ -101,8 +101,8 @@ out <- list(
                fly = coalesce(fb_symbol, dmel_gene),
                pident = round(pident, 1),
                evalue = signif(evalue, 2)) |>
-        select(covariate, rank, tg_gene, dist, fly, fbgn, pident, evalue,
-               rbh),
+        select(covariate, rank, tg_gene, dist, fly, fb_fullname, fbgn,
+               pident, evalue, rbh),
     top_snps = top_snps |>
         filter(covariate %in% keep) |>
         mutate(covariate = rn(covariate)),
