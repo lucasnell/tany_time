@@ -997,9 +997,10 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         current script 2026-12-08 at priority 10 (cluster 12783492; first
         logs kept as `CONTIG38_003.*.fail1`; a duplicate submission,
         12783493, was removed before it started, and its submit and abort
-        events share the log). Then copy the VCFs to
-        `tany_dir("freebayes")` and sync both drives (owner approved; no
-        data drive connected 2026-12-08). When they finish: `check-step.sh
+        events share the log). The 76 finished chunks (152 VCF and index
+        files, 1.3 GB) copied to LAN_4TB_SSD `tany_time/freebayes/`
+        2026-12-08 (MD5s match staging); still to do: CONTIG38_003 when
+        it finishes, and sync to lan_images4 when it's connected. When they finish: `check-step.sh
         02-allele-freqs/05-freebayes`, copy the VCFs to
         `tany_dir("freebayes")`, then write the combine/filter step.
         Combine/filter, BayPass, and POD steps come after.
