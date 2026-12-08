@@ -23,7 +23,9 @@
       SNPs vs. 424 expected; at >= 30 dB 67 vs. 39). `logN_adult6`
       repeats `hm_logN_6`'s top regions (r 0.97); temperature, δ13C at
       w = 6, and cohort don't reach high BFs in the 16 beyond-null
-      regions. No PODs before the January 2027 talk.
+      regions. Report page: `_plots/baypass-env-report.html`
+      (`_R/baypass-env-report-data.R`). No PODs before the January 2027
+      talk.
 - [ ] **ABC jobs released 2026-12-08** after the BayPass runs (all
       `abc-sims` holds, including the 72-h holds M1 247 and M3 47).
 - [ ] **Later:** run the new covariates for mp050 and mp100 (owner,

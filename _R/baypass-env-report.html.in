@@ -1,0 +1,298 @@
+<title>BayPass Covariate Timing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column of figures and tables, lab-notebook density; figures run full column width. */
+:root {
+  --bg: #fbfbfa;
+  --panel: #f2f3f1;
+  --ink: #16181a;
+  --ink-2: #4b5054;
+  --ink-3: #7b8186;
+  --rule: #dcdfdd;
+  --rule-strong: #b9bebc;
+  --bar: #2a78d6;
+  --seq-lo: #e9f1fb;
+  --seq-hi: #0f417f;
+  --band: #eef0ee;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161819; --panel: #1e2122; --ink: #eceeed; --ink-2: #b7bcbf; --ink-3: #868c90;
+    --rule: #2d3133; --rule-strong: #454a4d; --bar: #3987e5;
+    --seq-lo: #1d2836; --seq-hi: #9cc6f7; --band: #1c1f20; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161819; --panel: #1e2122; --ink: #eceeed; --ink-2: #b7bcbf; --ink-3: #868c90;
+  --rule: #2d3133; --rule-strong: #454a4d; --bar: #3987e5;
+  --seq-lo: #1d2836; --seq-hi: #9cc6f7; --band: #1c1f20; color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--ink);
+  font: 15px/1.55 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+main { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: 30px; line-height: 1.15; letter-spacing: -0.005em; }
+h2 { font-size: 20px; line-height: 1.25; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--ink-2); }
+.eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+header { display: flex; flex-direction: column; gap: 10px; }
+section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.caption { font-size: 13px; color: var(--ink-2); max-width: 80ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font: 13px/1.4 var(--font-mono); color: var(--ink-2); }
+.facts b { color: var(--ink); font-weight: 500; }
+.note { border-left: 3px solid var(--rule-strong); padding: 8px 12px; background: var(--panel); font-size: 14px; max-width: 80ch; }
+.scroll { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 4px 10px; text-align: right; white-space: nowrap; }
+th { font: 500 12px/1.3 var(--font-body); color: var(--ink-2); border-bottom: 1px solid var(--rule-strong); }
+td { border-bottom: 1px solid var(--rule); font-family: var(--font-mono); }
+td.l, th.l { text-align: left; }
+td.lbl { font-family: var(--font-body); color: var(--ink-2); }
+tr.grp td { font: 600 11px/1 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); padding-top: 12px; border-bottom: none; }
+.figs2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.fig { min-width: 0; }
+.fig h3 { font: 600 13px/1.3 var(--font-body); margin: 0 0 6px; }
+svg text { fill: var(--ink-2); font: 11px var(--font-mono); }
+svg .lab { fill: var(--ink-2); font: 12px var(--font-body); }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+svg .axis { stroke: var(--rule-strong); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 12px; color: var(--ink-2); }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -2px; margin-right: 5px; }
+.ramp { display: inline-block; width: 120px; height: 10px; border-radius: 2px; vertical-align: -1px; margin: 0 6px; background: linear-gradient(90deg, var(--seq-lo), var(--seq-hi)); }
+.tick-key { display: inline-block; width: 2px; height: 14px; background: var(--ink); vertical-align: -3px; margin-right: 6px; }
+.heat td.c { min-width: 52px; text-align: center; }
+.heat th.v { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; padding: 6px 4px; height: 128px; vertical-align: bottom; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; }
+select { font: 13px var(--font-body); padding: 4px 8px; border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--bg); color: var(--ink); }
+select:focus-visible { outline: 2px solid var(--bar); outline-offset: 2px; }
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--ink); color: var(--bg); font: 12px/1.4 var(--font-mono); padding: 6px 8px; border-radius: 4px; max-width: 260px; }
+footer { font-size: 13px; color: var(--ink-2); display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--rule); padding-top: 14px; }
+code { font: 12.5px var(--font-mono); }
+@media (max-width: 560px) { h1 { font-size: 24px; } }
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">T. gracilentus · BayPass AUX · mp075 · 2026-12-08</div>
+    <h1>BayPass covariates timed by mechanism</h1>
+    <p class="lede">Median Bayes factors (dB, over 10 runs) for seven new covariates: abundance during mating and during larval growth over 6 generations, water temperature and δ13C over 1 and 6 generations, and cohort. The three 2026-11 covariates are shown beside them for comparison.</p>
+    <div class="facts" id="facts"></div>
+    <p class="note"><b>Uncalibrated.</b> No pseudo-observed null data (PODs) were simulated for the 2026-12 covariates, so no SNP is called beyond the null, and the BFs aren't comparable across covariates as evidence for one mechanism over another (<code>_R/env-design.md</code>, section 6). Only the 2026-11 covariates have a null to compare with.</p>
+  </header>
+
+  <section>
+    <h2>How many SNPs reach high BFs</h2>
+    <p class="caption">SNPs whose median BF is at least 20 dB (left) or 30 dB (right). For the 2026-11 covariates, the black tick is the count expected from their POD null alone: the POD's count scaled to 949,012 real SNPs.</p>
+    <div class="legend"><span><span class="swatch" style="background:var(--bar)"></span>Real SNPs</span><span><span class="tick-key"></span>Expected under the POD null (2026-11 covariates only)</span></div>
+    <div class="figs2">
+      <div class="fig"><h3>Median BF ≥ 20 dB</h3><div class="scroll"><svg id="bar20" role="img" aria-label="SNPs with median BF of at least 20 dB, by covariate"></svg></div></div>
+      <div class="fig"><h3>Median BF ≥ 30 dB</h3><div class="scroll"><svg id="bar30" role="img" aria-label="SNPs with median BF of at least 30 dB, by covariate"></svg></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Distribution of median BF</h2>
+    <p class="caption">Percentiles of the median BF per SNP (dB). Ceiling: SNPs at the BF ceiling (59.96 dB) in all 10 runs. Bottom rows: the POD null of the 2026-11 covariates (393,799 simulated SNPs after the same depth filter); each covariate has its own null.</p>
+    <div class="scroll"><table id="dist"></table></div>
+  </section>
+
+  <section>
+    <h2>Where each covariate's top SNPs fall</h2>
+    <p class="caption">The 50 SNPs with the highest median BF for each covariate, along the 45 contigs laid end to end (contigs alternate shading). Darker dots have higher BFs. Hover or tap a dot for its position and BF.</p>
+    <div class="legend"><span>BF 20 dB<span class="ramp"></span>60 dB</span></div>
+    <div class="scroll"><svg id="strip" role="img" aria-label="Genome positions of the top 50 SNPs per covariate"></svg></div>
+  </section>
+
+  <section>
+    <h2>The 16 regions beyond the null in 2026-11</h2>
+    <p class="caption">Maximum median BF (dB) over each region's mp075 SNPs, for every covariate. The regions were called beyond the null for the covariate listed in the 2026-11 runs (mp050 or mp075). Two regions have no mp075 SNP passing the depth filter (blank).</p>
+    <div class="legend"><span>BF below 0 dB<span class="ramp"></span>60 dB</span></div>
+    <div class="scroll"><table class="heat" id="heat"></table></div>
+  </section>
+
+  <section>
+    <h2>Top regions per covariate</h2>
+    <p class="caption">The covariate's 50 highest-BF SNPs, merged into regions when within 1,000 bp; the 10 regions with the highest BF. Min depth: lowest median relative read depth among the region's SNPs (SNPs below 0.5 were dropped).</p>
+    <div class="controls"><label for="cov-select">Covariate</label><select id="cov-select"></select></div>
+    <div class="scroll"><table id="top"></table></div>
+  </section>
+
+  <footer>
+    <div>Depth filter: SNPs with median relative read depth below 0.5 dropped from real and POD data. BFs: median over 10 runs; subsamples 1–3 stacked. <span id="foot-n"></span></div>
+    <div>Sources: <code>_R/baypass-read-bf.R</code> (<code>bf_set &lt;- "env"</code>) → <code>_data/baypass-bf-env.rds</code>; <code>_R/baypass-env-summary.R</code> → <code>_data/baypass-env-summary.txt</code>; <code>_R/baypass-env-report-data.R</code> → <code>_data/baypass-env-report.json</code> and this page. Design: <code>_R/env-design.md</code>.</div>
+  </footer>
+</main>
+<div id="tip" hidden></div>
+
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById("data").textContent);
+  const OLD = ["hm_logN_6", "logN", "logN_lag1"];
+  const covs = D.covariates.map(c => c.covariate);
+  const label = Object.fromEntries(D.covariates.map(c => [c.covariate, c.label]));
+  const dist = Object.fromEntries(D.dist.map(r => [r.covariate, r]));
+  const fmtInt = n => n.toLocaleString("en-US");
+  const NS = "http://www.w3.org/2000/svg";
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const el = (tag, attrs, parent, text) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const hex2rgb = h => { h = h.replace("#", ""); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const seq = (t) => {
+    t = Math.max(0, Math.min(1, t));
+    const a = hex2rgb(css("--seq-lo")), b = hex2rgb(css("--seq-hi"));
+    return "rgb(" + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",") + ")";
+  };
+  const tip = document.getElementById("tip");
+  const showTip = (ev, html) => {
+    tip.innerHTML = html; tip.hidden = false;
+    const x = Math.min(ev.clientX + 12, window.innerWidth - tip.offsetWidth - 8);
+    const y = Math.max(8, ev.clientY - tip.offsetHeight - 10);
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  };
+  const hideTip = () => { tip.hidden = true; };
+
+  document.getElementById("facts").innerHTML =
+    `<span><b>${fmtInt(D.snps_after)}</b> SNPs after the depth filter (of ${fmtInt(D.snps_before)})</span>` +
+    `<span><b>17</b> SN pools (16 for δ13C, w = 1)</span><span><b>3</b> thinned subsamples × <b>10</b> runs</span>`;
+  document.getElementById("foot-n").textContent = "";
+
+  function bars(id, key, ekey) {
+    const svg = document.getElementById(id);
+    svg.innerHTML = "";
+    const W = 440, lw = 190, rh = 22, top = 8, groupGap = 18;
+    const H = top + covs.length * rh + groupGap + 26;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("width", W); svg.style.maxWidth = "100%"; svg.style.height = "auto";
+    const vals = covs.map(c => Math.max(dist[c][key], dist[c][ekey] || 0));
+    const max = Math.max(...vals);
+    const step = max > 300 ? 200 : max > 60 ? 20 : 10;
+    const xmax = Math.ceil(max / step) * step;
+    const x = v => lw + (W - lw - 40) * v / xmax;
+    const yOf = i => top + i * rh + (i >= OLD.length ? groupGap : 0);
+    for (let v = 0; v <= xmax; v += step) {
+      el("line", { x1: x(v), x2: x(v), y1: top - 4, y2: H - 22, class: "grid" }, svg);
+      el("text", { x: x(v), y: H - 8, "text-anchor": "middle" }, svg, fmtInt(v));
+    }
+    el("text", { x: 0, y: top + OLD.length * rh + groupGap / 2 + 4, class: "lab", style: "font-size:10.5px;letter-spacing:.06em" }, svg, "2026-12 (NO POD)");
+    covs.forEach((c, i) => {
+      const y = yOf(i), r = dist[c];
+      el("text", { x: lw - 8, y: y + rh / 2 + 4, "text-anchor": "end", class: "lab" }, svg, c);
+      const w = Math.max(1, x(r[key]) - lw);
+      const bar = el("rect", { x: lw, y: y + 4, width: w, height: rh - 8, rx: 2, fill: css("--bar") }, svg);
+      el("text", { x: lw + w + 5, y: y + rh / 2 + 4 }, svg, fmtInt(r[key]));
+      const tipHtml = `${c}<br>${label[c]}<br>${fmtInt(r[key])} SNPs` + (r[ekey] != null ? `<br>expected under POD null: ${r[ekey]}` : "");
+      const hit = el("rect", { x: 0, y: y, width: W, height: rh, fill: "transparent" }, svg);
+      hit.addEventListener("pointermove", ev => showTip(ev, tipHtml));
+      hit.addEventListener("pointerleave", hideTip);
+      if (r[ekey] != null) {
+        el("line", { x1: x(r[ekey]), x2: x(r[ekey]), y1: y + 1, y2: y + rh - 1, stroke: css("--ink"), "stroke-width": 2 }, svg);
+      }
+    });
+  }
+
+  function distTable() {
+    const t = document.getElementById("dist");
+    const head = `<tr><th class="l">Covariate</th><th class="l">Mechanism, window</th><th>50%</th><th>99%</th><th>99.9%</th><th>99.99%</th><th>Max</th><th>≥ 20 dB</th><th>≥ 30 dB</th><th>Ceiling</th></tr>`;
+    const row = (r, lab) => `<tr><td class="l">${r.covariate}</td><td class="l lbl">${lab}</td>` +
+      ["q50", "q99", "q999", "q9999", "max"].map(k => `<td>${r[k].toFixed(1)}</td>`).join("") +
+      `<td>${fmtInt(r.n_ge20)}</td><td>${fmtInt(r.n_ge30)}</td><td>${r.n_ceiling == null ? "" : r.n_ceiling}</td></tr>`;
+    let html = head + `<tr class="grp"><td colspan="10">2026-11 covariates</td></tr>`;
+    OLD.forEach(c => html += row(dist[c], label[c]));
+    html += `<tr class="grp"><td colspan="10">2026-12 covariates (no POD)</td></tr>`;
+    covs.filter(c => !OLD.includes(c)).forEach(c => html += row(dist[c], label[c]));
+    html += `<tr class="grp"><td colspan="10">POD null of the 2026-11 covariates</td></tr>`;
+    D.pod.forEach(r => html += row(r, "POD null"));
+    t.innerHTML = html;
+  }
+
+  function strip() {
+    const svg = document.getElementById("strip");
+    svg.innerHTML = "";
+    const W = 960, lw = 110, rh = 24, top = 6;
+    const H = top + covs.length * rh + 30;
+    const last = D.contigs[D.contigs.length - 1];
+    const glen = last.offset + last.len;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("width", W); svg.style.minWidth = "640px"; svg.style.width = "100%"; svg.style.height = "auto";
+    const x = v => lw + (W - lw - 10) * v / glen;
+    D.contigs.forEach((c, i) => {
+      if (i % 2 === 0) el("rect", { x: x(c.offset), y: top, width: x(c.offset + c.len) - x(c.offset), height: covs.length * rh, fill: css("--band") }, svg);
+    });
+    [1, 10, 20, 30, 40, 45].forEach(n => {
+      const c = D.contigs.find(d => d.contig === "CONTIG" + n);
+      if (c) el("text", { x: x(c.offset + c.len / 2), y: H - 10, "text-anchor": "middle" }, svg, n);
+    });
+    el("text", { x: lw - 8, y: H - 10, "text-anchor": "end" }, svg, "contig");
+    covs.forEach((c, i) => {
+      const y = top + i * rh + rh / 2;
+      el("text", { x: lw - 8, y: y + 4, "text-anchor": "end", class: "lab" }, svg, c);
+      el("line", { x1: lw, x2: W - 10, y1: y, y2: y, class: "grid" }, svg);
+    });
+    const bg = css("--bg");
+    D.top_snps.slice().sort((a, b) => a.bf - b.bf).forEach(s => {
+      const i = covs.indexOf(s.covariate);
+      const y = top + i * rh + rh / 2;
+      const d = el("circle", { cx: x(s.x), cy: y, r: 4.5, fill: seq((s.bf - 20) / 40), stroke: bg, "stroke-width": 1.5 }, svg);
+      const html = `${s.covariate}<br>${s.contig}:${fmtInt(s.pos)}<br>BF ${s.bf.toFixed(1)} dB · z ${s.z.toFixed(2)}<br>rel. depth ${s.rel_depth}`;
+      d.addEventListener("pointermove", ev => showTip(ev, html));
+      d.addEventListener("pointerleave", hideTip);
+    });
+  }
+
+  function heat() {
+    const t = document.getElementById("heat");
+    const lum = c => { const m = c.match(/\d+/g).map(Number); return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255; };
+    let html = `<tr><th class="l">Region</th><th class="l">Called for</th><th>SNPs</th>` + covs.map(c => `<th class="v" title="${label[c]}">${c}</th>`).join("") + `</tr>`;
+    D.beyond_null.forEach(r => {
+      const called = r.beyond_in.split("; ").map(s => s.split(" ")[1]);
+      const calledU = [...new Set(called)].join(", ");
+      html += `<tr><td class="l">${r.region}</td><td class="l lbl">${calledU}</td><td>${r.snps_mp075}</td>`;
+      covs.forEach(c => {
+        const v = r[c];
+        if (v == null) { html += `<td class="c"></td>`; return; }
+        const bgc = seq(v / 60);
+        const fg = lum(bgc) > 0.5 ? "#16181a" : "#f4f6f5";
+        const w = called.includes(c) ? "font-weight:600;" : "";
+        html += `<td class="c" style="background:${bgc};color:${fg};${w}" title="${r.region}, ${c}: ${v.toFixed(1)} dB">${v.toFixed(0)}</td>`;
+      });
+      html += `</tr>`;
+    });
+    t.innerHTML = html;
+  }
+
+  const sel = document.getElementById("cov-select");
+  covs.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = `${c}: ${label[c]}`; sel.appendChild(o); });
+  try { const s = localStorage.getItem("bp-cov"); if (s && covs.includes(s)) sel.value = s; } catch (e) {}
+  function topTable() {
+    const c = sel.value;
+    const rows = D.top_regions.filter(r => r.covariate === c);
+    let html = `<tr><th>Rank</th><th class="l">Contig</th><th>From</th><th>To</th><th>SNPs</th><th>Max BF</th><th>Max z</th><th>Min depth</th></tr>`;
+    rows.forEach(r => html += `<tr><td>${r.rank}</td><td class="l">${r.contig}</td><td>${fmtInt(r.from)}</td><td>${fmtInt(r.to)}</td><td>${r.snps}</td><td>${r.max_bf.toFixed(1)}</td><td>${r.max_z.toFixed(2)}</td><td>${r.min_rel_depth.toFixed(2)}</td></tr>`);
+    document.getElementById("top").innerHTML = html;
+  }
+  sel.addEventListener("change", () => { try { localStorage.setItem("bp-cov", sel.value); } catch (e) {} topTable(); });
+
+  function render() { bars("bar20", "n_ge20", "exp_ge20"); bars("bar30", "n_ge30", "exp_ge30"); strip(); heat(); }
+  distTable(); topTable(); render();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
