@@ -11,6 +11,7 @@ doi:10.1093/molbev/msab259) using its helper scripts (in `../bin/`).
 | `03-pool-qc` | Per-pool QC metrics for all candidate pools (below) | one | `pool-qc/pool-qc.tar` |
 | `04-combine-syncs` | Combine partially masked gSYNC files across included pools for time, space, and all pools, keeping sites SNAPE calls polymorphic (P ≥ 0.9) in at least one pool | one | `snape/{snape,count}_masked_{time,space,all}.tar` |
 | `05-freebayes` | Indels (`_R/indel-design.md`): freebayes 1.3.10 pooled-continuous (`indel-env`) on all 35 pools jointly, one 2-Mb chunk per job: each pool's reads in the chunk from the indexed `02-bwa` BAMs (`../01-variant-calling/06-bam-index`), duplicates removed in the slice (Picard); split and left-aligned (`bcftools norm -a -m -any`), indels only. Run one job first (test chunk CONTIG45_002, 2026-12-03: ~100 kb/h, so ~20 h per chunk; 0.64 GB memory, 8.2 GB disk) | one per chunk (`freebayes_regions.txt`, 77) | `freebayes/indels_<chunk>.vcf.gz` (+ `.csi`) |
+| `06-snp-maxcov` | SNP-mask coverage per contig, for masking indel pools as SNPs (`_R/indel-design.md`, decision 6): largest coverage at an unmasked site of the partly masked sync, and the unmasked sync's coverage histogram (A+T+C+G), read from the `01-snape` archive; then `_R/indel-snp-maxcov.R` locally | one per SN pool (`../samples/time-pools.txt`, 17) | `snape/maxcov/<pool>_{maxcov,covhist}.tsv` |
 
 ## SNAPE settings (`01-snape`)
 

@@ -1,0 +1,28 @@
+# snp-maxcov.sub
+
+# SNP-mask coverage per contig from each SN pool's 01-snape archive
+
+container_image = file:///staging/l/lnell/tany_time.sif
+
+log = logs/06-snp-maxcov/$(Pool).log
+error = logs/06-snp-maxcov/$(Pool).err
+output = logs/06-snp-maxcov/$(Pool).out
+
+executable = 06-snp-maxcov.sh
+arguments = $(Pool)
+
+batch_name = "snp-maxcov"
+
+should_transfer_files = YES
+transfer_input_files = ../bin
+when_to_transfer_output = ON_EXIT
+requirements = (HasCHTCStaging == true)
+
+#' Streams two ~0.7-GB gzipped syncs per pool from staging through awk
+#' (~12 min per pool locally, 2026-12-09); keeps only small tables.
+request_cpus = 1
+request_memory = 2GB
+request_disk = 2GB
+
+#' The 17 SN pools used for BayPass.
+queue Pool from ../samples/time-pools.txt

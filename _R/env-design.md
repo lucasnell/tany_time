@@ -164,6 +164,11 @@ sizes, and Ω in the job (`_bash/tests/baypass-drop-pools-test.sh`).
   and `logN_adult1`; BayPass files keep their names. Most of the 16
   beyond-null regions were called with `hm_logN_6`'s POD; they're still
   shown as a fixed set of regions.
+- 2026-12-09 (owner): only the single-generation covariates (w = 1:
+  `logN_adult1`, `logN_larval1`, `wtemp_1`, `d13C_1`, and `cohort`) are
+  followed up, for SNPs and indels. Six-generation windows are probably
+  too long unless the generations are weighted; their runs stay on
+  record.
 
 ## 9. Files
 

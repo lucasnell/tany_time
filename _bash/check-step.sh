@@ -407,6 +407,17 @@ case "${STEP_PATH}" in
             [ -n "${none}" ] && warn "chunks with no indels:${none}"
         } ;;
 
+    02-allele-freqs/06-snp-maxcov)
+        while read -r p; do
+            JOB_IDS+=(${p})
+            FILES+=(${S}/dna/snape/maxcov/${p}_maxcov.tsv ${S}/dna/snape/maxcov/${p}_covhist.tsv)
+        done < ${SAMPLES}/time-pools.txt
+        extra () {
+            # Contigs with unmasked sites per pool (from each job's log):
+            grep -h "Contigs with unmasked sites" ${LOG_DIR}/*.out 2> /dev/null \
+                | sort | uniq -c
+        } ;;
+
     04-diversity/01-abc-sims)
         # Batches rerun in parts (`abc_split.txt`; joined by
         # `04-diversity/abc-combine-split.sh`): the parts' jobs replace the

@@ -106,3 +106,17 @@ pool-aware).
 
 Open: the steps after calling (combine, filter, BayPass inputs, PODs) are
 written once calls exist.
+
+## Decisions for the combine step (owner, 2026-12-09)
+
+6. Per-pool depth ceiling: the SNP mask's own coverage ceiling per pool
+   and contig (recovered from the `01-snape` archives,
+   `_R/indel-snp-maxcov.R`), with the SNP floor of 10.
+7. Missing-data setting: mp075 only for now.
+8. BayPass covariates: the single-generation ones only (`logN_adult1`,
+   `logN_larval1`, `wtemp_1`, `d13C_1`, `cohort`; `_R/env-design.md`).
+9. Frequency filter: as for the SNP BayPass inputs (`00-baypass-inputs`):
+   mean frequency of the reference (non-indel) reads over pools with data
+   in (0.1, 0.9), replacing the step-2 pooled MAF >= 0.05. No
+   indel-specific threshold was found in the literature; calling errors
+   argue for a stricter one and reference bias for a looser one.
