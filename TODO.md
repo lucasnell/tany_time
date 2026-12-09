@@ -1011,7 +1011,11 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         events share the log). The 76 finished chunks (152 VCF and index
         files, 1.3 GB) copied to LAN_4TB_SSD `tany_time/freebayes/`
         2026-12-08 (MD5s match staging) and synced to lan_images4 (MD5s
-        match); still to do: CONTIG38_003 when it finishes. When they finish: `check-step.sh
+        match). CONTIG38_003 rerun passed 2026-12-09 (0 records with the
+        wrong number of fields; 39,609 indel records), so both earlier
+        failures look non-deterministic; copied to both drives (MD5s
+        match). `check-step.sh`: 77 of 77 PASS, 1,982,932 indel records.
+        Next: the combine/filter step. When they finish: `check-step.sh
         02-allele-freqs/05-freebayes`, copy the VCFs to
         `tany_dir("freebayes")`, then write the combine/filter step.
         Combine/filter, BayPass, and POD steps come after.
