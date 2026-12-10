@@ -1,0 +1,41 @@
+Indel BayPass inputs, 17 SN pools, mp075 (_R/indel-combine.R)
+
+Chunks read: 77 ; duplicated records (same contig, position, REF, ALT) dropped: 47739
+Pool x record cells with no SNP ceiling (contig fully masked in that pool): 0
+Pool x record cells masked by depth (< 10 or > SNP ceiling): 6.7%
+
+Records after each step:
+                                 step records
+                              records 1982932
+                     1 unique records 1935193
+            3 one allele per position 1736823
+                     4 not in repeats 1628981
+           5 >= 2 reads in >= 2 pools  508902
+  6 data in >= 13 of 17 pools (mp075)  488833
+ 7 mean non-indel share in (0.1, 0.9)  220423
+       8 median relative depth >= 0.5  217911
+        9 one record per indel (5 bp)  209849
+
+Final sets (homopolymer: reference run >= 8 bp after the anchor):
+   set    1-5  6-20  >20  total
+    hp  36285    90   10  36385
+ nonhp 139842 30883 2739 173464
+
+Deletions vs. insertions:
+   set      type     n
+    hp  deletion 23065
+    hp insertion 13320
+ nonhp  deletion 86276
+ nonhp insertion 87188
+
+Mean indel frequency over pools (deciles), non-homopolymer:
+   0%   10%   20%   30%   40%   50%   60%   70%   80%   90%  100%
+0.100 0.122 0.145 0.171 0.198 0.229 0.263 0.302 0.349 0.413 0.843
+
+Pool median DP (all records, unmasked):
+SN-1-02_S55 SN-1-07_S23 SN-1-08_S24 SN-1-09_S25 SN-1-10_S26 SN-1-13_S56
+         87          64         113         100          82          25
+SN-1-14_S27 SN-1-97_S61 SN-1-99_S28 SN-2-00_S29 SN-2-02_S30 SN-2-07_S31
+         74         104          50          52          90          96
+SN-2-08_S32 SN-2-15_S34 SN-2-92_S35 SN-2-97_S37 SN-2-99_S38
+         85          46          80          31         100

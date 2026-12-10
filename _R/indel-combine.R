@@ -6,8 +6,10 @@
 #'
 #' Steps, in order (counts after each go to `_data/indel-combine.txt`):
 #'   1. Records: every split indel record (`bcftools norm -m -any`, indels
-#'      only). Records repeated across neighbouring chunks (left-alignment
-#'      can move one across a boundary) are kept once.
+#'      only; a spanning-deletion allele `*` left beside an indel is
+#'      ignored). Records with the same contig, position, REF, and ALT
+#'      (from splitting, or across a chunk boundary after left-alignment)
+#'      are kept once, the first in file order.
 #'   2. Pool masks, as the SNP mask (`01-snape`): a pool is missing at an
 #'      indel when its read depth (DP) is below 10 or above the pool's SNP
 #'      coverage ceiling for that contig (`_data/indel-snp-maxcov.csv`;
@@ -106,15 +108,24 @@ read_chunk <- function(ch) {
     stopifnot(all(vcf$FORMAT == vcf$FORMAT[1]))
     get <- \(key) {
         k <- match(key, keys)
+        #' Records with a spanning-deletion allele (`ALT = X,*`) carry two
+        #' values (`a,.`); the first is the indel's.
         m <- sapply(smp[match(pools, pool)], \(s) {
-            suppressWarnings(as.integer(str_split_i(vcf[[s]], ":", k)))
+            x <- str_split_i(str_split_i(vcf[[s]], ":", k), ",", 1)
+            suppressWarnings(as.integer(x))
         })
         if (is.null(dim(m))) m <- matrix(m, nrow = 1)
         colnames(m) <- pools
         m
     }
+    #' `bcftools norm -m -any` leaves a spanning-deletion allele `*` beside
+    #' an indel (`ALT = A,*`; 16% of records in the test chunk); only the
+    #' indel is used.
+    alts <- str_split(vcf$ALT, ",")
+    stopifnot(all(lengths(alts) <= 2),
+              all(map_lgl(alts, \(a) length(a) == 1 || a[2] == "*")))
     list(v = tibble(contig = vcf$`#CHROM`, pos = as.integer(vcf$POS),
-                    ref = vcf$REF, alt = vcf$ALT),
+                    ref = vcf$REF, alt = map_chr(alts, 1)),
          dp = get("DP"), ao = get("AO"))
 }
 
@@ -273,8 +284,8 @@ for (set in c("nonhp", "hp")) {
 fmt_tab <- \(x) print(as.data.frame(x), row.names = FALSE)
 sink(sum_file)
 cat("Indel BayPass inputs, 17 SN pools, mp075 (_R/indel-combine.R)\n\n")
-cat("Chunks read:", nrow(chunks), "; records repeated across chunks:",
-    n_dup, "\n")
+cat("Chunks read:", nrow(chunks), "; duplicated records (same contig,",
+    "position, REF, ALT) dropped:", n_dup, "\n")
 cat("Pool x record cells with no SNP ceiling (contig fully masked in",
     "that pool):", n_no_ceiling, "\n")
 cat(sprintf("Pool x record cells masked by depth (< %d or > SNP ceiling): %.1f%%\n\n",
@@ -283,7 +294,8 @@ cat("Records after each step:\n")
 fmt_tab(tibble(step = names(n_step), records = unname(n_step)))
 cat("\nFinal sets (homopolymer: reference run >= 8 bp after the anchor):\n")
 fmt_tab(cand |> count(set = ifelse(homopolymer, "hp", "nonhp"), len_bin) |>
-            pivot_wider(names_from = len_bin, values_from = n) |>
+            pivot_wider(names_from = len_bin, values_from = n,
+                        values_fill = 0) |>
             mutate(total = rowSums(across(-set))))
 cat("\nDeletions vs. insertions:\n")
 fmt_tab(cand |> count(set = ifelse(homopolymer, "hp", "nonhp"),

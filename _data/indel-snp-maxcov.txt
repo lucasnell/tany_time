@@ -1,0 +1,26 @@
+SNP-mask coverage ceiling per SN pool and contig (_R/indel-snp-maxcov.R)
+
+max_cov: largest coverage at an unmasked site (part-masked sync).
+pct95_check: the mask's percentile rule on the unmasked sync's histogram.
+
+Pool x contig rows: 748 ; max_cov == pct95_check: 567 ; max_cov < pct95_check: 16 ; max_cov > pct95_check: 165 
+
+Per pool: median over contigs of max_cov, and largest |difference| from the check:
+        pool contigs median_max_cov max_abs_diff
+ SN-1-02_S55      44          129.0            7
+ SN-1-07_S23      44          121.0           15
+ SN-1-08_S24      44          143.0            4
+ SN-1-09_S25      44          130.5            2
+ SN-1-10_S26      44          118.0            7
+ SN-1-13_S56      44           68.0          176
+ SN-1-14_S27      44          109.5           22
+ SN-1-97_S61      44          149.0           50
+ SN-1-99_S28      44           83.5            2
+ SN-2-00_S29      44           75.0            6
+ SN-2-02_S30      44          124.0           26
+ SN-2-07_S31      44          123.0           13
+ SN-2-08_S32      44          111.5            2
+ SN-2-15_S34      44          123.5            5
+ SN-2-92_S35      44          121.0            7
+ SN-2-97_S37      44           51.0           25
+ SN-2-99_S38      44          133.0           29

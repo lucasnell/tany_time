@@ -1015,7 +1015,17 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         wrong number of fields; 39,609 indel records), so both earlier
         failures look non-deterministic; copied to both drives (MD5s
         match). `check-step.sh`: 77 of 77 PASS, 1,982,932 indel records.
-        Next: the combine/filter step. When they finish: `check-step.sh
+        Combine step done 2026-12-10 (`_data/indel-combine.txt`): SNP
+        coverage ceilings from `02-allele-freqs/06-snp-maxcov`
+        (`_data/indel-snp-maxcov.txt`; 567 of 748 pool x contig ceilings
+        equal the mask's percentile rule, 95% within 1.2%); 173,464
+        non-homopolymer and 36,385 homopolymer indels at mp075. 16% of
+        records carry a spanning-deletion allele (`ALT = X,*`), which the
+        test-chunk review parsed as missing, so its projection undercounted.
+        Next: BayPass on both sets (Ω fixed from SNP mp075 subsample 1;
+        `logN_adult1`, `logN_larval1`, `wtemp_1`, `d13C_1`, `cohort`; 10
+        runs: 100 jobs), and sync `snp-maxcov/` and `indels/` to
+        lan_images4. When they finish: `check-step.sh
         02-allele-freqs/05-freebayes`, copy the VCFs to
         `tany_dir("freebayes")`, then write the combine/filter step.
         Combine/filter, BayPass, and POD steps come after.

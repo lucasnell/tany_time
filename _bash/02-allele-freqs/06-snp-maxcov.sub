@@ -19,10 +19,13 @@ when_to_transfer_output = ON_EXIT
 requirements = (HasCHTCStaging == true)
 
 #' Streams two ~0.7-GB gzipped syncs per pool from staging through awk
-#' (~12 min per pool locally, 2026-12-09); keeps only small tables.
+#' (~12 min per pool locally, 2026-12-09; 6-9 min on the cluster); keeps
+#' only small tables. Disk: 5 of 17 jobs were held at 2 GB (2026-12-10),
+#' probably for the ~4-GB container image, which counts toward disk on
+#' some nodes; 8 GB.
 request_cpus = 1
 request_memory = 2GB
-request_disk = 2GB
+request_disk = 8GB
 
 #' The 17 SN pools used for BayPass.
 queue Pool from ../samples/time-pools.txt
