@@ -692,3 +692,20 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       section 6): `bf_set <- "env"; source("_R/baypass-read-bf.R")`
       (210 of 210 outputs) → `_R/baypass-env-summary.R`
       (`_data/baypass-env-summary.txt`; 2026-12-08).
+
+## M. Indel BayPass runs (`_R/indel-design.md`, owner 2026-12-09)
+
+- [x] **M1.** Local: `_R/indel-combine.R` → `tany_dir("indels")`
+      (173,464 non-homopolymer, 36,385 homopolymer indels, mp075;
+      `_data/indel-combine.txt`) and `indel-inputs_mp075.tar.gz`;
+      `_R/make-job-lists.R` → `baypass_beta_indel_info.txt` (100 jobs).
+- [ ] **M2.** Upload `indel-inputs_mp075.tar.gz` to
+      `/staging/l/lnell/dna/baypass/` (check its MD5). From
+      `_bash/03-select-time/`: `mkdir -p logs/03-baypass-beta-indel`,
+      then `condor_submit 03-baypass-beta-indel.sub`. Check the first
+      `d13C_1` job reports "Pools used: 16". Check with
+      `./check-step.sh 03-select-time/03-baypass-beta-indel`; copy
+      outputs to both drives via `transfer.chtc`.
+- [ ] **M3.** Indel PODs (`_R/indel-design.md`, step 4), when the owner
+      wants q-values.
+

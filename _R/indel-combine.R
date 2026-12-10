@@ -44,6 +44,7 @@
 #'   indels-mp075-<set>.genobaypass  per pool: non-indel reads, indel reads
 #'   indels-mp075-<set>.details      contig, pos, ref, alt, len, hp_run, ...
 #'   indels-mp075.poolsize           copied from the SNP inputs
+#'   indel-inputs_mp075.tar.gz       the five files, for the cluster
 #' and `_data/indel-combine.txt` (summary).
 #'
 
@@ -307,3 +308,23 @@ print(round(pool_med))
 sink()
 out <- read_lines(sum_file)
 write_lines(str_remove(out, "\\s+$"), sum_file)
+
+#' Archive for the cluster (`03-baypass-beta-indel.sub`; upload to
+#' `/staging/l/lnell/dna/baypass/`): folder `indel-inputs_mp075/` with the
+#' five files above.
+make_indel_tar <- function(out_dir) {
+    tmp <- tempfile()
+    dir.create(file.path(tmp, "indel-inputs_mp075"), recursive = TRUE)
+    f <- c(sprintf("indels-mp075-%s.%s", rep(c("nonhp", "hp"), each = 2),
+                   c("genobaypass", "details")), "indels-mp075.poolsize")
+    stopifnot(file.copy(file.path(out_dir, f),
+                        file.path(tmp, "indel-inputs_mp075")))
+    tarf <- file.path(out_dir, "indel-inputs_mp075.tar.gz")
+    # No macOS metadata files (`._*`) in the archive:
+    Sys.setenv(COPYFILE_DISABLE = "1")
+    old <- setwd(tmp)
+    on.exit(setwd(old))
+    stopifnot(system2("tar", c("-czf", shQuote(tarf), "indel-inputs_mp075")) == 0)
+    tarf
+}
+make_indel_tar(out_dir)

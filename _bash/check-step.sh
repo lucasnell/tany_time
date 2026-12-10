@@ -371,6 +371,13 @@ case "${STEP_PATH}" in
         # Run times by setting and covariate (job IDs <tag>-sub<k>-<cov>-...):
         rt_group () { echo "$1" | awk -F- '{print $1 "-" $3}'; } ;;
 
+    03-select-time/03-baypass-beta-indel)
+        while IFS=, read -r b r seed t k cv d; do
+            JOB_IDS+=(${t}-${d}-${cv}-beta${b}-run${r})
+            FILES+=(${S}/dna/baypass/beta/baypass-${t}-${d}-${cv}-beta${b}-run${r}.tar)
+        done < ${ST}/baypass_beta_indel_info.txt
+        rt_group () { echo "$1" | awk -F- '{print $2 "-" $3 "-" $4}'; } ;;
+
     03-select-time/04-baypass-pod)
         while IFS=, read -r r seed t cv cf; do
             JOB_IDS+=(${t}-${cv}-run${r})

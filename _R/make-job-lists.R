@@ -18,6 +18,7 @@
 #'   _bash/03-select-time/baypass_init_info.txt    tag,subsample
 #'   _bash/03-select-time/baypass_beta_info.txt    ising_beta,run,seed,tag,subsample,covariate
 #'   _bash/03-select-time/baypass_beta_env_info.txt  same columns; covariate timing by mechanism
+#'   _bash/03-select-time/baypass_beta_indel_info.txt  same plus data (indel set)
 #'   _bash/03-select-time/baypass_pod_info.txt     run,seed,tag,covariate,covariate_file
 #'   _bash/03-select-time/baypass_pod_test_info.txt tag,variant,seed
 #'   _bash/03-select-time/baypass_pod_spike_info.txt run,seed
@@ -133,6 +134,19 @@ crossing(as_tibble(x), tag = "mp075", subsample = 1:3,
     filter(beta == 0) |>
     arrange(tag, subsample, covariate, run, beta) |>
     write_csv("_bash/03-select-time/baypass_beta_env_info.txt",
+              col_names = FALSE)
+
+#' Indel sets (`_R/indel-combine.R`; `_R/indel-design.md`, decisions 3, 7,
+#' 8; owner, 2026-12-09): mp075, Ω of SNP subsample 1, the single-
+#' generation covariates, 10 runs with the beta-0 seeds above; queued by
+#' `03-baypass-beta-indel.sub`.
+crossing(as_tibble(x), tag = "mp075", subsample = 1L,
+         covariate = c("logN_lag1", "logN", "wtemp_1", "d13C_1", "cohort"),
+         data = c("indel-nonhp", "indel-hp")) |>
+    filter(beta == 0) |>
+    arrange(data, covariate, run) |>
+    select(beta, run, seed, tag, subsample, covariate, data) |>
+    write_csv("_bash/03-select-time/baypass_beta_indel_info.txt",
               col_names = FALSE)
 
 #' POD runs (`04-baypass-pod`, BF cutoff calibration; 2026-11-07): for each

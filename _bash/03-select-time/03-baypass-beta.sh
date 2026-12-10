@@ -66,7 +66,23 @@ export SUBSAMPLE=$5
 export COV=$6
 export E_FILE=$(pwd)/${COV}.txt
 export P_FILE=$(pwd)/${COV}.pools
-export INPUTS_TAR_FULL_PATH="${INPUTS_PARENT_DIR}/baypass-inputs_${MP_TAG}_3.tar.gz"
+#' Data (optional 7th argument; default `snp`): `snp` (the SNP subsamples
+#' above), or the indel sets of `_R/indel-combine.R`: `indel-nonhp`
+#' (non-homopolymer) and `indel-hp` (homopolymer), each one set, not
+#' subsampled, run with the Ω of SNP subsample `SUBSAMPLE` (1; Ω fixed
+#' from SNPs, `_R/indel-design.md`, decision 3). Indel inputs:
+#' `indel-inputs_<tag>.tar.gz` (folder `indel-inputs_<tag>/` with
+#' `indels-<tag>-{nonhp,hp}.{genobaypass,details}` and
+#' `indels-<tag>.poolsize`). Indel jobs are queued by
+#' `03-baypass-beta-indel.sub`.
+export DATA=${7:-snp}
+if [[ "${DATA}" == "snp" ]]; then
+    export INPUTS_TAR_FULL_PATH="${INPUTS_PARENT_DIR}/baypass-inputs_${MP_TAG}_3.tar.gz"
+    export RUN_NAME="${MP_TAG}-sub${SUBSAMPLE}-${COV}-beta${ISING_BETA}-run${RUN_NUM}"
+else
+    export INPUTS_TAR_FULL_PATH="${INPUTS_PARENT_DIR}/indel-inputs_${MP_TAG}.tar.gz"
+    export RUN_NAME="${MP_TAG}-${DATA}-${COV}-beta${ISING_BETA}-run${RUN_NUM}"
+fi
 export BP_INIT_TAR_FULL_PATH="${INPUTS_PARENT_DIR}/init/baypass-init-${MP_TAG}-sub${SUBSAMPLE}.tar.gz"
 export OMEGA_FILE="tany-init-${MP_TAG}-sub${SUBSAMPLE}_mat_omega.out"
 
@@ -91,6 +107,10 @@ if [[ ! "${COV}" =~ ^(hm_logN_6|logN|logN_lag1|logN_adult6|logN_larval6|wtemp_1|
     echo "Unknown covariate: ${COV}" 1>&2
     safe_exit 5
 fi
+if [[ ! "${DATA}" =~ ^(snp|indel-nonhp|indel-hp)$ ]]; then
+    echo "Unknown data: ${DATA}" 1>&2
+    safe_exit 7
+fi
 
 
 
@@ -104,11 +124,15 @@ fi
 require_files ${INPUTS_TAR_FULL_PATH} ${BP_INIT_TAR_FULL_PATH} ${E_FILE} ${P_FILE}
 
 
-# The `_3` tar holds a folder named without `_3`:
-export INPUTS_DIR=$(basename ${INPUTS_TAR_FULL_PATH%_3.tar.gz})
+# The SNP `_3` tar holds a folder named without `_3`:
+if [[ "${DATA}" == "snp" ]]; then
+    export INPUTS_DIR=$(basename ${INPUTS_TAR_FULL_PATH%_3.tar.gz})
+else
+    export INPUTS_DIR=$(basename ${INPUTS_TAR_FULL_PATH%.tar.gz})
+fi
 
-export OUT_DIR="baypass-${MP_TAG}-sub${SUBSAMPLE}-${COV}-beta${ISING_BETA}-run${RUN_NUM}"
-export OUT_FILE_PREFIX="tany-${MP_TAG}-sub${SUBSAMPLE}-${COV}-beta${ISING_BETA}-run${RUN_NUM}"
+export OUT_DIR="baypass-${RUN_NAME}"
+export OUT_FILE_PREFIX="tany-${RUN_NAME}"
 
 
 mkdir ${OUT_DIR}
@@ -132,8 +156,15 @@ check_exit_status "cp, extract omega" $?
 #' ========================================================================
 
 
-export G_FILE=$(find ${INPUTS_DIR} -type f -name '*.genobaypass.sub'${SUBSAMPLE})
+if [[ "${DATA}" == "snp" ]]; then
+    export G_FILE=$(find ${INPUTS_DIR} -type f -name '*.genobaypass.sub'${SUBSAMPLE})
+    export DET_FILE=$(find ${INPUTS_DIR} -type f -name '*.snpdet.sub'${SUBSAMPLE})
+else
+    export G_FILE=${INPUTS_DIR}/indels-${MP_TAG}-${DATA#indel-}.genobaypass
+    export DET_FILE=${INPUTS_DIR}/indels-${MP_TAG}-${DATA#indel-}.details
+fi
 export S_FILE=$(find ${INPUTS_DIR} -type f -name '*.poolsize')
+require_files ${G_FILE} ${DET_FILE} ${S_FILE}
 # (The inputs' own `tany-log_n.txt` is the same as `covariates/logN.txt`.)
 cp ${E_FILE} ./
 
@@ -172,9 +203,10 @@ check_exit_status "baypass" $?
 #' ========================================================================
 
 
-# Keep this subsample's SNP details (positions) for combining results:
-mv ${INPUTS_DIR}/*.snpdet.sub${SUBSAMPLE} ./
-check_exit_status "keep SNP details" $?
+# Keep the SNP details (positions) of this subsample, or the indel
+# details, for combining results:
+mv ${DET_FILE} ./
+check_exit_status "keep SNP or indel details" $?
 # These aren't necessary to keep for downstream:
 rm -r ${INPUTS_DIR} ${OMEGA_FILE}
 
