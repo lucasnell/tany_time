@@ -157,13 +157,19 @@ check_exit_status "cp, extract omega" $?
 
 
 if [[ "${DATA}" == "snp" ]]; then
-    export G_FILE=$(find ${INPUTS_DIR} -type f -name '*.genobaypass.sub'${SUBSAMPLE})
-    export DET_FILE=$(find ${INPUTS_DIR} -type f -name '*.snpdet.sub'${SUBSAMPLE})
+    export G_FILE=$(find ${INPUTS_DIR} -type f -name '*.genobaypass.sub'${SUBSAMPLE} ! -name '._*')
+    export DET_FILE=$(find ${INPUTS_DIR} -type f -name '*.snpdet.sub'${SUBSAMPLE} ! -name '._*')
 else
     export G_FILE=${INPUTS_DIR}/indels-${MP_TAG}-${DATA#indel-}.genobaypass
     export DET_FILE=${INPUTS_DIR}/indels-${MP_TAG}-${DATA#indel-}.details
 fi
-export S_FILE=$(find ${INPUTS_DIR} -type f -name '*.poolsize')
+# `! -name '._*'`: skip macOS metadata files, which the first indel
+# archive held (all 100 jobs failed on two pool-size files, 2026-12-10).
+export S_FILE=$(find ${INPUTS_DIR} -type f -name '*.poolsize' ! -name '._*')
+if [ "$(echo ${S_FILE} | wc -w)" -ne 1 ]; then
+    echo "Expected one pool-size file, found: ${S_FILE}" 1>&2
+    safe_exit 8
+fi
 require_files ${G_FILE} ${DET_FILE} ${S_FILE}
 # (The inputs' own `tany-log_n.txt` is the same as `covariates/logN.txt`.)
 cp ${E_FILE} ./
