@@ -152,6 +152,7 @@ are written by `_R/make-job-lists.R`.
 | `abc-analysis.R` | ABC by random forests (`abcrf`) on the `04-diversity` simulations: model choice, parameters, recovery, sensitivity → `_data/abc-results.txt`, `_data/abc-*.csv`, `_plots/abc-prior-check.pdf` |
 | `pool-excess.R` | Per-pool excess divergence (pool-specific deviation beyond sampling and time) and what it tracks → `_data/pool-excess.txt`, `_plots/pool-excess.pdf` |
 | `pool-admixture.R` | f4 tests: are SN pools pulled toward the owner's named lakes (and Mývatn sites in 2019)? → `_data/pool-admixture.txt` |
+| `myvatn-site-fst.R` | Pairwise F_ST (Hivert et al. 2018, poolfstat) between Mývatn sites in the same generation (2019; H vs. KS 2011), with SN gen 1 vs. 2 and other-lake pairs for scale → `_data/myvatn-site-fst.{csv,txt}` |
 | `pool-relatedness.R` | Do high-excess pools carry related individuals? Correlation of per-SNP deviations by distance → `_data/pool-relatedness.txt`, `_plots/pool-relatedness.pdf` |
 | `abc-misfit.R` | Observed statistics outside the central 98% of the no-immigration models (M1, M4), with each model's quantile → `_data/abc-misfit.txt` |
 | `abc-inputs.R` | ABC inputs: pools, trap counts, 2,000 windows, read depths, observed second-allele counts → `tany_dir("abc")`, checks in `_data/abc-inputs.txt` |

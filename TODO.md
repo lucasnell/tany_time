@@ -1156,6 +1156,33 @@ Follow `_bash/RERUN-CHECKLIST.md`.
       pools outside BayPass (e.g., frequencies at candidate SNPs around
       the 2005 and 2011 crashes) stays open.
 
+- [ ] **New archive samples, 2015–2026, and panmixia across Mývatn**
+      (owner, 2026-12-10: considering extracting and Pool-seq sequencing
+      archived trap samples from 2015–2026, with SN and other sites,
+      especially H and KS, from the same generation). The owner is asking
+      collaborators on 2026-12-11 which trap samples exist;
+      `tany-from-archive.csv` ends in 2015.
+      - Existing non-SN pools that would likely pass pool QC, predicted
+        from coverage alone (every SN pool with median coverage >= 36
+        passed, every one <= 24 failed; QC not run on them): H-1-11,
+        H-1-06, KS-2-09-B, KS-1-77, KS-1-11. Borderline: H-2-06 (72%
+        mitochondrial reads), KS-1-13, KS-1-15-B. The other six have
+        coverage <= 3.
+      - Pairwise F_ST between sites in the same generation
+        (`_R/myvatn-site-fst.R` → `_data/myvatn-site-fst.txt`; minor-allele
+        frequency >= 0.05): MySN-19 vs. MyBR-19 0.0006; MySN-19 vs. other
+        lakes 0.0009 (Sva) to 0.0031 (Vik); H-1-11 vs. KS-1-11 0.0066,
+        within the range of SN generation 1 vs. 2 of the same year
+        (0.0044–0.040), which can't be one generation of drift in a
+        population this large, so it measures archived-pool noise.
+      - MyKS-19-B's F_ST with MySN-19 and MyBR-19 is −0.030 as 7 males
+        (14 haplotypes), matching a simulated 80-haplotype pool given to
+        the estimator as 14; as 40 males it is 0.0004–0.0006. The pool
+        behaves as if it holds many more than 7 males (or a mixture);
+        not resolved. Could be checked as SN-1-95 was
+        (`_R/sn-1-95-check.R`: are its frequencies near another pool's or
+        the average?).
+
 - [ ] **Pool inclusion** (decided 2026-10-10: QC-metric protocol instead of a
       median-coverage cutoff; implemented, not yet run).
       - Metrics: missing-data rate after masking, private SNPs, duplication

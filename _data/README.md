@@ -30,7 +30,9 @@
 - `extract_col`: Column in box for samples sent for DNA extraction.
   (This does NOT include those that were contaminated.)
 - `biotech_id`: id used for the samples sent to the biotech center
-- `sequenced`: Was this sample sent for sequencing?
+- `sequenced`: Was this sample sent for sequencing? `TRUE` rows that are
+  not among the 62 sequenced pools (`_bash/samples/all-pools.txt`) didn't
+  yield enough DNA to proceed to sequencing (owner, 2026-12-10).
 
 
 
