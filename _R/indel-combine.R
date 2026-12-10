@@ -324,8 +324,8 @@ make_indel_tar <- function(out_dir) {
     Sys.setenv(COPYFILE_DISABLE = "1")
     old <- setwd(tmp)
     on.exit(setwd(old))
-    stopifnot(system2("tar", c("--no-mac-metadata", "-czf", shQuote(tarf),
-                               "indel-inputs_mp075")) == 0)
+    stopifnot(system2("tar", c("--no-mac-metadata", "--no-xattrs", "-czf",
+                               shQuote(tarf), "indel-inputs_mp075")) == 0)
     tarf
 }
 make_indel_tar(out_dir)

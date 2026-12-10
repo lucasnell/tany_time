@@ -700,7 +700,13 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       `_data/indel-combine.txt`) and `indel-inputs_mp075.tar.gz`;
       `_R/make-job-lists.R` → `baypass_beta_indel_info.txt` (100 jobs).
 - [ ] **M2.** Upload `indel-inputs_mp075.tar.gz` to
-      `/staging/l/lnell/dna/baypass/` (check its MD5). From
+      `/staging/l/lnell/dna/baypass/` (check its MD5). Done 2026-12-10;
+      first submission (cluster 12813848) failed on macOS `._` files in
+      the archive (logs in `logs/03-baypass-beta-indel/fail1/`); script
+      fixed, archive rebuilt without them or extended attributes and
+      replaced before any job started (MD5
+      c19cf327eb930e06bc34a84c095367dc); resubmitted as cluster 12814503
+      at priority 10. From
       `_bash/03-select-time/`: `mkdir -p logs/03-baypass-beta-indel`,
       then `condor_submit 03-baypass-beta-indel.sub`. Check the first
       `d13C_1` job reports "Pools used: 16". Check with
