@@ -47,6 +47,9 @@ are written by `_R/make-job-lists.R`.
    was `03-combine-snapes` + `04-combine-counts` before 2026-10-09). Since
    2026-10-10 it uses partially masked syncs and keeps sites polymorphic in
    at least one pool; existing outputs required polymorphism in every pool.
+   `05-freebayes` calls indels (77 chunks); `06-snp-maxcov` recovers the
+   SNP mask's coverage ceilings per pool and contig for masking indels
+   (`_R/indel-snp-maxcov.R`) → `_R/indel-combine.R` (indel BayPass inputs).
    Since 2026-10-13, count files assign all reads to the reference in pools
    SNAPE calls confidently monomorphic (P ≤ 0.1).
    BayPass inputs now allow missing data per pool (masked pools → 0 counts).
@@ -66,6 +69,9 @@ are written by `_R/make-job-lists.R`.
      0.75 main; since 2026-10-13).
    - `02-check-omegas`: FMD between subsample Ω matrices within each
      setting (diagnostic; PASS/WARN).
+   - `03-baypass-beta-indel`: the same model on the two indel sets
+     (`03-baypass-beta.sh` with an indel data argument; Ω of SNP mp075
+     subsample 1; 100 jobs, 2026-12-10).
    - `03-baypass-beta`: covariate model on each subsample with that
      subsample's Ω (since 2026-11-04; the 2025 runs used Ω from all SNPs);
      results combined locally; 10 runs with different seeds; `-auxmodel`

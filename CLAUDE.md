@@ -29,7 +29,9 @@ Next (owner, 2026-12-04; `_R/env-design.md`): covariates timed by
 mechanism (larval selection windows end at t, mating at t−1; w = 1 and
 6 generations), abundance as the arithmetic mean of log(1 + N), water
 temperature and δ13C (Botsch et al. 2024 data), and cohort, each its own
-scan, mp075 only (210 jobs, all passed 2026-12-08); no new PODs before the
+scan, mp075 only (210 jobs, all passed 2026-12-08); since 2026-12-09
+only the single-generation covariates (w = 1) are followed up, for SNPs
+and indels (owner: 6 generations too long without weighting); no new PODs before the
 January 2027 talk, so these runs report median BFs only
 (`_data/baypass-env-summary.txt`; report `_plots/baypass-env-report.html`).
 `hm_logN_6` is no longer used (owner, 2026-12-08); in reports, `logN`
@@ -51,7 +53,9 @@ with freebayes on the cluster: all 77 chunks passed 2026-12-09
 (1,982,932 indel records; on both drives). Combined 2026-12-10
 (`_R/indel-combine.R`, mp075, SNP coverage ceilings and frequency
 filter): 173,464 non-homopolymer and 36,385 homopolymer indels, as one
-set each (no subsamples); BayPass runs next.
+set each (no subsamples); BayPass runs (`03-baypass-beta-indel`, 100
+jobs, Ω from SNP mp075 subsample 1, single-generation covariates)
+submitted 2026-12-10 as cluster 12814503.
 The ABC test of crashes vs. immigration (`_R/abc-design.md`; main run
 2026-11-23) supports immigration by the design's rule, but only through an
 excess of rare alleles that a pre-1977 expansion could also explain; the

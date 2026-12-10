@@ -1022,13 +1022,13 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         non-homopolymer and 36,385 homopolymer indels at mp075. 16% of
         records carry a spanning-deletion allele (`ALT = X,*`), which the
         test-chunk review parsed as missing, so its projection undercounted.
-        Next: BayPass on both sets (Ω fixed from SNP mp075 subsample 1;
+        BayPass on both sets (Ω fixed from SNP mp075 subsample 1;
         `logN_adult1`, `logN_larval1`, `wtemp_1`, `d13C_1`, `cohort`; 10
-        runs: 100 jobs), and sync `snp-maxcov/` and `indels/` to
-        lan_images4. When they finish: `check-step.sh
-        02-allele-freqs/05-freebayes`, copy the VCFs to
-        `tany_dir("freebayes")`, then write the combine/filter step.
-        Combine/filter, BayPass, and POD steps come after.
+        runs: 100 jobs) submitted 2026-12-10 as cluster 12814503 (first
+        submission failed on macOS `._` files; `_bash/RERUN-CHECKLIST.md`,
+        M2). Next: check, copy outputs to both drives via `transfer.chtc`,
+        BF summaries; sync `snp-maxcov/` and `indels/` to lan_images4.
+        Indel PODs (M3) when q-values are wanted.
       - [ ] **Container name back to `tany_time.sif`** after the `older` ABC
         jobs (and their split parts) finish and are joined: v2.7.0 is built as
         `tany_time_v2.7.0.sif` so queued ABC jobs keep v2.6.0 (owner,
