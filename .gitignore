@@ -27,6 +27,12 @@ _data/baypass-inputs
 # HTCondor logs written when submitting from the clone on the cluster
 _bash/**/logs/
 
+# Einarsson et al. 2026 midge counts (doi:10.6084/m9.figshare.30471884):
+# not ours to redistribute; download from figshare. Derived files are named
+# `einarsson-*` and are not tracked either.
+_data/Einarsson_Myvatn_midge_time_series.xlsx
+_data/einarsson-*
+
 # local cache for _bash/tests/mito-*.sh
 _data/mito-flye-cache/
 _data/mito-flye-cache-guppy/

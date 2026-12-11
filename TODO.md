@@ -1171,8 +1171,10 @@ Follow `_bash/RERUN-CHECKLIST.md`.
       archived trap samples from 2015–2026, with SN and other sites,
       especially H and KS, from the same generation). After meeting
       collaborators (2026-12-11): the series can be extended through
-      2026, with samples for some but not all generations; no KS or H
-      trap counts exist. `tany-from-archive.csv` ends in 2015.
+      2026, with samples for some but not all generations.
+      `tany-from-archive.csv` ends in 2015. Counts from other sites:
+      `_data/Einarsson_Myvatn_midge_time_series.xlsx` (untracked; see
+      `CLAUDE.md`), on hold until site H is matched to their HA or HE.
       - Existing non-SN pools that would likely pass pool QC, predicted
         from coverage alone (every SN pool with median coverage >= 36
         passed, every one <= 24 failed; QC not run on them): H-1-11,

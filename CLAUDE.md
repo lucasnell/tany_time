@@ -69,8 +69,15 @@ rival-responsive and bristle genes aren't (`TODO.md`).
 
 ## Study facts (from the owner)
 
-- Abundance (`tany-abundances.csv`) is from the SN trap alone. No KS or
-  H trap counts exist (owner, 2026-12-11).
+- Abundance (`tany-abundances.csv`) is from the SN trap alone. Counts
+  from other sites are in `_data/Einarsson_Myvatn_midge_time_series.xlsx`
+  (Einarsson et al. 2026; for *T. gracilentus*, code `Tagr`: annual
+  counts at KS and SN, 1977-2023; other species also have DR, HA, HE,
+  HY). Not tracked in git, nor anything derived from it (files named
+  `_data/einarsson-*`): it's from figshare
+  (doi:10.6084/m9.figshare.30471884), where others should download it.
+  Not to be used yet: the owner doesn't know whether our site H is their
+  HA or HE (2026-12-11).
 - The time series can be extended through 2026 (abundance, and archived
   samples for some but not all generations; owner, after meeting
   collaborators 2026-12-11).

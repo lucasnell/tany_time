@@ -81,9 +81,11 @@ p_k(g) the SNP's allele frequency in the adults of generation g.
 
 ## 4. Covariates and pools
 
-- Abundance: log(1 + N) from the SN trap. No KS or H trap counts exist
-  (owner, 2026-12-11), so lake-wide abundance can't be built from
-  several traps. Extended through 2026 when the new data arrive.
+- Abundance: log(1 + N) from the SN trap, extended through 2026 when the
+  new data arrive. Einarsson et al. 2026 has annual KS counts
+  (`_data/Einarsson_Myvatn_midge_time_series.xlsx`, untracked), but they
+  aren't used until the owner says so (site H not yet matched to HA or
+  HE, 2026-12-11); they are annual, not per generation.
 - Timing: larval (C through g) and mating (C through g − 1) correlate
   0.995 at the 17 SN pools and 0.985 with the 5 non-SN pools, so they
   can't be told apart; one model, larval timing.
