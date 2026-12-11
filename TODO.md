@@ -1310,6 +1310,16 @@ Follow `_bash/RERUN-CHECKLIST.md`.
 
 ## Housekeeping
 
+- [ ] **Staging file quota (10,000 files; hit 2026-12-11).** The ABC
+      `main`/`holdout` outputs are bundled into
+      `dna/abc/sims/abc-main-holdout.tar` (7,897 files after). When the
+      `older` run finishes and `abc-combine-split.sh` has joined its parts
+      (moved to `sims/parts/`, ~2,470 files), bundle `parts/` the same way
+      (tar on the transfer node's `/tmp`, check member MD5s, then delete).
+      Next largest: `dna/baypass/beta/` (563 job archives).
+- [ ] **Rebuild container v2.8.0** (stan-env) now that staging has file
+      headroom (the 2026-12-11 attempt hit the file quota).
+
 - [ ] **Organize the Box background folder**
       (`~/Library/CloudStorage/Box-Box/tany_time/`; owner, 2026-12-11:
       later). Sampling of mixed-species samples, T. gracilentus

@@ -11,6 +11,15 @@ statistics and the observed data use R (`baypass-env`, for poolfstat).
 |---|---|---|---|
 | `01-abc-sims` | One batch of 25 simulations for one model (`../bin/abc-sim.py` → `../bin/abc-stats.R`: per-pool template sampling, pool-seq reads at the observed depths, then the 258 statistics), or the observed statistics (model `observed`) | 2,201 (`abc_info.txt`): observed; per model (M1-M5), 400 reference batches (10,000 simulations; batches 1-4 are the pilot) and 40 held-out batches (1,000) | `sims/abc-<variant>-<model>-b<batch>.tsv.gz`; `abc-observed-stats.tsv` |
 
+The finished `main` and `holdout` outputs (2,200 files) are bundled on
+staging as `sims/abc-main-holdout.tar` (2026-12-11, for the 10,000-file
+quota; MD5s of all members checked against the originals, which were
+then deleted). Identical copies are in the local data folder
+(`abc/sims/`), which `_R/abc-analysis.R` reads. Extract one with
+`tar -xf abc-main-holdout.tar abc-main-M1-b1.tsv.gz`. Quota failures on
+2026-12-11: 72 `older` jobs resubmitted as cluster 12819877
+(`logs/01-abc-sims/requota.txt`).
+
 ## Inputs
 
 `abc-inputs.tar.gz`, from `_R/abc-inputs.R` (local; reads the `02-npstat`
