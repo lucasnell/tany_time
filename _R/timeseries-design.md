@@ -1,8 +1,10 @@
 # Design: allele-frequency trajectories under covariate-driven selection
 
-Status: draft, 2026-12-11, for the owner's approval. Nothing here has
-been fitted to allele frequencies. Changes after approval go at the end,
-with dates and reasons.
+Status: owner's answers of 2026-12-11 folded in (section 6); Ne
+section revised the same day after the owner's concern. Nothing here has
+been fitted to allele frequencies. The simulation recovery study
+(section 5) runs on the cluster before any real data. Changes after this
+go at the end, with dates and reasons.
 
 Prompt (owner, 2026-12-11): a Bayesian model in Stan in which Ne follows
 census size and each SNP has a constant selection coefficient per unit
@@ -28,14 +30,22 @@ p_k(g) the SNP's allele frequency in the adults of generation g.
    from archive damage (pool excess rises with sample year, ρ 0.65).
    Equivalent reading: b_k frees the covariate value at which the allele
    is neutral, so the centering choice doesn't matter.
-4. Drift: given the trajectory, frequencies at generations g_i ≤ g_j
-   covary by p(1 − p)(g_i − g_0)/(2 Ne) on the frequency scale. Ne is
-   one constant, not proportional to census: divergence between SN pools
-   grows by 1.17e-5 per generation apart (Ne ≈ 43,000; census ~1e13), so
-   a census-proportional Ne needs a ratio of ~3e-9 estimated from the
-   same data, and the ABC couldn't separate census-tracking from constant
-   Ne. Drift over 1992-2015 (~5e-4) is 5-200x smaller than one pool's
-   excess noise, so the choice barely matters; sensitivity in section 5.
+4. Drift: Ne in generation u is proportional to the trap count,
+   Ne_u = (N_u + 1) / (2c), with c estimated (primary model, "B"; the
+   owner's framing is crashes, 2026-12-11). Drift accumulated from the
+   series start to generation g is D_g = c Σ_{u<g} 1 / (N_u + 1), and
+   frequencies at generations g_i ≤ g_j covary by p(1 − p) D_{g_i} on the
+   frequency scale. The +1 matches log(1 + N); it is not chosen from fit.
+   Sensitivity: constant Ne ("A", D_g = (g − g_0) / (2 Ne)).
+   Evidence (`_data/ne-model-check.txt`, 17 SN pools): B fits pairwise
+   divergence slightly better than A (AIC lower by 1.6-1.9 for floors
+   m = 1-100; with both terms, A's coefficient goes to 0), but pairs
+   aren't independent, so this is weak. Under B with m = 1, Ne is ~4,100
+   when the trap is empty (2004 b) and ~1.5e7 at the median count. Drift
+   in total stays far below one pool's excess noise (A: ~5e-4 over
+   1992-2015 vs. 0.0025-0.094), but under B it is concentrated in crash
+   generations, exactly where C_g changes slope fastest, so misplacing it
+   could mimic selection; section 5 tests this.
 5. Pool and read sampling: reads ~ Binomial(depth, π_jk); π_jk around
    p_k(g_j) with variance p(1 − p)[1/(2n_j) + e_j]. e_j is pool j's
    excess noise (archive damage, unequal DNA contributions), estimated
@@ -44,11 +54,17 @@ p_k(g) the SNP's allele frequency in the adults of generation g.
 
 ## 2. Fitting
 
-- Stage 1 (genome-wide, Stan): e_j for every pool and Ne, on a thinned
-  subsample (~20,000 SNPs), with s_k = 0 (the null model).
-- Stage 2 (per SNP, Stan): a_k, b_k, s_k with e_j and Ne fixed at their
-  stage-1 posterior medians. Priors: a_k ~ N(logit of the mean
-  frequency, 1.5); b_k ~ N(0, 0.05); s_k ~ N(0, 0.05).
+- Stage 1 (genome-wide, Stan): e_j for every pool and c (or Ne under
+  A), on a thinned subsample (~20,000 SNPs), with s_k = 0 (the null
+  model).
+- Stage 2 (per SNP, Stan): a_k, b_k, s_k with e_j and c fixed at their
+  stage-1 posterior medians. Priors (owner deferred to these,
+  2026-12-11): a_k ~ N(logit of the mean frequency, 1.5); b_k ~ N(0,
+  0.05) per generation (1 SD = ±2 logit over 39 generations); s_k ~ N(0,
+  0.05) (1 SD of detrended C_g, 13.1, times 0.05 = 0.65 logit). Weakly
+  informative; checked by prior predictive simulation in section 5.
+- Software: CmdStan 2.40.0 with cmdstanr 0.9.0 (`stan-env`, container
+  v2.8.0).
 - SNPs: the mp075 BayPass sets (3 thinned subsamples), minor-allele
   frequency >= 0.05 pooled over pools, median relative read depth >= 0.5
   (as for BayPass since 2026-12-01).
@@ -73,36 +89,45 @@ p_k(g) the SNP's allele frequency in the adults of generation g.
   can't be told apart; one model, larval timing.
 - Water temperature (complete for 1977-2015, gaps filled from air
   temperature in the source data): its own scan.
-- δ13C: missing in 13 of 78 generations, mostly crashes; any imputation
-  enters C_g directly. Excluded unless the owner decides otherwise.
+- δ13C: excluded (owner, 2026-12-11). Missing in 13 of 78 generations,
+  mostly crashes; any imputation enters C_g directly, and the gaps can't
+  be filled by more sampling, since δ13C needs a set amount of midge
+  biomass.
 - Pools: the 17 SN pools; with and without the 5 non-SN pools (after
   their QC, contamination, and pool-size checks); 2016-2026 pools when
   sequenced.
 
-## 5. Before real data: simulation recovery study
+## 5. Before real data: simulation recovery study (cluster)
 
-Data simulated from the model with the real sampling generations,
-depths, pool sizes, and stage-1-style e_j (SN pools: from
-`_data/pool-excess.txt`; non-SN pools: drawn from the SN pools' e_j,
-since theirs aren't estimated yet). Settings:
+Runs on CHTC (owner, 2026-12-11), in the container's `stan-env`. Data
+simulated from the model with the real sampling generations, depths,
+pool sizes, and e_j (SN pools: from `_data/pool-excess.txt`; non-SN
+pools: drawn from the SN pools' e_j, since theirs aren't estimated yet).
+Settings:
 
 - s = 0, 0.0025, 0.005, 0.01, 0.02 (C_g detrended has SD 13.1, so
   s = 0.01 moves logit frequency by ~0.13 per SD of C_g);
 - 17 vs. 22 pools;
-- true Ne 4,300, 43,000, 430,000 with the model's Ne fixed at 43,000.
+- drift: true model A or B, fitted with A or B (2 × 2), at the drift
+  levels estimated in `_data/ne-model-check.txt`; plus true drift 10x
+  stronger, to see where a misplaced drift starts to mimic selection.
+
+Prior predictive check first: frequencies simulated from the priors
+should span plausible trajectories (no mass piled at 0 or 1).
 
 Outputs: bias and coverage of s, power at the null-based cutoff, and
-false-positive rate at s = 0. The model is used on real data only if the
-false-positive rate is near nominal; the power results say which s are
-detectable.
+false-positive rate at s = 0, by setting. The model is used on real
+data only if the false-positive rate is near nominal when the fitted
+drift model differs from the true one; the power results say which s
+are detectable.
 
-## 6. Questions for the owner
+## 6. Owner's answers (2026-12-11)
 
-1. The model sums the covariate over all past generations with equal
-   weight, which is what constant s with persistent frequency changes
-   implies. On 2026-12-09 the 6-generation windows were dropped as "too
-   long without weighting". Is the unweighted cumulative sum acceptable
-   here, since it follows from the model rather than being a window
-   choice?
-2. Priors in section 2: acceptable?
-3. δ13C excluded (section 4)?
+1. Unweighted cumulative sum: yes, "exactly what I wanted to achieve
+   but couldn't with the window method".
+2. Priors: deferred to the proposed ones (section 2).
+3. δ13C: excluded (section 4).
+4. Concern: the work is pitched around massive changes in abundance, so
+   a fixed Ne seemed wrong. Response: Ne now tracks trap abundance
+   (section 1, item 4), constant Ne as sensitivity, and section 5 tests
+   whether either drift model, when wrong, produces false positives.

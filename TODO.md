@@ -1157,12 +1157,14 @@ Follow `_bash/RERUN-CHECKLIST.md`.
       the 2005 and 2011 crashes) stays open.
 
 - [ ] **Trajectory model of covariate-driven selection (Stan)**
-      (owner's idea, 2026-12-11; `_R/timeseries-design.md`, draft for
-      approval). Logit frequency follows the cumulative sum of the
-      covariate (constant s), with a per-SNP trend term, one Ne, and
-      per-pool excess noise. Next: owner's answers to the design's
-      questions, then the simulation recovery study (section 5), before
-      any real data.
+      (owner's idea, 2026-12-11; `_R/timeseries-design.md`, owner's
+      answers folded in). Logit frequency follows the cumulative sum of
+      the covariate (constant s), with a per-SNP trend term, Ne tracking
+      trap abundance (constant Ne as sensitivity;
+      `_data/ne-model-check.txt`), and per-pool excess noise. Next: build
+      container v2.8.0 (adds `stan-env`; interactive build job, owner),
+      then write and run the simulation recovery study on the cluster
+      (section 5), before any real data.
 
 - [ ] **New archive samples, 2015–2026, and panmixia across Mývatn**
       (owner, 2026-12-10: considering extracting and Pool-seq sequencing

@@ -1,0 +1,14 @@
+== Drift between the 17 SN pools: constant Ne vs. Ne tracking trap abundance
+136 pairs; 72 span the 2003-2005 crash. SD of the divergences 0.035
+drift_coefs: b (per generation) for A; c for B (Ne_u = (N_u + m) / (2c)).
+
+ model              n_par sse       aic     drift_coefs delta_aic
+ none (excess only) 17    4.039e-05 -2010.0 0           4.6
+ A: constant Ne     18    3.900e-05 -2012.8 1.17e-05    1.9
+ B: Ne ∝ N + 1      18    3.855e-05 -2014.4 0.000122    0.3
+ B: Ne ∝ N + 10     18    3.847e-05 -2014.7 0.000613    0.0
+ B: Ne ∝ N + 100    18    3.848e-05 -2014.6 0.00368     0.1
+ A + B (N + 1)      19    3.855e-05 -2012.4 0, 0.000122 2.3
+ A + B (N + 10)     19    3.847e-05 -2012.7 0, 0.000613 2.0
+
+Under B (m = 1): Ne at N = 0 (2004 b) 4100 ; at the median count 14900000

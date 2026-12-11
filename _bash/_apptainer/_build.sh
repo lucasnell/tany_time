@@ -17,11 +17,12 @@
 
 
 export IN_DEF=tany_time.def
-#' v2.7.0 is built under its own name while the ABC jobs still use the
+#' v2.7.0 was built under its own name while the ABC jobs still use the
 #' v2.6.0 image (`tany_time.sif`), so they don't switch images mid-run
-#' (owner, 2026-12-02). Once they finish, rename it to `tany_time.sif` and
-#' set this back (`TODO.md`).
-export OUT_SIF=tany_time_v2.7.0.sif
+#' (owner, 2026-12-02). v2.8.0 (adds `stan-env`) follows the same
+#' pattern. Once the ABC jobs finish, rename the newest to
+#' `tany_time.sif` and set this back (`TODO.md`).
+export OUT_SIF=tany_time_v2.8.0.sif
 
 mkdir working
 
