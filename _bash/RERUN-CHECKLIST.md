@@ -706,7 +706,9 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       fixed, archive rebuilt without them or extended attributes and
       replaced before any job started (MD5
       c19cf327eb930e06bc34a84c095367dc); resubmitted as cluster 12814503
-      at priority 10. From
+      at priority 10. Its first job (homopolymer, `cohort`, beta 0,
+      run 1) passed every step on 2026-12-10 with "Pools used: 17", so
+      the `._` fix works. From
       `_bash/03-select-time/`: `mkdir -p logs/03-baypass-beta-indel`,
       then `condor_submit 03-baypass-beta-indel.sub`. Check the first
       `d13C_1` job reports "Pools used: 16". Check with

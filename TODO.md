@@ -610,7 +610,11 @@ Follow `_bash/RERUN-CHECKLIST.md`.
          are saved to staging as they finish and restarted jobs resume
          (owner chose this over splitting all idle M5 parts;
          `_bash/04-diversity/README.md`), so held jobs can be released
-         instead of split. Still running in
+         instead of split. First releases under it (2026-12-10): older
+         M4 200 (12655753.1399, 15 of 25 simulations saved) and older M5
+         51s4 (12726829.503, 4 of 5 saved), both held at 72 h, resuming
+         from `sims/partial/`; if M4 200 hits 72 h again, release it
+         again rather than split it. Still running in
          cluster 12655753 on 2026-12-04: 9 batches (M1 247; M3 47, 232,
          239, 302; M4 152, 200, 218, 345) at 31-55 h, restarted 2-5
          times (old code until they restart).
@@ -1026,7 +1030,9 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         `logN_adult1`, `logN_larval1`, `wtemp_1`, `d13C_1`, `cohort`; 10
         runs: 100 jobs) submitted 2026-12-10 as cluster 12814503 (first
         submission failed on macOS `._` files; `_bash/RERUN-CHECKLIST.md`,
-        M2). Next: check, copy outputs to both drives via `transfer.chtc`,
+        M2; the fix was confirmed when the first resubmitted job passed
+        every step on 2026-12-10; still to check: the `d13C_1` jobs
+        report 16 pools). Next: check, copy outputs to both drives via `transfer.chtc`,
         BF summaries; sync `snp-maxcov/` and `indels/` to lan_images4.
         Indel PODs (M3) when q-values are wanted.
       - [ ] **Container name back to `tany_time.sif`** after the `older` ABC
