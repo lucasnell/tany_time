@@ -1167,10 +1167,18 @@ Follow `_bash/RERUN-CHECKLIST.md`.
       answers folded in). Logit frequency follows the cumulative sum of
       the covariate (constant s), with a per-SNP trend term, Ne tracking
       trap abundance (constant Ne as sensitivity;
-      `_data/ne-model-check.txt`), and per-pool excess noise. Next: build
-      container v2.8.0 (adds `stan-env`; interactive build job, owner),
-      then write and run the simulation recovery study on the cluster
-      (section 5), before any real data.
+      `_data/ne-model-check.txt`), and per-pool excess noise. Container
+      v2.8.0 built 2026-12-11 (build job 12819880 exit 0, including the
+      `stan-env` test model). Decided 2026-12-11 (design section 7):
+      stage 2 Bayesian, no BayPass Ω, two-step mixture on s (`ashr`),
+      stage 1 fits a_k and b_k, simulations with the 22 pools only (40
+      settings), null and depth choices, stage-1 SNPs >= 10 kb apart,
+      5 replicates, and mixed datasets (π0 = 1 and 0.99, s from the
+      grid, fitted on ~9,000 and scored on a larger set); all in
+      section 7. Design settled; owner said not to start the simulation
+      code yet (2026-12-11). Next, when the owner says: Stan models
+      tested locally with rstan, prior predictive check, timing pilot,
+      then the cluster step.
 
 - [ ] **New archive samples, 2015–2026, and panmixia across Mývatn**
       (owner, 2026-12-10: considering extracting and Pool-seq sequencing

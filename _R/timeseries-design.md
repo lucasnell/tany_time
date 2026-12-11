@@ -133,3 +133,74 @@ are detectable.
    a fixed Ne seemed wrong. Response: Ne now tracks trap abundance
    (section 1, item 4), constant Ne as sensitivity, and section 5 tests
    whether either drift model, when wrong, produces false positives.
+
+## 7. Revisions
+
+2026-12-11, after the brief for the simulation study (owner):
+
+1. Stage 2 stays Bayesian (per-SNP Stan fits, full MCMC), not maximum
+   likelihood: slower, but its diagnostics (divergences, R-hat, posterior
+   shape, e.g. skew for low-frequency SNPs) help test the method.
+2. BayPass Ω is not used as the among-pool covariance. Reasons: it
+   absorbs genome-wide trends and polygenic responses (b_k would count
+   the trend twice), it gives no drift estimate, and it exists only for
+   the 17 SN pools.
+3. Partial pooling across SNPs: the owner leans toward a spike-and-slab
+   mixture on s (π0 of SNPs with s = 0, the rest from a slab), but is
+   concerned about fitting it. Proposed, not yet decided: a two-step
+   version, in which stage 2 uses a wide prior on s, and a mixture
+   (`ashr`, a grid of normals as the slab) is fitted to the per-SNP
+   posterior means and SDs, giving each SNP a local false discovery
+   rate. Known limits: π0 and the slab width are weakly identified when
+   effects are small relative to their SDs; misfit of the drift or
+   noise model reads as selection unless z from the simulated null is
+   calibrated to SD 1 first (in bins of frequency and depth); posteriors
+   for s must be close to normal. If adopted, the simulation study
+   simulates a mixture (e.g., π0 = 0.99, and π0 = 1) instead of blocks of
+   SNPs at fixed s.
+4. Stage 1 fits each SNP's a_k and b_k along with e_j and the drift
+   parameter (s = 0). Without b_k, per-SNP trends would be absorbed into
+   e_j and drift, and stage 2 would count them twice.
+
+2026-12-11, simulation study (owner accepted the proposals; item 3
+above adopted):
+
+5. Only the 22-pool set (17 SN + 5 non-SN) is simulated, so 40 settings:
+   s (5 values) × true drift (A, B) × fitted drift (A, B) × drift
+   strength (1x, 10x).
+6. Cutoffs come from a null simulated from the stage-1 fit under the
+   fitted drift model (50,000 SNPs per combination of true drift, fitted
+   drift, and strength); false-positive rates from s = 0 SNPs simulated
+   under the true model, in 5 replicate datasets, each with its own
+   stage-1 fit (to see how much error in the stage-1 estimates moves the
+   false-positive rate; if it moves a lot, stage 2 on real data carries
+   stage-1 uncertainty forward instead of fixing medians). Each
+   replicate's stage 1 uses as many SNPs as the real one.
+7. Non-SN depths: whole SNP rows sampled from the mp075 inputs; each
+   non-SN pool takes a stand-in SN pool's depth on the same row, scaled
+   by the ratio of genome-wide coverage medians (`_data/bed-summs.rds`):
+   H-1-11 ← SN-1-97, H-1-06 ← SN-1-14, KS-2-09-B ← SN-1-07,
+   KS-1-77 ← SN-2-15, KS-1-11 ← SN-2-97. Non-SN e_j drawn once per
+   replicate from the 17 SN values.
+8. True a_k from the observed mean frequencies of mp075 SNPs (minor-
+   allele frequency >= 0.05); true b_k = 0, with a sensitivity run with
+   b_k from its prior. Drift strength 10x multiplies b (A) or c (B).
+   Two-sided tests on z_s; s > 0 cells use positive s.
+9. Recovery of the drift parameter is reported along with s.
+10. Real-data stage 1: SNPs at least 10 kb apart (owner, 2026-12-11),
+    about 9,000 over the 92-Mb assembly, fewer after filters. Excess
+    correlation of frequency deviations between SNPs is about 0 beyond
+    10 kb (`_data/pool-relatedness.txt`); the existing subsamples space
+    SNPs ~270 bp apart. The mixture (item 3) is fitted on the same
+    thinned set, then applied to all tested SNPs. Stage 1 is also fitted
+    on 3 non-overlapping thinned sets as a stability check.
+11. Mixed datasets test the mixture (item 3) separately from the fixed-s
+    cells (where all SNPs share one true s, for bias, coverage, and
+    power): most SNPs s = 0, the rest with s drawn equally from
+    ±0.0025, ±0.005, ±0.01, ±0.02 (the grid, owner, 2026-12-11; a
+    shape `ashr` can only approximate). As on real data, the mixture is
+    fitted on ~9,000 SNPs, then applied to a larger set drawn from the
+    same mixture (e.g., 20,000; owner, 2026-12-11), which is scored for
+    calibration of the local false discovery rates and recovery of π0.
+    π0 = 1 and 0.99 (owner, 2026-12-11; π0 = 1 checks that no selection is found
+    when there is none, also under the wrong drift model).

@@ -72,8 +72,10 @@ Planned (owner, 2026-12-11; `_R/timeseries-design.md`): a Stan model in
 which each SNP's logit frequency follows the cumulative sum of a
 covariate (constant selection coefficient), with a per-SNP trend, Ne
 tracking trap abundance (`_data/ne-model-check.txt`), and per-pool
-excess noise; a simulation recovery study on the cluster (container
-v2.8.0, `stan-env`) comes before any real data. Possible additions: 5
+excess noise; per-SNP fits by MCMC, then a mixture on s across SNPs
+(`ashr`) for local false discovery rates (design section 7); a
+simulation recovery study on the cluster (container v2.8.0, `stan-env`,
+built; 22 pools, 40 settings) comes before any real data. Possible additions: 5
 non-SN Mývatn pools predicted to pass QC (they sample low-abundance
 generations, incl. the 2011 crash; `_plots/pool-abundance.pdf`) and
 archived samples from 2016-2026.
@@ -151,8 +153,7 @@ See `PROJECT_INDEX.md` for the file map and `TODO.md` for open items.
   `kraken-env`, `mito-env`, `sim-env` (msprime; v2.6.0), `indel-env`
   (freebayes; v2.7.0, built as `tany_time_v2.7.0.sif` until
   the ABC jobs finish, then renamed, `TODO.md`), `stan-env` (CmdStan,
-  cmdstanr; v2.8.0, defined 2026-12-11, not yet built; to be built as
-  `tany_time_v2.8.0.sif`).
+  cmdstanr; v2.8.0, built 2026-12-11 as `tany_time_v2.8.0.sif`).
   Pins updated to v2.0.0 on 2026-10-09 (BayPass 3.1, fastp 1.4.0, samtools
   1.24, …); all existing outputs were made with v1.0.0 (BayPass 2.31).
   bbmap stays at 39.28: 40.02's BBMerge silently drops or hangs on paired
@@ -218,7 +219,10 @@ BLAST, trimmed reports) stay in `~/_data/_tany-time/` until rerun.
   `SN-2-07_S31` = SN, generation 2 (`b`), 2007. Years < 70 are 2000s.
 - `.Rprofile` only sets the macOS quartz device size.
 - `_R/pool-qc.R` needs the `rrcov` package (installed locally 2026-10-10).
-  `poolfstat` 3.1.0 is installed locally too (found 2026-12-10).
+  `poolfstat` 3.1.0 is installed locally too (found 2026-12-10), and
+  `cmdstanr` 0.9.0 with CmdStan 2.40.0 (`~/.cmdstan/`, as on the
+  cluster) under R 4.6.2 (owner, 2026-12-11; a test model compiled and
+  sampled).
 - No trailing whitespace in any file written or edited (including script
   outputs; check with `grep -n "[[:space:]]$"`).
 - After every prompt, check whether `CLAUDE.md`, `PROJECT_INDEX.md`, and
