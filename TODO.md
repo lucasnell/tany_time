@@ -1178,10 +1178,22 @@ Follow `_bash/RERUN-CHECKLIST.md`.
       - MyKS-19-B's F_ST with MySN-19 and MyBR-19 is −0.030 as 7 males
         (14 haplotypes), matching a simulated 80-haplotype pool given to
         the estimator as 14; as 40 males it is 0.0004–0.0006. The pool
-        behaves as if it holds many more than 7 males (or a mixture);
-        not resolved. Could be checked as SN-1-95 was
-        (`_R/sn-1-95-check.R`: are its frequencies near another pool's or
-        the average?).
+        behaves as if it holds many more than 7 males.
+        `_R/myks-19-b-check.R` → `_data/myks-19-b-check.txt`
+        (2026-12-11): its within-pool spectrum at depth 110-150 matches
+        the 80-haplotype pools (share of sites with 3-5 minor reads 0.392
+        vs. 0.399-0.408 for MySN-19 and MyBR-19; Tjörnin, 20 haplotypes,
+        0.208; simulated 14, 0.038). Not contamination by one other
+        sequenced pool (mixture weights spread, largest 0.10 on MyBR-19;
+        SN-1-95 had 0.33 on SN-2-07); as 80 haplotypes its fit and its
+        divergence from every pool match MySN-19's and MyBR-19's. So: a
+        Mývatn pool of many males, not 7. Cause unknown: the records say
+        only the 7-male re-extraction was sequenced ("last only"), but it
+        sits in the same plate well (E11) as the failed 40-male MyKS-19
+        extraction (5.5 ng). Yield per male (217 ng) is at the high end
+        of the 2019 pools (33-221). Open: ask the owner; if confirmed,
+        its pool size (7 males in `full-sample-info.csv`) is wrong for
+        SNAPE, npstat, and anything that uses it.
 
 - [ ] **Pool inclusion** (decided 2026-10-10: QC-metric protocol instead of a
       median-coverage cutoff; implemented, not yet run).
@@ -1284,6 +1296,12 @@ Follow `_bash/RERUN-CHECKLIST.md`.
 - [ ] Time-series analysis for balancing selection — after 1–6.
 
 ## Housekeeping
+
+- [ ] **Organize the Box background folder**
+      (`~/Library/CloudStorage/Box-Box/tany_time/`; owner, 2026-12-11:
+      later). Sampling of mixed-species samples, T. gracilentus
+      separation, DNA extraction yields, library manifest, and other
+      records.
 
 Done 2026-10-13: `sample-qc.R` report path; `make-time-series-plot.R` saves
 to `_plots/`; BLAST files moved to `~/_data/_tany-time/blast/`;
