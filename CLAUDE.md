@@ -69,7 +69,11 @@ rival-responsive and bristle genes aren't (`TODO.md`).
 
 ## Study facts (from the owner)
 
-- Abundance (`tany-abundances.csv`) is from the SN trap alone.
+- Abundance (`tany-abundances.csv`) is from the SN trap alone. No KS or
+  H trap counts exist (owner, 2026-12-11).
+- The time series can be extended through 2026 (abundance, and archived
+  samples for some but not all generations; owner, after meeting
+  collaborators 2026-12-11).
 - Samples are males only; species identity was checked by male genitalia.
   No other *Tanytarsus* species live in Mývatn.
 - Deep-crash generations (e.g. 1984, 2003–2005, 2011) had too few adults to

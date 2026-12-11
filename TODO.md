@@ -1156,12 +1156,21 @@ Follow `_bash/RERUN-CHECKLIST.md`.
       pools outside BayPass (e.g., frequencies at candidate SNPs around
       the 2005 and 2011 crashes) stays open.
 
+- [ ] **Trajectory model of covariate-driven selection (Stan)**
+      (owner's idea, 2026-12-11; `_R/timeseries-design.md`, draft for
+      approval). Logit frequency follows the cumulative sum of the
+      covariate (constant s), with a per-SNP trend term, one Ne, and
+      per-pool excess noise. Next: owner's answers to the design's
+      questions, then the simulation recovery study (section 5), before
+      any real data.
+
 - [ ] **New archive samples, 2015–2026, and panmixia across Mývatn**
       (owner, 2026-12-10: considering extracting and Pool-seq sequencing
       archived trap samples from 2015–2026, with SN and other sites,
-      especially H and KS, from the same generation). The owner is asking
-      collaborators on 2026-12-11 which trap samples exist;
-      `tany-from-archive.csv` ends in 2015.
+      especially H and KS, from the same generation). After meeting
+      collaborators (2026-12-11): the series can be extended through
+      2026, with samples for some but not all generations; no KS or H
+      trap counts exist. `tany-from-archive.csv` ends in 2015.
       - Existing non-SN pools that would likely pass pool QC, predicted
         from coverage alone (every SN pool with median coverage >= 36
         passed, every one <= 24 failed; QC not run on them): H-1-11,

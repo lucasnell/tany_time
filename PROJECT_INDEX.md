@@ -159,6 +159,7 @@ are written by `_R/make-job-lists.R`.
 | `pool-relatedness.R` | Do high-excess pools carry related individuals? Correlation of per-SNP deviations by distance → `_data/pool-relatedness.txt`, `_plots/pool-relatedness.pdf` |
 | `abc-misfit.R` | Observed statistics outside the central 98% of the no-immigration models (M1, M4), with each model's quantile → `_data/abc-misfit.txt` |
 | `abc-inputs.R` | ABC inputs: pools, trap counts, 2,000 windows, read depths, observed second-allele counts → `tany_dir("abc")`, checks in `_data/abc-inputs.txt` |
+| `timeseries-design.md` | Design (draft, 2026-12-11) of a Stan trajectory model: constant s per unit of a covariate, frequencies following its cumulative sum, per-SNP trend, one Ne, per-pool excess noise; simulation recovery study before real data |
 | `abc-design.md` | Design of the ABC test of crashes vs. crashes plus immigration (models, priors, statistics, decision rule); approved by the owner 2026-11-12, before any diversity result was read |
 | `baypass-format.R` | Local precursor to `00-baypass-inputs.sh` |
 | `baypass-utils.R` | BayPass v3.1 R utilities (`simulate.baypass`, `fmd.dist`, `concatenate_res`, …) with local `concatenate_res` edits |
