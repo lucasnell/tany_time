@@ -154,6 +154,7 @@ are written by `_R/make-job-lists.R`.
 | `pool-admixture.R` | f4 tests: are SN pools pulled toward the owner's named lakes (and Mývatn sites in 2019)? → `_data/pool-admixture.txt` |
 | `myvatn-site-fst.R` | Pairwise F_ST (Hivert et al. 2018, poolfstat) between Mývatn sites in the same generation (2019; H vs. KS 2011), with SN gen 1 vs. 2 and other-lake pairs for scale → `_data/myvatn-site-fst.{csv,txt}` |
 | `myks-19-b-check.R` | Is MyKS-19-B a 7-male pool? Within-pool spectrum vs. pools of 20-80 haplotypes and simulations, mixture fit on 35 pools, divergence profile, DNA yield per male (Box records) → `_data/myks-19-b-check.txt` |
+| `cumulative-covariate-check.R` | For a constant-s trajectory model: abundance at t vs. its cumulative sum at the sampled generations, collinearity with time, larval vs. mating timing → `_data/cumulative-covariate-check.txt` |
 | `plot-pool-abundance.R` | SN trap log(1 + N) by generation, 1977-2015, with the 17 SN pools (filled) and the 5 non-SN pools predicted to pass QC (open) → `_plots/pool-abundance.pdf` |
 | `pool-relatedness.R` | Do high-excess pools carry related individuals? Correlation of per-SNP deviations by distance → `_data/pool-relatedness.txt`, `_plots/pool-relatedness.pdf` |
 | `abc-misfit.R` | Observed statistics outside the central 98% of the no-immigration models (M1, M4), with each model's quantile → `_data/abc-misfit.txt` |

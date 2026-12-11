@@ -1,0 +1,8 @@
+== Covariate at t vs. its cumulative sum through t, at sampled generations
+x_t: log(1 + N) at t minus its 1977-2015 mean; C_larval: sum of x through t; C_mating: through t - 1.
+ statistic                          17 SN  22 (+5 non-SN)
+ cor(x_t, C_larval)                 -0.184 0.176
+ cor(x_t, C_larval detrended)       -0.079 0.202
+ cor(C_larval, generation)          -0.732 -0.283
+ cor(uncentered cumsum, generation) 0.994  0.994
+ cor(C_larval, C_mating)            0.995  0.985
