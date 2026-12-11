@@ -1,5 +1,6 @@
 #'
-#' SN trap abundance, log(1 + N), by generation (1977-2015), with the
+#' SN trap abundance, log(1 + N), by generation (1977-2015; small gray
+#' points), with the
 #' generations of the 17 SN time-series pools (filled points) and of the 5
 #' non-SN Mývatn pools predicted to pass pool QC (open points; owner,
 #' 2026-12-11; prediction from coverage in `TODO.md`).
@@ -50,11 +51,12 @@ lab <- pts |>
 ink <- "#1f2328"
 p <- ggplot(abund, aes(time, logN)) +
     geom_line(color = "grey70", linewidth = 0.4) +
-    geom_point(data = pts, aes(shape = set), size = 2.4, color = ink,
-               fill = ink, stroke = 0.7) +
+    geom_point(color = "grey60", size = 0.8) +
+    geom_point(data = pts, aes(fill = set), shape = 21, size = 2.4,
+               color = ink, stroke = 0.7) +
     geom_text(data = lab, aes(label = label), size = 2.6, color = ink,
               vjust = 2.1) +
-    scale_shape_manual(NULL, values = c(21, 1)) +
+    scale_fill_manual(NULL, values = c(ink, "white")) +
     scale_x_continuous("Year", breaks = seq(1980, 2015, 5)) +
     scale_y_continuous("log(1 + N), SN trap",
                        expand = expansion(mult = c(0.12, 0.05))) +
