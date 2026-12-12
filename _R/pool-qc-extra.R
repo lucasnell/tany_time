@@ -1,8 +1,11 @@
 #'
 #' QC of the non-SN Mývatn pools (`_bash/samples/time-pools-extra.txt`;
 #' owner, 2026-12-11) by the same rule as the SN pools, refitted to the 30
-#' SN candidates plus these pools (owner's choice; if the refit changes
-#' which SN pools pass, that is discussed before anything uses it).
+#' SN candidates plus these pools. The refit decides only these pools; SN
+#' pools keep their current decisions (owner, 2026-12-11), because adding
+#' pools can drop borderline SN pools for reasons unrelated to them
+#' (`_R/pool-qc-add-sim.R`). The refit's SN decisions are reported as
+#' `include_refit`, not used.
 #'
 #' Needs `pool-qc.tar` and `pool-qc-extra.tar`
 #' (`_bash/02-allele-freqs/03-pool-qc-extra`) extracted in the local data

@@ -7,8 +7,9 @@
 #'    `_bash/samples/time-pools.txt` and `space-pools.txt`.
 #' 2. Extra mode, with the five pools of `time-pools-extra.txt` given the
 #'    metrics of five included SN pools (so they should pass), must write
-#'    `_data/pool-qc-extra.csv` with 35 time pools, no pool lists, and the
-#'    SN comparison.
+#'    `_data/pool-qc-extra.csv` with 35 time pools, keep the SN pools'
+#'    current decisions (the refit's in `include_refit`), write no pool
+#'    lists, and print the SN comparison.
 #'
 #' Runs in a scratch folder (first argument) holding copies of the inputs,
 #' so nothing in the repo is written. Run from the repo root:
@@ -112,6 +113,13 @@ cat(sprintf("Space list written: %s\n", file.exists(sl)))
 ex <- read_csv(file.path(root, "_data/pool-qc-extra.csv"),
                show_col_types = FALSE)
 cat(sprintf("Time pools in pool-qc-extra.csv: %i\n", sum(ex$set == "time")))
+sn_now <- read_lines(file.path(repo, "_bash/samples/time-pools.txt"))
+sn_kept <- ex |> filter(set == "time", include, !pool %in% extra) |>
+    getElement("pool")
+cat(sprintf("SN decisions kept (include = current list): %s\n",
+            setequal(sn_kept, sn_now)))
+cat(sprintf("include_refit column present: %s\n",
+            "include_refit" %in% names(ex)))
 cat(sprintf("Extra pools with all metrics: %i of %i\n",
             sum(ex$pool %in% extra & !ex$missing_metric), length(extra)))
 cat(sprintf("Plot written: %s\n",

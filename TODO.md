@@ -1208,8 +1208,10 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         coverage <= 3.
       - [ ] **QC of the 5 non-SN pools** (owner, 2026-12-11: those five
         only; private SNPs counted per pool among the 30 SN candidates
-        plus that pool; the rule refitted to all 35 pools, and if that
-        changes which SN pools pass, discuss before using it). SNAPE
+        plus that pool; the rule refitted to all 35 pools decides the 5
+        new pools only, and SN pools keep their current decisions: owner,
+        2026-12-11, after the simulation below; the refit's SN decisions
+        are reported as `include_refit`, not used). SNAPE
         already ran on all non-SN pools (2026-10-31, on staging; only
         H-1-11 and KS-1-11 copied locally; copying the other three: later,
         owner). Written 2026-12-11: `03-pool-qc.sh extra` mode,
@@ -1219,7 +1221,15 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         `_data/pool-qc-extra-test.txt`). In the R test, giving the five
         pools exact copies of five SN pools' metrics made the refit drop
         3 SN pools (SN-1-13, SN-2-00, SN-2-97): adding pools can move the
-        robust fit, so the refit may change the SN list. Next: owner
+        robust fit, so the refit may change the SN list. Simulated
+        (`_R/pool-qc-add-sim.R` → `_data/pool-qc-add-sim.txt`, 2026-12-11;
+        5 added pools drawn from the passing SN pools' mean and
+        covariance, 20 replicates): the SN list changed in 5 of 20
+        replicates (0-3 pools, always drops of SN-2-00, SN-1-13, or
+        SN-2-97, never additions); with SD x 2, 1 of 20; the threshold
+        fell from 1.69 to 1.28-1.46 (calibrated for more pools). Rule for
+        the non-SN pools chosen from this before the real job (above).
+        Next: owner
         pushes; submit (owner's go-ahead) from `02-allele-freqs/` with
         `mkdir -p logs/03-pool-qc-extra && condor_submit
         03-pool-qc-extra.sub`; copy `pool-qc-extra.tar` to both drives,

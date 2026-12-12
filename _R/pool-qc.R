@@ -81,7 +81,8 @@ qc_dir <- tany_dir("pool-qc")
 #' `_bash/samples/time-pools-extra.txt` then join the time candidates, with
 #' their metrics from `pool-qc-extra.tar` (`03-pool-qc-extra`; private SNPs
 #' counted among the 30 SN candidates plus that pool, as the SN pools'
-#' were), and the rule is refitted to all of them. Outputs go to
+#' were), and the rule is refitted to all of them to decide the extra
+#' pools; SN pools keep their current decisions (below). Outputs go to
 #' `_data/pool-qc-extra.csv` and `_plots/pool-qc-time-extra.pdf`; the pool
 #' lists, `_data/pool-qc.csv`, and the sensitivity table aren't written.
 pool_qc_extra <- exists("POOL_QC_EXTRA") && isTRUE(POOL_QC_EXTRA)
@@ -229,6 +230,21 @@ qc_df <- bind_rows(apply_rule(time_df, MAX_MISSING, ALPHA) |>
                        mutate(include = TRUE, include_rule = TRUE,
                               exclude_reasons = "no QC (spatial pool)"))
 
+#' Extra mode: the refit decides only the extra pools; SN pools keep their
+#' current decisions (`time-pools.txt`; owner, 2026-12-11, option 2 of the
+#' choice in `TODO.md`). Adding pools lowers the calibrated threshold and
+#' tightens the robust fit, so a refit can drop borderline SN pools for
+#' reasons unrelated to them (`_R/pool-qc-add-sim.R`: 5 of 20 simulated
+#' replicates). The refit's SN decisions are kept as `include_refit`
+#' (reported, not used).
+if (pool_qc_extra) {
+    sn_now <- read_lines("_bash/samples/time-pools.txt")
+    qc_df <- qc_df |>
+        mutate(include_refit = include,
+               include = if_else(set == "time" & !pool %in% extra_pools,
+                                 pool %in% sn_now, include))
+}
+
 
 #' Sensitivity (time pools only): the first-run rule, other missing-data
 #' limits (2 x and + 0.25 over the median pool's `prop_missing`), and the
@@ -331,13 +347,13 @@ if (!pool_qc_extra) {
             write_lines(sprintf("_bash/samples/%s-pools.txt", s))
     }
 } else {
-    #' Does the refit change which SN pools pass? (Owner, 2026-12-11: if
-    #' so, discuss before anything uses the new list.)
-    sn_now <- read_lines("_bash/samples/time-pools.txt")
+    #' What the refit alone would say about the SN pools (not used):
     sn_refit <- qc_df |>
-        filter(set == "time", include, !pool %in% extra_pools) |>
+        filter(set == "time", include_refit, !pool %in% extra_pools) |>
         getElement("pool")
-    cat("\n== SN pools: current list vs. refit with the extra pools\n")
+    stopifnot(setequal(sn_now, filter(qc_df, set == "time", include,
+                                      !pool %in% extra_pools)$pool))
+    cat("\n== SN pools: current list (kept) vs. the refit's decisions (not used)\n")
     cat(sprintf("Dropped by the refit: %s\n",
                 paste(setdiff(sn_now, sn_refit), collapse = ", ")))
     cat(sprintf("Added by the refit: %s\n",

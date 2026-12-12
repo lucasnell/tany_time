@@ -6,11 +6,13 @@ space pools: 18 written, 18 in the repo list, identical: TRUE
 Time list unchanged: TRUE
 Space list written: FALSE
 Time pools in pool-qc-extra.csv: 35
+SN decisions kept (include = current list): TRUE
+include_refit column present: TRUE
 Extra pools with all metrics: 5 of 5
 Plot written: TRUE
 
 Printed comparison:
-== SN pools: current list vs. refit with the extra pools
+== SN pools: current list (kept) vs. the refit's decisions (not used)
 Dropped by the refit: SN-1-13_S56, SN-2-00_S29, SN-2-97_S37
 Added by the refit:
 SN pools unchanged: FALSE
@@ -35,4 +37,4 @@ SN pools unchanged: FALSE
   set   n_candidates n_included_rule n_included     k
   <chr>        <int>           <int>      <int> <int>
 1 space           18              18         18    NA
-2 time            35              19         19     2
+2 time            35              19         22     2

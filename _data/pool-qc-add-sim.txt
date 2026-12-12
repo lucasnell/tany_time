@@ -1,0 +1,22 @@
+Rule reproduced on saved metrics: 17 of 30 time pools pass; threshold 1.687
+20 replicates of 5 added pools per scenario; 3.3 min on 6 cores
+
+== SN pools whose inclusion changed in any replicate (share of replicates)
+# A tibble: 4 × 5
+  scenario pool        include_now score_over_threshold_now changed
+  <chr>    <chr>       <lgl>                          <dbl>   <dbl>
+1 typical  SN-2-00_S29 TRUE                            0.88    0.2
+2 typical  SN-1-13_S56 TRUE                            0.73    0.1
+3 typical  SN-2-97_S37 TRUE                            0.62    0.1
+4 wider    SN-2-00_S29 TRUE                            0.88    0.05
+
+== Per replicate: SN pools changed, added pools passing, threshold
+# A tibble: 2 × 9
+  scenario  reps reps_with_change mean_changed max_changed mean_add_pass
+  <chr>    <int>            <int>        <dbl>       <int>         <dbl>
+1 typical     20                5         0.4            3           4.9
+2 wider       20                1         0.05           1           4.5
+  threshold_min threshold_median threshold_max
+          <dbl>            <dbl>         <dbl>
+1          1.28             1.36          1.46
+2          1.33             1.38          1.44
