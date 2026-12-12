@@ -1,0 +1,19 @@
+job exit status (work): 0
+PASS: pool-qc-extra.tar written
+PASS: pool-qc.tar not written
+PASS: one sync row per extra pool
+PASS: one files row per extra pool
+PASS: one run table per extra pool
+PASS: missing SN candidate warned about
+PASS: H-1-11_S9 row matches a direct run (H-1-11_S9 200 15 0.075 27 10)
+PASS: H-1-06_S42 row matches a direct run (H-1-06_S42 200 15 0.075 26 10)
+PASS: KS-2-09-B_S48 row matches a direct run (KS-2-09-B_S48 200 15 0.075 26 11)
+PASS: KS-1-77_S47 row matches a direct run (KS-1-77_S47 200 15 0.075 25 10)
+PASS: KS-1-11_S45 row matches a direct run (KS-1-11_S45 200 15 0.075 26 10)
+PASS: one-at-a-time private counts differ from a joint run
+job exit status (work-old): 0
+job exit status (work-all): 0
+PASS: default mode: pool-qc-sync_time.tsv same as before
+PASS: default mode: pool-qc-sync_space.tsv same as before
+PASS: default mode: pool-qc-files.tsv same as before
+Failures: 0

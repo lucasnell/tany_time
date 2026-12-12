@@ -8,6 +8,8 @@
 #'   _bash/samples/all-pools-n-adults.txt   pool,n_adults (comma separated)
 #'   _bash/samples/time-pools-candidates.txt   all time-series (SN) pools
 #'   _bash/samples/space-pools-candidates.txt  all spatial (2019) pools
+#'   _bash/samples/time-pools-extra.txt     non-SN Mývatn pools for QC
+#'                                          (`03-pool-qc-extra`)
 #'   _bash/samples/time-pools-cov30.txt     time pools with median coverage
 #'                                          >= 30 (the 2025 set; sensitivity)
 #'   _bash/samples/space-pools-cov30.txt    spatial pools, same criterion
@@ -56,6 +58,18 @@ samp_df |>
     filter(format(date, "%Y") == "2019") |>
     getElement("biotech_id") |>
     write_lines("_bash/samples/space-pools-candidates.txt")
+
+#'
+#' Non-SN Mývatn time-series pools to QC (owner, 2026-12-11), for the
+#' trajectory model (`_R/timeseries-design.md`): the five predicted to pass
+#' from median coverage (`_data/bed-summs.rds`: 45-167; every SN pool with
+#' median coverage >= 36 passed, every one <= 24 failed). QC'd against the
+#' SN candidates (`03-pool-qc-extra`, `_R/pool-qc-extra.R`).
+#'
+extra_pools <- c("H-1-11_S9", "H-1-06_S42", "KS-2-09-B_S48", "KS-1-77_S47",
+                 "KS-1-11_S45")
+stopifnot(all(extra_pools %in% samp_df$biotech_id))
+write_lines(extra_pools, "_bash/samples/time-pools-extra.txt")
 
 
 #'

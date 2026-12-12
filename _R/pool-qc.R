@@ -76,6 +76,17 @@ library(patchwork)
 source("_R/data-dir.R")
 qc_dir <- tany_dir("pool-qc")
 
+#' Non-SN Mývatn pools (owner, 2026-12-11): `_R/pool-qc-extra.R` sets
+#' `POOL_QC_EXTRA <- TRUE` and sources this script. The pools in
+#' `_bash/samples/time-pools-extra.txt` then join the time candidates, with
+#' their metrics from `pool-qc-extra.tar` (`03-pool-qc-extra`; private SNPs
+#' counted among the 30 SN candidates plus that pool, as the SN pools'
+#' were), and the rule is refitted to all of them. Outputs go to
+#' `_data/pool-qc-extra.csv` and `_plots/pool-qc-time-extra.pdf`; the pool
+#' lists, `_data/pool-qc.csv`, and the sensitivity table aren't written.
+pool_qc_extra <- exists("POOL_QC_EXTRA") && isTRUE(POOL_QC_EXTRA)
+extra_dir <- tany_dir("pool-qc-extra")
+
 #' QC metrics used in the rule (definitions in `03-pool-qc.sh` and
 #' `pool-qc-files.py`). The mapping rate is `target_rate`: reads assigned to
 #' T. gracilentus contigs (MAPQ >= 20, primary) under competitive mapping,
@@ -117,7 +128,21 @@ qc_df <- c("time", "space") |>
             right_join(tibble(pool = cands), by = "pool") |>
             mutate(set = s)
     }) |>
-    list_rbind() |>
+    list_rbind()
+if (pool_qc_extra) {
+    extra_pools <- read_lines("_bash/samples/time-pools-extra.txt")
+    files_df <- bind_rows(
+        files_df,
+        read_tsv(file.path(extra_dir, "pool-qc-files.tsv"),
+                 col_types = "cdddddddd", na = "NA"))
+    qc_df <- bind_rows(
+        qc_df,
+        read_tsv(file.path(extra_dir, "pool-qc-sync_time.tsv"),
+                 col_types = "ciiddi") |>
+            right_join(tibble(pool = extra_pools), by = "pool") |>
+            mutate(set = "time"))
+}
+qc_df <- qc_df |>
     left_join(files_df, by = "pool") |>
     left_join(samp_df, by = "pool") |>
     select(set, pool, n_haps, prop_missing, n_snps, n_private, picard_dup,
@@ -226,7 +251,7 @@ sens_df <- sens_rules |>
     }) |>
     list_rbind() |>
     pivot_wider(names_from = rule, values_from = include)
-write_csv(sens_df, "_data/pool-qc-sensitivity.csv")
+if (!pool_qc_extra) write_csv(sens_df, "_data/pool-qc-sensitivity.csv")
 cat(sprintf("Median time-pool prop_missing: %.3f\n", med_missing))
 sens_df |>
     filter(apply(select(sens_df, -pool, -prop_missing), 1,
@@ -282,7 +307,9 @@ plot_set <- function(s) {
     p1 / (p2 | p3) + plot_annotation(title = paste("Pool QC:", s))
 }
 
-ggsave("_plots/pool-qc-time.pdf", plot_set("time"), width = 10, height = 9)
+ggsave(if (pool_qc_extra) "_plots/pool-qc-time-extra.pdf" else
+           "_plots/pool-qc-time.pdf",
+       plot_set("time"), width = 10, height = 9)
 
 
 
@@ -290,16 +317,38 @@ ggsave("_plots/pool-qc-time.pdf", plot_set("time"), width = 10, height = 9)
 # Outputs ----
 # =============================================================================*
 
-write_csv(qc_df, "_data/pool-qc.csv")
+write_csv(qc_df, if (pool_qc_extra) "_data/pool-qc-extra.csv" else
+              "_data/pool-qc.csv")
 print(select(qc_df, set, pool, all_of(metrics), score, threshold,
              include_rule, include,
              exclude_reasons), n = Inf, width = Inf)
 
-for (s in c("time", "space")) {
+if (!pool_qc_extra) {
+    for (s in c("time", "space")) {
+        qc_df |>
+            filter(set == s, include) |>
+            getElement("pool") |>
+            write_lines(sprintf("_bash/samples/%s-pools.txt", s))
+    }
+} else {
+    #' Does the refit change which SN pools pass? (Owner, 2026-12-11: if
+    #' so, discuss before anything uses the new list.)
+    sn_now <- read_lines("_bash/samples/time-pools.txt")
+    sn_refit <- qc_df |>
+        filter(set == "time", include, !pool %in% extra_pools) |>
+        getElement("pool")
+    cat("\n== SN pools: current list vs. refit with the extra pools\n")
+    cat(sprintf("Dropped by the refit: %s\n",
+                paste(setdiff(sn_now, sn_refit), collapse = ", ")))
+    cat(sprintf("Added by the refit: %s\n",
+                paste(setdiff(sn_refit, sn_now), collapse = ", ")))
+    cat(sprintf("SN pools unchanged: %s\n", setequal(sn_now, sn_refit)))
+    cat("\n== Extra pools\n")
     qc_df |>
-        filter(set == s, include) |>
-        getElement("pool") |>
-        write_lines(sprintf("_bash/samples/%s-pools.txt", s))
+        filter(pool %in% extra_pools) |>
+        select(pool, all_of(metrics), score, threshold, include,
+               exclude_reasons) |>
+        print(width = Inf)
 }
 qc_df |>
     group_by(set) |>

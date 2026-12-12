@@ -39,15 +39,37 @@ export PARENT_DIR_OUT="/staging/l/lnell/dna/pool-qc"
 export MIN_PP=0.9
 
 
-require_files time-pools-candidates.txt space-pools-candidates.txt \
-    mito-like-nuclear.bed
-export TIME_SAMPS=($(cat time-pools-candidates.txt))
-export SPACE_SAMPS=($(cat space-pools-candidates.txt))
+#' Mode (first argument): `all` (default) computes every metric for the
+#' candidates of both sets. `extra` computes them only for the pools in
+#' `time-pools-extra.txt` (non-SN Mývatn pools; owner, 2026-12-11), each
+#' pool's sync metrics from its own run with the 30 SN candidates, so its
+#' private SNPs are counted among the same pools as theirs were. Output
+#' `pool-qc-extra.tar`, so `pool-qc.tar` is left as it is.
+export MODE=${1:-all}
 
-export OUT_DIR=pool-qc
+if [ "${MODE}" == "all" ]; then
+    require_files time-pools-candidates.txt space-pools-candidates.txt \
+        mito-like-nuclear.bed
+    export TIME_SAMPS=($(cat time-pools-candidates.txt))
+    export SPACE_SAMPS=($(cat space-pools-candidates.txt))
+    export FILE_SAMPS=("${TIME_SAMPS[@]}" "${SPACE_SAMPS[@]}")
+    export OUT_DIR=pool-qc
+    IN_LISTS="time-pools-candidates.txt space-pools-candidates.txt"
+elif [ "${MODE}" == "extra" ]; then
+    require_files time-pools-candidates.txt time-pools-extra.txt \
+        mito-like-nuclear.bed
+    export TIME_SAMPS=($(cat time-pools-candidates.txt))
+    export EXTRA_SAMPS=($(cat time-pools-extra.txt))
+    export FILE_SAMPS=("${EXTRA_SAMPS[@]}")
+    export OUT_DIR=pool-qc-extra
+    IN_LISTS="time-pools-candidates.txt time-pools-extra.txt"
+else
+    echo "ERROR: unknown mode ${MODE} (all or extra)" 1>&2
+    safe_exit 1
+fi
+
 mkdir ${OUT_DIR}
-mv time-pools-candidates.txt space-pools-candidates.txt \
-    mito-like-nuclear.bed ./${OUT_DIR}/
+mv ${IN_LISTS} mito-like-nuclear.bed ./${OUT_DIR}/
 cd ${OUT_DIR}
 
 
@@ -59,7 +81,7 @@ cd ${OUT_DIR}
 pool-qc-files.py --header > pool-qc-files.tsv
 mkdir species-counts
 
-for samp in "${TIME_SAMPS[@]}" "${SPACE_SAMPS[@]}"; do
+for samp in "${FILE_SAMPS[@]}"; do
     mkdir tmp
     # Missing files are reported as NA by `pool-qc-files.py`, so failures
     # here only print warnings.
@@ -101,16 +123,14 @@ done
 #' Metrics from partially masked gSYNC files (per sample set)
 #' ========================================================================
 
-for type in TIME SPACE; do
-
-    SAMPS="${type}_SAMPS[@]"
-    SAMPS=("${!SAMPS}")
-    type_lc=$(echo "${type}" | tr '[:upper:]' '[:lower:]')
-
-    # Pools without SNAPE output are skipped (reported in stderr), so they
-    # have no row in the output and are excluded by `_R/pool-qc.R`.
+#' Extracts each listed pool's partially masked sync as `<pool>.sync.gz`
+#' and sets HAVE_SAMPS to the pools extracted. Pools without SNAPE output
+#' are skipped (reported in stderr), so they have no row in the output and
+#' are excluded by `_R/pool-qc.R`.
+extract_syncs () {
     HAVE_SAMPS=()
-    for samp in "${SAMPS[@]}"; do
+    local samp
+    for samp in "$@"; do
         if [ ! -f ${DNA_DIR}/snape/${samp}_snape.tar ]; then
             echo "WARNING: no SNAPE output for ${samp}; skipping" 1>&2
             continue
@@ -122,14 +142,50 @@ for type in TIME SPACE; do
         check_exit_status "extract ${samp}" $?
         HAVE_SAMPS+=(${samp})
     done
+}
 
-    pool-qc-sync.py --min-pp ${MIN_PP} -o pool-qc-sync_${type_lc}.tsv \
-        ${HAVE_SAMPS[@]/%/.sync.gz}
-    check_exit_status "pool-qc-sync.py (${type_lc})" $?
+if [ "${MODE}" == "all" ]; then
 
-    rm ${HAVE_SAMPS[@]/%/.sync.gz}
+    for type in TIME SPACE; do
 
-done
+        SAMPS="${type}_SAMPS[@]"
+        SAMPS=("${!SAMPS}")
+        type_lc=$(echo "${type}" | tr '[:upper:]' '[:lower:]')
+
+        extract_syncs "${SAMPS[@]}"
+
+        pool-qc-sync.py --min-pp ${MIN_PP} -o pool-qc-sync_${type_lc}.tsv \
+            ${HAVE_SAMPS[@]/%/.sync.gz}
+        check_exit_status "pool-qc-sync.py (${type_lc})" $?
+
+        rm ${HAVE_SAMPS[@]/%/.sync.gz}
+
+    done
+
+else
+
+    #' One run per extra pool, with the SN candidates; the extra pool's row
+    #' goes to `pool-qc-sync_time.tsv` (same columns as in `all` mode), and
+    #' each run's full table is kept in `runs/`.
+    extract_syncs "${TIME_SAMPS[@]}"
+    SN_HAVE=("${HAVE_SAMPS[@]}")
+    mkdir runs
+    for samp in "${EXTRA_SAMPS[@]}"; do
+        extract_syncs ${samp}
+        if (( ${#HAVE_SAMPS[@]} == 0 )); then continue; fi
+        pool-qc-sync.py --min-pp ${MIN_PP} -o runs/pool-qc-sync_${samp}.tsv \
+            ${SN_HAVE[@]/%/.sync.gz} ${samp}.sync.gz
+        check_exit_status "pool-qc-sync.py (${samp})" $?
+        if [ ! -f pool-qc-sync_time.tsv ]; then
+            head -n 1 runs/pool-qc-sync_${samp}.tsv > pool-qc-sync_time.tsv
+        fi
+        awk -F'\t' -v p=${samp} '$1 == p' runs/pool-qc-sync_${samp}.tsv \
+            >> pool-qc-sync_time.tsv
+        rm ${samp}.sync.gz
+    done
+    rm ${SN_HAVE[@]/%/.sync.gz}
+
+fi
 
 
 

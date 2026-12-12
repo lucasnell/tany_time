@@ -211,6 +211,7 @@ are written by `_R/make-job-lists.R`.
 | `pool-qc.R` | Chooses time-series pools from `03-pool-qc` metrics: missing-data limit (0.5), then ROBPCA (`alpha = 0.5`) outlier rule with bootstrap-calibrated threshold (blind to abundance and allele frequencies); spatial pools all included → `_bash/samples/{time,space}-pools.txt`, `_data/pool-qc.csv`, `_data/pool-qc-sensitivity.csv`, `_plots/pool-qc-time.pdf`; needs `rrcov` |
 | `baypass-covariates.R` | BayPass covariate (`.txt`) and pool-mask (`.pools`) files: `hm_logN_6`, `logN`, `logN_lag1` (2026-11 rerun) and `logN_adult6`, `logN_larval6`, `wtemp_1`, `wtemp_6`, `d13C_1` (16 pools), `d13C_6`, `cohort` (`env-design.md`) → `_bash/03-select-time/covariates/`, `_data/baypass-covariates.csv` |
 | `crash-covariate-drafts.R` | Draft crash covariates for BayPass from abundances only (generations since crash, recovery phase, harmonic-mean logN over the preceding 6 or 10 generations; crash = N < 100), with offset sensitivity → `_data/crash-covariate-drafts.{csv,txt}` |
+| `pool-qc-extra.R` | QC of the 5 non-SN Mývatn pools (`time-pools-extra.txt`) by `pool-qc.R`'s rule refitted to them plus the 30 SN candidates (`POOL_QC_EXTRA`); reports whether the refit changes which SN pools pass; writes no pool list → `_data/pool-qc-extra.csv`, `_plots/pool-qc-time-extra.pdf`; needs `pool-qc-extra.tar` (`03-pool-qc-extra`) |
 | `pool-qc-diagnose.R` | Why the first pool-QC run kept degraded time pools: counts extreme pools per metric and refits ROBPCA with `alpha = 0.5` (diagnostic; doesn't change the lists) → `_data/pool-qc-diagnose.txt` |
 | `pool-qc-rule-sim-alpha.R` | Calibrated ROBPCA rule at `alpha` 0.75 vs. 0.5 on clean, planted, and heavily contaminated (30% outliers) simulated data, n = 21 and 30 → `_data/pool-qc-rule-sim-alpha.csv` |
 | `pool-qc-rule-sim.R` | Simulates false-positive and detection rates of outlier-rule variants on clean and planted data → `_data/pool-qc-rule-sim.csv`, `_data/pool-qc-rule-sim-calibrated.csv` |
@@ -301,7 +302,14 @@ records with the wrong number of fields; stand-in `bcftools`),
 `abc-resume-check.R` (simulation batches resume after a run stops
 partway: seeds, kept rows, cut-short last line; stand-in simulator),
 `abc-split-check.sh` (`04-diversity/abc-combine-split.sh` and
-`check-step.sh` on batches rerun in parts; fake staging, prints PASS/FAIL).
+`check-step.sh` on batches rerun in parts; fake staging, prints PASS/FAIL),
+`pool-qc-extra-test.R` (`_R/pool-qc.R` on stand-in metrics rebuilt from
+`_data/pool-qc.csv`: the default mode reproduces the pool lists, the
+extra mode writes no list → `_data/pool-qc-extra-test.txt`) and
+`pool-qc-extra-mode.sh` (`03-pool-qc.sh extra` on stand-in SNAPE
+archives: one row per extra pool, each matching a direct run with the SN
+candidates; the default mode's tables unchanged from before the `extra`
+mode → `_data/pool-qc-extra-mode-test.txt`).
 Local checks of pipeline behavior: `baypass-drop-pools-test.sh`
 (`bin/baypass-drop-pools.sh` on toy inputs and, with `INPUTS_DIR` and
 `OMEGA_FILE` set, on real inputs; PASS 2026-12-04 on mp075 subsample 1),

@@ -319,6 +319,23 @@ case "${STEP_PATH}" in
                 | { read -r h; echo "$h"; sort -k3,3g; }
         } ;;
 
+    02-allele-freqs/03-pool-qc-extra)
+        JOB_IDS=(pool-qc-extra)
+        FILES=(${S}/dna/pool-qc/pool-qc-extra.tar)
+        extra () {
+            grep -h "WARNING" ${LOG_DIR}/pool-qc-extra.err 2> /dev/null
+            local f=${S}/dna/pool-qc/pool-qc-extra.tar
+            [ -f ${f} ] || return
+            # One row per extra pool in each table:
+            local n_list n_sync n_files
+            n_list=$(wc -l < ${BASH_DIR}/samples/time-pools-extra.txt)
+            n_sync=$(tar -xOf ${f} pool-qc-extra/pool-qc-sync_time.tsv | tail -n +2 | wc -l)
+            n_files=$(tar -xOf ${f} pool-qc-extra/pool-qc-files.tsv | tail -n +2 | wc -l)
+            echo "Extra pools: ${n_list}; rows in pool-qc-sync_time.tsv: ${n_sync}; in pool-qc-files.tsv: ${n_files}"
+            (( n_sync != n_list || n_files != n_list )) && problem "rows don't match the extra-pool list"
+            tar -xOf ${f} pool-qc-extra/pool-qc-sync_time.tsv | column -t
+        } ;;
+
     02-allele-freqs/04-combine-syncs)
         JOB_IDS=(combine-syncs)
         for k in snape count; do

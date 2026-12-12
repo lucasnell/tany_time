@@ -1,0 +1,38 @@
+== 1. Default mode
+time pools: 17 written, 17 in the repo list, identical: TRUE
+space pools: 18 written, 18 in the repo list, identical: TRUE
+
+== 2. Extra mode
+Time list unchanged: TRUE
+Space list written: FALSE
+Time pools in pool-qc-extra.csv: 35
+Extra pools with all metrics: 5 of 5
+Plot written: TRUE
+
+Printed comparison:
+== SN pools: current list vs. refit with the extra pools
+Dropped by the refit: SN-1-13_S56, SN-2-00_S29, SN-2-97_S37
+Added by the refit:
+SN pools unchanged: FALSE
+
+== Extra pools
+# A tibble: 5 × 10
+  pool          prop_missing n_private picard_dup fastp_gc target_rate score
+  <chr>                <dbl>     <int>      <dbl>    <dbl>       <dbl> <dbl>
+1 H-1-11_S9            0.173    326797      0.385    0.304       0.808 0.662
+2 H-1-06_S42           0.169    164033      0.221    0.291       0.638 0.627
+3 KS-2-09-B_S48        0.172    380113      0.204    0.317       0.866 0.296
+4 KS-1-77_S47          0.172    441193      0.204    0.316       0.830 0.323
+5 KS-1-11_S45          0.168    220803      0.206    0.316       0.748 0.517
+  threshold include exclude_reasons
+      <dbl> <lgl>   <chr>
+1      1.39 TRUE    ""
+2      1.39 TRUE    ""
+3      1.39 TRUE    ""
+4      1.39 TRUE    ""
+5      1.39 TRUE    ""
+# A tibble: 2 × 5
+  set   n_candidates n_included_rule n_included     k
+  <chr>        <int>           <int>      <int> <int>
+1 space           18              18         18    NA
+2 time            35              19         19     2

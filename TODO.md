@@ -1032,8 +1032,19 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         submission failed on macOS `._` files; `_bash/RERUN-CHECKLIST.md`,
         M2; the fix was confirmed when the first resubmitted job passed
         every step on 2026-12-10; still to check: the `d13C_1` jobs
-        report 16 pools). Next: check, copy outputs to both drives via `transfer.chtc`,
-        BF summaries; sync `snp-maxcov/` and `indels/` to lan_images4.
+        report 16 pools). 2026-12-11 (`check-step.sh`): 86 OK, 2
+        running, 12 non-homopolymer jobs failed only at the move to
+        staging ("Disk quota exceeded", file quota): cohort run4, run9;
+        d13C_1 run8; logN run10; logN_lag1 run4, run8, run9; wtemp_1
+        run3, run5-8. Resubmitted 2026-12-11 (owner) as cluster
+        12821528, same seeds, from
+        `logs/03-baypass-beta-indel/resubmit-2026-12-11.{sub,txt}` on the
+        submit server; the failed jobs' logs moved to
+        `logs/03-baypass-beta-indel/quota-failed-2026-12-11/` so
+        `check-step.sh` reads the new ones. The 86 outputs copied to LAN_4TB_SSD `baypass-beta/`
+        (2026-12-11; sizes match staging, all tars readable) and
+        synced to lan_images4. Next: check, copy outputs to both drives via `transfer.chtc`,
+        BF summaries (both drives synced 2026-12-11).
         Indel PODs (M3) when q-values are wanted.
       - [ ] **Container name back to `tany_time.sif`** after the `older` ABC
         jobs (and their split parts) finish and are joined: v2.7.0 is built as
@@ -1195,6 +1206,26 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         H-1-06, KS-2-09-B, KS-1-77, KS-1-11. Borderline: H-2-06 (72%
         mitochondrial reads), KS-1-13, KS-1-15-B. The other six have
         coverage <= 3.
+      - [ ] **QC of the 5 non-SN pools** (owner, 2026-12-11: those five
+        only; private SNPs counted per pool among the 30 SN candidates
+        plus that pool; the rule refitted to all 35 pools, and if that
+        changes which SN pools pass, discuss before using it). SNAPE
+        already ran on all non-SN pools (2026-10-31, on staging; only
+        H-1-11 and KS-1-11 copied locally; copying the other three: later,
+        owner). Written 2026-12-11: `03-pool-qc.sh extra` mode,
+        `03-pool-qc-extra.sub`, `check-step.sh` case,
+        `samples/time-pools-extra.txt`, `_R/pool-qc-extra.R`; local tests
+        pass (`_data/pool-qc-extra-mode-test.txt`,
+        `_data/pool-qc-extra-test.txt`). In the R test, giving the five
+        pools exact copies of five SN pools' metrics made the refit drop
+        3 SN pools (SN-1-13, SN-2-00, SN-2-97): adding pools can move the
+        robust fit, so the refit may change the SN list. Next: owner
+        pushes; submit (owner's go-ahead) from `02-allele-freqs/` with
+        `mkdir -p logs/03-pool-qc-extra && condor_submit
+        03-pool-qc-extra.sub`; copy `pool-qc-extra.tar` to both drives,
+        extract, run `Rscript _R/pool-qc-extra.R`. Then contamination
+        (`_R/mito-contam.R`, mixture check as for SN-1-95) and pool-size
+        checks.
       - Pairwise F_ST between sites in the same generation
         (`_R/myvatn-site-fst.R` → `_data/myvatn-site-fst.txt`; minor-allele
         frequency >= 0.05): MySN-19 vs. MyBR-19 0.0006; MySN-19 vs. other

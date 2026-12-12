@@ -1,0 +1,32 @@
+# pool-qc-extra.sub
+
+# QC metrics for the non-SN Mývatn pools in `time-pools-extra.txt`
+# (`03-pool-qc.sh` in `extra` mode; owner, 2026-12-11). Output
+# `pool-qc/pool-qc-extra.tar`; `pool-qc.tar` is left as it is.
+
+container_image = file:///staging/l/lnell/tany_time.sif
+
+log = logs/03-pool-qc-extra/pool-qc-extra.log
+error = logs/03-pool-qc-extra/pool-qc-extra.err
+output = logs/03-pool-qc-extra/pool-qc-extra.out
+
+executable = 03-pool-qc.sh
+arguments = extra
+
+batch_name = "pool-qc-extra"
+
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+requirements = (HasCHTCStaging == true)
+
+## Pool lists (written by `_R/make-job-lists.R`):
+transfer_input_files = ../samples/time-pools-candidates.txt, ../samples/time-pools-extra.txt, ../references/mito-like-nuclear.bed, ../bin
+
+#' Holds 31 pools' syncs at a time. The full run (30 time or 18 space
+#' pools at a time) used 19 GB disk and took 3.4 h; this one runs
+#' `pool-qc-sync.py` once per extra pool, so expect several hours.
+request_cpus = 2
+request_memory = 4GB
+request_disk = 40GB
+
+queue 1
