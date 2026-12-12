@@ -81,8 +81,13 @@ excess noise; per-SNP fits by MCMC, then a mixture on s across SNPs
 (`ashr`) for local false discovery rates (design section 7); a
 simulation recovery study on the cluster (container v2.8.0, `stan-env`,
 built; 22 pools, 40 settings) comes before any real data. Possible additions: 5
-non-SN Mývatn pools predicted to pass QC (they sample low-abundance
-generations, incl. the 2011 crash; `_plots/pool-abundance.pdf`) and
+non-SN Mývatn pools (they sample low-abundance generations, incl. the
+2011 crash; `_plots/pool-abundance.pdf`), which all passed pool QC
+(`_data/pool-qc-extra.txt`, 2026-12-12; SN decisions kept fixed), but
+KS-2-09-B is excluded from all analyses (owner, 2026-12-12: its allele
+frequencies are far from every SN pool, `_data/nonsn-pool-checks.txt`),
+and KS-1-77 is noisier than any SN pool in use (not from short DNA
+fragments, `_data/nonsn-degradation-check.txt`; inclusion open), and
 archived samples from 2016-2026.
 Panmixia across Mývatn (`_data/myvatn-site-fst.txt`, 2026-12-10): F_ST
 between 2019 sites 0.0004-0.0006, below Mývatn vs. nearby lakes

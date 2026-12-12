@@ -1,0 +1,193 @@
+Median time-pool prop_missing: 0.173
+# A tibble: 9 × 8
+  pool          prop_missing `limit 0.5, alpha 0.5 (used)`
+  <chr>                <dbl> <lgl>
+1 SN-2-01_S62          0.659 FALSE
+2 SN-1-01_S54          0.485 FALSE
+3 SN-2-96_S36          0.465 FALSE
+4 SN-2-98_S66          0.343 FALSE
+5 SN-1-95_S59          0.237 FALSE
+6 KS-1-11_S45          0.183 TRUE
+7 SN-1-13_S56          0.171 TRUE
+8 KS-2-09-B_S48        0.158 TRUE
+9 KS-1-77_S47          0.155 TRUE
+  `first run: no limit, alpha 0.75` `limit 0.5, alpha 0.75`
+  <lgl>                             <lgl>
+1 TRUE                              FALSE
+2 TRUE                              FALSE
+3 TRUE                              FALSE
+4 TRUE                              FALSE
+5 TRUE                              FALSE
+6 TRUE                              TRUE
+7 TRUE                              TRUE
+8 TRUE                              FALSE
+9 TRUE                              TRUE
+  `limit 2 x median, alpha 0.5` `limit median + 0.25, alpha 0.5`
+  <lgl>                         <lgl>
+1 FALSE                         FALSE
+2 FALSE                         FALSE
+3 FALSE                         FALSE
+4 FALSE                         FALSE
+5 FALSE                         FALSE
+6 FALSE                         FALSE
+7 FALSE                         FALSE
+8 FALSE                         FALSE
+9 FALSE                         FALSE
+  `limit 0.5, alpha 0.5, PCA without prop_missing`
+  <lgl>
+1 FALSE
+2 TRUE
+3 TRUE
+4 TRUE
+5 TRUE
+6 TRUE
+7 TRUE
+8 FALSE
+9 TRUE
+# A tibble: 6 × 2
+  rule                                           n_included
+  <chr>                                               <int>
+1 limit 0.5, alpha 0.5 (used)                            22
+2 first run: no limit, alpha 0.75                        27
+3 limit 0.5, alpha 0.75                                  21
+4 limit 2 x median, alpha 0.5                            18
+5 limit median + 0.25, alpha 0.5                         18
+6 limit 0.5, alpha 0.5, PCA without prop_missing         25
+# A tibble: 53 × 12
+   set   pool           prop_missing n_private picard_dup fastp_gc target_rate
+   <chr> <chr>                 <dbl>     <int>      <dbl>    <dbl>       <dbl>
+ 1 time  SN-1-00_S53           0.904     20114      0.415    0.395     0.252
+ 2 time  SN-1-01_S54           0.485    104017      0.279    0.301     0.714
+ 3 time  SN-1-02_S55           0.173    326797      0.385    0.304     0.808
+ 4 time  SN-1-07_S23           0.169    164033      0.221    0.291     0.638
+ 5 time  SN-1-08_S24           0.172    380113      0.204    0.317     0.866
+ 6 time  SN-1-09_S25           0.172    441193      0.204    0.316     0.830
+ 7 time  SN-1-10_S26           0.168    220803      0.206    0.316     0.748
+ 8 time  SN-1-13_S56           0.171    135298      0.600    0.264     0.333
+ 9 time  SN-1-14_S27           0.170    357399      0.268    0.301     0.785
+10 time  SN-1-82_S57           1             0      0.237    0.629     0.00141
+11 time  SN-1-88_S58           1.000         8      0.329    0.522     0.240
+12 time  SN-1-95_S59           0.237    259051      0.328    0.319     0.685
+13 time  SN-1-96_S60           0.880     19513      0.775    0.236     0.0789
+14 time  SN-1-97_S61           0.175    388261      0.472    0.292     0.632
+15 time  SN-1-99_S28           0.166    167971      0.379    0.275     0.553
+16 time  SN-2-00_S29           0.163    231253      0.265    0.326     0.680
+17 time  SN-2-01_S62           0.659     59571      0.257    0.320     0.695
+18 time  SN-2-02_S30           0.171    359757      0.244    0.315     0.821
+19 time  SN-2-07_S31           0.171    371152      0.172    0.318     0.872
+20 time  SN-2-08_S32           0.168    342398      0.183    0.314     0.796
+21 time  SN-2-09_S63           1.000         0      0.277    0.357     0.0195
+22 time  SN-2-10_S33           0.796     36016      0.212    0.371     0.0897
+23 time  SN-2-13-B_S64         1             0      0.282    0.461     0.0125
+24 time  SN-2-15_S34           0.172    232731      0.370    0.291     0.595
+25 time  SN-2-91_S65           1             0      0.316    0.636     0.00111
+26 time  SN-2-92_S35           0.172    351609      0.278    0.308     0.821
+27 time  SN-2-96_S36           0.465    131749      0.772    0.227     0.0928
+28 time  SN-2-97_S37           0.163    176484      0.436    0.279     0.521
+29 time  SN-2-98_S66           0.343    128215      0.704    0.255     0.202
+30 time  SN-2-99_S38           0.172    380558      0.209    0.312     0.861
+31 time  H-1-11_S9             0.177    655555      0.282    0.315     0.754
+32 time  H-1-06_S42            0.174    296293      0.424    0.285     0.616
+33 time  KS-2-09-B_S48         0.158     78967      0.324    0.399     0.547
+34 time  KS-1-77_S47           0.155     98783      0.325    0.336     0.862
+35 time  KS-1-11_S45           0.183    279754      0.464    0.276     0.564
+36 space Ash-19_S5             0.175    275353      0.161    0.324     0.898
+37 space Blik-19_S6            0.181    286607      0.171    0.327     0.903
+38 space Blo-19_S7             0.173    265199      0.163    0.324     0.896
+39 space Ellid-19_S8           0.168    335053      0.197    0.323     0.897
+40 space Hrisatjorn_S11        0.169    349998      0.181    0.325     0.886
+41 space Lei-19_S13            0.182    295498      0.190    0.324     0.897
+42 space Lys-19_S14            0.176    339862      0.192    0.326     0.901
+43 space Mik-19_S15            0.176    347239      0.181    0.323     0.890
+44 space MikW-19_S16           0.174    265796      0.186    0.328     0.892
+45 space MyBR-19_S17           0.176    329452      0.168    0.323     0.889
+46 space MyKS-19-B_S18         0.179    180030      0.173    0.323     0.887
+47 space MySN-19_S19           0.174    375359      0.177    0.322     0.881
+48 space Ola-19_S20            0.174    301516      0.177    0.324     0.902
+49 space Pernuvatn_S21         0.169    271619      0.172    0.325     0.903
+50 space Skj-19_S22            0.177    314724      0.186    0.324     0.889
+51 space Sva-19_S39            0.175    358473      0.174    0.325     0.892
+52 space Tjornin_S40           0.170    181736      0.180    0.325     0.876
+53 space Vik-19_S41            0.171    354266      0.166    0.323     0.894
+    score threshold include_rule include exclude_reasons
+    <dbl>     <dbl> <lgl>        <lgl>   <chr>
+ 1 NA         NA    FALSE        FALSE   "prop_missing > 0.50"
+ 2 11.5        1.36 FALSE        FALSE   "robust PCA outlier"
+ 3  0.174      1.36 TRUE         TRUE    ""
+ 4  0.260      1.36 TRUE         TRUE    ""
+ 5  0.350      1.36 TRUE         TRUE    ""
+ 6  0.349      1.36 TRUE         TRUE    ""
+ 7  0.227      1.36 TRUE         TRUE    ""
+ 8  0.944      1.36 TRUE         TRUE    ""
+ 9  0.106      1.36 TRUE         TRUE    ""
+10 NA         NA    FALSE        FALSE   "prop_missing > 0.50"
+11 NA         NA    FALSE        FALSE   "prop_missing > 0.50"
+12  2.44       1.36 FALSE        FALSE   "robust PCA outlier"
+13 NA         NA    FALSE        FALSE   "prop_missing > 0.50"
+14  0.275      1.36 TRUE         TRUE    ""
+15  0.450      1.36 TRUE         TRUE    ""
+16  0.400      1.36 TRUE         TRUE    ""
+17 NA         NA    FALSE        FALSE   "prop_missing > 0.50"
+18  0.250      1.36 TRUE         TRUE    ""
+19  0.395      1.36 TRUE         TRUE    ""
+20  0.287      1.36 TRUE         TRUE    ""
+21 NA         NA    FALSE        FALSE   "prop_missing > 0.50"
+22 NA         NA    FALSE        FALSE   "prop_missing > 0.50"
+23 NA         NA    FALSE        FALSE   "prop_missing > 0.50"
+24  0.276      1.36 TRUE         TRUE    ""
+25 NA         NA    FALSE        FALSE   "prop_missing > 0.50"
+26  0.166      1.36 TRUE         TRUE    ""
+27 10.7        1.36 FALSE        FALSE   "robust PCA outlier"
+28  0.503      1.36 TRUE         TRUE    ""
+29  6.29       1.36 FALSE        FALSE   "robust PCA outlier"
+30  0.306      1.36 TRUE         TRUE    ""
+31  0.460      1.36 TRUE         TRUE    ""
+32  0.329      1.36 TRUE         TRUE    ""
+33  1.09       1.36 TRUE         TRUE    ""
+34  0.717      1.36 TRUE         TRUE    ""
+35  0.487      1.36 TRUE         TRUE    ""
+36 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+37 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+38 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+39 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+40 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+41 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+42 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+43 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+44 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+45 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+46 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+47 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+48 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+49 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+50 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+51 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+52 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+53 NA         NA    TRUE         TRUE    "no QC (spatial pool)"
+
+== SN pools: current list (kept) vs. the refit's decisions (not used)
+Dropped by the refit:
+Added by the refit:
+SN pools unchanged: TRUE
+
+== Extra pools
+# A tibble: 5 × 10
+  pool          prop_missing n_private picard_dup fastp_gc target_rate score
+  <chr>                <dbl>     <int>      <dbl>    <dbl>       <dbl> <dbl>
+1 H-1-11_S9            0.177    655555      0.282    0.315       0.754 0.460
+2 H-1-06_S42           0.174    296293      0.424    0.285       0.616 0.329
+3 KS-2-09-B_S48        0.158     78967      0.324    0.399       0.547 1.09
+4 KS-1-77_S47          0.155     98783      0.325    0.336       0.862 0.717
+5 KS-1-11_S45          0.183    279754      0.464    0.276       0.564 0.487
+  threshold include exclude_reasons
+      <dbl> <lgl>   <chr>
+1      1.36 TRUE    ""
+2      1.36 TRUE    ""
+3      1.36 TRUE    ""
+4      1.36 TRUE    ""
+5      1.36 TRUE    ""
+# A tibble: 2 × 5
+  set   n_candidates n_included_rule n_included     k
+  <chr>        <int>           <int>      <int> <int>
+1 space           18              18         18    NA
+2 time            35              22         22     1

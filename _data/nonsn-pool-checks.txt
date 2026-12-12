@@ -1,0 +1,127 @@
+Pools: 17 SN (time-pools.txt) and 5 non-SN (time-pools-extra.txt)
+Recorded haplotypes of the non-SN pools: H-1-11 80, H-1-06 80, KS-2-09-B 80, KS-1-77 80, KS-1-11 48
+
+== 1. Non-midge reads (% of all reads; Kraken2 on unmapped reads)
+       pool unmapped_pct bacteria_pct      top_genus top_genus_pct    gc
+1    H-1-11        0.958        0.061 Bradyrhizobium         0.043 0.315
+2    H-1-06        5.498        1.465  Acinetobacter         0.989 0.285
+3 KS-2-09-B       34.031       18.321 Bradyrhizobium        15.362 0.399
+4   KS-1-77        5.163        0.870 Bradyrhizobium         0.694 0.336
+5   KS-1-11        6.345        0.922 Bradyrhizobium         0.807 0.276
+SN pools: unmapped 0.743-10.7; bacteria 0.00633-2.25; GC 0.264-0.326
+
+== 2. Other trap taxa: mitochondrial index (reads per bp on the taxon's COI / on the T. gracilentus mitogenome)
+   taxon   sn_max   H-1-06 H-1-11  KS-1-11 KS-1-77 KS-2-09-B
+1 Cislan 8.43e-02 1.73e-04      0 2.40e-06       0  1.69e-04
+2 Csylve 8.20e-04 2.35e-04      0 6.77e-06       0  0.00e+00
+3 Eminor 1.33e-05 3.18e-05      0 0.00e+00       0  0.00e+00
+4 Matrof 2.62e-04 1.59e-06      0 1.44e-05       0  9.85e-04
+5 Mlindr 3.40e-03 1.59e-06      0 0.00e+00       0  0.00e+00
+6 Procla 9.73e-04 1.20e-05      0 0.00e+00       0  1.61e-05
+7 Svitta 1.92e-03 9.55e-06      0 0.00e+00       0  2.82e-04
+(sn_max: largest index among the 17 SN pools)
+
+Counts: 132150 SNPs (first 15 million positions; contigs CONTIG2, CONTIG3, CONTIG4, CONTIG5, CONTIG7, CONTIG8, CONTIG9, CONTIG10, CONTIG11, CONTIG12, CONTIG13, CONTIG14, CONTIG15, CONTIG16, CONTIG17, CONTIG18, CONTIG19, CONTIG20, CONTIG21, CONTIG22, CONTIG23, CONTIG24, CONTIG25, CONTIG26, CONTIG27, CONTIG28, CONTIG29, CONTIG30, CONTIG31, CONTIG32; depth >= 10 in all 22 pools; pooled minor frequency >= 0.05)
+Median depth at these SNPs: SN-1-02 84, SN-1-07 67, SN-1-08 110, SN-1-09 98, SN-1-10 86, SN-1-13 24, SN-1-14 74, SN-1-97 102, SN-1-99 49, SN-2-00 54, SN-2-02 89, SN-2-07 95, SN-2-08 85, SN-2-15 46, SN-2-92 81, SN-2-97 30, SN-2-99 99, H-1-11 112, H-1-06 69, KS-2-09-B 53, KS-1-77 32, KS-1-11 32
+
+== 3. Mixture fit: each pool on the other 21
+(excess_resid: residual variance beyond sampling noise over mean e(1 - e); low = well predicted by the other pools)
+        pool  sum_w excess_resid                              top_weights
+1     H-1-11 1.0006       0.0039 SN-2-99 0.08; SN-2-07 0.08; SN-2-92 0.07
+2    SN-2-99 0.9989       0.0047   SN-1-08 0.1; H-1-11 0.09; SN-1-02 0.07
+3    SN-2-97 0.9995       0.0063    H-1-11 0.1; H-1-06 0.09; SN-2-02 0.08
+4    SN-1-08 0.9996       0.0064   SN-2-99 0.1; SN-2-02 0.08; H-1-11 0.08
+5    SN-1-97 0.9995       0.0079 SN-2-92 0.08; SN-1-02 0.08; SN-1-08 0.08
+6    SN-1-02 0.9986       0.0083  SN-2-99 0.09; SN-2-02 0.08; H-1-11 0.07
+7    SN-1-99 0.9977       0.0083  H-1-11 0.09; SN-1-08 0.08; SN-2-99 0.08
+8    SN-2-02 0.9989       0.0087  SN-1-08 0.09; SN-1-02 0.08; H-1-11 0.08
+9    SN-2-92 0.9991       0.0089   H-1-11 0.1; SN-1-08 0.09; SN-2-99 0.08
+10    H-1-06 0.9995       0.0099  H-1-11 0.09; SN-2-92 0.08; SN-1-02 0.08
+11   SN-2-00 1.0023       0.0100   H-1-11 0.08; SN-1-02 0.07; H-1-06 0.07
+12   SN-1-14 0.9981       0.0108  H-1-11 0.08; SN-1-08 0.08; SN-2-02 0.07
+13   SN-2-07 1.0008       0.0115  H-1-11 0.11; SN-2-99 0.09; SN-1-08 0.08
+14   KS-1-11 0.9987       0.0129  H-1-11 0.09; SN-1-08 0.08; SN-1-02 0.08
+15   SN-1-09 1.0011       0.0151    H-1-11 0.1; SN-1-08 0.1; SN-2-99 0.09
+16   SN-2-08 1.0022       0.0181   H-1-11 0.11; SN-2-99 0.1; SN-2-07 0.09
+17   SN-2-15 0.9985       0.0299  SN-2-92 0.09; H-1-11 0.09; SN-2-99 0.08
+18   SN-1-10 0.9983       0.0588  H-1-11 0.11; SN-1-09 0.08; SN-2-02 0.08
+19   SN-1-07 0.9991       0.0661    H-1-11 0.1; SN-1-08 0.1; SN-1-14 0.08
+20   SN-1-13 0.9978       0.0877 SN-1-08 0.09; SN-1-02 0.08; KS-1-11 0.07
+21   KS-1-77 0.9880       0.1306 SN-1-08 0.16; SN-1-09 0.08; SN-2-00 0.07
+22 KS-2-09-B 0.9964       0.4302    SN-1-97 0.15; H-1-11 0.12; H-1-06 0.1
+      set
+1  non-SN
+2      SN
+3      SN
+4      SN
+5      SN
+6      SN
+7      SN
+8      SN
+9      SN
+10 non-SN
+11     SN
+12     SN
+13     SN
+14 non-SN
+15     SN
+16     SN
+17     SN
+18     SN
+19     SN
+20     SN
+21 non-SN
+22 non-SN
+
+== 4. Divergence (Delta) from the 17 SN pools, recorded pool sizes
+        pool    set n_hap median_delta_sn min_delta_sn median_delta_sn_as_400
+1    SN-2-99     SN    80          0.0117      0.00618                     NA
+2    SN-2-97     SN    38          0.0125      0.00738                     NA
+3    SN-1-08     SN    80          0.0132      0.00618                     NA
+4    SN-1-99     SN    80          0.0143      0.00914                     NA
+5    SN-1-02     SN    80          0.0147      0.00848                     NA
+6    SN-1-97     SN    48          0.0147      0.00860                     NA
+7    SN-2-02     SN    80          0.0149      0.00940                     NA
+8    SN-2-92     SN    80          0.0154      0.00956                     NA
+9    SN-2-00     SN    80          0.0161      0.01180                     NA
+10   SN-1-14     SN    80          0.0162      0.01170                     NA
+11   SN-2-07     SN    80          0.0175      0.01160                     NA
+12   SN-1-09     SN    80          0.0211      0.01500                     NA
+13   SN-2-08     SN    80          0.0233      0.01770                     NA
+14   SN-2-15     SN    80          0.0352      0.03060                     NA
+15   SN-1-10     SN    80          0.0653      0.05990                     NA
+16   SN-1-07     SN    80          0.0723      0.06730                     NA
+17   SN-1-13     SN    28          0.0941      0.08970                     NA
+18    H-1-11 non-SN    80          0.0102      0.00438                 0.0201
+19    H-1-06 non-SN    80          0.0152      0.01010                 0.0251
+20   KS-1-11 non-SN    48          0.0185      0.01380                 0.0361
+21   KS-1-77 non-SN    80          0.1400      0.13000                 0.1490
+22 KS-2-09-B non-SN    80          0.4380      0.42800                 0.4480
+(median_delta_sn_as_400: the non-SN pool given 400 haplotypes)
+Delta H-1-11 vs. KS-1-11 (same generation, 2011 a): 0.0129
+
+== 5. |Pool frequency - SN mean| per SNP: quantiles, and share of SNPs above 0.25 and 0.5
+        pool    set    q50   q90   q99 above_0.25 above_0.5
+1    SN-2-99     SN 0.0433 0.113 0.193    0.00163  0.00e+00
+2    SN-1-08     SN 0.0437 0.114 0.195    0.00184  0.00e+00
+3    SN-2-02     SN 0.0469 0.122 0.210    0.00306  1.51e-05
+4    SN-1-02     SN 0.0470 0.123 0.211    0.00326  0.00e+00
+5    SN-2-92     SN 0.0480 0.126 0.215    0.00358  7.57e-06
+6    SN-2-07     SN 0.0486 0.127 0.215    0.00334  7.57e-06
+7    SN-1-14     SN 0.0498 0.131 0.223    0.00448  0.00e+00
+8    SN-1-09     SN 0.0503 0.133 0.227    0.00515  0.00e+00
+9    SN-1-97     SN 0.0506 0.134 0.225    0.00509  0.00e+00
+10   SN-1-99     SN 0.0526 0.139 0.240    0.00785  3.78e-05
+11   SN-2-00     SN 0.0531 0.139 0.235    0.00656  0.00e+00
+12   SN-2-08     SN 0.0532 0.141 0.237    0.00705  0.00e+00
+13   SN-2-15     SN 0.0651 0.173 0.294    0.02450  9.08e-05
+14   SN-2-97     SN 0.0676 0.176 0.299    0.02720  6.05e-05
+15   SN-1-10     SN 0.0748 0.196 0.324    0.04200  1.21e-04
+16   SN-1-07     SN 0.0794 0.210 0.353    0.05590  4.31e-04
+17   SN-1-13     SN 0.1010 0.275 0.463    0.13000  6.10e-03
+18    H-1-11 non-SN 0.0413 0.109 0.184    0.00113  0.00e+00
+19    H-1-06 non-SN 0.0499 0.131 0.227    0.00522  7.57e-06
+20   KS-1-11 non-SN 0.0665 0.175 0.300    0.02670  1.44e-04
+21   KS-1-77 non-SN 0.1010 0.283 0.498    0.13600  9.84e-03
+22 KS-2-09-B non-SN 0.1800 0.453 0.740    0.35300  7.33e-02
+(For an SN pool, the mean of the other 16 SN pools.)

@@ -1229,11 +1229,66 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         SN-2-97, never additions); with SD x 2, 1 of 20; the threshold
         fell from 1.69 to 1.28-1.46 (calibrated for more pools). Rule for
         the non-SN pools chosen from this before the real job (above).
-        Submitted 2026-12-11 as cluster 12824002 (owner). Next: check
-        with `./check-step.sh 02-allele-freqs/03-pool-qc-extra`; copy `pool-qc-extra.tar` to both drives,
-        extract, run `Rscript _R/pool-qc-extra.R`. Then contamination
-        (`_R/mito-contam.R`, mixture check as for SN-1-95) and pool-size
-        checks.
+        Ran 2026-12-11 as cluster 12824002 (4.5 h; `check-step.sh`
+        PASS). Result 2026-12-12 (`_data/pool-qc-extra.txt`,
+        `_data/pool-qc-extra.csv`, `_plots/pool-qc-time-extra.pdf`; run
+        on the staging tars, MD5s checked, in a scratch copy because no
+        drive was connected; scripts identical to the repo's): all 5
+        pass (score / threshold 0.24-0.80; threshold 1.36, 1 robust PC),
+        and the refit's SN decisions equal the current list. KS-2-09-B
+        is the closest (0.80) and stands out on metrics: GC 0.399 (passing
+        SN pools 0.264-0.326) and any-genome mapping rate 0.66 (not a rule
+        metric; SN 0.893-0.993), so a third of its reads match no
+        reference; check its Kraken report. Private SNPs: H-1-11 656,000
+        (above the SN range, 135,000-441,000; it has the highest depth),
+        KS-2-09-B 79,000 and KS-1-77 99,000 (below). `pool-qc-extra.tar`
+        and the 3 missing SNAPE archives (H-1-06, KS-2-09-B, KS-1-77;
+        MD5s match staging) copied to LAN_4TB_SSD 2026-12-12; lan_images4
+        at the next sync.
+        Contamination and pool-size checks (`_R/nonsn-pool-checks.R` →
+        `_data/nonsn-pool-checks.txt`, 2026-12-12; 132,150 SNPs with depth
+        >= 10 in all 22 pools, first 15 million positions):
+        - KS-2-09-B: 18% of all reads bacterial (15% Bradyrhizobium, a
+          common reagent contaminant; next highest pool 2.3%), and its
+          allele frequencies are far from every SN pool: sampling-
+          corrected divergence (Delta) from the SN pools 0.44 (median;
+          SN pools 0.012-0.094), mixture-fit excess 0.43 (SN max 0.088),
+          35% of SNPs > 0.25 from the SN mean (SN max 13%). Genome-wide,
+          not from a subset of SNPs, and not explained by pool size (as
+          400 haplotypes, Delta 0.45). Passed the QC rule, whose metrics
+          don't measure this. **Excluded from all analyses (owner,
+          2026-12-12).**
+        - KS-1-77 (1977): Delta 0.14, mixture excess 0.13, above every
+          SN pool in use (worst, SN-1-13 with 14 males: 0.094, 0.088);
+          13.6% of SNPs > 0.25 from the SN mean (SN-1-13 13%). Noisy
+          but no sign of another pool's DNA (largest mixture weight
+          0.16, SN-1-08; SN-1-95 had 0.33).
+        - H-1-11, H-1-06, KS-1-11: within the SN range on all checks.
+        - Other trap taxa (mitochondrial index): none above the SN
+          maximum by much (KS-2-09-B Matrof 9.9e-4 vs. 2.6e-4; H-1-06
+          Eminor 3.2e-5 vs. 1.3e-5; both tiny).
+        - Pool size: no pool's Delta is unusually low, so no sign of
+          more haplotypes than recorded.
+        Implication for the trajectory simulation (design section 7,
+        item 7): non-SN e_j are drawn from the 17 SN values, but
+        KS-1-77's would be larger (owner: decide after Q21 below).
+        - KS-1-77's noise vs. DNA degradation (owner's question,
+          2026-12-12; `_R/nonsn-degradation-check.R` →
+          `_data/nonsn-degradation-check.txt`): it has the fewest short
+          fragments of all 22 pools (1.5% of sampled pairs with inserts
+          < 150 bp; SN pools 2.0-11.9%), and among the SN pools
+          divergence doesn't rise with the share of short fragments
+          (Spearman rho -0.37, p 0.15). So not short fragments, though
+          size selection in library prep may hide degradation. Possible
+          test: the within-pool frequency spectrum at matched depth (few
+          individuals dominating removes rare variants; damage errors add
+          them).
+      - [ ] **Divergence check in the pool-QC rule** (owner, 2026-12-12):
+        the five QC metrics passed KS-2-09-B, so future pools (e.g., the
+        2016-2026 archive samples) also get a check of divergence from
+        the pools in use (Delta and mixture excess, as in
+        `_R/nonsn-pool-checks.R`). Rule (cutoff) to be set before seeing
+        the new pools' values.
       - Pairwise F_ST between sites in the same generation
         (`_R/myvatn-site-fst.R` → `_data/myvatn-site-fst.txt`; minor-allele
         frequency >= 0.05): MySN-19 vs. MyBR-19 0.0006; MySN-19 vs. other

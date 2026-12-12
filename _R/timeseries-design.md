@@ -165,7 +165,9 @@ are detectable.
 2026-12-11, simulation study (owner accepted the proposals; item 3
 above adopted):
 
-5. Only the 22-pool set (17 SN + 5 non-SN) is simulated, so 40 settings:
+5. Only the 22-pool set (17 SN + 5 non-SN) is simulated, so 40 settings
+   (2026-12-12: KS-2-09-B is excluded from all analyses, so at most 21
+   pools; KS-1-77 open, `TODO.md`):
    s (5 values) × true drift (A, B) × fitted drift (A, B) × drift
    strength (1x, 10x).
 6. Cutoffs come from a null simulated from the stage-1 fit under the
