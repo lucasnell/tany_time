@@ -1229,10 +1229,8 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         SN-2-97, never additions); with SD x 2, 1 of 20; the threshold
         fell from 1.69 to 1.28-1.46 (calibrated for more pools). Rule for
         the non-SN pools chosen from this before the real job (above).
-        Next: owner
-        pushes; submit (owner's go-ahead) from `02-allele-freqs/` with
-        `mkdir -p logs/03-pool-qc-extra && condor_submit
-        03-pool-qc-extra.sub`; copy `pool-qc-extra.tar` to both drives,
+        Submitted 2026-12-11 as cluster 12824002 (owner). Next: check
+        with `./check-step.sh 02-allele-freqs/03-pool-qc-extra`; copy `pool-qc-extra.tar` to both drives,
         extract, run `Rscript _R/pool-qc-extra.R`. Then contamination
         (`_R/mito-contam.R`, mixture check as for SN-1-95) and pool-size
         checks.
