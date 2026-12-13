@@ -201,13 +201,6 @@ above adopted):
     SNPs ~270 bp apart. The mixture (item 3) is fitted on the same
     thinned set, then applied to all tested SNPs. Stage 1 is also fitted
     on 3 non-overlapping thinned sets as a stability check.
-
-2026-12-13, pools (owner): KS-2-09-B excluded from all analyses (allele
-frequencies far from every SN pool, `_data/nonsn-pool-checks.txt`).
-KS-1-77 kept with its own e_j: it is noisier than any SN pool in use, and
-lacks rare variants like the noisiest SN pools, i.e. a few individuals'
-DNA dominates (`_data/pool-spectrum-check.txt`); e_j absorbs that
-(section 1, item 5).
 11. Mixed datasets test the mixture (item 3) separately from the fixed-s
     cells (where all SNPs share one true s, for bias, coverage, and
     power): most SNPs s = 0, the rest with s drawn equally from
@@ -218,3 +211,10 @@ DNA dominates (`_data/pool-spectrum-check.txt`); e_j absorbs that
     calibration of the local false discovery rates and recovery of π0.
     π0 = 1 and 0.99 (owner, 2026-12-11; π0 = 1 checks that no selection is found
     when there is none, also under the wrong drift model).
+
+2026-12-13, pools (owner): KS-2-09-B excluded from all analyses (allele
+frequencies far from every SN pool, `_data/nonsn-pool-checks.txt`).
+KS-1-77 kept with its own e_j: it is noisier than any SN pool in use, and
+lacks rare variants like the noisiest SN pools, i.e. a few individuals'
+DNA dominates (`_data/pool-spectrum-check.txt`); e_j absorbs that
+(section 1, item 5).
