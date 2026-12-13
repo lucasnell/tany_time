@@ -1271,7 +1271,7 @@ Follow `_bash/RERUN-CHECKLIST.md`.
           more haplotypes than recorded.
         Implication for the trajectory simulation (design section 7,
         item 7): non-SN e_j are drawn from the 17 SN values, but
-        KS-1-77's would be larger (owner: decide after Q21 below).
+        KS-1-77's would be larger (resolved 2026-12-13, below).
         - KS-1-77's noise vs. DNA degradation (owner's question,
           2026-12-12; `_R/nonsn-degradation-check.R` →
           `_data/nonsn-degradation-check.txt`): it has the fewest short
@@ -1279,10 +1279,21 @@ Follow `_bash/RERUN-CHECKLIST.md`.
           < 150 bp; SN pools 2.0-11.9%), and among the SN pools
           divergence doesn't rise with the share of short fragments
           (Spearman rho -0.37, p 0.15). So not short fragments, though
-          size selection in library prep may hide degradation. Possible
-          test: the within-pool frequency spectrum at matched depth (few
-          individuals dominating removes rare variants; damage errors add
-          them).
+          size selection in library prep may hide degradation.
+          Within-pool spectrum (`_R/pool-spectrum-check.R` →
+          `_data/pool-spectrum-check.txt`; depth 30-60, share of sites
+          with 3-4 of 3 to 0.3 d second-allele reads): KS-1-77 0.284, the
+          lowest of all pools (SN 0.287-0.382; simulated 10 haplotypes
+          0.262, 20-80 0.345-0.356), so it lacks rare variants: a few
+          individuals' DNA dominating, not read errors (which add rare
+          variants; KS-2-09-B 0.597). Among the SN pools the share falls
+          as divergence rises (Spearman rho -0.55, p 0.024) and doesn't
+          track recorded pool size (rho 0.23), so the noisy SN pools
+          (SN-1-07, SN-1-13, SN-1-10) show the same pattern. Cause of the
+          uneven contributions (e.g., uneven degradation) not
+          identifiable from these data. **KS-1-77 kept, with its own
+          e_j; the simulation uses estimated e_j for the non-SN pools
+          (owner, 2026-12-13; design section 7).**
       - [ ] **Divergence check in the pool-QC rule** (owner, 2026-12-12):
         the five QC metrics passed KS-2-09-B, so future pools (e.g., the
         2016-2026 archive samples) also get a check of divergence from

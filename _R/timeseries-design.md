@@ -165,9 +165,9 @@ are detectable.
 2026-12-11, simulation study (owner accepted the proposals; item 3
 above adopted):
 
-5. Only the 22-pool set (17 SN + 5 non-SN) is simulated, so 40 settings
-   (2026-12-12: KS-2-09-B is excluded from all analyses, so at most 21
-   pools; KS-1-77 open, `TODO.md`):
+5. Only the 21-pool set (17 SN + H-1-11, H-1-06, KS-1-77, KS-1-11) is
+   simulated, so 40 settings (2026-12-12: KS-2-09-B excluded from all
+   analyses; 2026-12-13: KS-1-77 kept, owner):
    s (5 values) × true drift (A, B) × fitted drift (A, B) × drift
    strength (1x, 10x).
 6. Cutoffs come from a null simulated from the stage-1 fit under the
@@ -181,9 +181,14 @@ above adopted):
 7. Non-SN depths: whole SNP rows sampled from the mp075 inputs; each
    non-SN pool takes a stand-in SN pool's depth on the same row, scaled
    by the ratio of genome-wide coverage medians (`_data/bed-summs.rds`):
-   H-1-11 ← SN-1-97, H-1-06 ← SN-1-14, KS-2-09-B ← SN-1-07,
-   KS-1-77 ← SN-2-15, KS-1-11 ← SN-2-97. Non-SN e_j drawn once per
-   replicate from the 17 SN values.
+   H-1-11 ← SN-1-97, H-1-06 ← SN-1-14, KS-1-77 ← SN-2-15,
+   KS-1-11 ← SN-2-97. Non-SN e_j: estimates for those pools themselves
+   (owner, 2026-12-13; was: drawn from the 17 SN values, which would
+   understate KS-1-77's), e.g. from pairwise divergence as in
+   `_R/pool-excess.R`, extended to the 21 pools; method to be fixed
+   when the inputs are built. This estimates noise only, with no
+   covariate, so it doesn't use the real data's association with
+   abundance.
 8. True a_k from the observed mean frequencies of mp075 SNPs (minor-
    allele frequency >= 0.05); true b_k = 0, with a sensitivity run with
    b_k from its prior. Drift strength 10x multiplies b (A) or c (B).
@@ -196,6 +201,13 @@ above adopted):
     SNPs ~270 bp apart. The mixture (item 3) is fitted on the same
     thinned set, then applied to all tested SNPs. Stage 1 is also fitted
     on 3 non-overlapping thinned sets as a stability check.
+
+2026-12-13, pools (owner): KS-2-09-B excluded from all analyses (allele
+frequencies far from every SN pool, `_data/nonsn-pool-checks.txt`).
+KS-1-77 kept with its own e_j: it is noisier than any SN pool in use, and
+lacks rare variants like the noisiest SN pools, i.e. a few individuals'
+DNA dominates (`_data/pool-spectrum-check.txt`); e_j absorbs that
+(section 1, item 5).
 11. Mixed datasets test the mixture (item 3) separately from the fixed-s
     cells (where all SNPs share one true s, for bias, coverage, and
     power): most SNPs s = 0, the rest with s drawn equally from

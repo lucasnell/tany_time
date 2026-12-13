@@ -86,8 +86,10 @@ non-SN Mývatn pools (they sample low-abundance generations, incl. the
 (`_data/pool-qc-extra.txt`, 2026-12-12; SN decisions kept fixed), but
 KS-2-09-B is excluded from all analyses (owner, 2026-12-12: its allele
 frequencies are far from every SN pool, `_data/nonsn-pool-checks.txt`),
-and KS-1-77 is noisier than any SN pool in use (not from short DNA
-fragments, `_data/nonsn-degradation-check.txt`; inclusion open), and
+and KS-1-77 is noisier than any SN pool in use, apparently because a
+few individuals' DNA dominates (it lacks rare variants, like the noisiest
+SN pools; `_data/pool-spectrum-check.txt`; kept, with its own excess
+noise, owner, 2026-12-13), and
 archived samples from 2016-2026.
 Panmixia across Mývatn (`_data/myvatn-site-fst.txt`, 2026-12-10): F_ST
 between 2019 sites 0.0004-0.0006, below Mývatn vs. nearby lakes

@@ -1,0 +1,35 @@
+== Within-pool spectrum at depth 30-60 (first 30 million positions)
+rare_share: among sites with 3 to floor(0.3 d) second-allele reads, the share with 3-4, mean over depths d.
+Fewer effective haplotypes -> lower; read errors -> higher.
+
+                pool       set n_hap median_delta_sn   sites rare_share
+1            SN-1-07        SN    80          0.0723   91789      0.287
+2            SN-1-13        SN    28          0.0941   69763      0.307
+3            SN-2-15        SN    80          0.0352  184397      0.308
+4            SN-1-10        SN    80          0.0653   35438      0.313
+5            SN-1-99        SN    80          0.0143  187480      0.318
+6            SN-2-97        SN    38          0.0125  154399      0.323
+7            SN-2-00        SN    80          0.0161  203728      0.329
+8            SN-1-14        SN    80          0.0162   71659      0.339
+9            SN-1-02        SN    80          0.0147   41085      0.346
+10           SN-2-92        SN    80          0.0154   44986      0.349
+11           SN-2-08        SN    80          0.0233   34971      0.354
+12           SN-2-02        SN    80          0.0149   27065      0.364
+13           SN-1-97        SN    48          0.0147   18110      0.365
+14           SN-1-09        SN    80          0.0211   21736      0.373
+15           SN-2-07        SN    80          0.0175   18436      0.373
+16           SN-2-99        SN    80          0.0117   16892      0.379
+17           SN-1-08        SN    80          0.0132   11288      0.382
+18           KS-1-77    non-SN    80          0.1400  148748      0.284
+19           KS-1-11    non-SN    48          0.0185  137213      0.324
+20            H-1-06    non-SN    80          0.0152   92497      0.328
+21            H-1-11    non-SN    80          0.0102   11399      0.402
+22         KS-2-09-B    non-SN    80          0.4380   39099      0.597
+23  simulated, n = 7 simulated     7              NA  923428      0.159
+24 simulated, n = 10 simulated    10              NA 1081478      0.262
+25 simulated, n = 20 simulated    20              NA 1194726      0.345
+26 simulated, n = 80 simulated    80              NA 1211368      0.355
+27 simulated, n = 40 simulated    40              NA 1211889      0.356
+
+Spearman, 17 SN pools: rare_share vs. median Delta rho -0.549, p 0.024
+Spearman, 17 SN pools: rare_share vs. recorded haplotypes rho 0.228, p 0.378
