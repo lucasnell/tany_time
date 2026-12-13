@@ -22,19 +22,25 @@ data {
   real log_e_mean;
   real<lower=0> log_e_sd;
 }
+// All parameters non-centered, so inits on (-0.5, 0.5) (cmdstanr
+// `init = 0.5`) start within half a prior SD of each prior's center;
+// CmdStan's default (-2, 2) on log e and log theta directly started theta
+// up to ~7, against ~1e-4, with near-singular covariances.
 parameters {
-  vector[J] log_e;
-  real log_theta;
-  vector[K] a_raw;   // a = a_mean + a_sd a_raw (non-centered)
-  vector[K] b_raw;   // b = b_sd b_raw
+  vector[J] log_e_raw;   // log e = log_e_mean + log_e_sd log_e_raw
+  real log_theta_raw;    // log theta = log_theta_mean + log_theta_sd log_theta_raw
+  vector[K] a_raw;       // a = a_mean + a_sd a_raw
+  vector[K] b_raw;       // b = b_sd b_raw
 }
 transformed parameters {
+  vector[J] log_e = log_e_mean + log_e_sd * log_e_raw;
+  real log_theta = log_theta_mean + log_theta_sd * log_theta_raw;
   vector<lower=0>[J] e = exp(log_e);
   real<lower=0> theta = exp(log_theta);
 }
 model {
-  log_e ~ normal(log_e_mean, log_e_sd);
-  log_theta ~ normal(log_theta_mean, log_theta_sd);
+  log_e_raw ~ std_normal();
+  log_theta_raw ~ std_normal();
   a_raw ~ std_normal();
   b_raw ~ std_normal();
   for (k in 1:K) {

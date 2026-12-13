@@ -1,48 +1,48 @@
-== Stage 1: 100 SNPs x 21 pools (2039 observations); 1.1 min (4 chains x 1000 iterations, parallel)
-Divergences: 3; max R-hat 1.007; min bulk ESS 434
+== Stage 1: 100 SNPs x 21 pools (2039 observations); 1.0 min (4 chains x 1000 iterations, parallel)
+Divergences: 0; max R-hat 1.012; min bulk ESS 468
 Share of simulated SNPs passing the MAF filter: 1.00
         pool     true   median       q5     q95 covered
-1    SN-1-02 0.005990 1.45e-02 5.95e-03 0.02630    TRUE
-2    SN-1-07 0.063000 4.77e-02 3.07e-02 0.06970    TRUE
-3    SN-1-08 0.004230 2.79e-03 5.04e-04 0.00865    TRUE
-4    SN-1-09 0.013700 1.46e-02 5.86e-03 0.02660    TRUE
-5    SN-1-10 0.058400 6.75e-02 4.86e-02 0.09500    TRUE
-6    SN-1-13 0.094300 5.90e-02 3.14e-02 0.09840    TRUE
-7    SN-1-14 0.008380 3.17e-03 4.87e-04 0.01000    TRUE
-8    SN-1-97 0.005640 3.76e-03 6.69e-04 0.01250    TRUE
-9    SN-1-99 0.005650 4.26e-03 5.76e-04 0.01350    TRUE
-10   SN-2-00 0.008520 3.67e-03 6.25e-04 0.01190    TRUE
-11   SN-2-02 0.006890 9.73e-03 2.46e-03 0.02010    TRUE
-12   SN-2-07 0.009420 7.65e-03 1.61e-03 0.01750    TRUE
-13   SN-2-08 0.017000 7.46e-03 1.18e-03 0.01740    TRUE
-14   SN-2-15 0.026200 9.59e-03 1.81e-03 0.02320   FALSE
-15   SN-2-92 0.006730 8.26e-03 1.23e-03 0.02020    TRUE
-16   SN-2-97 0.006000 1.63e-02 2.21e-03 0.03840    TRUE
-17   SN-2-99 0.002460 1.87e-03 3.20e-04 0.00609    TRUE
-18    H-1-11 0.005640 9.84e-03 3.40e-03 0.01900    TRUE
-19    H-1-06 0.006730 1.65e-02 7.12e-03 0.02830   FALSE
-20   KS-1-77 0.002460 3.79e-03 4.80e-04 0.01710    TRUE
-21   KS-1-11 0.005650 2.56e-03 3.88e-04 0.01010    TRUE
-22 theta (c) 0.000122 7.58e-05 7.68e-07 0.00138    TRUE
-Pools with the true e_j in the 90% interval: 19 of 21
-log theta: posterior SD 2.36 vs. prior SD 3.00 (prior centered on the true value here, so the median says nothing unless the SD shrinks)
+1    SN-1-02 0.005990 1.51e-02 6.81e-03 0.02600   FALSE
+2    SN-1-07 0.063000 4.70e-02 2.97e-02 0.07290    TRUE
+3    SN-1-08 0.004230 2.73e-03 5.04e-04 0.00854    TRUE
+4    SN-1-09 0.013700 1.49e-02 6.42e-03 0.02590    TRUE
+5    SN-1-10 0.058400 6.81e-02 4.89e-02 0.09410    TRUE
+6    SN-1-13 0.094300 5.74e-02 2.98e-02 0.09720    TRUE
+7    SN-1-14 0.008380 3.29e-03 5.16e-04 0.01040    TRUE
+8    SN-1-97 0.005640 3.87e-03 5.42e-04 0.01250    TRUE
+9    SN-1-99 0.005650 4.54e-03 6.61e-04 0.01370    TRUE
+10   SN-2-00 0.008520 3.64e-03 5.78e-04 0.01140    TRUE
+11   SN-2-02 0.006890 9.68e-03 2.54e-03 0.01980    TRUE
+12   SN-2-07 0.009420 7.80e-03 1.82e-03 0.01730    TRUE
+13   SN-2-08 0.017000 7.44e-03 1.39e-03 0.01710    TRUE
+14   SN-2-15 0.026200 9.32e-03 1.53e-03 0.02360   FALSE
+15   SN-2-92 0.006730 8.71e-03 1.68e-03 0.02020    TRUE
+16   SN-2-97 0.006000 1.62e-02 2.26e-03 0.03750    TRUE
+17   SN-2-99 0.002460 1.84e-03 3.45e-04 0.00607    TRUE
+18    H-1-11 0.005640 1.07e-02 3.42e-03 0.02030    TRUE
+19    H-1-06 0.006730 1.62e-02 7.13e-03 0.02900   FALSE
+20   KS-1-77 0.002460 3.95e-03 5.47e-04 0.01620    TRUE
+21   KS-1-11 0.005650 2.69e-03 4.54e-04 0.01060    TRUE
+22 theta (c) 0.000122 5.91e-05 5.40e-07 0.00121    TRUE
+Pools with the true e_j in the 90% interval: 18 of 21
+log theta: posterior SD 2.39 vs. prior SD 3.00 (prior centered on the true value here, so the median says nothing unless the SD shrinks)
 
 == Stage 2: 100 SNPs per s value; e_j and c fixed at stage-1 medians
                     name    s = 0 s = 0.02
 1                   snps 1.00e+02 1.00e+02
-2                 mean_s 3.64e-04 2.01e-02
-3                   bias 3.64e-04 8.55e-05
-4             sd_of_mean 7.86e-03 8.50e-03
-5           mean_post_sd 7.66e-03 7.92e-03
-6                 z_mean 5.48e-02 2.60e+00
+2                 mean_s 3.19e-04 2.01e-02
+3                   bias 3.19e-04 5.46e-05
+4             sd_of_mean 7.86e-03 8.43e-03
+5           mean_post_sd 7.67e-03 7.94e-03
+6                 z_mean 4.73e-02 2.60e+00
 7                   z_sd 1.00e+00 1.04e+00
-8            coverage_90 8.90e-01 8.90e-01
+8            coverage_90 8.80e-01 8.70e-01
 9  fits_with_divergences 0.00e+00 0.00e+00
-10              max_rhat 1.02e+00 1.02e+00
-11               min_ess 3.88e+02 4.00e+02
-12          secs_per_fit 1.01e+00 1.01e+00
+10              max_rhat 1.01e+00 1.02e+00
+11               min_ess 4.24e+02 4.54e+02
+12          secs_per_fit 1.03e+00 1.02e+00
 
 == Stage 2 fits by whether any pool's observed frequency is 0 or 1
                  edge fits rhat_over_1.05 with_divergences median_post_sd
-1   no pool at 0 or 1  170              0                0    0.006923084
-2 some pool at 0 or 1   30              0                0    0.009113210
+1   no pool at 0 or 1  170              0                0    0.006978957
+2 some pool at 0 or 1   30              0                0    0.009413692

@@ -18,6 +18,7 @@ Jobs run inside the Apptainer container built from `_apptainer/`, except
 | `02-allele-freqs/` | mpileup → SNAPE allele frequencies, counts, and diversity statistics |
 | `03-select-time/` | BayPass: allele frequencies vs. abundance through time |
 | `04-diversity/` | ABC test of crashes vs. crashes plus immigration on neutral diversity |
+| `05-trajectory/` | Simulation study of the allele-frequency trajectory model (Stan), before real data |
 
 ## Run order
 

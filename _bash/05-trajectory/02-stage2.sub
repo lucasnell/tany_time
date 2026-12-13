@@ -1,0 +1,28 @@
+# 02-stage2.sub
+
+# trajectory model simulation study: per-SNP stage-2 fits, one chunk each
+
+container_image = file:///staging/l/lnell/tany_time_v2.8.0.sif
+
+log = logs/02-stage2/$(TrueM)$(FitM)-x$(Strength)-r$(Rep)-p$(Pi0)-$(Set)-c$(Chunk).log
+error = logs/02-stage2/$(TrueM)$(FitM)-x$(Strength)-r$(Rep)-p$(Pi0)-$(Set)-c$(Chunk).err
+output = logs/02-stage2/$(TrueM)$(FitM)-x$(Strength)-r$(Rep)-p$(Pi0)-$(Set)-c$(Chunk).out
+
+executable = 02-stage2.sh
+arguments = $(TrueM) $(FitM) $(Strength) $(Rep) $(Pi0) $(Set) $(Start) $(N) $(Chunk)
+
+batch_name = "tsim-stage2"
+
+should_transfer_files = YES
+transfer_input_files = ../bin
+when_to_transfer_output = ON_EXIT
+requirements = (HasCHTCStaging == true)
+
+#' One SNP at a time, 4 chains in series.
+request_cpus = 1
+request_memory = 4GB
+request_disk = 4GB
+
+#' `tsim_stage2_info.txt` (true,fitted,strength,rep,pi0,set,start,n,chunk)
+#' is written by `_R/make-job-lists.R`.
+queue TrueM,FitM,Strength,Rep,Pi0,Set,Start,N,Chunk from tsim_stage2_info.txt

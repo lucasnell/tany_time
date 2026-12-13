@@ -99,6 +99,7 @@ dat1 <- tsim_stage1_data(d1$ref, d1$depth, pinfo, "B",
 t0 <- Sys.time()
 fit1 <- m1$sample(data = dat1, chains = 4, parallel_chains = 4,
                   iter_warmup = 500, iter_sampling = 500, refresh = 0,
+                  init = 0.5,
                   seed = 1, output_dir = out_dir, show_messages = FALSE)
 t1 <- as.numeric(Sys.time() - t0, units = "mins")
 dg1 <- fit1$diagnostic_summary(quiet = TRUE)
@@ -133,6 +134,7 @@ res2 <- map(S_VALUES, \(s) {
         t0 <- Sys.time()
         f <- m2$sample(data = dat, chains = 4, parallel_chains = 1,
                        iter_warmup = 500, iter_sampling = 500, refresh = 0,
+                       init = 0.5,
                        seed = k, output_dir = out_dir, show_messages = FALSE,
                        show_exceptions = FALSE)
         el <- as.numeric(Sys.time() - t0, units = "secs")

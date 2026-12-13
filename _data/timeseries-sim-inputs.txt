@@ -1,0 +1,35 @@
+== Simulation inputs: /Volumes/LAN_4TB_SSD/tany_time/tsim/tsim-inputs.tar.gz
+Depth rows: 316333 of 321351 mp075 subsample-1 SNPs (median relative depth >= 0.5)
+Mean frequencies (minor >= 0.05): 316333
+Missing pools per depth row: mean 0.68, max 4
+
+Pools:
+      pool n_hap       e                   e_source standin ratio
+1  SN-1-02    80 0.00599            pool-excess.txt    <NA>    NA
+2  SN-1-07    80 0.06300            pool-excess.txt    <NA>    NA
+3  SN-1-08    80 0.00423            pool-excess.txt    <NA>    NA
+4  SN-1-09    80 0.01370            pool-excess.txt    <NA>    NA
+5  SN-1-10    80 0.05840            pool-excess.txt    <NA>    NA
+6  SN-1-13    28 0.09430            pool-excess.txt    <NA>    NA
+7  SN-1-14    80 0.00838            pool-excess.txt    <NA>    NA
+8  SN-1-97    48 0.00564            pool-excess.txt    <NA>    NA
+9  SN-1-99    80 0.00565            pool-excess.txt    <NA>    NA
+10 SN-2-00    80 0.00852            pool-excess.txt    <NA>    NA
+11 SN-2-02    80 0.00689            pool-excess.txt    <NA>    NA
+12 SN-2-07    80 0.00942            pool-excess.txt    <NA>    NA
+13 SN-2-08    80 0.01700            pool-excess.txt    <NA>    NA
+14 SN-2-15    80 0.02620            pool-excess.txt    <NA>    NA
+15 SN-2-92    80 0.00673            pool-excess.txt    <NA>    NA
+16 SN-2-97    38 0.00600            pool-excess.txt    <NA>    NA
+17 SN-2-99    80 0.00246            pool-excess.txt    <NA>    NA
+18  H-1-11    80 0.00192 timeseries-pool-excess.csv SN-1-97 1.025
+19  H-1-06    80 0.00807 timeseries-pool-excess.csv SN-1-14 1.020
+20 KS-1-77    80 0.13000 timeseries-pool-excess.csv SN-2-15 0.902
+21 KS-1-11    48 0.01080 timeseries-pool-excess.csv SN-2-97 1.154
+
+Drift at 1x:
+  model theta_1x
+1     A 1.17e-05
+2     B 1.22e-04
+
+MD5 of the archive: edffa47cb5bc5cae6090029827497ba1

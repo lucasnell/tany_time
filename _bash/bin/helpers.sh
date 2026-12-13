@@ -271,3 +271,17 @@ split_by_contig () {
     rm -r ${tmp}
     return 0
 }
+
+
+
+
+#' Name of one data set of the trajectory simulation study
+#' (`05-trajectory/`): true and fitted drift model, strength, replicate,
+#' and pi0, e.g. `BA-x10-r1-p1` or `AA-x1-r1-p0.99`.
+#'
+#' Usage:
+#' tsim_tag ${TRUE_M} ${FIT_M} ${STRENGTH} ${REP} ${PI0}
+#'
+tsim_tag () {
+    echo "$1$2-x$3-r$4-p$5"
+}

@@ -1201,10 +1201,11 @@ Follow `_bash/RERUN-CHECKLIST.md`.
       0.99, median change over the series 0.35.
       Local pilots (`_bash/tests/tsim-recovery-test.R`, drift B at 1x):
       `_data/tsim-recovery-test.txt` (current code; 100 stage-1 SNPs,
-      100 per s in stage 2): stage 2 no divergences, max R-hat 1.02,
-      bias 0.0004 / 0.0001 at s = 0 / 0.02, z SD 1.00 at s = 0, 90%
-      coverage 0.89, 1.0 s per fit (4 chains in series), so ~1.2 million
-      fits ~ 340 CPU-h. `_data/tsim-recovery-test-k1000.txt` (1,000
+      100 per s in stage 2; rerun with the final code 2026-12-13):
+      stage 1 no divergences, max R-hat 1.012; stage 2 no divergences,
+      max R-hat 1.02, bias 0.0003 / 0.0001 at s = 0 / 0.02, z SD 1.00
+      at s = 0, 90% coverage 0.88 / 0.87, 1.0 s per fit (4 chains in
+      series), so ~1.2 million fits ~ 340 CPU-h. `_data/tsim-recovery-test-k1000.txt` (1,000
       stage-1 SNPs; its stage 2 used the old parameterization and
       b_sd 0.05, ignore those rows): stage 1 13.6 min (4 parallel
       chains), e_j in the 90% interval for 20 of 21 pools, but the drift
@@ -1212,9 +1213,22 @@ Follow `_bash/RERUN-CHECKLIST.md`.
       prior 3.0; median 1/6 of the truth with the prior centered on
       it). Drift prior centered on the real-data estimates (owner,
       2026-12-13; design section 7).
-      Still to write: inputs builder (`_R/timeseries-sim-inputs.R`,
-      incl. the non-SN e_j estimates), cluster step, job list,
-      `check-step.sh` case, summary script.
+      Non-SN e_j (owner, 2026-12-13: pairwise-divergence fit;
+      `_R/timeseries-pool-excess.R` → `_data/timeseries-pool-excess.txt`):
+      KS-1-77 0.130, KS-1-11 0.0108, H-1-06 0.0081, H-1-11 0.0019; the
+      same fit's SN values match `_data/pool-excess.txt` (Spearman
+      0.98, median ratio 1.02); drift fitted as 0 with the 21 pools.
+      Inputs (`_R/timeseries-sim-inputs.R` → `tany_dir("tsim",
+      "tsim-inputs.tar.gz")`, `_data/timeseries-sim-inputs.txt`; MD5
+      edffa47c...). Cluster step `_bash/05-trajectory/` (48 stage-1 jobs,
+      280 stage-2 jobs, 1,168,000 per-SNP fits; `../bin/tsim-job.R`),
+      job lists from `_R/make-job-lists.R`, `check-step.sh` cases; both
+      job scripts run locally at small scale (`TSIM_SCALE`). Stage 1 also
+      non-centered with inits on (-0.5, 0.5): default inits started the
+      drift parameter near 1 (vs. ~1e-4). Next: upload the inputs, one
+      test stage-1 job on the cluster (CmdStan compiles in the read-only
+      container), then the rest (owner's go-ahead for each); summary
+      script `_R/timeseries-sim-summary.R` (needs `ashr` locally).
 
 - [ ] **New archive samples, 2015–2026, and panmixia across Mývatn**
       (owner, 2026-12-10: considering extracting and Pool-seq sequencing

@@ -413,6 +413,46 @@ case "${STEP_PATH}" in
             FILES+=(${S}/dna/baypass/pod/baypass-podspike-run${r}.tar)
         done < ${ST}/baypass_pod_spike_info.txt ;;
 
+    05-trajectory/01-stage1)
+        T5=${BASH_DIR}/05-trajectory
+        while IFS=, read -r t f x r p; do
+            JOB_IDS+=(${t}${f}-x${x}-r${r}-p${p})
+            FILES+=(${S}/dna/tsim/stage1/tsim-s1-${t}${f}-x${x}-r${r}-p${p}.rds)
+        done < ${T5}/tsim_stage1_info.txt
+        rt_group () { echo "$1" | awk -F- '{print $1 "-" $2}'; }
+        extra () {
+            # Each job prints minutes, divergences, and the largest R-hat
+            # (over all parameters) of its stage-1 fit:
+            echo "Stage-1 fits: divergences and max R-hat (problems: any divergence or R-hat > 1.05):"
+            local id line n_bad=0
+            for id in ${JOB_IDS[@]}; do
+                line=$(grep -h "^stage 1 done" ${LOG_DIR}/${id}.out 2> /dev/null)
+                [ -z "${line}" ] && continue
+                echo "  ${id}: ${line#stage 1 done: }"
+                echo "${line}" | awk '{for (i = 1; i <= NF; i++) {
+                        if ($i == "divergences,") d = $(i - 1);
+                        if ($i == "R-hat") r = $(i + 1)}}
+                     END {exit !(d > 0 || r > 1.05)}' && n_bad=$((n_bad + 1))
+            done
+            (( n_bad > 0 )) && problem "${n_bad} stage-1 fits with divergences or R-hat > 1.05"
+        } ;;
+
+    05-trajectory/02-stage2)
+        T5=${BASH_DIR}/05-trajectory
+        while IFS=, read -r t f x r p set st n c; do
+            JOB_IDS+=(${t}${f}-x${x}-r${r}-p${p}-${set}-c${c})
+            FILES+=(${S}/dna/tsim/stage2/tsim-s2-${t}${f}-x${x}-r${r}-p${p}-${set}-c${c}.rds)
+        done < ${T5}/tsim_stage2_info.txt
+        rt_group () { echo "$1" | awk -F- '{print $5}'; }
+        extra () {
+            # Seconds per fit, from each job's last line:
+            grep -h "^stage 2 done" ${LOG_DIR}/*.out 2> /dev/null \
+                | awk '{gsub(/\(/, "", $0); for (i = 1; i <= NF; i++) if ($i == "per") {s += $(i - 2); n++}}
+                       END {if (n) printf "Seconds per stage-2 fit: mean %.2f over %d jobs\n", s / n, n}'
+            # Divergences and R-hat per SNP are in the outputs; summarized
+            # locally by `_R/timeseries-sim-summary.R`.
+        } ;;
+
     02-allele-freqs/05-freebayes)
         while IFS=, read -r ch ctg st en; do
             JOB_IDS+=(${ch})

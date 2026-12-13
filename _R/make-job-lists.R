@@ -29,6 +29,8 @@
 #'   _bash/04-diversity/abc_split.txt              variant,model,batch (<batch>s<part>),seed0,n_sims
 #'   _bash/samples/indel-pools.txt                 pools for indel calling (17 SN + 18 spatial)
 #'   _bash/02-allele-freqs/freebayes_regions.txt   chunk,contig,start,end (1-based, inclusive)
+#'   _bash/05-trajectory/tsim_stage1_info.txt      true,fitted,strength,rep,pi0
+#'   _bash/05-trajectory/tsim_stage2_info.txt      true,fitted,strength,rep,pi0,set,start,n,chunk
 #'
 
 library(tidyverse)
@@ -333,3 +335,37 @@ tibble(contig = names(contig_len), len = contig_len) |>
     select(chunk, contig, start, end) |>
     mutate(across(c(start, end), \(x) format(x, scientific = FALSE, trim = TRUE))) |>
     write_csv("_bash/02-allele-freqs/freebayes_regions.txt", col_names = FALSE)
+
+
+
+#'
+#' Trajectory model simulation study (`_bash/05-trajectory/`;
+#' `_R/timeseries-design.md`, sections 5 and 7). Stage-1 data sets: every
+#' true x fitted drift model (A, B) and strength (1, 10), 5 replicates
+#' with pi0 = 1, plus replicate 1 with pi0 = 0.99 (the mixed data set).
+#' Stage 2, per data set, chunks of up to 5,000 SNPs of each set
+#' (`_bash/bin/tsim-job.R`): fitset (9,000), and with pi0 = 1 cells (400)
+#' and fnull (10,000); score (20,000) for replicate 1.
+#'
+tsim_s1 <- expand_grid(true = c("A", "B"), fitted = c("A", "B"),
+                       strength = c(1, 10), rep = 1:5, pi0 = 1) |>
+    bind_rows(expand_grid(true = c("A", "B"), fitted = c("A", "B"),
+                          strength = c(1, 10), rep = 1L, pi0 = 0.99))
+write_csv(tsim_s1, "_bash/05-trajectory/tsim_stage1_info.txt",
+          col_names = FALSE)
+tsim_chunk <- 5000L
+tsim_sets <- function(rep, pi0) {
+    bind_rows(tibble(set = "fitset", size = 9000L),
+              if (pi0 == 1) tibble(set = c("cells", "fnull"),
+                                   size = c(400L, 10000L)),
+              if (rep == 1) tibble(set = "score", size = 20000L))
+}
+tsim_s1 |>
+    mutate(sets = map2(rep, pi0, tsim_sets)) |>
+    unnest(sets) |>
+    mutate(start = map(size, \(n) seq(1L, n, by = tsim_chunk))) |>
+    unnest(start) |>
+    mutate(n = pmin(tsim_chunk, size - start + 1L),
+           chunk = (start - 1L) %/% tsim_chunk + 1L) |>
+    select(true, fitted, strength, rep, pi0, set, start, n, chunk) |>
+    write_csv("_bash/05-trajectory/tsim_stage2_info.txt", col_names = FALSE)

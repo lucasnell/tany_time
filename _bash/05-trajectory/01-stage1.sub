@@ -1,0 +1,29 @@
+# 01-stage1.sub
+
+# trajectory model simulation study: stage-1 data sets and fits
+
+container_image = file:///staging/l/lnell/tany_time_v2.8.0.sif
+
+log = logs/01-stage1/$(TrueM)$(FitM)-x$(Strength)-r$(Rep)-p$(Pi0).log
+error = logs/01-stage1/$(TrueM)$(FitM)-x$(Strength)-r$(Rep)-p$(Pi0).err
+output = logs/01-stage1/$(TrueM)$(FitM)-x$(Strength)-r$(Rep)-p$(Pi0).out
+
+executable = 01-stage1.sh
+arguments = $(TrueM) $(FitM) $(Strength) $(Rep) $(Pi0)
+
+batch_name = "tsim-stage1"
+
+should_transfer_files = YES
+transfer_input_files = ../bin
+when_to_transfer_output = ON_EXIT
+requirements = (HasCHTCStaging == true)
+
+#' 4 chains in parallel. Memory: the posterior draws of ~18,000 per-SNP
+#' parameters (2,000 x 18,000 doubles, ~0.3 GB) plus CmdStan's output.
+request_cpus = 4
+request_memory = 8GB
+request_disk = 10GB
+
+#' `tsim_stage1_info.txt` (true,fitted,strength,rep,pi0) is written by
+#' `_R/make-job-lists.R`.
+queue TrueM,FitM,Strength,Rep,Pi0 from tsim_stage1_info.txt

@@ -1,0 +1,30 @@
+== Excess noise e_j of the 21 trajectory pools, pairwise-divergence fit
+132150 SNPs (depth >= 10 in all pools); 210 pairs
+A: b = 0 per generation, R^2 0.9991; B: c = 0, R^2 0.9991
+(drift estimates from 21 pools, for reference; the simulation's are from `_data/ne-model-check.txt`)
+
+      pool    set haploid     e_A     e_B excess_mp050
+1  SN-1-13     SN      28 0.08580 0.08580      0.09430
+2  SN-1-07     SN      80 0.06410 0.06410      0.06300
+3  SN-1-10     SN      80 0.05700 0.05700      0.05840
+4  SN-2-15     SN      80 0.02820 0.02820      0.02620
+5  SN-2-08     SN      80 0.01650 0.01650      0.01700
+6  SN-1-09     SN      80 0.01310 0.01310      0.01370
+7  SN-2-07     SN      80 0.00979 0.00979      0.00942
+8  SN-1-14     SN      80 0.00872 0.00872      0.00838
+9  SN-2-00     SN      80 0.00800 0.00800      0.00852
+10 SN-2-92     SN      80 0.00722 0.00722      0.00673
+11 SN-2-02     SN      80 0.00671 0.00671      0.00689
+12 SN-1-02     SN      80 0.00631 0.00631      0.00599
+13 SN-1-99     SN      80 0.00630 0.00630      0.00565
+14 SN-1-97     SN      48 0.00597 0.00597      0.00564
+15 SN-2-97     SN      38 0.00467 0.00467      0.00600
+16 SN-1-08     SN      80 0.00421 0.00421      0.00423
+17 SN-2-99     SN      80 0.00278 0.00278      0.00246
+18 KS-1-77 non-SN      80 0.13000 0.13000           NA
+19 KS-1-11 non-SN      48 0.01080 0.01080           NA
+20  H-1-06 non-SN      80 0.00807 0.00807           NA
+21  H-1-11 non-SN      80 0.00192 0.00192           NA
+
+SN pools, this fit (A) vs. `_data/pool-excess.txt`: Spearman 0.980; median ratio 1.02 (range 0.78-1.13)
+Largest |e_A - e_B| over pools: 9.7e-17
