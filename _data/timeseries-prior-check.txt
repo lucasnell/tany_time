@@ -1,0 +1,17 @@
+== Prior predictive check: 20000 SNPs, 21 pools; observed mean frequencies from 321351 mp075 SNPs
+Priors: a ~ N(logit mean freq, 1.5 ); b ~ N(0, 0.026 ); s ~ N(0, 0.05 )
+C at the pools: -3.9 to 43.9; tg: -54.4 to 22.6 generations
+
+                   name a, b, s (model) a alone
+1            below_0.01          0.0231 0.00840
+2            above_0.99          0.0194 0.00805
+3            below_0.05          0.1020 0.07120
+4            above_0.95          0.0875 0.05990
+5                 p_q05          0.0218 0.03660
+6                 p_q50          0.4750 0.47600
+7                 p_q95          0.9730 0.95800
+8          range_median          0.3480 0.00000
+9             range_q90          0.7210 0.00000
+10 snps_fixed_somewhere          0.1570 0.01640
+
+Observed pooled minor-allele frequencies are >= 0.05 by the filter.

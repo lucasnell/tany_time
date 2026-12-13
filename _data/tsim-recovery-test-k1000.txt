@@ -1,0 +1,43 @@
+== Stage 1: 1000 SNPs x 21 pools (20142 observations); 13.6 min (4 chains x 1000 iterations, parallel)
+Divergences: 3; max R-hat 1.008; min bulk ESS 689
+Share of simulated SNPs passing the MAF filter: 1.00
+        pool     true   median       q5      q95 covered
+1    SN-1-02 0.005990 4.86e-03 2.62e-03 0.007440    TRUE
+2    SN-1-07 0.063000 5.85e-02 5.21e-02 0.065700    TRUE
+3    SN-1-08 0.004230 1.97e-03 4.83e-04 0.003910   FALSE
+4    SN-1-09 0.013700 1.39e-02 1.10e-02 0.017100    TRUE
+5    SN-1-10 0.058400 6.47e-02 5.77e-02 0.072400    TRUE
+6    SN-1-13 0.094300 8.31e-02 7.12e-02 0.095800    TRUE
+7    SN-1-14 0.008380 9.56e-03 6.37e-03 0.012800    TRUE
+8    SN-1-97 0.005640 8.61e-03 5.52e-03 0.011900    TRUE
+9    SN-1-99 0.005650 4.16e-03 1.56e-03 0.007180    TRUE
+10   SN-2-00 0.008520 7.00e-03 4.12e-03 0.010100    TRUE
+11   SN-2-02 0.006890 5.83e-03 3.50e-03 0.008320    TRUE
+12   SN-2-07 0.009420 8.94e-03 6.58e-03 0.011700    TRUE
+13   SN-2-08 0.017000 1.45e-02 1.13e-02 0.017900    TRUE
+14   SN-2-15 0.026200 2.79e-02 2.30e-02 0.033700    TRUE
+15   SN-2-92 0.006730 7.04e-03 4.30e-03 0.010100    TRUE
+16   SN-2-97 0.006000 8.79e-03 3.82e-03 0.014900    TRUE
+17   SN-2-99 0.002460 2.35e-03 7.57e-04 0.004440    TRUE
+18    H-1-11 0.005640 6.71e-03 4.37e-03 0.009310    TRUE
+19    H-1-06 0.006730 8.51e-03 5.81e-03 0.011400    TRUE
+20   KS-1-77 0.002460 5.95e-03 1.25e-03 0.013200    TRUE
+21   KS-1-11 0.005650 2.45e-03 5.18e-04 0.006140    TRUE
+22 theta (c) 0.000122 1.98e-05 4.23e-07 0.000233    TRUE
+Pools with the true e_j in the 90% interval: 20 of 21
+log theta: posterior SD 2.00 vs. prior SD 3.00 (prior centered on the true value here, so the median says nothing unless the SD shrinks)
+
+== Stage 2: 100 SNPs per s value; e_j and c fixed at stage-1 medians
+                    name     s = 0  s = 0.02
+1                   snps 100.00000 100.00000
+2                 mean_s  -0.00308   0.01870
+3                   bias  -0.00308  -0.00128
+4             sd_of_mean   0.06480   0.05700
+5           mean_post_sd   0.03340   0.02870
+6                 z_mean  -0.04160   2.27000
+7                   z_sd   0.97500   1.18000
+8            coverage_90   0.87000   0.90000
+9  fits_with_divergences   5.00000   4.00000
+10              max_rhat   1.54000   1.53000
+11               min_ess   7.31000   7.34000
+12          secs_per_fit   2.80000   2.70000

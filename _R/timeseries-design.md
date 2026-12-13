@@ -218,3 +218,19 @@ KS-1-77 kept with its own e_j: it is noisier than any SN pool in use, and
 lacks rare variants like the noisiest SN pools, i.e. a few individuals'
 DNA dominates (`_data/pool-spectrum-check.txt`); e_j absorbs that
 (section 1, item 5).
+
+2026-12-13, trend prior (owner): b_k ~ N(0, 0.026) per generation (was
+0.05). With KS-1-77 (1977 a) the series spans 78 generations, and tg
+reaches -54 at KS-1-77, so 0.05 allowed ±2.7 logit there; 0.026 keeps
+the original intent of about ±2 logit over the series. Prior predictive
+check: `_data/timeseries-prior-check.txt`.
+
+2026-12-13, drift prior (owner): log theta ~ N(log of the real-data
+estimate, 3), i.e. centered on b = 1.17e-5 when fitting A and on
+c = 1.22e-4 when fitting B (`_data/ne-model-check.txt`), in the
+simulations and on real data. The drift parameter is barely identified
+(local pilot with 1,000 stage-1 SNPs: posterior SD of log c 2.0 vs.
+prior 3.0; `_data/tsim-recovery-test-k1000.txt`), so the prior largely
+sets it; the 10x settings test a truth an order of magnitude from the
+prior's center. Stage-2 parameters are non-centered (a = a_mean + 1.5
+a_raw, b = 0.026 b_raw, s = 0.05 s_raw); priors unchanged.

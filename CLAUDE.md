@@ -57,12 +57,11 @@ set each (no subsamples); BayPass runs (`03-baypass-beta-indel`, 100
 jobs, Ω from SNP mp075 subsample 1, single-generation covariates)
 submitted 2026-12-10 as cluster 12814503 (2026-12-11: the 50
 homopolymer jobs finished OK, 2.0-3.4 h each; of the 50
-non-homopolymer jobs, 36 finished OK (8.5-15.8 h), 2 still running, and
-12 ran to completion but failed to move their output to staging on the
-2026-12-11 file quota; resubmitted 2026-12-11 as cluster 12821528,
-same seeds; `condor_q`'s batch DONE
-column undercounts by one). The 86 finished outputs are on both drives
-(`baypass-beta/`; sizes match staging, all tars readable).
+non-homopolymer jobs, 8.3-15.8 h; 12 failed on the 2026-12-11 file
+quota and were rerun as cluster 12821528, same seeds); all 100 passed
+`check-step.sh` 2026-12-13. All 100 outputs are on LAN_4TB_SSD
+(`baypass-beta/`; sizes match staging, tars readable); the last 14 go to
+lan_images4 at the next sync.
 The ABC test of crashes vs. immigration (`_R/abc-design.md`; main run
 2026-11-23) supports immigration by the design's rule, but only through an
 excess of rare alleles that a pre-1977 expansion could also explain; the

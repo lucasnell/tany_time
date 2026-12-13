@@ -10,6 +10,7 @@
 #'   _bash/samples/space-pools-candidates.txt  all spatial (2019) pools
 #'   _bash/samples/time-pools-extra.txt     non-SN Mývatn pools for QC
 #'                                          (`03-pool-qc-extra`)
+#'   _bash/samples/trajectory-pools.txt     pools for the trajectory model
 #'   _bash/samples/time-pools-cov30.txt     time pools with median coverage
 #'                                          >= 30 (the 2025 set; sensitivity)
 #'   _bash/samples/space-pools-cov30.txt    spatial pools, same criterion
@@ -70,6 +71,16 @@ extra_pools <- c("H-1-11_S9", "H-1-06_S42", "KS-2-09-B_S48", "KS-1-77_S47",
                  "KS-1-11_S45")
 stopifnot(all(extra_pools %in% samp_df$biotech_id))
 write_lines(extra_pools, "_bash/samples/time-pools-extra.txt")
+
+#'
+#' Pools for the trajectory model (`_R/timeseries-design.md`): the SN
+#' pools in use plus the non-SN pools kept after their QC and checks
+#' (owner: KS-2-09-B excluded from all analyses, 2026-12-12; KS-1-77 kept,
+#' 2026-12-13).
+#'
+read_lines("_bash/samples/time-pools.txt") |>
+    c(setdiff(extra_pools, "KS-2-09-B_S48")) |>
+    write_lines("_bash/samples/trajectory-pools.txt")
 
 
 #'

@@ -1043,8 +1043,10 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         `logs/03-baypass-beta-indel/quota-failed-2026-12-11/` so
         `check-step.sh` reads the new ones. The 86 outputs copied to LAN_4TB_SSD `baypass-beta/`
         (2026-12-11; sizes match staging, all tars readable) and
-        synced to lan_images4. Next: check, copy outputs to both drives via `transfer.chtc`,
-        BF summaries (both drives synced 2026-12-11).
+        synced to lan_images4. All 100 jobs passed `check-step.sh`
+        2026-12-13; the last 14 outputs copied to LAN_4TB_SSD the same
+        day (all 100 sizes match staging; lan_images4 at the next sync).
+        Next: BF summaries.
         Indel PODs (M3) when q-values are wanted.
       - [ ] **Container name back to `tany_time.sif`** after the `older` ABC
         jobs (and their split parts) finish and are joined: v2.7.0 is built as
@@ -1186,10 +1188,33 @@ Follow `_bash/RERUN-CHECKLIST.md`.
       settings), null and depth choices, stage-1 SNPs >= 10 kb apart,
       5 replicates, and mixed datasets (π0 = 1 and 0.99, s from the
       grid, fitted on ~9,000 and scored on a larger set); all in
-      section 7. Design settled; owner said not to start the simulation
-      code yet (2026-12-11). Next, when the owner says: Stan models
-      tested locally with rstan, prior predictive check, timing pilot,
-      then the cluster step.
+      section 7. Design settled 2026-12-11.
+      Code started 2026-12-13 (owner): `_bash/bin/tsim-functions.R`
+      (forward simulator with binomial drift, pool and read sampling;
+      Stan data), `_bash/bin/tsim-stage{1,2}.stan` (non-centered: the
+      first stage-2 version, with CmdStan's default inits on (-2, 2),
+      left some chains stuck, R-hat 1.54), pool list
+      `_bash/samples/trajectory-pools.txt` (21 pools).
+      Prior predictive check (`_R/timeseries-prior-check.R` →
+      `_data/timeseries-prior-check.txt`): with b_sd 0.026 (owner,
+      2026-12-13), 2.3% / 1.9% of pool frequencies below 0.01 / above
+      0.99, median change over the series 0.35.
+      Local pilots (`_bash/tests/tsim-recovery-test.R`, drift B at 1x):
+      `_data/tsim-recovery-test.txt` (current code; 100 stage-1 SNPs,
+      100 per s in stage 2): stage 2 no divergences, max R-hat 1.02,
+      bias 0.0004 / 0.0001 at s = 0 / 0.02, z SD 1.00 at s = 0, 90%
+      coverage 0.89, 1.0 s per fit (4 chains in series), so ~1.2 million
+      fits ~ 340 CPU-h. `_data/tsim-recovery-test-k1000.txt` (1,000
+      stage-1 SNPs; its stage 2 used the old parameterization and
+      b_sd 0.05, ignore those rows): stage 1 13.6 min (4 parallel
+      chains), e_j in the 90% interval for 20 of 21 pools, but the drift
+      parameter c is barely identified (log-scale posterior SD 2.0 vs.
+      prior 3.0; median 1/6 of the truth with the prior centered on
+      it). Drift prior centered on the real-data estimates (owner,
+      2026-12-13; design section 7).
+      Still to write: inputs builder (`_R/timeseries-sim-inputs.R`,
+      incl. the non-SN e_j estimates), cluster step, job list,
+      `check-step.sh` case, summary script.
 
 - [ ] **New archive samples, 2015–2026, and panmixia across Mývatn**
       (owner, 2026-12-10: considering extracting and Pool-seq sequencing
