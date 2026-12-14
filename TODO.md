@@ -1241,9 +1241,12 @@ Follow `_bash/RERUN-CHECKLIST.md`.
       0.002-0.13, so stage 1 can't place it; the study measures whether
       that matters for false positives. Output copied to
       `tany_dir("tsim", "stage1")`. Stage 1 in all: 48 jobs x ~5.5 h x
-      4 cores ~ 1,050 CPU-h; stage 2 ~ 350 CPU-h. Next: the other 47
-      stage-1 jobs (owner's go-ahead), summary script
-      `_R/timeseries-sim-summary.R`.
+      4 cores ~ 1,050 CPU-h; stage 2 ~ 350 CPU-h. All 48 stage-1 jobs
+      submitted 2026-12-14 as cluster 12840458 (owner). Summary script
+      `_R/timeseries-sim-summary.R` written and run on small local
+      stand-in outputs (`TSIM_DIR`; all sections run). Next: when stage
+      1 finishes, `check-step.sh 05-trajectory/01-stage1`, copy outputs
+      to `tany_dir("tsim", "stage1")`, then stage 2 (owner's go-ahead).
       - [ ] **Abundance from SN and KS combined** (owner, 2026-12-13, as
         in Einarsson et al. 2026; `_data/Einarsson_Myvatn_midge_time_series.xlsx`,
         Tagr, dataset 1977; HA (our H) not used, it misses years). The
