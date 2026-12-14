@@ -1,0 +1,13 @@
+== Simulated vs. model drift covariance of true frequencies, 2e+05 SNPs starting at 0.5
+(ratio 1 = the simulator adds the drift the model assumes; the model's p(1 - p) is evaluated at 0.5 here, so ratios slightly below 1 are expected as frequencies spread)
+
+  model strength var_last_emp var_last_expected ratio_var_last ratio_all_median
+1     A        1     2.26e-04          2.25e-04          1.000            1.010
+2     A       10     2.25e-03          2.25e-03          1.000            1.000
+3     B        1     7.56e-05          7.53e-05          1.000            1.000
+4     B       10     7.49e-04          7.53e-04          0.995            0.994
+  cor_emp_exp
+1           1
+2           1
+3           1
+4           1

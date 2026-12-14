@@ -312,7 +312,9 @@ partway: seeds, kept rows, cut-short last line; stand-in simulator),
 `_data/pool-qc.csv`: the default mode reproduces the pool lists, the
 extra mode writes no list → `_data/pool-qc-extra-test.txt`) and
 `tsim-recovery-test.R` (trajectory-model pilot: simulate, fit stage 1
-and stage 2 with cmdstanr, recovery and timing → `_data/tsim-recovery-test.txt`)
+and stage 2 with cmdstanr, recovery and timing → `_data/tsim-recovery-test.txt`),
+`tsim-drift-check.R` (the simulator's drift covariance matches the
+model's → `_data/tsim-drift-check.txt`)
 and `pool-qc-extra-mode.sh` (`03-pool-qc.sh extra` on stand-in SNAPE
 archives: one row per extra pool, each matching a direct run with the SN
 candidates; the default mode's tables unchanged from before the `extra`

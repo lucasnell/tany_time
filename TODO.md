@@ -1225,10 +1225,40 @@ Follow `_bash/RERUN-CHECKLIST.md`.
       job lists from `_R/make-job-lists.R`, `check-step.sh` cases; both
       job scripts run locally at small scale (`TSIM_SCALE`). Stage 1 also
       non-centered with inits on (-0.5, 0.5): default inits started the
-      drift parameter near 1 (vs. ~1e-4). Next: upload the inputs, one
-      test stage-1 job on the cluster (CmdStan compiles in the read-only
-      container), then the rest (owner's go-ahead for each); summary
-      script `_R/timeseries-sim-summary.R` (needs `ashr` locally).
+      drift parameter near 1 (vs. ~1e-4). Committed and pushed
+      2026-12-13; inputs uploaded to `/staging/l/lnell/dna/tsim/` (MD5
+      matches); one stage-1 test job (B,B,1,1,1) submitted as cluster
+      12836661 from `logs/01-stage1/test-2026-12-13.{sub,txt}`; `ashr`
+      2.2.63 installed locally. Test job passed 2026-12-13: Stan compiled
+      in the container; 5.4 h on 4 cores, 3.2 GB memory, 5 GB disk; 0
+      divergences, max R-hat 1.02; e_j in the 90% interval for 17 of 21
+      pools (median estimate / truth 1.04); drift c estimated at 3.9e-6
+      (90% interval 1.6e-7 to 3.1e-5) vs. true 1.22e-4, i.e. 30x low
+      with the prior centered on the truth. Not a simulator error: the
+      simulated drift covariance matches the model's
+      (`_bash/tests/tsim-drift-check.R` → `_data/tsim-drift-check.txt`,
+      ratio 0.99-1.01). Drift adds ~1e-4 of variance against e_j of
+      0.002-0.13, so stage 1 can't place it; the study measures whether
+      that matters for false positives. Output copied to
+      `tany_dir("tsim", "stage1")`. Stage 1 in all: 48 jobs x ~5.5 h x
+      4 cores ~ 1,050 CPU-h; stage 2 ~ 350 CPU-h. Next: the other 47
+      stage-1 jobs (owner's go-ahead), summary script
+      `_R/timeseries-sim-summary.R`.
+      - [ ] **Abundance from SN and KS combined** (owner, 2026-12-13, as
+        in Einarsson et al. 2026; `_data/Einarsson_Myvatn_midge_time_series.xlsx`,
+        Tagr, dataset 1977; HA (our H) not used, it misses years). The
+        paper (Methods, p. 7) standardizes each trap's log counts by
+        their mean and averages them; the file's `count.weighted` is
+        0.195 KS + 0.805 SN on the count scale (weights proportional to
+        1 / each trap's mean). Open before rebuilding the simulation
+        inputs: the file is annual, the model per generation; and its SN
+        counts differ from `_data/tany-abundances.csv` in 1997-2015.
+        Affects C_g, Ne under drift model B, and the simulation inputs.
+        **Deferred (owner, 2026-12-14):** no per-generation counts in the
+        file, so the SN counts of `tany-abundances.csv` stay for now (the
+        simulation run is needed for the January 2027 talk); revisit
+        when the new samples are sequenced (ask then for per-sample KS
+        counts and which SN counts are right).
 
 - [ ] **New archive samples, 2015–2026, and panmixia across Mývatn**
       (owner, 2026-12-10: considering extracting and Pool-seq sequencing
