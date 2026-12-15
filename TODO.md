@@ -2,6 +2,35 @@
 
 ## Next
 
+- [ ] **Decide how to handle the ABC result (owner; first item,
+      2026-12-15).** The `older` variant (one size change before 1977)
+      gives P(immigration) 0.872, below the design's 0.9 rule, so the
+      main run's support for immigration rests on a constant size before
+      1977 (`_data/abc-results.txt`, section 7; details under the ABC
+      item below). Options: (a) report it as unresolved: immigration is
+      favoured only if size was constant before 1977; (b) posterior
+      predictive checks of `older` (needs the fixed-parameter job mode,
+      `abc-sim.py --fix`, not written); (c) run the other variants
+      (`power`, `widen`, `mu`); (d) leave the ABC out of the January 2027
+      talk.
+
+- [ ] **Trajectory-model simulation, stage 2 running (2026-12-15;
+      cluster 12850208, 280 jobs; details under the trajectory item).**
+      195 jobs were held for disk (the 4.8-GB container image counts
+      toward it); all were edited to 10 GB and released. The 73 that
+      were running started with 4 GB and may be held too: release them
+      (`condor_qedit 12850208 RequestDisk 10485760; condor_release
+      12850208`). When all pass `./check-step.sh 05-trajectory/02-stage2`:
+      copy `/staging/l/lnell/dna/tsim/stage2/` to `tany_dir("tsim",
+      "stage2")` via `transfer.chtc` (needs the owner's login), run
+      `Rscript _R/timeseries-sim-summary.R`, and discuss with the owner
+      (pass rule: false-positive rate near nominal under the wrong drift
+      model; stage 1 already showed the drift parameter isn't
+      identified). Needed for the January 2027 talk. Also pending: sync
+      LAN_4TB_SSD to lan_images4 (`tsim/`, `abc/sims/` older outputs,
+      `pool-qc-extra/`, `nonsn-checks/`, `baypass-beta/`, 3 SNAPE
+      archives).
+
 - [ ] **Auditory / swarm-detection gene-set test (owner, 2026-12-04: next
       item, not started yet).** Prompted by Dhc1's FlyBase auditory
       phenotypes (Johnston's organ, chordotonal neurons; male midges find
@@ -614,10 +643,17 @@ Follow `_bash/RERUN-CHECKLIST.md`.
          M4 200 (12655753.1399, 15 of 25 simulations saved) and older M5
          51s4 (12726829.503, 4 of 5 saved), both held at 72 h, resuming
          from `sims/partial/`; if M4 200 hits 72 h again, release it
-         again rather than split it. Still running in
-         cluster 12655753 on 2026-12-04: 9 batches (M1 247; M3 47, 232,
-         239, 302; M4 152, 200, 218, 345) at 31-55 h, restarted 2-5
-         times (old code until they restart).
+         again rather than split it. Finished 2026-12-15: all 4,248 jobs
+         OK; `abc-combine-split.sh` joined the last 427 split batches
+         (2,000 of 2,000 outputs); copied to LAN_4TB_SSD `abc/sims/`
+         (sizes match). `_R/abc-analysis.R` failed on its first variant
+         (columns of variant tables weren't renamed; fixed 2026-12-15) and
+         was rerun: main results unchanged; **`older`: immigration
+         P = 0.872, not supported by the 0.9 rule** (M1 0.06, M2 0.24,
+         M3 0.24, M4 0.08, M5 0.23; two-group out-of-bag error 0.36 vs.
+         0.26 in `main`). So allowing a pre-1977 size change removes the
+         design's support for immigration. To discuss with the owner;
+         posterior predictive checks of `older` not run.
        - posterior-predictive simulations from `_data/abc-ppc-params.csv`
          need a job mode that reads a parameter file (`abc-sim.py --fix`
          per simulation; not written yet);

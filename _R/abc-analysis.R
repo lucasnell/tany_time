@@ -101,9 +101,14 @@ ref <- read_sims("main")
 hold <- read_sims("holdout")
 stopifnot(!is.null(ref), all(stat_names %in% names(ref)))
 
-#' Model formulas need syntactic names (pool names contain "-"):
+#' Model formulas need syntactic names (pool names contain "-"). The
+#' statistics' original names are kept in `stat_raw`, since `stat_names`
+#' becomes syntactic below and `syn` is applied again to the variants'
+#' tables (it compared with `stat_names` until 2026-12-15, so the first
+#' variant, `older`, failed: its columns weren't renamed).
+stat_raw <- stat_names
 syn <- function(x) {
-    i <- names(x) %in% stat_names
+    i <- names(x) %in% stat_raw
     names(x)[i] <- make.names(names(x)[i])
     x
 }

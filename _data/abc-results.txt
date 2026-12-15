@@ -124,7 +124,23 @@ Posterior of each model (vs. all others): M1 = 0.00958, M2 = 0.246, M3 = 0.292, 
 Variant power: not simulated yet
 
 Variant widen: not simulated yet
+older: 50000 simulations; dropped (missing or infinite statistics): 0
 
-Variant older: not simulated yet
+   M1    M2    M3    M4    M5
+10000 10000 10000 10000 10000
+
+-- variant older (235 statistics, 50000 simulations)
+Five models: chosen M3, posterior 0.284, out-of-bag prior error 0.712
+Votes: M1 = 61, M2 = 293, M3 = 301, M4 = 79, M5 = 266
+Out-of-bag confusion (rows: true model):
+     M1   M2   M3   M4   M5 class.error
+M1 4740  897  637 2794  932      0.5260
+M2 2888 2137 1421 1792 1762      0.7863
+M3 2471 1624 1794 2412 1699      0.8206
+M4 3798  743  800 3822  837      0.6178
+M5 2822 1839 1527 1889 1923      0.8077
+Immigration (M2+M3+M5) vs. none (M1+M4): chosen immigration, posterior 0.872; P(immigration) = 0.872, out-of-bag prior error 0.358
+Immigration 'supported' (immigration chosen, posterior >= 0.9): FALSE
+Posterior of each model (vs. all others): M1 = 0.0585, M2 = 0.239, M3 = 0.236, M4 = 0.0763, M5 = 0.229
 
 Variant mu: not simulated yet

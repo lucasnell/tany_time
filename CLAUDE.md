@@ -64,9 +64,12 @@ quota and were rerun as cluster 12821528, same seeds); all 100 passed
 lan_images4 at the next sync.
 The ABC test of crashes vs. immigration (`_R/abc-design.md`; main run
 2026-11-23) supports immigration by the design's rule, but only through an
-excess of rare alleles that a pre-1977 expansion could also explain; the
-`older` sensitivity variant tests that (`TODO.md`). It can't separate
-crash-driven from constant Ne.
+excess of rare alleles that a pre-1977 expansion could also explain. The
+`older` sensitivity variant (one size change before 1977; 2026-12-15)
+doesn't meet the rule: P(immigration) 0.872 < 0.9, with M1 + M4 at 0.13
+and the out-of-bag error of the two-group choice 0.36 (main 0.26)
+(`_data/abc-results.txt`, section 7). It can't separate crash-driven
+from constant Ne.
 A gene-set test of density-dependent sexual selection
 (`_R/sexsel-design.md`, 2026-12-04) didn't meet its support rule: male-
 fertility genes are borderline enriched for association with
