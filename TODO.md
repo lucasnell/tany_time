@@ -1244,9 +1244,22 @@ Follow `_bash/RERUN-CHECKLIST.md`.
       4 cores ~ 1,050 CPU-h; stage 2 ~ 350 CPU-h. All 48 stage-1 jobs
       submitted 2026-12-14 as cluster 12840458 (owner). Summary script
       `_R/timeseries-sim-summary.R` written and run on small local
-      stand-in outputs (`TSIM_DIR`; all sections run). Next: when stage
-      1 finishes, `check-step.sh 05-trajectory/01-stage1`, copy outputs
-      to `tany_dir("tsim", "stage1")`, then stage 2 (owner's go-ahead).
+      stand-in outputs (`TSIM_DIR`; all sections run). Stage 1 finished
+      2026-12-15: all 48 OK (5.0-10.0 h; R-hat <= 1.023 everywhere; 8
+      fits with 1-3 divergences of 2,000 transitions, flagged by
+      `check-step.sh`). Stage 2 submitted 2026-12-15 as cluster
+      12850208 (280 jobs). Stage-1 outputs copied to
+      `tany_dir("tsim", "stage1")` 2026-12-15. Stage-1 summary
+      (`_data/timeseries-sim-summary.txt`, section 1; the script now runs
+      on stage 1 alone): e_j recovered (median estimate / truth
+      0.98-1.04) but 90% coverage only 0.71-0.86; the drift parameter is
+      estimated at 2-5% of its prior center in every combination,
+      whatever the truth (1x or 10x, A or B), and the truth is outside
+      the 90% interval in all 24 correct-model fits. Likely reason: each
+      SNP's free intercept and trend absorb most of a random walk's
+      covariance, leaving little for theta; to be discussed with the
+      owner. Next: when stage 2 finishes, check, copy, run
+      `_R/timeseries-sim-summary.R`.
       - [ ] **Abundance from SN and KS combined** (owner, 2026-12-13, as
         in Einarsson et al. 2026; `_data/Einarsson_Myvatn_midge_time_series.xlsx`,
         Tagr, dataset 1977; HA (our H) not used, it misses years). The

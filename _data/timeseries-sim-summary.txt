@@ -1,0 +1,61 @@
+== Trajectory model simulation study: 48 stage-1 outputs, 0 stage-2 outputs, 0 stage-2 fits
+Combination = true drift model, fitted drift model, strength (true drift x 1 or 10; the fitted model's prior stays at 1x).
+
+== 1. Stage 1 (theta: the fitted model's drift parameter; under a wrong model it isn't comparable with the truth)
+   true_m fit_m strength  pi0 fits e_ratio_median e_covered theta_true
+1       A     A        1 0.99    1          1.020     0.857   1.17e-05
+2       A     A        1 1.00    5          0.992     0.771   1.17e-05
+3       A     A       10 0.99    1          1.040     0.810   1.17e-04
+4       A     A       10 1.00    5          1.030     0.752   1.17e-04
+5       A     B        1 0.99    1          1.020     0.857   1.17e-05
+6       A     B        1 1.00    5          0.994     0.771   1.17e-05
+7       A     B       10 0.99    1          1.040     0.810   1.17e-04
+8       A     B       10 1.00    5          1.030     0.743   1.17e-04
+9       B     A        1 0.99    1          1.010     0.905   1.22e-04
+10      B     A        1 1.00    5          0.978     0.743   1.22e-04
+11      B     A       10 0.99    1          1.010     0.810   1.22e-03
+12      B     A       10 1.00    5          1.020     0.714   1.22e-03
+13      B     B        1 0.99    1          1.010     0.905   1.22e-04
+14      B     B        1 1.00    5          0.977     0.743   1.22e-04
+15      B     B       10 0.99    1          1.010     0.810   1.22e-03
+16      B     B       10 1.00    5          1.010     0.724   1.22e-03
+   theta_hat_median theta_hat_min theta_hat_max divergent max_rhat hours_max
+1          2.85e-07      2.85e-07      2.85e-07         0     1.02      7.23
+2          2.98e-07      2.91e-07      4.37e-07         3     1.02      8.81
+3          3.37e-07      3.37e-07      3.37e-07         2     1.02      6.18
+4          3.60e-07      3.49e-07      4.68e-07         8     1.02      9.93
+5          3.33e-06      3.33e-06      3.33e-06         0     1.02      6.38
+6          3.30e-06      3.02e-06      3.57e-06         0     1.02      7.37
+7          4.30e-06      4.30e-06      4.30e-06         0     1.02      5.99
+8          4.15e-06      3.92e-06      4.86e-06         0     1.02      7.73
+9          2.56e-07      2.56e-07      2.56e-07         0     1.02      6.90
+10         3.18e-07      2.66e-07      4.49e-07         0     1.02      7.58
+11         4.03e-07      4.03e-07      4.03e-07         0     1.02      5.98
+12         3.31e-07      3.03e-07      4.13e-07         2     1.02      7.96
+13         4.08e-06      4.08e-06      4.08e-06         0     1.02      6.13
+14         3.35e-06      2.93e-06      3.92e-06         0     1.02      6.74
+15         4.89e-06      4.89e-06      4.89e-06         0     1.02      6.72
+16         5.43e-06      4.23e-06      6.51e-06         0     1.02      7.18
+
+Stage-1 fits with any divergence: 8 of 48
+
+Fitted drift parameter / its prior center, by combination (median over replicates; 1 = the prior's center):
+   true_m fit_m strength  pi0 ratio_median ratio_min ratio_max true_in_90
+1       A     A        1 0.99       0.0243    0.0243    0.0243        0/1
+2       A     A        1 1.00       0.0254    0.0249    0.0373        0/5
+3       A     A       10 0.99       0.0288    0.0288    0.0288        0/1
+4       A     A       10 1.00       0.0308    0.0298    0.0400        0/5
+5       A     B        1 0.99       0.0273    0.0273    0.0273       <NA>
+6       A     B        1 1.00       0.0270    0.0248    0.0293       <NA>
+7       A     B       10 0.99       0.0352    0.0352    0.0352       <NA>
+8       A     B       10 1.00       0.0340    0.0321    0.0398       <NA>
+9       B     A        1 0.99       0.0219    0.0219    0.0219       <NA>
+10      B     A        1 1.00       0.0272    0.0227    0.0384       <NA>
+11      B     A       10 0.99       0.0344    0.0344    0.0344       <NA>
+12      B     A       10 1.00       0.0283    0.0259    0.0353       <NA>
+13      B     B        1 0.99       0.0335    0.0335    0.0335        0/1
+14      B     B        1 1.00       0.0274    0.0240    0.0321        0/5
+15      B     B       10 0.99       0.0401    0.0401    0.0401        0/1
+16      B     B       10 1.00       0.0445    0.0347    0.0533        0/5
+
+(no stage-2 outputs yet)

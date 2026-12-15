@@ -44,11 +44,12 @@ s1_files <- list.files(file.path(base, "stage1"), "^tsim-s1-.*\\.rds$",
                        full.names = TRUE)
 s2_files <- list.files(file.path(base, "stage2"), "^tsim-s2-.*\\.rds$",
                        full.names = TRUE)
-stopifnot(length(s1_files) > 0, length(s2_files) > 0)
+#' With stage-1 outputs only, section 1 alone is written.
+stopifnot(length(s1_files) > 0)
 
 s1 <- map(s1_files, read_rds)
-s2 <- map(s2_files, \(f) read_rds(f)$res) |> list_rbind() |>
-    mutate(z = mean / sd)
+s2 <- map(s2_files, \(f) read_rds(f)$res) |> list_rbind()
+if (nrow(s2) > 0) s2 <- mutate(s2, z = mean / sd)
 
 binom_ci <- function(x, n) {
     ci <- binom.test(x, n)$conf.int
@@ -96,6 +97,34 @@ st1 |>
               hours_max = max(minutes) / 60, .groups = "drop") |>
     fmt() |>
     print()
+cat("\nStage-1 fits with any divergence:",
+    sum(st1$divergent > 0), "of", nrow(st1), "\n")
+#' Fitted drift relative to the fitted model's prior center (1x value):
+cat("\nFitted drift parameter / its prior center, by combination",
+    "(median over replicates; 1 = the prior's center):\n")
+st1 |>
+    mutate(center = if_else(fit_m == "A", 1.17e-5, 1.22e-4),
+           ratio = theta_hat / center,
+           covered = if_else(true_m == fit_m,
+                             theta_q5 <= theta_true & theta_true <= theta_q95,
+                             NA)) |>
+    group_by(across(all_of(combo_vars)), pi0) |>
+    summarize(ratio_median = median(ratio), ratio_min = min(ratio),
+              ratio_max = max(ratio),
+              true_in_90 = if (all(is.na(covered))) NA_character_ else
+                  paste0(sum(covered), "/", n()),
+              .groups = "drop") |>
+    fmt() |>
+    print()
+
+if (nrow(s2) == 0) {
+    cat("\n(no stage-2 outputs yet)\n")
+    sink()
+    read_lines(out_txt) |>
+        str_remove("[[:space:]]+$") |>
+        write_lines(out_txt)
+    quit(save = "no")
+}
 
 
 
