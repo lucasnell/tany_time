@@ -18,10 +18,12 @@ transfer_input_files = ../bin
 when_to_transfer_output = ON_EXIT
 requirements = (HasCHTCStaging == true)
 
-#' One SNP at a time, 4 chains in series.
+#' One SNP at a time, 4 chains in series. Disk: the 4.8-GB container
+#' image counts toward it (jobs of 400 fits used 4.7 GB; with 4 GB, 195
+#' of 280 jobs were held, 2026-12-15).
 request_cpus = 1
 request_memory = 4GB
-request_disk = 4GB
+request_disk = 10GB
 
 #' `tsim_stage2_info.txt` (true,fitted,strength,rep,pi0,set,start,n,chunk)
 #' is written by `_R/make-job-lists.R`.

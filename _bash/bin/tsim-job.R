@@ -252,6 +252,9 @@ if (mode == "stage2") {
         mutate(true_m = true_m, fit_m = fit_m, strength = strength,
                rep = rep_i, pi0 = pi0, set = set_name, .before = 1)
     write_rds(list(res = res, minutes = mins), out_file, compress = "gz")
+    tf <- list.files(tempdir(), recursive = TRUE, full.names = TRUE)
+    cat(sprintf("temporary files left: %d, %.1f MB\n", length(tf),
+                sum(file.size(tf)) / 1e6))
     cat(sprintf("stage 2 done: %s rows %d-%d, %.1f min (%.2f s per fit)\n",
                 set_name, min(rows), max(rows), mins,
                 60 * mins / length(rows)))
