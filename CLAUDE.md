@@ -93,8 +93,11 @@ excess noise; per-SNP fits by MCMC, then a mixture on s across SNPs
 (`ashr`) for local false discovery rates (design section 7); a
 simulation recovery study on the cluster (container v2.8.0, `stan-env`,
 built; 22 pools, 40 settings) comes before any real data; both stages
-finished 2026-12-16 (`_data/timeseries-sim-summary.txt`; whether it
-passes is the owner's call, `TODO.md`). Possible additions: 5
+finished 2026-12-16 (`_data/timeseries-sim-summary.txt`). Paused
+(owner, 2026-12-16) until the 2016-2026 samples are sequenced: power
+is low with 21 pools, the mixture finds nothing even when calibrated
+(`_data/timeseries-sim-ashr-check.txt`), and the null from stage 1 is
+too narrow (`_data/timeseries-sim-freqbin.txt`; `TODO.md`). Possible additions: 5
 non-SN Mývatn pools (they sample low-abundance generations, incl. the
 2011 crash; `_plots/pool-abundance.pdf`), which all passed pool QC
 (`_data/pool-qc-extra.txt`, 2026-12-12; SN decisions kept fixed), but

@@ -53,21 +53,20 @@
       per-site rates, or statistics robust to it (e.g., minor allele >= 3
       reads, or minor allele frequency >= 0.05 only).
 
-- [ ] **Trajectory-model simulation: stage 2 done 2026-12-16, results
-      to discuss with the owner (pass rule; details under the trajectory
-      item). Text below is from before it finished.**
-      195 jobs were held for disk (the 4.8-GB container image counts
-      toward it); all were edited to 10 GB and released. The 73 that
-      were running started with 4 GB and may be held too: release them
-      (`condor_qedit 12850208 RequestDisk 10485760; condor_release
-      12850208`). When all pass `./check-step.sh 05-trajectory/02-stage2`:
-      copy `/staging/l/lnell/dna/tsim/stage2/` to `tany_dir("tsim",
-      "stage2")` via `transfer.chtc` (needs the owner's login), run
-      `Rscript _R/timeseries-sim-summary.R`, and discuss with the owner
-      (pass rule: false-positive rate near nominal under the wrong drift
-      model; stage 1 already showed the drift parameter isn't
-      identified). Needed for the January 2027 talk. Also pending: sync
-      LAN_4TB_SSD to lan_images4 (`tsim/`, `abc/sims/` older outputs,
+- [ ] **Trajectory model paused (owner, 2026-12-16) until the
+      2016-2026 samples are sequenced.** The simulation study finished
+      (details under the trajectory item): per-SNP fits behave, but
+      power is low with 21 pools (s = 0.02: 0.32-0.40 at alpha 0.01;
+      s <= 0.01: <= 0.09), and the `ashr` mixture finds nothing at 1%
+      selected SNPs even when its null is calibrated. Needed before any
+      real-data run: a null of the right width (false positives
+      1.1-1.2x nominal at 0.01, up to 2x at 0.001, because the null
+      from the stage-1 estimates is too narrow; options: drift from
+      outside the model, e.g. the pairwise estimate of
+      `_R/ne-model-check.R` re-estimated per simulated replicate, or
+      stage-1 uncertainty carried into the null; not chosen). Not
+      before the January 2027 talk. Still pending: sync LAN_4TB_SSD to
+      lan_images4 (`tsim/`, `abc/sims/` older outputs,
       `pool-qc-extra/`, `nonsn-checks/`, `baypass-beta/`, 3 SNAPE
       archives).
 
