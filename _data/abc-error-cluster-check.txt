@@ -1,0 +1,69 @@
+SN-2-92_S35: 16992869 sites, 1385123 with reads off the pool's main base
+SN-1-95_S59: 15761709 sites, 542099 with reads off the pool's main base
+SN-1-97_S61: 16885098 sites, 1569369 with reads off the pool's main base
+SN-2-97_S37: 17219628 sites, 701956 with reads off the pool's main base
+SN-1-99_S28: 17119152 sites, 900885 with reads off the pool's main base
+SN-2-99_S38: 16953015 sites, 1414593 with reads off the pool's main base
+SN-2-00_S29: 17186338 sites, 1123193 with reads off the pool's main base
+SN-1-02_S55: 16965110 sites, 1235537 with reads off the pool's main base
+SN-2-02_S30: 16996632 sites, 1350795 with reads off the pool's main base
+SN-1-07_S23: 17096197 sites, 936194 with reads off the pool's main base
+SN-2-07_S31: 16998590 sites, 1572531 with reads off the pool's main base
+SN-1-08_S24: 16973149 sites, 1508602 with reads off the pool's main base
+SN-2-08_S32: 17052299 sites, 1458241 with reads off the pool's main base
+SN-1-09_S25: 16973653 sites, 1552364 with reads off the pool's main base
+SN-1-10_S26: 17055262 sites, 1245173 with reads off the pool's main base
+SN-1-13_S56: 17106142 sites, 648675 with reads off the pool's main base
+SN-1-14_S27: 17028167 sites, 1400551 with reads off the pool's main base
+SN-2-15_S34: 17019133 sites, 1035222 with reads off the pool's main base
+
+== Third/fourth-base reads per pool: observed vs. expected under independent errors at the pool's own e
+third_eq1 / third_ge2 = (site x base) cells with exactly 1 / >= 2 reads of a non-allele base
+        pool        e    sites third_eq1_obs third_eq1_exp third_ge2_obs third_ge2_exp ratio_ge2 share_third_ge2_snape
+ SN-2-92_S35 0.000240 16992869        188767      216267.3          7925         731.5      10.8                 0.767
+ SN-1-95_S59 0.000283 15761709         48013       54476.5          1752          52.1      33.6                 0.724
+ SN-1-97_S61 0.000239 16885098        232533      266749.8          9769        1126.5       8.7                 0.594
+ SN-2-97_S37 0.000252 17219628         73019       85348.3          3279         116.6      28.1                 0.812
+ SN-1-99_S28 0.000215 17119152        102246      118962.5          4551         227.1      20.0                 0.771
+ SN-2-99_S38 0.000194 16953015        178583      208605.0          8404         675.2      12.4                 0.701
+ SN-2-00_S29 0.000256 17186338        132242      152238.6          5831         355.3      16.4                 0.747
+ SN-1-02_S55 0.000195 16965110        155758      182285.3          6947         527.9      13.2                 0.740
+ SN-2-02_S30 0.000203 16996632        171813      200357.2          7660         621.6      12.3                 0.723
+ SN-1-07_S23 0.000214 17095567        119098      143562.6          4159         380.5      10.9                 0.705
+ SN-2-07_S31 0.000241 16998590        223921      254937.8          8871         993.2       8.9                 0.696
+ SN-1-08_S24 0.000189 16972640        199128      228798.7          8234         802.2      10.3                 0.635
+ SN-2-08_S32 0.000251 17052299        200622      230028.3          8262         814.4      10.1                 0.713
+ SN-1-09_S25 0.000217 16973653        198289      231795.5          9036         830.3      10.9                 0.701
+ SN-1-10_S26 0.000206 17055262        171036      199453.7          5465         612.2       8.9                 0.688
+ SN-1-13_S56 0.000281 17106142         73600       85250.1          2691         121.8      22.1                 0.804
+ SN-1-14_S27 0.000275 17028167        192295      219216.2          8279         762.3      10.9                 0.781
+ SN-2-15_S34 0.000292 17019133        135391      155707.2          5453         416.7      13.1                 0.807
+ second_ge2_sites
+           416729
+           216341
+           446677
+           281033
+           337748
+           445090
+           369394
+           407417
+           429961
+           300468
+           441983
+           457475
+           424149
+           463098
+           350615
+           219515
+           407425
+           326735
+
+Observed / expected for exactly 1 read (min, median, max): 0.83 0.87 0.88
+Observed / expected for >= 2 reads (min, median, max): 8.7 11.6 33.6
+
+== Sites with >= 2 reads of a non-allele base: number of pools (of 18) in which each shows it
+n_pools (6 = 6+)
+    1     2     3     4     5     6
+94632  4672  1055   588   421   713
+Sites: 102081 ; in >= 2 pools: 7449
+Expected sites in >= 2 pools under independent errors (upper bound, sum of pairwise products): 2.84

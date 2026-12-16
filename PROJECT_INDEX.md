@@ -136,7 +136,11 @@ are written by `_R/make-job-lists.R`.
     recovery on held-out simulations, posterior-predictive draws,
     sensitivity → `_data/abc-results.txt`, `_data/abc-*.csv`,
     `_plots/abc-prior-check.pdf`); `_R/abc-misfit.R` (which statistics
-    the no-immigration models miss → `_data/abc-misfit.txt`).
+    the no-immigration models miss → `_data/abc-misfit.txt`);
+    `_R/abc-npstat-check.R` and `_R/abc-error-cluster-check.R` (outside
+    checks of the observed rare-allele excess → `_data/abc-npstat-check.txt`,
+    `_data/abc-error-cluster-check.txt`); `_R/abc-power-check.R` (power by
+    drift size → `_data/abc-power-check.txt`).
 
 ## `_R/`
 
@@ -159,6 +163,9 @@ are written by `_R/make-job-lists.R`.
 | `plot-pool-abundance.R` | SN trap log(1 + N) by generation, 1977-2015, with the 17 SN pools (filled) and the 5 non-SN pools predicted to pass QC (open) → `_plots/pool-abundance.pdf` |
 | `pool-relatedness.R` | Do high-excess pools carry related individuals? Correlation of per-SNP deviations by distance → `_data/pool-relatedness.txt`, `_plots/pool-relatedness.pdf` |
 | `abc-misfit.R` | Observed statistics outside the central 98% of the no-immigration models (M1, M4), with each model's quantile → `_data/abc-misfit.txt` |
+| `abc-npstat-check.R` | ABC observed π, θ_W, π / θ_W − 1 vs. npstat (SNAPE SNPs only) in the 2,000 ABC windows; SNAPE call share and rare share of the ABC's segregating sites → `_data/abc-npstat-check.txt` |
+| `abc-power-check.R` | Simulations only: M1 vs. M4 detection by total drift over the sampled span, with and without F_ST drift-fit statistics → `_data/abc-power-check.txt` |
+| `abc-error-cluster-check.R` | Third/fourth-base reads at >= 2 per site vs. the ABC's independent-error model, and their recurrence across pools → `_data/abc-error-cluster-check.txt` |
 | `abc-inputs.R` | ABC inputs: pools, trap counts, 2,000 windows, read depths, observed second-allele counts → `tany_dir("abc")`, checks in `_data/abc-inputs.txt` |
 | `timeseries-design.md` | Design (draft, 2026-12-11) of a Stan trajectory model: constant s per unit of a covariate, frequencies following its cumulative sum, per-SNP trend, one Ne, per-pool excess noise; simulation recovery study before real data |
 | `abc-design.md` | Design of the ABC test of crashes vs. crashes plus immigration (models, priors, statistics, decision rule); approved by the owner 2026-11-12, before any diversity result was read |

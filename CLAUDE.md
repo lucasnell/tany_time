@@ -69,7 +69,16 @@ excess of rare alleles that a pre-1977 expansion could also explain. The
 doesn't meet the rule: P(immigration) 0.872 < 0.9, with M1 + M4 at 0.13
 and the out-of-bag error of the two-group choice 0.36 (main 0.26)
 (`_data/abc-results.txt`, section 7). It can't separate crash-driven
-from constant Ne.
+from constant Ne. Checks of 2026-12-15 put the rare-allele excess itself
+in doubt: its sign depends on which sites count as segregating (npstat on
+SNAPE SNPs vs. the ABC's >= 2 reads), and sequencing errors cluster at
+sites far more than the simulations' error model allows
+(`_data/abc-npstat-check.txt`, `_data/abc-error-cluster-check.txt`).
+Owner, 2026-12-16: immigration is no longer claimed, the ABC stays out
+of the January 2027 talk, and only low-cost checks follow. The
+simulations can tell crash-driven from constant Ne only if drift over
+the sampled span is >= 1e-3 (crash Ne <~ 1,500); the observed drift fits
+imply ~3-5e-4 (`_data/abc-power-check.txt`, `TODO.md`).
 A gene-set test of density-dependent sexual selection
 (`_R/sexsel-design.md`, 2026-12-04) didn't meet its support rule: male-
 fertility genes are borderline enriched for association with

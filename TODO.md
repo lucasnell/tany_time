@@ -2,8 +2,30 @@
 
 ## Next
 
-- [ ] **Decide how to handle the ABC result (owner; first item,
-      2026-12-15).** The `older` variant (one size change before 1977)
+- [ ] **ABC: low-cost checks only (owner, 2026-12-16).** Immigration
+      is no longer claimed (owner, 2026-12-16: withdrawn until the error
+      model is fixed), and the ABC stays out of the January 2027 talk;
+      the owner judges the crash question likely unanswerable with this
+      dataset, so only low-cost checks follow. Power check
+      (`_R/abc-power-check.R` → `_data/abc-power-check.txt`; reference
+      table only, no observed statistics): M1 vs. M4 out-of-bag error
+      0.43 with the 235 statistics, 0.41 with 26 drift statistics added
+      (fits of pairwise F_ST to trap-count drift, as
+      `_R/ne-model-check.R`), 0.40 with those alone. Crash-driven Ne is
+      detected only when the drift it causes over the sampled span,
+      D = Σ 1 / (2 Ne_g), is >= 1e-3 (P(called M1) 0.68 vs. 0.12 for
+      constant Ne at that D; 0.82 vs. 0 at D >= 0.01); below 1e-3 the
+      forest is at chance (0.55-0.58 for both). D >= 1e-3 from the
+      2003-2005 crash needs Ne of roughly <= 1,500 in its lowest
+      generations. The drift fits of `_data/ne-model-check.txt` imply
+      D ≈ 3-5e-4 (constant Ne: 1.17e-5 × 46; trap-count models:
+      c × Σ 1 / (N + m)), below that threshold. Grouped crash-driven
+      (M1, M2, M5) vs. constant (M3, M4): error 0.35, but constant is
+      called crash-driven 82% of the time (M2 vs. M3 are
+      indistinguishable), so it's uninformative.
+      Earlier record (2026-12-15):
+      Decide how to handle the ABC result (owner; first item,
+      2026-12-15). The `older` variant (one size change before 1977)
       gives P(immigration) 0.872, below the design's 0.9 rule, so the
       main run's support for immigration rests on a constant size before
       1977 (`_data/abc-results.txt`, section 7; details under the ABC
@@ -13,6 +35,21 @@
       `abc-sim.py --fix`, not written); (c) run the other variants
       (`power`, `widen`, `mu`); (d) leave the ABC out of the January 2027
       talk.
+      Outside checks (2026-12-15): the rare-allele excess that carries
+      the immigration result depends on which sites count as segregating.
+      npstat (SNAPE SNPs only) gives π / θ_W − 1 > 0 in all 17 pools; the
+      ABC statistics, < 0 in 14 (`_data/abc-npstat-check.txt`; 14-24% of
+      the ABC's segregating sites aren't SNAPE calls, 65-83% of those rare
+      in most pools). Sequencing errors cluster at sites: >= 2 reads of a
+      third or fourth base occur 9-34x as often as the simulations' error
+      model gives, and 7,449 such sites recur in >= 2 pools vs. 2.8
+      expected (`_data/abc-error-cluster-check.txt`); 60-80% of them are at
+      SNAPE SNPs (maybe real third alleles), and a site-specific error
+      recurring in all pools becomes the second allele, so this can't
+      size the effect on the ABC statistics. The gap to explain is ~0.1 in
+      rare share (~40,000 sites per pool). Open: an error model with
+      per-site rates, or statistics robust to it (e.g., minor allele >= 3
+      reads, or minor allele frequency >= 0.05 only).
 
 - [ ] **Trajectory-model simulation, stage 2 running (2026-12-15;
       cluster 12850208, 280 jobs; details under the trajectory item).**
