@@ -20,13 +20,23 @@
 #' Output: `_data/baypass-env-top-genes.csv` (one row per region and gene;
 #' regions with no gene within 10 kb have one row with no gene).
 #'
+#' For the indel runs, set before sourcing (as `_R/baypass-indel-report-data.R`):
+#'   top_regions_file <- "_data/baypass-indel-top-regions.csv"
+#'   top_genes_file <- "_data/baypass-indel-top-genes.csv"
+#' (regions then also have a `set` column, kept in the output).
+#'
 
 library(tidyverse)
 
 gene_flank <- 10000
 
-regions <- read_csv("_data/baypass-env-top-regions.csv",
-                    show_col_types = FALSE)
+if (!exists("top_regions_file")) {
+    top_regions_file <- "_data/baypass-env-top-regions.csv"
+}
+if (!exists("top_genes_file")) {
+    top_genes_file <- "_data/baypass-env-top-genes.csv"
+}
+regions <- read_csv(top_regions_file, show_col_types = FALSE)
 
 gff <- read_tsv("~/_data/Tgraci_genes.gff3", comment = "#",
                 col_names = c("contig", "source", "type", "start", "end",
@@ -76,14 +86,15 @@ genes <- regions |>
     })) |>
     unnest(g) |>
     left_join(orth, by = "tg_gene") |>
-    select(covariate, rank, contig, from, to, tg_gene, dist, dmel_gene,
+    select(any_of("set"), covariate, rank, contig, from, to, tg_gene, dist,
+           dmel_gene,
            fb_symbol, fb_fullname, fbgn, uniprot, pident, evalue, bitscore,
            rbh)
 
-write_csv(genes, "_data/baypass-env-top-genes.csv")
+write_csv(genes, top_genes_file)
 
 cat("Regions:", nrow(regions), "; with a gene within 10 kb:",
-    n_distinct(genes$covariate[!is.na(genes$tg_gene)],
-               genes$rank[!is.na(genes$tg_gene)]),
+    nrow(distinct(filter(genes, !is.na(tg_gene)),
+                  across(any_of(c("set", "covariate", "rank"))))),
     "; genes with a fly hit:", sum(!is.na(genes$dmel_gene)),
     "of", sum(!is.na(genes$tg_gene)), "\n")

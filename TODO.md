@@ -1136,9 +1136,26 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         (larval1), CONTIG44:8694982 (larval1 and cohort; relative depth
         0.53), and CONTIG45:3164363 (d13C_1), inside the SNP
         beyond-null region CONTIG45:3164341-3164371.
-        Next: genes near the top regions (as
-        `_R/baypass-env-top-genes.R`), and the raw-read check
-        (`indel-design.md`, step 6) before any indel is interpreted.
+        Genes at the top regions: `_data/baypass-indel-top-genes.csv`
+        (`_R/baypass-env-top-genes.R` with the indel regions).
+        Raw-read check done 2026-12-16 (owner: top regions of every set
+        and covariate plus the ceiling indels; `_R/indel-raw-reads.R` →
+        `_data/indel-raw-reads.txt`, `-summary.csv`; 94 indels, 171 of
+        176 anchors with >= 10 pools of >= 10 reads; 3 indels with no
+        unique anchor). Reference bias is small for these indels: median
+        raw - mapped frequency 0.01-0.02 for 1-5 bp, 0.06 for 6-20 bp;
+        median raw-mapped r 0.84-0.89. Associations weaken in raw reads
+        (median |r| with the covariate 0.54 raw vs. 0.71-0.73 mapped;
+        same sign 94-96%), partly expected from picking the top BFs.
+        Ceiling indels: CONTIG44:8694982 holds up (raw r 0.85-0.93 with
+        mapped; cohort 0.62-0.82 raw vs. 0.75) but is a multi-allelic AT
+        repeat with a divergent haplotype (62-70% of reads "other");
+        CONTIG20:300597 fails (no read carries the reference allele;
+        the mapped frequency is an artifact); CONTIG45:3164363 can't be
+        checked (in a ~180-bp tandem repeat, as is the SNP region
+        CONTIG45:3164341-3164371 beyond the null). Report page:
+        `_plots/baypass-indel-report.html` (`_R/baypass-indel-report-data.R`;
+        private claude.ai artifact "BayPass indel scan", 2026-12-16).
         Indel PODs (M3) when q-values are wanted.
       - [ ] **Container name back to `tany_time.sif`** after the `older` ABC
         jobs (and their split parts) finish and are joined: v2.7.0 is built as

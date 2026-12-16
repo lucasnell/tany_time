@@ -60,7 +60,9 @@ homopolymer jobs finished OK, 2.0-3.4 h each; of the 50
 non-homopolymer jobs, 8.3-15.8 h; 12 failed on the 2026-12-11 file
 quota and were rerun as cluster 12821528, same seeds); all 100 passed
 `check-step.sh` 2026-12-13; median BFs (no null) in
-`_data/baypass-indel-summary.txt` (`_R/baypass-indel-bf.R`, 2026-12-16). All 100 outputs are on LAN_4TB_SSD
+`_data/baypass-indel-summary.txt` (`_R/baypass-indel-bf.R`, 2026-12-16);
+raw-read check of the top indels (`_data/indel-raw-reads.txt`) and
+report `_plots/baypass-indel-report.html` (2026-12-16). All 100 outputs are on LAN_4TB_SSD
 (`baypass-beta/`; sizes match staging, tars readable); the last 14 go to
 lan_images4 at the next sync.
 The ABC test of crashes vs. immigration (`_R/abc-design.md`; main run
