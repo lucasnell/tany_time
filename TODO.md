@@ -1368,7 +1368,19 @@ Follow `_bash/RERUN-CHECKLIST.md`.
       SNPs are null; null z SD 1.12-1.19 for minor-allele frequency
       <= 0.1 vs. one calibration factor of 1.03-1.05. Design section 5
       doesn't quantify "near nominal": the owner decides whether this
-      passes.
+      passes. Frequency-bin check (owner, 2026-12-16;
+      `_R/timeseries-sim-freqbin.R` → `_data/timeseries-sim-freqbin.txt`):
+      with the current cutoffs the excess depends on frequency (pooled
+      false-positive rate at 0.01: 0.025 for minor-allele frequency
+      <= 0.1, 0.015 for 0.1-0.2, 0.011 for 0.2-0.3, 0.0085 for 0.3-0.5),
+      but cutoffs per bin don't remove it overall (0.0107-0.0130 at
+      0.01, 0.0008-0.0020 at 0.001), because within every bin z at
+      s = 0 is more spread out than in the fitted-model null (SD by
+      0.01-0.08 more, the gap larger at 10x drift). So the null made
+      from the stage-1 estimates is too narrow, probably from the
+      underestimated drift and e_j (coverage 0.71-0.86); untested.
+      Number of pools with data isn't a driver. Bin cutoffs change power
+      little (s = 0.02: 0.376 vs. 0.364 at 0.01).
       - [ ] **Abundance from SN and KS combined** (owner, 2026-12-13, as
         in Einarsson et al. 2026; `_data/Einarsson_Myvatn_midge_time_series.xlsx`,
         Tagr, dataset 1977; HA (our H) not used, it misses years). The
