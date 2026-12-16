@@ -23,13 +23,21 @@
 #'
 #' Writes `_data/ne-model-check.txt`.
 #'
+#' With `ABUND=snks` in the environment, N is the SN + KS count summed per
+#' generation (`_data/tany-abundances-snks.csv`, `_R/abundance-snks.R`;
+#' owner, 2026-12-16), over the same years (1977-2015), and the output is
+#' `_data/ne-model-check-snks.txt`:
+#'   ABUND=snks Rscript _R/ne-model-check.R
+#'
 
 library(tidyverse)
 
 ARCHIVE_18POOLS <- TRUE
 source("_R/data-dir.R")
 
-out_file <- "_data/ne-model-check.txt"
+snks <- Sys.getenv("ABUND") == "snks"
+out_file <- if (snks) "_data/ne-model-check-snks.txt" else
+    "_data/ne-model-check.txt"
 
 pools18 <- read_lines("_bash/samples/time-pools-18.txt")
 keep <- pools18 != "SN-1-95_S59"
@@ -76,7 +84,13 @@ for (j in 1:(J - 1)) {
 t_pool <- 2L * (as.integer(str_match(pools, "^SN-[12]-(\\d{2})")[, 2]) |>
                     (\(yy) ifelse(yy < 70, 2000L, 1900L) + yy)() - 1977L) +
     as.integer(str_match(pools, "^SN-([12])-")[, 2]) - 1L
-abund <- read_csv("_data/tany-abundances.csv", show_col_types = FALSE) |>
+abund <- if (snks) {
+    read_csv("_data/tany-abundances-snks.csv", show_col_types = FALSE) |>
+        filter(year <= 2015)
+} else {
+    read_csv("_data/tany-abundances.csv", show_col_types = FALSE)
+}
+abund <- abund |>
     arrange(year, gen) |>
     mutate(t = row_number() - 1L)
 stopifnot(all(t_pool %in% abund$t))
@@ -143,7 +157,12 @@ fits |>
 #' Implied Ne under B (m = 1) at the crash and at the median count.
 cB <- nnls::nnls(cbind(E, inv_sum(1)), y)$x[J + 1]
 if (cB > 0) {
-    cat("\nUnder B (m = 1): Ne at N = 0 (2004 b)", signif(1 / (2 * cB), 3),
+    if (snks) cat("\nN: SN + KS summed per generation (smallest:",
+                  min(abund$N), ")")
+    cat("\nUnder B (m = 1): Ne at N = 0", if (!snks) "(2004 b)",
+        signif(1 / (2 * cB), 3),
+        if (snks) paste("; at the smallest count",
+                        signif((min(abund$N) + 1) / (2 * cB), 3)),
         "; at the median count", signif((median(abund$N) + 1) / (2 * cB), 3),
         "\n")
 }

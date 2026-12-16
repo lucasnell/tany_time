@@ -7,11 +7,21 @@
 #'
 #' Writes `_plots/pool-abundance.pdf`.
 #'
+#' With `ABUND=snks` in the environment: abundance from SN + KS summed per
+#' generation (`_data/tany-abundances-snks.csv`; owner, 2026-12-16),
+#' 1977-2023, with the SN-only series in use drawn as a dashed line for
+#' comparison; writes `_plots/pool-abundance-snks.pdf`.
+#'
 
 library(tidyverse)
 
-abund <- read_csv("_data/tany-abundances.csv", show_col_types = FALSE) |>
+snks <- Sys.getenv("ABUND") == "snks"
+old <- read_csv("_data/tany-abundances.csv", show_col_types = FALSE) |>
     mutate(time = year + if_else(gen == "a", 0.25, 0.75))
+abund <- if (snks) {
+    read_csv("_data/tany-abundances-snks.csv", show_col_types = FALSE) |>
+        mutate(time = year + if_else(gen == "a", 0.25, 0.75))
+} else old
 
 #' Pool name -> year and generation (`SN-2-07_S31`: generation 2 = b,
 #' 2007; years < 70 are 2000s).
@@ -50,6 +60,8 @@ lab <- pts |>
 
 ink <- "#1f2328"
 p <- ggplot(abund, aes(time, logN)) +
+    (if (snks) geom_line(data = old, color = "grey50", linewidth = 0.4,
+                         linetype = "22")) +
     geom_line(color = "grey70", linewidth = 0.4) +
     geom_point(color = "grey60", size = 0.8) +
     geom_point(data = pts, aes(fill = set), shape = 21, size = 2.4,
@@ -57,14 +69,23 @@ p <- ggplot(abund, aes(time, logN)) +
     geom_text(data = lab, aes(label = label), size = 2.6, color = ink,
               vjust = 2.1) +
     scale_fill_manual(NULL, values = c(ink, "white")) +
-    scale_x_continuous("Year", breaks = seq(1980, 2015, 5)) +
-    scale_y_continuous("log(1 + N), SN trap",
+    scale_x_continuous("Year", breaks = seq(1980, 2025, 5)) +
+    scale_y_continuous(if (snks) "log(1 + N), SN + KS traps" else
+                           "log(1 + N), SN trap",
                        expand = expansion(mult = c(0.12, 0.05))) +
-    labs(title = expression(italic("T. gracilentus") *
-                                " abundance at SN and the generations of sequenced pools"),
+    labs(title = if (snks) {
+             expression(italic("T. gracilentus") *
+                            " abundance at SN + KS and the generations of sequenced pools")
+         } else {
+             expression(italic("T. gracilentus") *
+                            " abundance at SN and the generations of sequenced pools")
+         },
          caption = paste("Two generations per year (a: before mid-July, b:",
                          "after). Non-SN pools are from sites KS and H;",
-                         "their QC is predicted from coverage, not yet run.")) +
+                         "their QC is predicted from coverage, not yet run.",
+                         if (snks) paste("Dashed: SN trap alone",
+                                         "(tany-abundances.csv), the series",
+                                         "in use."))) +
     theme_classic(base_size = 10) +
     theme(legend.position = "top", legend.justification = "left",
           plot.title = element_text(size = 10),
@@ -72,4 +93,5 @@ p <- ggplot(abund, aes(time, logN)) +
           axis.line = element_line(color = "grey60", linewidth = 0.3),
           axis.ticks = element_line(color = "grey60", linewidth = 0.3))
 
-ggsave("_plots/pool-abundance.pdf", p, width = 7.5, height = 3.6)
+ggsave(if (snks) "_plots/pool-abundance-snks.pdf" else
+           "_plots/pool-abundance.pdf", p, width = 7.5, height = 3.6)

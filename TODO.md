@@ -1431,8 +1431,17 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         correlates 0.94 (larval) and 0.93 (adult) with the SN-only one
         in use (Spearman 0.87, 0.94) and 0.99-1.00 with Einarsson's
         index. Crashes look shallower: 2004 a/b had 0-1 at SN but 49-56
-        at KS; 2011 b-2012 a had 0 at KS. Open (owner): which analyses
-        switch, and when; nothing reads the new series yet. Users of
+        at KS; 2011 b-2012 a had 0 at KS. Cheap checks first (owner,
+        2026-12-16): `ABUND=snks Rscript _R/ne-model-check.R` →
+        `_data/ne-model-check-snks.txt`: B (Ne ∝ N + 1) fits worse than
+        with SN alone (AIC 2.3 above the best vs. 0.3; A 1.8), the best
+        B now has m = 100, and with both terms A no longer goes to 0;
+        c rises from 1.22e-4 to 1.71e-3 (Ne at the smallest count, 2011
+        b, ~2,000; at the median 4.7e6). Still weak evidence either
+        way (excess-only model 4.6 AIC above the best). Plot:
+        `ABUND=snks Rscript _R/plot-pool-abundance.R` →
+        `_plots/pool-abundance-snks.pdf`. Open (owner): which analyses
+        switch, and when; nothing else reads the new series yet. Users of
         `tany-abundances.csv`: `baypass-covariates.R` (all BayPass
         covariate runs, SNPs and indels), `ne-model-check.R`,
         `timeseries-sim-inputs.R` and `_bash/bin/tsim-functions.R`,
