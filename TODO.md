@@ -53,8 +53,9 @@
       per-site rates, or statistics robust to it (e.g., minor allele >= 3
       reads, or minor allele frequency >= 0.05 only).
 
-- [ ] **Trajectory-model simulation, stage 2 running (2026-12-15;
-      cluster 12850208, 280 jobs; details under the trajectory item).**
+- [ ] **Trajectory-model simulation: stage 2 done 2026-12-16, results
+      to discuss with the owner (pass rule; details under the trajectory
+      item). Text below is from before it finished.**
       195 jobs were held for disk (the 4.8-GB container image counts
       toward it); all were edited to 10 GB and released. The 73 that
       were running started with 4 GB and may be held too: release them
@@ -1350,8 +1351,24 @@ Follow `_bash/RERUN-CHECKLIST.md`.
       the 90% interval in all 24 correct-model fits. Likely reason: each
       SNP's free intercept and trend absorb most of a random walk's
       covariance, leaving little for theta; to be discussed with the
-      owner. Next: when stage 2 finishes, check, copy, run
-      `_R/timeseries-sim-summary.R`.
+      owner. Stage 2 finished: all 280 jobs pass `check-step.sh`
+      (2026-12-16; 2.5-6.5 h; 1,168,000 fits, none with R-hat > 1.05
+      or divergences); copied to `tany_dir("tsim", "stage2")` (MD5s
+      match). Summary (`_data/timeseries-sim-summary.txt`, `.csv`):
+      false-positive rate at s = 0 is 0.0102-0.0119 at alpha 0.01 and
+      0.0008-0.0016 at 0.001 under the wrong drift model, about the same
+      as under the right one (0.0109-0.0120, 0.0010-0.0014); the 95%
+      intervals exclude nominal in most settings (worst: true B, fitted
+      A, 10x, 0.0016 at 0.001). Between replicates (each its own stage
+      1) 0.0096-0.0134 at 0.01. Power is low: at alpha 0.01, 0.32-0.40
+      for s = 0.02 and <= 0.09 for s <= 0.01 (0.13-0.16 and <= 0.024
+      at 0.001). 90% coverage of s 0.83-0.90. Mixture: with 200 true
+      non-null of 20,000 (pi0 0.99), no SNP at lfdr <= 0.05; with
+      pi0 = 1, pi0 estimated 0.91-0.99 and lfdr in (0.5, 0.8] where all
+      SNPs are null; null z SD 1.12-1.19 for minor-allele frequency
+      <= 0.1 vs. one calibration factor of 1.03-1.05. Design section 5
+      doesn't quantify "near nominal": the owner decides whether this
+      passes.
       - [ ] **Abundance from SN and KS combined** (owner, 2026-12-13, as
         in Einarsson et al. 2026; `_data/Einarsson_Myvatn_midge_time_series.xlsx`,
         Tagr, dataset 1977; HA (our H) not used, it misses years). The
