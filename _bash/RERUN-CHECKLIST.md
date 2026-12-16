@@ -716,5 +716,6 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       `./check-step.sh 03-select-time/03-baypass-beta-indel`; copy
       outputs to both drives via `transfer.chtc`.
 - [ ] **M3.** Indel PODs (`_R/indel-design.md`, step 4), when the owner
-      wants q-values.
+      wants q-values; not before the January 2027 talk (owner,
+      2026-12-16).
 

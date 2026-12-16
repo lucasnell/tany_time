@@ -1156,7 +1156,8 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         CONTIG45:3164341-3164371 beyond the null). Report page:
         `_plots/baypass-indel-report.html` (`_R/baypass-indel-report-data.R`;
         private claude.ai artifact "BayPass indel scan", 2026-12-16).
-        Indel PODs (M3) when q-values are wanted.
+        Indel PODs (M3): not before the January 2027 talk (owner,
+        2026-12-16), as for the SNP covariates of 2026-12.
       - [ ] **Container name back to `tany_time.sif`** after the `older` ABC
         jobs (and their split parts) finish and are joined: v2.7.0 is built as
         `tany_time_v2.7.0.sif` so queued ABC jobs keep v2.6.0 (owner,
