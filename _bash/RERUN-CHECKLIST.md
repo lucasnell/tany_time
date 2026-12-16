@@ -719,3 +719,49 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       wants q-values; not before the January 2027 talk (owner,
       2026-12-16).
 
+
+## N. 21-pool BayPass runs with SN + KS abundance (owner, 2026-12-16)
+
+Pools: the 17 SN pools plus H-1-11, H-1-06, KS-1-77, KS-1-11
+(`samples/trajectory-pools.txt`; KS-2-09-B excluded). Abundance: SN + KS
+counts summed per generation, log(1 + N) (`_R/abundance-snks.R`). Tag
+`mp075n21`. Covariates: `logN_snks` (larval, t) and `logN_lag1_snks`
+(adult, t - 1; without KS-1-77) only (`_R/baypass-covariates-n21.R`).
+The SN-only results stay as they are (fallback for the January 2027
+talk). All SNP runs (N1-N6) finish before any indel job (N7-N9). Run from
+the submit server, in each step's folder, after `git pull`.
+
+- [ ] **N1.** Check that `/staging/l/lnell/dna/snape/` has
+      `<pool>_snape.tar` for H-1-11_S9, H-1-06_S42, KS-1-77_S47, and
+      KS-1-11_S45 (SNAPE ran on all non-SN pools 2026-10-31). From
+      `02-allele-freqs/`: `mkdir -p logs/04-combine-syncs-time21`, then
+      `condor_submit 04-combine-syncs-time21.sub` (one set; the 3-set job
+      took 15.9 h). Check with
+      `./check-step.sh 02-allele-freqs/04-combine-syncs-time21` (21 pools).
+- [ ] **N2.** Locally: rebuild `tany-sample-info.tar.gz` with
+      `tany-abundances-snks.csv` (header of `00-baypass-inputs.sh`) and
+      upload it via `transfer.chtc` (check the MD5). From
+      `03-select-time/`: `condor_submit InfoFile=baypass_inputs_n21_info.txt
+      00-baypass-inputs.sub`. Check with
+      `INPUTS_INFO=baypass_inputs_n21_info.txt ./check-step.sh 03-select-time/00-baypass-inputs`.
+- [ ] **N3.** `condor_submit InfoFile=baypass_init_n21_info.txt
+      01-baypass-init.sub` (3 jobs; mp075 took 18-20 h with 17 pools).
+      Check with `INIT_INFO=baypass_init_n21_info.txt ./check-step.sh
+      03-select-time/01-baypass-init`.
+- [ ] **N4.** `condor_submit Tags=mp075n21 02-check-omegas.sub`; check
+      with `OMEGA_TAGS=mp075n21 ./check-step.sh 03-select-time/02-check-omegas`.
+- [ ] **N5.** `condor_submit InfoFile=baypass_beta_n21_info.txt
+      03-baypass-beta.sub` (60 jobs). The first `logN_lag1_snks` job
+      should report 20 pools used, the `logN_snks` jobs 21. Check with
+      `BETA_INFO=baypass_beta_n21_info.txt ./check-step.sh
+      03-select-time/03-baypass-beta`; copy outputs to both drives.
+- [ ] **N6.** Locally: depth filter and median-BF summary for
+      `mp075n21` (scripts to adapt: `_R/baypass-snp-depth.R`,
+      `_R/baypass-read-bf.R`).
+- [ ] **N7.** Indels, after N6: `06-snp-maxcov` coverage ceilings for
+      the 4 non-SN pools (freebayes called all pools together, so no new
+      calling).
+- [ ] **N8.** `_R/indel-combine.R` with the 21 pools (mp075 rule),
+      inputs `indel-inputs_mp075n21.tar.gz`.
+- [ ] **N9.** Indel beta runs with Ω of `mp075n21` subsample 1, the
+      same two covariates.

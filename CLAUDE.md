@@ -65,6 +65,12 @@ raw-read check of the top indels (`_data/indel-raw-reads.txt`) and
 report `_plots/baypass-indel-report.html` (2026-12-16). All 100 outputs are on LAN_4TB_SSD
 (`baypass-beta/`; sizes match staging, tars readable); the last 14 go to
 lan_images4 at the next sync.
+Planned (owner, 2026-12-16; `_bash/RERUN-CHECKLIST.md`, section N): BayPass
+on 21 pools (17 SN + H-1-11, H-1-06, KS-1-77, KS-1-11) with SN + KS
+abundance, larval (t) and adult (t − 1) abundance covariates only, tag
+`mp075n21`; SNPs first, then indels; the SN-only results stay as the
+fallback for the January 2027 talk. Prepared; waits for CHTC (down for an
+OS upgrade, 2026-12-16).
 The ABC test of crashes vs. immigration (`_R/abc-design.md`; main run
 2026-11-23) supports immigration by the design's rule, but only through an
 excess of rare alleles that a pre-1977 expansion could also explain. The

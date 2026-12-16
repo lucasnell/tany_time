@@ -14,6 +14,11 @@
 #'
 #' Output: `omega-check.tsv` in `PARENT_DIR_OUT` (and printed).
 #'
+#' Optional arguments: the tags to check (default mp050 mp075 mp100); with
+#' arguments the output is `omega-check-<tags joined by ->.tsv`, e.g.
+#' `omega-check-mp075n21.tsv` for the 21-pool set (2026-12-16;
+#' `condor_submit Tags=mp075n21 02-check-omegas.sub`).
+#'
 
 
 . /app/.bashrc
@@ -24,7 +29,14 @@ conda activate baypass-env
 export INIT_DIR="/staging/l/lnell/dna/baypass/init"
 export PARENT_DIR_OUT="/staging/l/lnell/dna/baypass/init"
 
-export MP_TAGS=(mp050 mp075 mp100)
+if (( $# > 0 )); then
+    export MP_TAGS=("$@")
+    export OUT_TSV="omega-check-$(IFS=-; echo "${MP_TAGS[*]}").tsv"
+else
+    export MP_TAGS=(mp050 mp075 mp100)
+    export OUT_TSV="omega-check.tsv"
+fi
+export R_TAGS=$(printf '"%s", ' "${MP_TAGS[@]}" | sed 's/, $//')
 export MAX_FMD=0.5
 
 for t in ${MP_TAGS[@]}; do
@@ -48,7 +60,7 @@ Rscript - << REOF
 fmd <- function(a, b) {
     sqrt(sum(log(Re(eigen(solve(b, a), only.values = TRUE)\$values))^2))
 }
-out <- do.call(rbind, lapply(c("mp050", "mp075", "mp100"), function(t) {
+out <- do.call(rbind, lapply(c(${R_TAGS}), function(t) {
     om <- lapply(1:3, function(k) {
         as.matrix(read.table(sprintf("omega_%s_sub%i.out", t, k)))
     })
@@ -57,7 +69,7 @@ out <- do.call(rbind, lapply(c("mp050", "mp075", "mp100"), function(t) {
                b = sprintf("sub%i", pr[2, ]),
                fmd = apply(pr, 2, function(j) fmd(om[[j[1]]], om[[j[2]]])))
 }))
-write.table(out, "omega-check.tsv", sep = "\t", quote = FALSE, row.names = FALSE)
+write.table(out, "${OUT_TSV}", sep = "\t", quote = FALSE, row.names = FALSE)
 print(out, row.names = FALSE)
 if (all(out\$fmd < ${MAX_FMD})) {
     cat("OMEGA CHECK PASSED: all subsample pairs have FMD <", ${MAX_FMD}, "\n")
@@ -68,6 +80,6 @@ if (all(out\$fmd < ${MAX_FMD})) {
 REOF
 check_exit_status "FMD distances" $?
 
-cp omega-check.tsv ${PARENT_DIR_OUT}/
-rm omega_*_sub*.out omega-check.tsv
+cp ${OUT_TSV} ${PARENT_DIR_OUT}/
+rm omega_*_sub*.out ${OUT_TSV}
 safe_exit 0

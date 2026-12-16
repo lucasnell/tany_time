@@ -58,7 +58,8 @@ export SUBSAMPLE=$5
 #' written by `_R/baypass-covariates.R`): `hm_logN_6`, `logN`, `logN_lag1`
 #' (2026-11 rerun), or `logN_adult6`, `logN_larval6`, `wtemp_1`, `wtemp_6`,
 #' `d13C_1`, `d13C_6`, `cohort` (timing by mechanism, `_R/env-design.md`,
-#' 2026-12). One covariate per job: the AUX model with several covariates
+#' 2026-12), or `logN_snks`, `logN_lag1_snks` (SN + KS abundance, for the
+#' 21-pool tag `mp075n21`; `_R/baypass-covariates-n21.R`, 2026-12-16). One covariate per job: the AUX model with several covariates
 #' in one file fits a multiple regression (manual v3.1, 6.2).
 #' `covariates/<covariate>.pools` marks the pools the covariate uses
 #' (`d13C_1` drops SN-1-02_S55); the others are removed from the inputs
@@ -103,7 +104,7 @@ if [[ ! "${SUBSAMPLE}" =~ ^[1-3]$ ]]; then
     echo "SUBSAMPLE must be 1, 2, or 3." 1>&2
     safe_exit 4
 fi
-if [[ ! "${COV}" =~ ^(hm_logN_6|logN|logN_lag1|logN_adult6|logN_larval6|wtemp_1|wtemp_6|d13C_1|d13C_6|cohort)$ ]]; then
+if [[ ! "${COV}" =~ ^(hm_logN_6|logN|logN_lag1|logN_adult6|logN_larval6|wtemp_1|wtemp_6|d13C_1|d13C_6|cohort|logN_snks|logN_lag1_snks)$ ]]; then
     echo "Unknown covariate: ${COV}" 1>&2
     safe_exit 5
 fi

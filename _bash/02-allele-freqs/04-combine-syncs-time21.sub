@@ -1,0 +1,28 @@
+# combine-syncs-time21.sub
+
+# combine masked gSYNC files (SNAPE info and counts) across the 21 pools of
+# trajectory-pools.txt (17 SN + 4 non-SN; owner, 2026-12-16)
+
+container_image = file:///staging/l/lnell/tany_time.sif
+
+log = logs/04-combine-syncs-time21/combine-syncs.log
+error = logs/04-combine-syncs-time21/combine-syncs.err
+output = logs/04-combine-syncs-time21/combine-syncs.out
+
+executable = 04-combine-syncs.sh
+arguments = time21
+
+batch_name = "combine-syncs-time21"
+
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+requirements = (HasCHTCStaging == true)
+
+## Pool list: the 21 pools of the trajectory model and the 21-pool BayPass runs
+transfer_input_files = ../samples/trajectory-pools.txt, ../bin
+
+request_cpus = 2
+request_memory = 4GB
+request_disk = 120GB
+
+queue 1

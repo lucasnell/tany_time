@@ -17,7 +17,10 @@
 #'    kept by BayPass input filters, Ω consistency).
 #'
 #' For `03-select-time/03-baypass-beta`, set BETA_INFO to check another job
-#' list, e.g. `BETA_INFO=baypass_beta_env_info.txt _bash/check-step.sh ...`.
+#' list, e.g. `BETA_INFO=baypass_beta_env_info.txt _bash/check-step.sh ...`;
+#' likewise INPUTS_INFO for `00-baypass-inputs` and INIT_INFO for
+#' `01-baypass-init` (21-pool set: `baypass_inputs_n21_info.txt`,
+#' `baypass_init_n21_info.txt`).
 #'
 #' Ends with `RESULT: PASS` (exit 0) or `RESULT: <n> problem(s)` (exit 1).
 #' Warnings don't count as problems. Uses GNU `date` (or python3) to read
@@ -346,8 +349,19 @@ case "${STEP_PATH}" in
             grep -h "^wrote" ${LOG_DIR}/combine-syncs.out 2> /dev/null
         } ;;
 
+    02-allele-freqs/04-combine-syncs-time21)
+        JOB_IDS=(combine-syncs)
+        for k in snape count; do FILES+=(${S}/dna/snape/${k}_masked_time21.tar); done
+        extra () {
+            echo "Sites written (snape, count):"
+            grep -h "^wrote" ${LOG_DIR}/combine-syncs.out 2> /dev/null
+            local n=$(tar -xOf ${S}/dna/snape/count_masked_time21.tar count_masked_time21/count_masked_time21.names.gz 2> /dev/null | gunzip -c | wc -l)
+            echo "Pools in count_masked_time21: ${n}"
+            (( n != 21 )) && problem "count_masked_time21 has ${n} pools, not 21"
+        } ;;
+
     03-select-time/00-baypass-inputs)
-        TAGS=($(cut -d, -f1 ${ST}/baypass_inputs_info.txt))
+        TAGS=($(cut -d, -f1 ${ST}/${INPUTS_INFO:-baypass_inputs_info.txt}))
         for t in ${TAGS[@]}; do
             JOB_IDS+=(baypass-inputs_${t})
             FILES+=(${S}/dna/baypass/baypass-inputs_${t}.tar.gz ${S}/dna/baypass/baypass-inputs_${t}_3.tar.gz)
@@ -371,13 +385,19 @@ case "${STEP_PATH}" in
         while IFS=, read -r t k; do
             JOB_IDS+=(${t}-sub${k})
             FILES+=(${S}/dna/baypass/init/baypass-init-${t}-sub${k}.tar.gz)
-        done < ${ST}/baypass_init_info.txt ;;
+        done < ${ST}/${INIT_INFO:-baypass_init_info.txt} ;;
 
     03-select-time/02-check-omegas)
-        JOB_IDS=(check-omegas)
-        FILES=(${S}/dna/baypass/init/omega-check.tsv)
+        # OMEGA_TAGS: one tag checked on its own (e.g. mp075n21), as
+        # submitted with `Tags=`:
+        JOB_IDS=(check-omegas${OMEGA_TAGS})
+        if [ -n "${OMEGA_TAGS}" ]; then
+            FILES=(${S}/dna/baypass/init/omega-check-${OMEGA_TAGS}.tsv)
+        else
+            FILES=(${S}/dna/baypass/init/omega-check.tsv)
+        fi
         extra () {
-            grep -hE "^ *mp[0-9]+ +sub[0-9]|OMEGA CHECK" ${LOG_DIR}/check-omegas.out 2> /dev/null
+            grep -hE "^ *mp[0-9a-z]+ +sub[0-9]|OMEGA CHECK" ${LOG_DIR}/check-omegas${OMEGA_TAGS}.out 2> /dev/null
         } ;;
 
     03-select-time/03-baypass-beta)

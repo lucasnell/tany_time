@@ -1440,8 +1440,18 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         b, ~2,000; at the median 4.7e6). Still weak evidence either
         way (excess-only model 4.6 AIC above the best). Plot:
         `ABUND=snks Rscript _R/plot-pool-abundance.R` →
-        `_plots/pool-abundance-snks.pdf`. Open (owner): which analyses
-        switch, and when; nothing else reads the new series yet. Users of
+        `_plots/pool-abundance-snks.pdf`. **Decided (owner, 2026-12-16):**
+        rerun BayPass with SN + KS abundance on 21 pools (17 SN + H-1-11,
+        H-1-06, KS-1-77, KS-1-11), the two single-generation abundance
+        covariates only (larval t; adult t - 1, without KS-1-77), SNPs
+        first, indels after all SNP runs; SN-only results kept as the
+        fallback for the January 2027 talk. Prepared 2026-12-16 (tag
+        `mp075n21`; `_bash/RERUN-CHECKLIST.md`, section N): 21-pool mode
+        of `04-combine-syncs`, pool set `time21` in `00-baypass-inputs`
+        (pool-name parsing for any site, tested locally on toy counts),
+        job lists, covariate files (`_R/baypass-covariates-n21.R`). Waits
+        for CHTC (down for an OS upgrade). Other users of
+        `tany-abundances.csv` not switched. Users of
         `tany-abundances.csv`: `baypass-covariates.R` (all BayPass
         covariate runs, SNPs and indels), `ne-model-check.R`,
         `timeseries-sim-inputs.R` and `_bash/bin/tsim-functions.R`,

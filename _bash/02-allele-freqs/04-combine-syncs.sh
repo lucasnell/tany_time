@@ -22,6 +22,12 @@
 #' (transferred from `_bash/samples/`; written by `_R/pool-qc.R` from the
 #' QC metrics of `03-pool-qc`).
 #'
+#' Optional first argument `time21` (owner, 2026-12-16;
+#' `04-combine-syncs-time21.sub`): one set only, the 21 pools of
+#' `trajectory-pools.txt` (17 SN + H-1-11, H-1-06, KS-1-77, KS-1-11, which
+#' passed `03-pool-qc` extra mode), written as `snape_masked_time21.tar`
+#' and `count_masked_time21.tar`. Same filters as the other sets.
+#'
 
 
 . /app/.bashrc
@@ -41,10 +47,28 @@ export MIN_PP=0.9
 export MAX_PP_MONO=0.1
 
 
-require_files time-pools.txt space-pools.txt
-export TIME_SAMPS=($(cat time-pools.txt))
-export SPACE_SAMPS=($(cat space-pools.txt))
-export ALL_SAMPS=("${TIME_SAMPS[@]}" "${SPACE_SAMPS[@]}")
+export MODE=${1:-default}
+if [[ "${MODE}" == "time21" ]]; then
+    require_files trajectory-pools.txt
+    export TIME21_SAMPS=($(cat trajectory-pools.txt))
+    export ALL_SAMPS=("${TIME21_SAMPS[@]}")
+    export SET_TYPES="TIME21"
+    export POOL_LISTS="trajectory-pools.txt"
+elif [[ "${MODE}" == "default" ]]; then
+    require_files time-pools.txt space-pools.txt
+    export TIME_SAMPS=($(cat time-pools.txt))
+    export SPACE_SAMPS=($(cat space-pools.txt))
+    export ALL_SAMPS=("${TIME_SAMPS[@]}" "${SPACE_SAMPS[@]}")
+    export SET_TYPES="TIME SPACE ALL"
+    export POOL_LISTS="time-pools.txt space-pools.txt"
+else
+    echo "Unknown mode: ${MODE} (time21, or none)" 1>&2
+    safe_exit 1
+fi
+if (( ${#ALL_SAMPS[@]} == 0 )); then
+    echo "No pools listed" 1>&2
+    safe_exit 1
+fi
 
 
 
@@ -79,7 +103,7 @@ for kind in snape count; do
         COMB_FLAG="--clean-mono ${MAX_PP_MONO}"
     fi
 
-    for type in TIME SPACE ALL; do
+    for type in ${SET_TYPES}; do
 
         #' Using indirect reference (notice `!`) to retrieve one of the
         #' *_SAMPS arrays:
@@ -130,7 +154,7 @@ done
 
 
 
-rm *.sync.gz time-pools.txt space-pools.txt
+rm *.sync.gz ${POOL_LISTS}
 if [ -f tany_time.sif ]; then rm tany_time.sif; fi
 
 safe_exit 0

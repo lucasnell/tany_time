@@ -9,7 +9,7 @@ error = logs/00-baypass-inputs/baypass-inputs_$(MpTag).err
 output = logs/00-baypass-inputs/baypass-inputs_$(MpTag).out
 
 executable = 00-baypass-inputs.sh
-arguments = $(MpTag) $(MinProp)
+arguments = $(MpTag) $(MinProp) $(PoolSet)
 
 batch_name = "baypass-inputs"
 
@@ -25,6 +25,9 @@ request_cpus = 4
 request_memory = 24GB
 request_disk = 20GB
 
-#' `baypass_inputs_info.txt` (tag,min_prop_pools) is written by
-#' `_R/make-job-lists.R`.
-queue MpTag,MinProp from baypass_inputs_info.txt
+#' `baypass_inputs_info.txt` (tag,min_prop_pools,pool_set) is written by
+#' `_R/make-job-lists.R`; the 21-pool set (owner, 2026-12-16) is submitted
+#' with `condor_submit InfoFile=baypass_inputs_n21_info.txt 00-baypass-inputs.sub`
+#' after `02-allele-freqs/04-combine-syncs-time21.sub` and after uploading
+#' the sample-info tar with `tany-abundances-snks.csv` (script header).
+queue MpTag,MinProp,PoolSet from $(InfoFile:baypass_inputs_info.txt)

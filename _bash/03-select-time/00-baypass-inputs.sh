@@ -10,7 +10,7 @@
 #'     && cd _data \
 #'     && export SAMP_DIR=tany-sample-info \
 #'     && mkdir ${SAMP_DIR} \
-#'     && cp full-sample-info.csv tany-abundances.csv ./${SAMP_DIR}/ \
+#'     && cp full-sample-info.csv tany-abundances.csv tany-abundances-snks.csv ./${SAMP_DIR}/ \
 #'     && tar -cz --no-xattrs --exclude ".*" -f ${SAMP_DIR}.tar.gz ${SAMP_DIR} \
 #'     && scp ${SAMP_DIR}.tar.gz transfer.chtc:/staging/l/lnell/
 #'
@@ -40,6 +40,22 @@ export PARENT_DIR_OUT="/staging/l/lnell/dna/baypass"
 #'    1.0; 0.75 is the main analysis), and all are reported.
 export MP_TAG=$1
 export MIN_PROP_POOLS=$2
+#' 3. Pool set (optional; default `time`): `time` = the SN pools of
+#'    `count_masked_time` with SN abundance (`tany-abundances.csv`);
+#'    `time21` = the 21 pools of `count_masked_time21`
+#'    (`02-allele-freqs/04-combine-syncs-time21.sub`) with SN + KS
+#'    abundance (`tany-abundances-snks.csv`; owner, 2026-12-16). Give a
+#'    tag of its own (e.g. `mp075n21`), since outputs are named by tag.
+export POOL_SET=${3:-time}
+if [[ "${POOL_SET}" == "time21" ]]; then
+    export COUNTS_TAR_FULL_PATH="/staging/l/lnell/dna/snape/count_masked_time21.tar"
+    export COUNTS_IN="count_masked_time21.sync.gz"
+    export NAMES_IN="count_masked_time21.names.gz"
+    export ABUNDANCES="tany-abundances-snks.csv"
+elif [[ "${POOL_SET}" != "time" ]]; then
+    echo "Unknown pool set: ${POOL_SET} (time or time21)" 1>&2
+    safe_exit 1
+fi
 if ! awk -v p="${MIN_PROP_POOLS}" 'BEGIN { exit !(p ~ /^[0-9.]+$/ && p > 0 && p <= 1) }'; then
     echo "MIN_PROP_POOLS must be in (0, 1]" 1>&2
     safe_exit 1
@@ -188,17 +204,18 @@ pooldata2genobaypass(pool_dat, prefix = out_prefix,
 
 #' Lastly, write a file for the covariate, log(density + 1):
 cat("Writing covariate data...\n")
-pop_df <- read_csv(in_files[["abunds"]], col_types = "ifdd") |>
-    mutate(gen = as.integer(gen))
+#' Pool names are <site>-<generation 1/2>-<2-digit year>_S<n> (any site).
+pop_df <- read_csv(in_files[["abunds"]], show_col_types = FALSE) |>
+    transmute(year = as.integer(year), gen = match(gen, c("a", "b")), logN)
 pools |>
-    str_remove_all("^SN-|_S.?.?\$") |>
-    str_split("-") |>
-    map(as.integer) |>
+    str_match("^[A-Z]+-([12])-([0-9][0-9])") |>
+    (\(m) map2(as.integer(m[, 2]), as.integer(m[, 3]), c))() |>
     set_names(pools) |>
     imap(\(x, p) {
         yr <- ifelse(x[2] < 77, 2000L + x[2], 1900L + x[2])
         gen <- x[1]
         lgl <- pop_df[["gen"]] == gen & pop_df[["year"]] == yr
+        stopifnot(sum(lgl) == 1)
         tibble(pool = p, logN = pop_df[["logN"]][lgl])
     }) |>
     list_rbind() |>

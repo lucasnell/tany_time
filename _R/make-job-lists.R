@@ -17,8 +17,11 @@
 #'
 #' The pools actually used (`time-pools.txt`, `space-pools.txt`) are written
 #' by `_R/pool-qc.R` from QC metrics (`02-allele-freqs/03-pool-qc`).
-#'   _bash/03-select-time/baypass_inputs_info.txt  tag,min_prop_pools
+#'   _bash/03-select-time/baypass_inputs_info.txt  tag,min_prop_pools,pool_set
+#'   _bash/03-select-time/baypass_inputs_n21_info.txt  the same, 21-pool set
 #'   _bash/03-select-time/baypass_init_info.txt    tag,subsample
+#'   _bash/03-select-time/baypass_init_n21_info.txt  the same, 21-pool set
+#'   _bash/03-select-time/baypass_beta_n21_info.txt  as baypass_beta_info, 21-pool set
 #'   _bash/03-select-time/baypass_beta_info.txt    ising_beta,run,seed,tag,subsample,covariate
 #'   _bash/03-select-time/baypass_beta_env_info.txt  same columns; covariate timing by mechanism
 #'   _bash/03-select-time/baypass_beta_indel_info.txt  same plus data (indel set)
@@ -117,7 +120,8 @@ MAIN_TAG <- "mp075"
 stopifnot(MAIN_TAG %in% mp_df$tag)
 mp_df |>
     mutate(min_prop_pools = format(min_prop_pools, nsmall = 2)) |>
-    select(tag, min_prop_pools) |>
+    mutate(pool_set = "time") |>
+    select(tag, min_prop_pools, pool_set) |>
     write_csv("_bash/03-select-time/baypass_inputs_info.txt",
               col_names = FALSE)
 
@@ -161,6 +165,29 @@ crossing(as_tibble(x), tag = "mp075", subsample = 1:3,
     filter(beta == 0) |>
     arrange(tag, subsample, covariate, run, beta) |>
     write_csv("_bash/03-select-time/baypass_beta_env_info.txt",
+              col_names = FALSE)
+
+#' 21-pool runs (owner, 2026-12-16): the 17 SN pools plus the 4 non-SN
+#' pools that passed QC (`_bash/samples/trajectory-pools.txt`), with
+#' abundance from SN + KS summed per generation (`_R/abundance-snks.R`):
+#' tag `mp075n21` (mp075 rule: data in >= 75% of the 21 pools), its own
+#' inputs (`00-baypass-inputs`, pool set `time21`) and Ω (3 subsamples),
+#' then the two single-generation abundance covariates
+#' (`_R/baypass-covariates-n21.R`: `logN_snks`, larval, generation t;
+#' `logN_lag1_snks`, adult, t - 1, without KS-1-77, whose t - 1 precedes
+#' the counts), 10 runs with the beta-0 seeds above. SNP runs first; the
+#' indel runs follow once all SNP runs are done (owner).
+tibble(tag = "mp075n21", min_prop_pools = "0.75", pool_set = "time21") |>
+    write_csv("_bash/03-select-time/baypass_inputs_n21_info.txt",
+              col_names = FALSE)
+crossing(tag = "mp075n21", subsample = 1:3) |>
+    write_csv("_bash/03-select-time/baypass_init_n21_info.txt",
+              col_names = FALSE)
+crossing(as_tibble(x), tag = "mp075n21", subsample = 1:3,
+         covariate = c("logN_snks", "logN_lag1_snks")) |>
+    filter(beta == 0) |>
+    arrange(tag, subsample, covariate, run, beta) |>
+    write_csv("_bash/03-select-time/baypass_beta_n21_info.txt",
               col_names = FALSE)
 
 #' Indel sets (`_R/indel-combine.R`; `_R/indel-design.md`, decisions 3, 7,

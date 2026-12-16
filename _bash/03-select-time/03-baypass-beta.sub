@@ -29,6 +29,7 @@ request_disk = 10GB
 #' `_R/make-job-lists.R`: `baypass_beta_info.txt` (2026-11 rerun, the
 #' default) and `baypass_beta_env_info.txt` (timing by mechanism,
 #' `_R/env-design.md`), submitted with
-#' `condor_submit InfoFile=baypass_beta_env_info.txt 03-baypass-beta.sub`.
+#' `condor_submit InfoFile=baypass_beta_env_info.txt 03-baypass-beta.sub`;
+#' 21-pool runs (2026-12-16): `InfoFile=baypass_beta_n21_info.txt`.
 queue IsingBeta,RunNumber,RNGSeed,MpTag,Subsample,Covariate from $(InfoFile:baypass_beta_info.txt)
 
