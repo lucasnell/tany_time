@@ -65,7 +65,9 @@
       outside the model, e.g. the pairwise estimate of
       `_R/ne-model-check.R` re-estimated per simulated replicate, or
       stage-1 uncertainty carried into the null; not chosen). Not
-      before the January 2027 talk. Still pending: sync LAN_4TB_SSD to
+      before the January 2027 talk. Still pending: `git pull` in
+      `/home/lnell/tany_time` once CHTC is back from its OS upgrade
+      (down 2026-12-16); sync LAN_4TB_SSD to
       lan_images4 (`tsim/`, `abc/sims/` older outputs,
       `pool-qc-extra/`, `nonsn-checks/`, `baypass-beta/`, 3 SNAPE
       archives).
