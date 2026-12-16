@@ -34,7 +34,9 @@
       predictive checks of `older` (needs the fixed-parameter job mode,
       `abc-sim.py --fix`, not written); (c) run the other variants
       (`power`, `widen`, `mu`); (d) leave the ABC out of the January 2027
-      talk.
+      talk. Decided 2026-12-16 (above): (d); (b) and (c) on hold, as
+      they aren't low-cost (cluster time, and the error model would need
+      fixing first).
       Outside checks (2026-12-15): the rare-allele excess that carries
       the immigration result depends on which sites count as segregating.
       npstat (SNAPE SNPs only) gives π / θ_W − 1 > 0 in all 17 pools; the
@@ -689,13 +691,18 @@ Follow `_bash/RERUN-CHECKLIST.md`.
          P = 0.872, not supported by the 0.9 rule** (M1 0.06, M2 0.24,
          M3 0.24, M4 0.08, M5 0.23; two-group out-of-bag error 0.36 vs.
          0.26 in `main`). So allowing a pre-1977 size change removes the
-         design's support for immigration. To discuss with the owner;
-         posterior predictive checks of `older` not run.
-       - posterior-predictive simulations from `_data/abc-ppc-params.csv`
-         need a job mode that reads a parameter file (`abc-sim.py --fix`
-         per simulation; not written yet);
-       - sensitivity variants `power`, `widen`, and `mu` aren't in the job
-         list yet (after `older`).
+         design's support for immigration. Owner, 2026-12-16:
+         immigration withdrawn, ABC out of the January 2027 talk, only
+         low-cost checks (outside checks and power check: first item
+         under "Next").
+       - on hold (2026-12-16; not low-cost, and the simulations' error
+         model would need per-site error rates first,
+         `_data/abc-error-cluster-check.txt`):
+         - posterior-predictive simulations from `_data/abc-ppc-params.csv`
+           need a job mode that reads a parameter file (`abc-sim.py --fix`
+           per simulation; not written yet);
+         - sensitivity variants `power`, `widen`, and `mu` (not in the job
+           list).
 6. [ ] **Drift vs. selection:** test whether candidate frequency changes
        exceed what genome-wide Ne implies. After 2–4.
 
