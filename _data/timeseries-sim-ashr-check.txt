@@ -1,0 +1,142 @@
+Trajectory-model simulation: ashr with the null's SD vs. the true s = 0 SD
+(_R/timeseries-sim-ashr-check.R; replicate 1; diagnostic: the true SD isn't available on real data)
+Scalings of the SD of s: none = 1; null = SD of z in the fitted-model null (current);
+true = SD of z at s = 0 under the true model; true_bin = the same per minor-allele
+frequency bin.
+
+== 1. Scaling factors
+ true_m fit_m strength f_null f_true true_bin_[0,0.1] true_bin_(0.1,0.2] true_bin_(0.2,0.3] true_bin_(0.3,0.5]
+      A     A        1   1.04   1.06             1.17               1.10               1.05               1.03
+      A     A       10   1.04   1.07             1.21               1.13               1.06               1.04
+      A     B        1   1.05   1.06             1.17               1.10               1.05               1.03
+      A     B       10   1.04   1.07             1.20               1.13               1.05               1.04
+      B     A        1   1.04   1.06             1.15               1.10               1.05               1.03
+      B     A       10   1.04   1.08             1.22               1.12               1.08               1.04
+      B     B        1   1.03   1.06             1.15               1.10               1.05               1.03
+      B     B       10   1.05   1.08             1.23               1.12               1.08               1.04
+
+== 2. pi0 estimate, by scaling (columns), per combination and true pi0
+ true_m fit_m strength  pi0  none  null  true true_bin
+      A     A        1 0.99 0.775 0.978 0.998    0.994
+      A     A        1 1.00 0.808 0.972 0.999    0.996
+      A     A       10 0.99 0.740 0.926 1.000    1.000
+      A     A       10 1.00 0.788 0.982 1.000    1.000
+      A     B        1 0.99 0.776 0.990 0.999    0.995
+      A     B        1 1.00 0.785 0.987 1.000    0.998
+      A     B       10 0.99 0.767 0.934 1.000    0.997
+      A     B       10 1.00 0.795 0.988 1.000    0.999
+      B     A        1 0.99 0.816 0.984 0.996    0.996
+      B     A        1 1.00 0.776 0.932 0.987    0.974
+      B     A       10 0.99 0.656 0.887 1.000    1.000
+      B     A       10 1.00 0.646 0.921 1.000    1.000
+      B     B        1 0.99 0.803 0.969 0.997    0.997
+      B     B        1 1.00 0.797 0.910 0.986    0.973
+      B     B       10 0.99 0.646 0.897 1.000    1.000
+      B     B       10 1.00 0.638 0.942 1.000    1.000
+
+Median pi0 estimate over the 8 combinations:
+  pi0  scaling median   min   max
+ 0.99     none  0.771 0.646 0.816
+ 0.99     null  0.952 0.887 0.990
+ 0.99     true  0.999 0.996 1.000
+ 0.99 true_bin  0.997 0.994 1.000
+ 1.00     none  0.787 0.638 0.808
+ 1.00     null  0.957 0.910 0.988
+ 1.00     true  1.000 0.986 1.000
+ 1.00 true_bin  0.999 0.973 1.000
+
+== 3. Calls (score SNPs, 20,000 per row): called and false at lfdr <= 0.05 and <= 0.2
+ true_m fit_m strength  pi0  scaling true_nonnull called_0.05 false_0.05 called_0.2 false_0.2 min_lfdr
+      A     A        1 0.99     none          204           0          0          5         1  0.06350
+      A     A        1 0.99     null          204           0          0          1         0  0.16400
+      A     A        1 0.99     true          204           0          0          0         0  0.27300
+      A     A        1 0.99 true_bin          204           0          0          1         0  0.16500
+      A     A       10 0.99     none          212           2          0          7         4  0.02960
+      A     A       10 0.99     null          212           0          0          1         0  0.14700
+      A     A       10 0.99     true          212           0          0          0         0  1.00000
+      A     A       10 0.99 true_bin          212           0          0          0         0  1.00000
+      A     B        1 0.99     none          204           0          0          5         0  0.05150
+      A     B        1 0.99     null          204           0          0          1         0  0.12400
+      A     B        1 0.99     true          204           0          0          0         0  0.21600
+      A     B        1 0.99 true_bin          204           0          0          1         0  0.10900
+      A     B       10 0.99     none          212           2          0          5         2  0.00943
+      A     B       10 0.99     null          212           0          0          2         0  0.06820
+      A     B       10 0.99     true          212           0          0          0         0  1.00000
+      A     B       10 0.99 true_bin          212           0          0          0         0  0.61500
+      B     A        1 0.99     none          214           0          0          6         1  0.08800
+      B     A        1 0.99     null          214           0          0          0         0  0.24500
+      B     A        1 0.99     true          214           0          0          0         0  0.45400
+      B     A        1 0.99 true_bin          214           0          0          0         0  0.35800
+      B     A       10 0.99     none          194           1          0         11         4  0.04220
+      B     A       10 0.99     null          194           0          0          0         0  0.23800
+      B     A       10 0.99     true          194           0          0          0         0  1.00000
+      B     A       10 0.99 true_bin          194           0          0          0         0  1.00000
+      B     B        1 0.99     none          214           0          0          5         2  0.11300
+      B     B        1 0.99     null          214           0          0          0         0  0.25700
+      B     B        1 0.99     true          214           0          0          0         0  0.59300
+      B     B        1 0.99 true_bin          214           0          0          0         0  0.50800
+      B     B       10 0.99     none          194           2          0         10         4  0.03150
+      B     B       10 0.99     null          194           0          0          0         0  0.22200
+      B     B       10 0.99     true          194           0          0          0         0  1.00000
+      B     B       10 0.99 true_bin          194           0          0          0         0  1.00000
+      A     A        1 1.00     none            0           0          0          0         0  0.25000
+      A     A        1 1.00     null            0           0          0          0         0  0.67500
+      A     A        1 1.00     true            0           0          0          0         0  0.97600
+      A     A        1 1.00 true_bin            0           0          0          0         0  0.81100
+      A     A       10 1.00     none            0           0          0          2         2  0.10800
+      A     A       10 1.00     null            0           0          0          0         0  0.34600
+      A     A       10 1.00     true            0           0          0          0         0  1.00000
+      A     A       10 1.00 true_bin            0           0          0          0         0  1.00000
+      A     B        1 1.00     none            0           0          0          0         0  0.22900
+      A     B        1 1.00     null            0           0          0          0         0  0.77000
+      A     B        1 1.00     true            0           0          0          0         0  1.00000
+      A     B        1 1.00 true_bin            0           0          0          0         0  0.94400
+      A     B       10 1.00     none            0           0          0          1         1  0.19600
+      A     B       10 1.00     null            0           0          0          0         0  0.58300
+      A     B       10 1.00     true            0           0          0          0         0  0.95600
+      A     B       10 1.00 true_bin            0           0          0          0         0  0.91500
+      B     A        1 1.00     none            0           0          0          0         0  0.21700
+      B     A        1 1.00     null            0           0          0          0         0  0.58500
+      B     A        1 1.00     true            0           0          0          0         0  0.89800
+      B     A        1 1.00 true_bin            0           0          0          0         0  0.77800
+      B     A       10 1.00     none            0           0          0          1         1  0.18400
+      B     A       10 1.00     null            0           0          0          0         0  0.66300
+      B     A       10 1.00     true            0           0          0          0         0  1.00000
+      B     A       10 1.00 true_bin            0           0          0          0         0  1.00000
+      B     B        1 1.00     none            0           0          0          0         0  0.21800
+      B     B        1 1.00     null            0           0          0          0         0  0.48900
+      B     B        1 1.00     true            0           0          0          0         0  0.88600
+      B     B        1 1.00 true_bin            0           0          0          0         0  0.76400
+      B     B       10 1.00     none            0           0          0          1         1  0.19200
+      B     B       10 1.00     null            0           0          0          0         0  0.75100
+      B     B       10 1.00     true            0           0          0          0         0  1.00000
+      B     B       10 1.00 true_bin            0           0          0          0         0  1.00000
+
+== 4. lfdr calibration, pooled over combinations: mean lfdr vs. observed share of null SNPs
+  pi0  scaling        bin mean_lfdr share_null   snps
+ 0.99     none   [0,0.05]    0.0313      0.000      7
+ 0.99     none (0.05,0.2]    0.1430      0.383     47
+ 0.99     none  (0.2,0.5]    0.4250      0.932   1824
+ 0.99     none  (0.5,0.8]    0.7200      0.989 109725
+ 0.99     none    (0.8,1]    0.8220      0.993  48397
+ 0.99     null (0.05,0.2]    0.1350      0.000      5
+ 0.99     null  (0.2,0.5]    0.3800      0.286     35
+ 0.99     null  (0.5,0.8]    0.7450      0.902    884
+ 0.99     null    (0.8,1]    0.9470      0.990 159076
+ 0.99     true  (0.2,0.5]    0.3140      0.000      3
+ 0.99     true  (0.5,0.8]    0.7060      0.346     26
+ 0.99     true    (0.8,1]    0.9990      0.990 159971
+ 0.99 true_bin (0.05,0.2]    0.1370      0.000      2
+ 0.99 true_bin  (0.2,0.5]    0.4220      0.000      4
+ 0.99 true_bin  (0.5,0.8]    0.6890      0.192     26
+ 0.99 true_bin    (0.8,1]    0.9980      0.990 159968
+ 1.00     none (0.05,0.2]    0.1760      1.000      5
+ 1.00     none  (0.2,0.5]    0.4370      1.000   1246
+ 1.00     none  (0.5,0.8]    0.7060      1.000  86470
+ 1.00     none    (0.8,1]    0.8190      1.000  72279
+ 1.00     null  (0.2,0.5]    0.4430      1.000      3
+ 1.00     null  (0.5,0.8]    0.7500      1.000    370
+ 1.00     null    (0.8,1]    0.9550      1.000 159627
+ 1.00     true    (0.8,1]    0.9970      1.000 160000
+ 1.00 true_bin  (0.5,0.8]    0.7800      1.000      3
+ 1.00 true_bin    (0.8,1]    0.9930      1.000 159997

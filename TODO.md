@@ -1381,6 +1381,16 @@ Follow `_bash/RERUN-CHECKLIST.md`.
       underestimated drift and e_j (coverage 0.71-0.86); untested.
       Number of pools with data isn't a driver. Bin cutoffs change power
       little (s = 0.02: 0.376 vs. 0.364 at 0.01).
+      Mixture check (owner, 2026-12-16; `_R/timeseries-sim-ashr-check.R`
+      → `_data/timeseries-sim-ashr-check.txt`; replicate 1, diagnostic):
+      with the SDs of s scaled by the true s = 0 SD of z (not available
+      on real data) in place of the null's, pi0 is estimated 0.986-1.000
+      when it is 1 (null's SD: 0.910-0.988; unscaled: 0.64-0.81), so the
+      mixture's bias comes from the null's width. But with 1% of SNPs
+      selected (s spread over +/-0.0025-0.02), pi0 is then estimated
+      0.996-1.000 and no SNP reaches lfdr <= 0.2: the mixture can't see
+      that signal even when calibrated. Fixing the null would make it
+      unbiased, not informative; that needs more power (more pools).
       - [ ] **Abundance from SN and KS combined** (owner, 2026-12-13, as
         in Einarsson et al. 2026; `_data/Einarsson_Myvatn_midge_time_series.xlsx`,
         Tagr, dataset 1977; HA (our H) not used, it misses years). The
