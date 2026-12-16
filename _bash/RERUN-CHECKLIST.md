@@ -711,7 +711,8 @@ first rerun are in git history (last at commit `02b6f83`). Staging: see K0.
       the `._` fix works. From
       `_bash/03-select-time/`: `mkdir -p logs/03-baypass-beta-indel`,
       then `condor_submit 03-baypass-beta-indel.sub`. Check the first
-      `d13C_1` job reports "Pools used: 16". Check with
+      `d13C_1` job reports "Pools used: 16" (done 2026-12-16: all 20
+      `d13C_1` logs show 16 populations, the other 80 show 17). Check with
       `./check-step.sh 03-select-time/03-baypass-beta-indel`; copy
       outputs to both drives via `transfer.chtc`.
 - [ ] **M3.** Indel PODs (`_R/indel-design.md`, step 4), when the owner

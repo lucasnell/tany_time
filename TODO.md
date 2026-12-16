@@ -1111,8 +1111,8 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         runs: 100 jobs) submitted 2026-12-10 as cluster 12814503 (first
         submission failed on macOS `._` files; `_bash/RERUN-CHECKLIST.md`,
         M2; the fix was confirmed when the first resubmitted job passed
-        every step on 2026-12-10; still to check: the `d13C_1` jobs
-        report 16 pools). 2026-12-11 (`check-step.sh`): 86 OK, 2
+        every step on 2026-12-10; all 20 `d13C_1` jobs used 16 pools,
+        the rest 17, per the BayPass logs, checked 2026-12-16). 2026-12-11 (`check-step.sh`): 86 OK, 2
         running, 12 non-homopolymer jobs failed only at the move to
         staging ("Disk quota exceeded", file quota): cohort run4, run9;
         d13C_1 run8; logN run10; logN_lag1 run4, run8, run9; wtemp_1
