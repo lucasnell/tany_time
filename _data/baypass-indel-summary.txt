@@ -1,0 +1,238 @@
+Indel BayPass median BFs (dB), mp075, single-generation covariates (_R/baypass-indel-bf.R)
+
+Uncalibrated: no indel PODs, so no indel is called beyond a null;
+SNP BFs are context only. Medians over 10 runs per indel.
+Sets: nonhp = non-homopolymer, hp = homopolymer (reference run >= 8 bp).
+Indels: 173464 nonhp, 36385 hp. SNPs: 949012 after the depth filter (median relative
+depth >= 0.5; indels passed it in _R/indel-combine.R).
+
+Covariates:
+  logN       logN_larval1: abundance, larval, w = 1
+  logN_lag1  logN_adult1: abundance, adult, w = 1
+  wtemp_1    water temperature, w = 1
+  d13C_1     d13C, w = 1 (16 pools)
+  cohort     cohort (b vs. a)
+
+== 1. Runs: P(delta) (posterior mean; min-max over 10 runs) and indels >= 20 dB per run
+   set covariate p_delta_mean p_delta_min p_delta_max ge20_min ge20_max
+    hp      logN      0.00380     0.00353     0.00402       10       14
+    hp logN_lag1      0.00154     0.00140     0.00161        1        5
+    hp   wtemp_1      0.00237     0.00224     0.00245        4        7
+    hp    d13C_1      0.00195     0.00180     0.00212        1        7
+    hp    cohort      0.00273     0.00257     0.00289        8       14
+ nonhp      logN      0.00344     0.00338     0.00351       57       67
+ nonhp logN_lag1      0.00149     0.00143     0.00157       13       28
+ nonhp   wtemp_1      0.00285     0.00277     0.00293       44       58
+ nonhp    d13C_1      0.00219     0.00211     0.00226       31       43
+ nonhp    cohort      0.00253     0.00240     0.00261       45       55
+
+== 2. Distribution of median BF (n_ceiling: all 10 runs at the ceiling, 59.96 dB)
+ covariate   set      n    q50  q99  q999 q9999   max n_ge20 n_ge30 pct_ge20 n_ceiling
+      logN nonhp 173464 -12.52 6.12 15.10 24.99 59.96     50      7     0.03         2
+      logN    hp  36385 -12.26 6.57 15.40 26.63 29.17      9      0     0.02         0
+      logN   SNP 949012  -9.64 8.83 18.06 28.00 59.96    553     66     0.06         1
+ logN_lag1 nonhp 173464 -20.04 2.11 11.03 19.92 32.69     17      2     0.01         0
+ logN_lag1    hp  36385 -20.04 2.41 12.05 18.75 34.67      3      1     0.01         0
+ logN_lag1   SNP 949012 -14.02 5.15 14.29 23.48 59.96    233     26     0.02         0
+   wtemp_1 nonhp 173464 -13.14 5.62 15.15 23.49 36.28     48      4     0.03         0
+   wtemp_1    hp  36385 -14.02 4.91 13.58 20.13 29.02      4      0     0.01         0
+   wtemp_1   SNP 949012 -10.13 8.63 17.99 27.63 59.96    591     58     0.06         0
+    d13C_1 nonhp 173464 -17.03 3.71 12.92 23.00 59.96     37      4     0.02         1
+    d13C_1    hp  36385 -20.04 3.18 11.88 20.08 24.54      5      0     0.01         0
+    d13C_1   SNP 949012 -13.14 6.15 14.87 25.33 59.96    282     45     0.03         1
+    cohort nonhp 173464 -14.02 4.87 14.37 24.12 59.96     47      4     0.03         1
+    cohort    hp  36385 -14.02 5.35 14.46 26.25 55.44      8      2     0.02         0
+    cohort   SNP 949012 -12.26 7.23 16.80 26.58 59.96    442     42     0.05         0
+
+== 3. By indel length (bp; _R/indel-design.md, step 6)
+
+nonhp
+ covariate len_class      n    q50   q99   max n_ge20 pct_ge20
+      logN       1-5 139842 -12.52  6.27 59.96     44     0.03
+      logN      6-20  30883 -13.14  5.37 34.67      6     0.02
+      logN       >20   2739 -13.14  4.40 16.81      0     0.00
+ logN_lag1       1-5 139842 -20.04  2.29 32.69     13     0.01
+ logN_lag1      6-20  30883 -20.04  1.46 24.61      4     0.01
+ logN_lag1       >20   2739 -20.04 -1.08 15.96      0     0.00
+   wtemp_1       1-5 139842 -13.14  5.80 36.28     44     0.03
+   wtemp_1      6-20  30883 -14.02  5.17 21.85      3     0.01
+   wtemp_1       >20   2739 -14.02  3.47 20.81      1     0.04
+    d13C_1       1-5 139842 -17.03  3.87 59.96     33     0.02
+    d13C_1      6-20  30883 -17.03  3.05 34.99      4     0.01
+    d13C_1       >20   2739 -17.03  2.72 18.43      0     0.00
+    cohort       1-5 139842 -14.02  5.16 59.96     39     0.03
+    cohort      6-20  30883 -17.03  3.62 34.80      8     0.03
+    cohort       >20   2739 -17.03  2.32 15.58      0     0.00
+
+hp
+ covariate len_class     n    q50    q99    max n_ge20 pct_ge20
+      logN       1-5 36285 -12.26   6.58  29.17      9     0.02
+      logN      6-20    90 -12.26   0.71   5.25      0     0.00
+      logN       >20    10 -12.83  -2.49  -2.27      0     0.00
+ logN_lag1       1-5 36285 -20.04   2.41  34.67      3     0.01
+ logN_lag1      6-20    90 -20.04   5.04   7.33      0     0.00
+ logN_lag1       >20    10 -20.04  -9.96  -9.64      0     0.00
+   wtemp_1       1-5 36285 -14.02   4.90  29.02      4     0.01
+   wtemp_1      6-20    90 -17.03   6.56   6.58      0     0.00
+   wtemp_1       >20    10 -17.03  -9.73  -9.31      0     0.00
+    d13C_1       1-5 36285 -20.04   3.18  24.54      5     0.01
+    d13C_1      6-20    90 -17.03   5.71  14.67      0     0.00
+    d13C_1       >20    10 -20.04 -11.12 -11.01      0     0.00
+    cohort       1-5 36285 -14.02   5.35  55.44      8     0.02
+    cohort      6-20    90 -14.02   1.75   8.33      0     0.00
+    cohort       >20    10 -15.53   3.37   4.10      0     0.00
+
+== 4. Top 10 regions per set and covariate (top 50 indels merged within 1,000 bp).
+ top_*: the region's highest-BF indel (length: + insertion, - deletion; freq: mean indel
+frequency over pools); dir: + if the indel allele rises with the covariate
+
+nonhp, logN_larval1: abundance, larval, w = 1
+ rank   contig     from       to indels max_bf max_z top_len dir top_freq top_rel_depth
+    1 CONTIG20   300597   300597      1  59.96  5.36       1   +     0.21          0.70
+    2 CONTIG44  8694982  8694982      1  59.96  4.95      -2   -     0.20          0.53
+    3 CONTIG20    27697    27857      2  37.89  3.85       1   +     0.42          1.04
+    4 CONTIG41  4156520  4156530      2  34.67  3.40     -11   -     0.39          0.82
+    5 CONTIG42  1926515  1926515      1  34.49  3.27      -5   -     0.31          1.21
+    6 CONTIG33  1844621  1844621      1  31.25  2.79      -1   +     0.21          0.88
+    7 CONTIG23    65604    65604      1  30.78  2.65      -4   -     0.49          1.00
+    8 CONTIG40  1958937  1958937      1  27.22  1.96      -1   +     0.24          1.01
+    9 CONTIG40  1693782  1693782      1  26.87  1.93      -3   +     0.22          1.06
+   10 CONTIG44 11188586 11188586      1  26.63  1.86      -2   -     0.29          0.96
+
+nonhp, logN_adult1: abundance, adult, w = 1
+ rank   contig    from      to indels max_bf max_z top_len dir top_freq top_rel_depth
+    1 CONTIG45 4424723 4424723      1  32.69  3.14       5   -     0.37          0.96
+    2 CONTIG39 3621486 3622018      3  31.64  2.85      -2   +     0.13          1.03
+    3 CONTIG45 8261592 8261592      1  27.26  2.00      -2   +     0.22          0.84
+    4 CONTIG44 3487232 3487232      1  26.34  1.85       1   -     0.34          0.70
+    5 CONTIG43 3843831 3843831      1  25.32  1.65      -1   +     0.44          0.78
+    6 CONTIG44 3062472 3062472      1  24.61  1.51      -6   -     0.10          0.80
+    7 CONTIG42  329046  329046      1  24.41  1.51       2   +     0.28          0.96
+    8 CONTIG42 1356581 1356581      1  22.11  1.20       1   -     0.39          1.00
+    9 CONTIG41 4559667 4559667      1  21.61  1.12       5   +     0.12          0.64
+   10 CONTIG45 7416024 7416024      1  21.57  1.12       1   -     0.17          0.88
+
+nonhp, water temperature, w = 1
+ rank   contig     from       to indels max_bf max_z top_len dir top_freq top_rel_depth
+    1 CONTIG41  1183865  1183865      1  36.28  3.72      -1   -     0.11          1.09
+    2 CONTIG25   283622   283622      1  31.76  2.85       1   +     0.32          0.96
+    3 CONTIG37  4474688  4474688      1  31.17  2.67       1   -     0.10          1.21
+    4 CONTIG45  4441464  4441464      1  31.05  2.67       4   -     0.11          1.11
+    5 CONTIG37  5912055  5912055      1  29.29  2.39      -1   -     0.24          0.63
+    6 CONTIG43  5099377  5099402      2  28.33  2.21       1   +     0.17          0.94
+    7 CONTIG37    78207    78207      1  28.15  2.14      -3   -     0.26          0.51
+    8 CONTIG45 10739465 10739481      2  27.18  1.97       1   -     0.26          0.92
+    9 CONTIG27   561271   561271      1  26.60  1.85       1   +     0.49          0.51
+   10 CONTIG39  4014760  4014760      1  25.57  1.68      -1   +     0.15          0.78
+
+nonhp, d13C, w = 1 (16 pools)
+ rank   contig     from       to indels max_bf max_z top_len dir top_freq top_rel_depth
+    1 CONTIG45  3164363  3164363      1  59.96  5.96      -1   -     0.15          0.95
+    2 CONTIG33  1246326  1246382      2  49.22  4.93       4   +     0.39          1.00
+    3 CONTIG45 10410434 10410434      1  34.99  3.53     -12   +     0.32          1.14
+    4 CONTIG36  1126748  1126748      1  27.77  2.09      -1   +     0.31          1.03
+    5 CONTIG42  1926515  1926717      2  27.65  2.04      -5   +     0.31          1.21
+    6 CONTIG43  5800588  5801250      3  26.91  1.93       1   +     0.44          1.07
+    7 CONTIG32   254388   254388      1  26.69  1.89       1   -     0.53          1.01
+    8 CONTIG20   129434   129434      1  25.63  1.70       1   +     0.43          1.19
+    9 CONTIG45  2848926  2848944      2  25.48  1.67      -2   -     0.11          0.97
+   10 CONTIG27   831144   831144      1  24.69  1.56      -1   -     0.11          1.15
+
+nonhp, cohort (b vs. a)
+ rank   contig    from      to indels max_bf max_z top_len dir top_freq top_rel_depth
+    1 CONTIG44 8694982 8694982      1  59.96  5.41      -2   +     0.20          0.53
+    2 CONTIG36 4184308 4184355      2  34.80  3.43      -7   +     0.46          0.97
+    3 CONTIG37 2536380 2536380      1  32.21  2.98       1   -     0.36          1.05
+    4 CONTIG45 6939653 6939653      1  30.99  2.62      14   -     0.18          1.02
+    5 CONTIG15  196510  196510      1  29.89  2.50       5   +     0.18          1.08
+    6 CONTIG44  189344  189344      1  29.03  2.30      -1   +     0.20          0.96
+    7 CONTIG24  342479  342601      2  29.02  2.32      -1   -     0.14          0.88
+    8 CONTIG43  477568  477568      1  27.38  2.01      -1   -     0.10          0.98
+    9 CONTIG42 3297371 3297371      1  25.67  1.70      -6   -     0.14          1.26
+   10 CONTIG35  628900  628900      1  25.47  1.67      -3   +     0.41          0.86
+
+hp, logN_larval1: abundance, larval, w = 1
+ rank   contig    from      to indels max_bf max_z top_len dir top_freq top_rel_depth
+    1 CONTIG44 5890250 5890250      1  29.17  2.31      -2   +     0.23          0.86
+    2 CONTIG36 4322580 4322580      1  28.22  2.19      -1   +     0.20          1.23
+    3 CONTIG37 5350882 5350882      1  27.73  2.02      -1   -     0.38          0.77
+    4 CONTIG36  439114  439114      1  26.65  1.90      -1   +     0.37          1.05
+    5 CONTIG14   39478   39478      1  26.62  1.86       1   -     0.33          1.05
+    6 CONTIG43 5471724 5471724      1  26.07  1.77      -1   +     0.41          0.96
+    7 CONTIG22  352361  352361      1  24.24  1.48      -1   -     0.28          1.15
+    8 CONTIG42  911872  911872      1  21.76  1.14      -1   -     0.26          1.08
+    9 CONTIG38 5909059 5909059      1  20.75  1.04      -1   +     0.36          1.08
+   10 CONTIG38 5875526 5875526      1  19.69  0.92       1   -     0.30          0.76
+
+hp, logN_adult1: abundance, adult, w = 1
+ rank   contig     from       to indels max_bf max_z top_len dir top_freq top_rel_depth
+    1 CONTIG45  8481392  8481392      1  34.67  3.39      -1   +     0.17          1.08
+    2 CONTIG43  3508690  3508690      1  23.01  1.32      -1   +     0.13          1.20
+    3 CONTIG36  3546105  3546105      1  21.34  1.10      -1   +     0.44          0.84
+    4 CONTIG45 10773042 10773042      1  19.75  0.92      -2   +     0.15          0.95
+    5 CONTIG40   142612   142612      1  18.18  0.78       1   +     0.23          1.03
+    6 CONTIG23   694638   694638      1  17.91  0.75      -1   -     0.35          0.68
+    7 CONTIG44  8060024  8060024      1  17.61  0.73      -1   -     0.38          0.96
+    8 CONTIG41  2018918  2018918      1  16.47  0.64      -1   -     0.29          0.94
+    9 CONTIG27   299369   299369      1  16.00  0.61       1   +     0.31          1.16
+   10 CONTIG39  2668818  2668818      1  15.61  0.58      -1   +     0.29          0.86
+
+hp, water temperature, w = 1
+ rank   contig    from      to indels max_bf max_z top_len dir top_freq top_rel_depth
+    1 CONTIG45 3006730 3006730      1  29.02  2.33      -1   -     0.14          0.77
+    2 CONTIG36 2456426 2456426      1  25.99  1.75      -2   +     0.21          0.88
+    3 CONTIG39 2962688 2962688      1  25.36  1.66      -1   -     0.53          0.76
+    4 CONTIG43 2016730 2016730      1  20.70  1.01      -1   +     0.30          0.86
+    5 CONTIG38  366756  366756      1  19.82  0.92      -1   +     0.28          1.05
+    6 CONTIG37  823801  823801      1  18.57  0.80       1   +     0.47          0.75
+    7 CONTIG33 1451324 1451324      1  17.64  0.72      -1   -     0.37          0.87
+    8 CONTIG37 3870202 3870202      1  17.61  0.72       1   +     0.37          1.04
+    9 CONTIG43 5576651 5576651      1  17.37  0.70       1   +     0.46          0.93
+   10 CONTIG37 1352139 1352139      1  17.37  0.70       2   +     0.34          1.22
+
+hp, d13C, w = 1 (16 pools)
+ rank   contig     from       to indels max_bf max_z top_len dir top_freq top_rel_depth
+    1 CONTIG14    39478    39478      1  24.54  1.53       1   +     0.33          1.05
+    2 CONTIG36  2345109  2345109      1  20.82  1.04      -1   +     0.26          0.96
+    3 CONTIG45 11169645 11169645      1  20.22  0.97      -1   -     0.42          0.86
+    4 CONTIG45  3163058  3163058      1  20.10  0.96      -1   -     0.34          0.60
+    5 CONTIG36   439114   439114      1  20.07  0.96      -1   -     0.37          1.05
+    6 CONTIG44  2071296  2071296      1  19.93  0.94       1   -     0.29          1.05
+    7 CONTIG38  5909059  5909059      1  17.88  0.75      -1   -     0.36          1.08
+    8 CONTIG44 11781125 11781125      1  17.55  0.72      -1   +     0.27          1.09
+    9 CONTIG20   129493   129679      2  15.28  0.56       1   -     0.43          1.13
+   10 CONTIG35   462144   462144      1  15.16  0.55       1   +     0.34          0.52
+
+hp, cohort (b vs. a)
+ rank   contig    from      to indels max_bf max_z top_len dir top_freq top_rel_depth
+    1 CONTIG42 2743455 2743455      1  55.44  4.58      -2   +     0.29          1.02
+    2 CONTIG39 4330200 4330200      1  43.08  4.32      -1   +     0.14          0.71
+    3 CONTIG44 2426526 2426551      2  28.92  2.28      -1   +     0.38          1.15
+    4 CONTIG21  415698  415698      1  28.51  2.21      -2   -     0.28          1.08
+    5 CONTIG13  243024  243024      1  24.96  1.59      -2   -     0.14          1.02
+    6 CONTIG42 3197946 3197946      1  22.43  1.22       1   +     0.17          1.07
+    7 CONTIG23  694638  694638      1  20.52  0.99      -1   -     0.35          0.68
+    8 CONTIG45 3103017 3103017      1  19.94  0.93      -1   -     0.24          0.79
+    9 CONTIG45 2588362 2588362      1  19.66  0.91      -1   -     0.24          0.80
+   10 CONTIG42 4088074 4088074      1  19.45  0.89      -1   -     0.36          0.62
+
+== 5. SNP regions beyond the null in the 2026-11 runs: max median BF of indels within
+1,000 bp (n_*: indels there) and of the region's SNPs, larval1 and adult1 abundance
+(NA: none)
+                   region n_nonhp n_hp nonhp_larval1 hp_larval1 snp_larval1 nonhp_adult1 hp_adult1 snp_adult1
+   CONTIG18:373124-373206       3    1          6.57     -14.02       18.18        -4.49    -12.26     -11.63
+     CONTIG27:48700-48702      10    1          7.42     -10.04       16.33        10.32    -20.04      -8.91
+ CONTIG39:3621820-3621976       6    1         -4.33     -20.04        9.61        31.64      4.76      59.96
+ CONTIG39:3623088-3623088       4    0         -0.77         NA       -3.46       -12.26        NA      58.45
+ CONTIG39:4267464-4267464       0    0            NA         NA       59.96           NA        NA     -10.42
+ CONTIG40:2486651-2486651       5    0         -7.48         NA       -5.88        -9.50        NA     -11.63
+ CONTIG40:5279994-5279994       3    3        -14.02      -7.25       -9.25       -20.04    -17.03     -11.63
+ CONTIG41:4594922-4594922      10    3         11.85       4.96        7.17         9.87      7.63      53.93
+   CONTIG43:150268-150273       0    0            NA         NA        9.30           NA        NA      -2.32
+ CONTIG43:5286358-5286358       1    0         -6.23         NA       -2.98       -20.04        NA     -20.04
+ CONTIG43:7456086-7456091      11    1         -2.15     -12.26        4.04        -5.54    -17.03     -12.26
+ CONTIG44:6121630-6121630       2    1         12.51     -10.04        8.41       -20.04    -20.04     -20.04
+ CONTIG44:6124708-6124708       6    2          8.25     -11.63       11.67       -13.14    -20.04     -14.02
+ CONTIG45:3163276-3163277       0    1            NA      -5.20          NA           NA    -14.02         NA
+ CONTIG45:3164341-3164371       2    0         15.31         NA        9.43        -8.28        NA       0.17
+ CONTIG45:8989075-8989075       4    1          0.24     -10.04          NA        -3.75    -20.04         NA

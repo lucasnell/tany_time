@@ -1126,7 +1126,19 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         synced to lan_images4. All 100 jobs passed `check-step.sh`
         2026-12-13; the last 14 outputs copied to LAN_4TB_SSD the same
         day (all 100 sizes match staging; lan_images4 at the next sync).
-        Next: BF summaries.
+        BF summaries done 2026-12-16 (`_R/baypass-indel-bf.R` →
+        `_data/baypass-indel-summary.txt`): median BFs only, no null.
+        Indel P(δ) is below the SNPs' for the same covariate (e.g.
+        larval1, nonhp 0.0034 vs. SNP mp075 0.0059), and the share of
+        indels >= 20 dB is about half the SNPs' (0.01-0.03% vs.
+        0.02-0.06%); not interpretable without indel PODs. 3 nonhp
+        indels sit at the BF ceiling in all 10 runs: CONTIG20:300597
+        (larval1), CONTIG44:8694982 (larval1 and cohort; relative depth
+        0.53), and CONTIG45:3164363 (d13C_1), inside the SNP
+        beyond-null region CONTIG45:3164341-3164371.
+        Next: genes near the top regions (as
+        `_R/baypass-env-top-genes.R`), and the raw-read check
+        (`indel-design.md`, step 6) before any indel is interpreted.
         Indel PODs (M3) when q-values are wanted.
       - [ ] **Container name back to `tany_time.sif`** after the `older` ABC
         jobs (and their split parts) finish and are joined: v2.7.0 is built as
