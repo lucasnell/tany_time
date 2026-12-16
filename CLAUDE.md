@@ -117,23 +117,22 @@ recorded 7 (`_data/myks-19-b-check.txt`); cause unknown.
 
 ## Study facts (from the owner)
 
-- Abundance (`tany-abundances.csv`) is from the SN trap alone. Counts
-  from other sites are in `_data/Einarsson_Myvatn_midge_time_series.xlsx`
-  (Einarsson et al. 2026; for *T. gracilentus*, code `Tagr`: annual
-  counts at KS and SN, 1977-2023; other species also have DR, HA, HE,
-  HY). Not tracked in git, nor anything derived from it (files named
-  `_data/einarsson-*`): it's from figshare
-  (doi:10.6084/m9.figshare.30471884), where others should download it.
-  Our site H is their HA (owner, 2026-12-13); HA is not used for
-  abundance because it misses some years. For abundance, SN and KS are
-  to be combined as in Einarsson et al. 2026 (owner, 2026-12-13): the
-  file's `count.weighted` (dataset 1977) is 0.195 KS + 0.805 SN, i.e.
-  each trap weighted by 1 / its mean. It has annual counts only, so for
-  now (and the January 2027 talk) the per-generation SN counts in
-  `tany-abundances.csv` stay in use (owner, 2026-12-14); counts get
-  updated when the new samples are sequenced. Its SN counts differ from
-  `tany-abundances.csv` in 10 of 1977-2015's 39 years (1997-2015; by up
-  to 1.94x in 2015).
+- Abundance: `_data/tany-abundances-bysite.csv` (from a collaborator,
+  2026-12-16; tracked) has *T. gracilentus* counts per trap and
+  generation, 1977-2023 (SN, KS, DR, HE) and 1999-2023 (HA, HT, HY,
+  MH, VB); it is better curated than `tany-abundances.csv` (SN only,
+  through 2015), whose SN counts differ in 32 of 78 generations
+  (1997-2015, mostly lower, by up to 2.3x). Decision (owner,
+  2026-12-16): abundance = SN + KS counts summed per generation, then
+  log(1 + N) (`_R/abundance-snks.R` → `_data/tany-abundances-snks.csv`,
+  `_data/abundance-snks-check.txt`); not Einarsson et al. 2026's
+  index (each trap's ln(count + smallest non-zero count) divided by its
+  mean, two traps averaged), with which it correlates 0.99 at the 17
+  pools. Scripts still read `tany-abundances.csv` until switched
+  (`TODO.md`). The annual file `_data/Einarsson_Myvatn_midge_time_series.xlsx`
+  (figshare, doi:10.6084/m9.figshare.30471884) stays untracked, as does
+  anything derived from it (`_data/einarsson-*`). Our site H is their HA
+  (owner, 2026-12-13).
 - The time series can be extended through 2026 (abundance, and archived
   samples for some but not all generations; owner, after meeting
   collaborators 2026-12-11).

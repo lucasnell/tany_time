@@ -1420,11 +1420,24 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         inputs: the file is annual, the model per generation; and its SN
         counts differ from `_data/tany-abundances.csv` in 1997-2015.
         Affects C_g, Ne under drift model B, and the simulation inputs.
-        **Deferred (owner, 2026-12-14):** no per-generation counts in the
-        file, so the SN counts of `tany-abundances.csv` stay for now (the
-        simulation run is needed for the January 2027 talk); revisit
-        when the new samples are sequenced (ask then for per-sample KS
-        counts and which SN counts are right).
+        **Reopened (owner, 2026-12-16):** per-generation counts per trap
+        arrived from a collaborator (`_data/tany-abundances-bysite.csv`,
+        better curated; its SN counts replace `tany-abundances.csv`'s).
+        Owner's choice: SN + KS summed per generation, log(1 + N), not
+        Einarsson's index (ln(count + c), c the smallest non-zero count,
+        divided by the trap mean, traps averaged). `_R/abundance-snks.R`
+        → `_data/tany-abundances-snks.csv`, `_data/abundance-snks-check.txt`:
+        KS is a median 73% of the sum; at the 17 pools the new series
+        correlates 0.94 (larval) and 0.93 (adult) with the SN-only one
+        in use (Spearman 0.87, 0.94) and 0.99-1.00 with Einarsson's
+        index. Crashes look shallower: 2004 a/b had 0-1 at SN but 49-56
+        at KS; 2011 b-2012 a had 0 at KS. Open (owner): which analyses
+        switch, and when; nothing reads the new series yet. Users of
+        `tany-abundances.csv`: `baypass-covariates.R` (all BayPass
+        covariate runs, SNPs and indels), `ne-model-check.R`,
+        `timeseries-sim-inputs.R` and `_bash/bin/tsim-functions.R`,
+        `abc-inputs.R`, `plot-pool-abundance.R`, `make-time-series-*.R`,
+        `sexsel-covariates.R`, and older checks.
 
 - [ ] **New archive samples, 2015–2026, and panmixia across Mývatn**
       (owner, 2026-12-10: considering extracting and Pool-seq sequencing

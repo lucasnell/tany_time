@@ -149,6 +149,7 @@ are written by `_R/make-job-lists.R`.
 | `tidy-sample-data.R` | Builds `full-sample-info.csv` from archive and other-lakes sheets |
 | `sample-qc.R` | MultiQC + coverage summaries; chooses pools |
 | `tidy-pop-abunds.R` | Builds `tany-abundances.csv` |
+| `abundance-snks.R` | Abundance from SN + KS summed per generation (`tany-abundances-bysite.csv`, collaborator's file), log(1 + N), compared with the SN-only series and Einarsson et al. 2026's index → `_data/tany-abundances-snks.csv`, `_data/abundance-snks-check.txt` |
 | `tidy-freq-data.R` | Biallelic, ≥ 500 bp-thinned SNAPE frequencies with effective sample size → `allele-freqs-time.rds` |
 | `snape-helpers.cpp` | Rcpp parsers for SNAPE/count sync strings, distance thinning |
 | `crash-test.R` | Legacy: earlier binomial GLMM approach (lme4), superseded by BayPass |
@@ -253,7 +254,11 @@ Tracked CSVs (column descriptions for the two sample sheets are in
   sample records.
 - `full-sample-info.csv` — combined sample table.
 - `chironomid-abundances.csv` → `tany-abundances.csv` — emergence abundance
-  by year and generation.
+  by year and generation (SN only, through 2015; being replaced, below).
+- `tany-abundances-bysite.csv` — *T. gracilentus* counts per trap and
+  generation, 1977-2023 (collaborator's file, 2026-12-16; better
+  curated); `tany-abundances-snks.csv` — SN + KS summed (owner's choice,
+  2026-12-16).
 - `timeseries-data.csv` — 33 SNPs × 17 pools = 561 rows; columns described at
   the end of `make-time-series-data.R`.
 
