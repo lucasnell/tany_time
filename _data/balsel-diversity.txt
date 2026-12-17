@@ -1,0 +1,49 @@
+Diversity in 1-kb windows centred on each BayPass SNP (_R/balsel-diversity.R)
+
+SNPs (any setting): 1019795
+Pools: time 17; space 18
+
+Per pool: SNP windows with >= 500 callable sites, and median theta_pi and theta_W over them
+   set           pool windows callable theta_pi theta_w
+ space      Ash-19_S5  999840      894  0.00699 0.00763
+ space     Blik-19_S6  998366      888  0.00760 0.00827
+ space      Blo-19_S7 1000743      896  0.00700 0.00741
+ space    Ellid-19_S8 1001354      903  0.00678 0.00707
+ space Hrisatjorn_S11 1001622      901  0.00734 0.00750
+ space     Lei-19_S13  998152      886  0.00767 0.00859
+ space     Lys-19_S14  999668      895  0.00679 0.00771
+ space     Mik-19_S15 1001627      892  0.00754 0.00826
+ space    MikW-19_S16 1000297      897  0.00714 0.00730
+ space    MyBR-19_S17 1000932      892  0.00739 0.00838
+ space  MyKS-19-B_S18 1000012      888  0.00785 0.01240
+ space    MySN-19_S19 1001931      895  0.00741 0.00813
+ space     Ola-19_S20 1000584      895  0.00736 0.00740
+ space  Pernuvatn_S21 1000191      902  0.00738 0.00742
+ space     Skj-19_S22 1000718      892  0.00755 0.00840
+ space     Sva-19_S39 1001800      893  0.00742 0.00833
+ space    Tjornin_S40  999109      901  0.00729 0.00745
+ space     Vik-19_S41 1003078      899  0.00756 0.00780
+  time    SN-1-02_S55  992310      911  0.00728 0.00743
+  time    SN-1-07_S23  974120      928  0.00689 0.00635
+  time    SN-1-08_S24  994878      902  0.00733 0.00772
+  time    SN-1-09_S25  991867      906  0.00744 0.00810
+  time    SN-1-10_S26  994215      911  0.00700 0.00651
+  time    SN-1-13_S56  957139      952  0.00677 0.00654
+  time    SN-1-14_S27  981422      918  0.00742 0.00776
+  time    SN-1-97_S61  987992      910  0.00737 0.00800
+  time    SN-1-99_S28  981072      932  0.00741 0.00725
+  time    SN-2-00_S29  999593      920  0.00747 0.00765
+  time    SN-2-02_S30  994671      908  0.00735 0.00768
+  time    SN-2-07_S31  996405      906  0.00737 0.00772
+  time    SN-2-08_S32  992160      912  0.00737 0.00772
+  time    SN-2-15_S34  960948      939  0.00735 0.00726
+  time    SN-2-92_S35  984010      920  0.00742 0.00763
+  time    SN-2-97_S37  990906      936  0.00747 0.00738
+  time    SN-2-99_S38  995965      904  0.00734 0.00778
+
+Per set: SNPs with >= 1 pool, pools per SNP, and medians over SNPs
+   set    snps pools_min pools_median theta_pi theta_w    tdr
+ space 1011362         1           18  0.00745 0.00789 -0.072
+  time 1013511         1           17  0.00742 0.00749 -0.008
+
+Correlation of SNP-window theta_pi between the two pool sets (Spearman): 0.984

@@ -93,6 +93,12 @@ A gene-set test of density-dependent sexual selection
 fertility genes are borderline enriched for association with
 `hm_logN_6` (p 0.03–0.05), but so are female-fertility genes, and
 rival-responsive and bristle genes aren't (`TODO.md`).
+A test of whether abundance-tracking SNPs sit in old, balanced
+polymorphisms (`_R/balsel-design.md`, 2026-12-17; diversity in 1-kb
+windows around top SNPs vs. matched controls) wasn't supported: the top
+SNPs' windows are 4-9% *less* diverse in every analysis
+(`_data/balsel-test.txt`), which fits linked selection or BayPass's single
+Ω understating drift where local Ne is low; the test can't tell which.
 Planned (owner, 2026-12-11; `_R/timeseries-design.md`): a Stan model in
 which each SNP's logit frequency follows the cumulative sum of a
 covariate (constant selection coefficient), with a per-SNP trend, Ne

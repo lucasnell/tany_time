@@ -1739,7 +1739,22 @@ Follow `_bash/RERUN-CHECKLIST.md`.
       pools primary) than SNPs matched on frequency, depth, and missing
       data? Bergland et al. 2014 as the model; one primary test at
       p <= 0.05; Tajima-type ratio and npstat 10-kb windows secondary.
-      Local only; needs the data drive. Not run.
+      Approved and run 2026-12-17 (spatial pools primary, owner):
+      `_R/balsel-diversity.R` (θ in 1-kb windows around 1,019,795 SNPs,
+      35 pools; checked against an independent calculation at 8 CONTIG18
+      SNPs) → `_data/balsel-diversity.txt`; `_R/balsel-test.R` →
+      `_data/balsel-test.{txt,csv}`. **Not supported.** Primary (727
+      lead SNPs): θ_π 0.00694 vs. 0.00726 in matched controls, p = 0.93
+      one-sided; the leads' windows are *less* diverse in every
+      analysis (SN pools, top 5,000, artifact exclusion, logN_adult1,
+      cohort, mp050, mp100; θ_π 4-9% lower, p 0.93-1.00), and the
+      secondary statistics agree. By the design this is reported as the
+      opposite pattern, not support. Two readings it can't separate:
+      recent sweeps or other linked selection lowering diversity, or a
+      BayPass artifact: one genome-wide Ω understates drift where local
+      Ne is low (low diversity), so such regions reach high BFs more
+      often. Spatial and SN pools' window θ_π correlate 0.984, so the
+      two pool sets aren't independent in practice.
 
 ## Housekeeping
 

@@ -1,6 +1,7 @@
 # Design: do abundance-tracking SNPs sit in old, balanced polymorphisms?
 
-Status: draft, 2026-12-17, for the owner's review. Written before any
+Status: approved by the owner 2026-12-17 (spatial pools primary); run
+the same day, not supported (`_data/balsel-test.txt`, `TODO.md`). Written before any
 BayPass result was compared with diversity. Changes after approval are to
 be listed at the end with dates and reasons.
 

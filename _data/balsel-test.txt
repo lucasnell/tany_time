@@ -1,0 +1,133 @@
+Balancing-selection test: diversity around top SNPs vs. matched controls (_R/balsel-test.R;
+design _R/balsel-design.md, approved 2026-12-17)
+
+theta_pi: nucleotide diversity per site in the 1-kb window centred on the SNP (SNP itself left
+out), median over pools; tdr: theta_pi / theta_W - 1 there; np_pi, np_d: npstat 10-kb percentiles of pi
+and Tajima's D. lead / control: median over lead SNPs / median over draws of the controls' median;
+p: one-sided, share of 1000 control draws at or above the leads. Pool sets: space = 18 spatial
+pools of 2019 (primary), time = 17 SN pools.
+
+== Primary (logN_larval1, mp075, spatial pools, top 1,000, no exclusion)
+ leads_thinned leads candidates theta_pi_lead theta_pi_control theta_pi_diff theta_pi_p
+           732   727     921684       0.00694          0.00726     -0.000319      0.933
+
+Required checks (difference > 0): sn_pools no; top_5000 no; exclusion no
+SUPPORT (design section 4): no
+
+== All analyses, theta_pi (primary statistic)
+    covariate   tag        role   set top_n exclude leads theta_pi_lead theta_pi_control theta_pi_diff theta_pi_p
+ logN_larval1 mp075     primary space  1000   FALSE   727       0.00694          0.00726     -0.000319      0.933
+ logN_larval1 mp075     primary space  1000    TRUE   726       0.00693          0.00725     -0.000317      0.942
+ logN_larval1 mp075     primary space  5000   FALSE  3192       0.00657          0.00720     -0.000627      1.000
+ logN_larval1 mp075     primary space  5000    TRUE  3191       0.00657          0.00720     -0.000632      1.000
+ logN_larval1 mp075     primary  time  1000   FALSE   728       0.00691          0.00723     -0.000325      0.959
+ logN_larval1 mp075     primary  time  1000    TRUE   727       0.00687          0.00723     -0.000358      0.973
+ logN_larval1 mp075     primary  time  5000   FALSE  3199       0.00653          0.00717     -0.000642      1.000
+ logN_larval1 mp075     primary  time  5000    TRUE  3197       0.00653          0.00718     -0.000649      1.000
+  logN_adult1 mp075  comparison space  1000   FALSE   732       0.00677          0.00731     -0.000534      0.994
+  logN_adult1 mp075  comparison space  1000    TRUE   732       0.00677          0.00729     -0.000521      0.996
+  logN_adult1 mp075  comparison space  5000   FALSE  3147       0.00679          0.00720     -0.000407      1.000
+  logN_adult1 mp075  comparison space  5000    TRUE  3147       0.00679          0.00720     -0.000410      1.000
+  logN_adult1 mp075  comparison  time  1000   FALSE   731       0.00669          0.00728     -0.000594      1.000
+  logN_adult1 mp075  comparison  time  1000    TRUE   731       0.00669          0.00728     -0.000588      0.998
+  logN_adult1 mp075  comparison  time  5000   FALSE  3148       0.00672          0.00718     -0.000460      1.000
+  logN_adult1 mp075  comparison  time  5000    TRUE  3148       0.00672          0.00717     -0.000454      1.000
+       cohort mp075  comparison space  1000   FALSE   671       0.00681          0.00733     -0.000518      0.997
+       cohort mp075  comparison space  1000    TRUE   671       0.00681          0.00732     -0.000514      0.996
+       cohort mp075  comparison space  5000   FALSE  2991       0.00654          0.00722     -0.000686      1.000
+       cohort mp075  comparison space  5000    TRUE  2991       0.00654          0.00722     -0.000684      1.000
+       cohort mp075  comparison  time  1000   FALSE   674       0.00670          0.00732     -0.000615      0.994
+       cohort mp075  comparison  time  1000    TRUE   673       0.00670          0.00730     -0.000599      1.000
+       cohort mp075  comparison  time  5000   FALSE  2999       0.00638          0.00720     -0.000812      1.000
+       cohort mp075  comparison  time  5000    TRUE  2998       0.00638          0.00719     -0.000805      1.000
+ logN_larval1 mp050 sensitivity space  1000   FALSE   740       0.00689          0.00735     -0.000460      0.988
+ logN_larval1 mp050 sensitivity space  1000    TRUE   738       0.00688          0.00733     -0.000446      0.990
+ logN_larval1 mp050 sensitivity space  5000   FALSE  3175       0.00664          0.00724     -0.000601      1.000
+ logN_larval1 mp050 sensitivity space  5000    TRUE  3172       0.00664          0.00724     -0.000599      1.000
+ logN_larval1 mp050 sensitivity  time  1000   FALSE   741       0.00680          0.00733     -0.000528      0.992
+ logN_larval1 mp050 sensitivity  time  1000    TRUE   739       0.00679          0.00732     -0.000524      0.996
+ logN_larval1 mp050 sensitivity  time  5000   FALSE  3183       0.00656          0.00722     -0.000660      1.000
+ logN_larval1 mp050 sensitivity  time  5000    TRUE  3179       0.00656          0.00722     -0.000660      1.000
+ logN_larval1 mp100 sensitivity space  1000   FALSE   739       0.00664          0.00710     -0.000460      0.991
+ logN_larval1 mp100 sensitivity space  1000    TRUE   739       0.00664          0.00709     -0.000455      0.992
+ logN_larval1 mp100 sensitivity space  5000   FALSE  3212       0.00639          0.00699     -0.000605      1.000
+ logN_larval1 mp100 sensitivity space  5000    TRUE  3210       0.00639          0.00699     -0.000602      1.000
+ logN_larval1 mp100 sensitivity  time  1000   FALSE   741       0.00659          0.00708     -0.000489      0.997
+ logN_larval1 mp100 sensitivity  time  1000    TRUE   741       0.00659          0.00709     -0.000501      0.994
+ logN_larval1 mp100 sensitivity  time  5000   FALSE  3218       0.00633          0.00698     -0.000643      1.000
+ logN_larval1 mp100 sensitivity  time  5000    TRUE  3216       0.00633          0.00696     -0.000633      1.000
+  logN_adult1 mp050 sensitivity space  1000   FALSE   731       0.00666          0.00735     -0.000688      1.000
+  logN_adult1 mp050 sensitivity space  1000    TRUE   731       0.00666          0.00735     -0.000692      0.999
+  logN_adult1 mp050 sensitivity space  5000   FALSE  3166       0.00679          0.00725     -0.000465      1.000
+  logN_adult1 mp050 sensitivity space  5000    TRUE  3165       0.00679          0.00726     -0.000469      1.000
+  logN_adult1 mp050 sensitivity  time  1000   FALSE   730       0.00665          0.00734     -0.000691      1.000
+  logN_adult1 mp050 sensitivity  time  1000    TRUE   730       0.00665          0.00733     -0.000684      0.999
+  logN_adult1 mp050 sensitivity  time  5000   FALSE  3168       0.00672          0.00724     -0.000518      1.000
+  logN_adult1 mp050 sensitivity  time  5000    TRUE  3167       0.00671          0.00723     -0.000518      1.000
+  logN_adult1 mp100 sensitivity space  1000   FALSE   735       0.00665          0.00709     -0.000433      0.990
+  logN_adult1 mp100 sensitivity space  1000    TRUE   735       0.00665          0.00707     -0.000417      0.984
+  logN_adult1 mp100 sensitivity space  5000   FALSE  3199       0.00651          0.00700     -0.000497      1.000
+  logN_adult1 mp100 sensitivity space  5000    TRUE  3198       0.00651          0.00700     -0.000497      1.000
+  logN_adult1 mp100 sensitivity  time  1000   FALSE   734       0.00658          0.00705     -0.000474      0.993
+  logN_adult1 mp100 sensitivity  time  1000    TRUE   734       0.00658          0.00707     -0.000488      0.996
+  logN_adult1 mp100 sensitivity  time  5000   FALSE  3199       0.00649          0.00699     -0.000497      1.000
+  logN_adult1 mp100 sensitivity  time  5000    TRUE  3198       0.00649          0.00699     -0.000492      1.000
+
+== Secondary statistics (reported, not used for support)
+    covariate   tag   set top_n exclude tdr_diff tdr_p np_pi_lead np_pi_control np_pi_p np_d_lead np_d_control np_d_p
+ logN_larval1 mp075 space  1000   FALSE -0.00462 0.676       65.7          67.0   0.824      63.4         62.0  0.153
+ logN_larval1 mp075 space  1000    TRUE -0.00573 0.719       65.6          67.1   0.829      63.6         62.0  0.146
+ logN_larval1 mp075 space  5000   FALSE -0.01840 1.000       63.6          66.6   1.000      60.9         61.2  0.684
+ logN_larval1 mp075 space  5000    TRUE -0.01830 1.000       63.6          66.6   1.000      60.9         61.2  0.689
+ logN_larval1 mp075  time  1000   FALSE -0.00445 0.703       66.3          67.5   0.740      65.0         63.1  0.122
+ logN_larval1 mp075  time  1000    TRUE -0.00456 0.694       66.3          67.4   0.762      64.9         63.1  0.138
+ logN_larval1 mp075  time  5000   FALSE -0.01530 1.000       63.5          66.9   1.000      61.8         62.4  0.787
+ logN_larval1 mp075  time  5000    TRUE -0.01530 1.000       63.5          67.0   1.000      61.8         62.3  0.752
+  logN_adult1 mp075 space  1000   FALSE -0.01660 0.944       65.0          67.4   0.938      58.5         62.1  0.991
+  logN_adult1 mp075 space  1000    TRUE -0.01640 0.933       65.0          67.2   0.923      58.5         61.9  0.989
+  logN_adult1 mp075 space  5000   FALSE -0.01640 0.999       64.5          66.5   0.998      60.5         61.2  0.900
+  logN_adult1 mp075 space  5000    TRUE -0.01680 0.999       64.5          66.6   0.999      60.5         61.3  0.917
+  logN_adult1 mp075  time  1000   FALSE -0.01640 0.962       63.6          67.7   0.995      61.4         63.1  0.879
+  logN_adult1 mp075  time  1000    TRUE -0.01650 0.971       63.6          67.7   0.998      61.4         63.2  0.914
+  logN_adult1 mp075  time  5000   FALSE -0.01290 0.999       64.0          66.9   1.000      61.5         62.4  0.909
+  logN_adult1 mp075  time  5000    TRUE -0.01290 1.000       64.0          66.8   1.000      61.5         62.4  0.906
+       cohort mp075 space  1000   FALSE -0.03680 0.999       63.2          67.3   0.992      59.9         62.1  0.941
+       cohort mp075 space  1000    TRUE -0.03660 1.000       63.2          67.4   0.996      59.9         62.2  0.932
+       cohort mp075 space  5000   FALSE -0.03500 1.000       62.0          66.7   1.000      58.5         61.3  1.000
+       cohort mp075 space  5000    TRUE -0.03520 1.000       62.0          66.7   1.000      58.5         61.3  1.000
+       cohort mp075  time  1000   FALSE -0.02250 0.987       63.6          67.7   0.990      61.0         63.4  0.935
+       cohort mp075  time  1000    TRUE -0.02240 0.993       63.6          67.8   0.992      61.0         63.4  0.944
+       cohort mp075  time  5000   FALSE -0.02750 1.000       62.5          67.0   1.000      59.5         62.5  1.000
+       cohort mp075  time  5000    TRUE -0.02700 1.000       62.5          67.0   1.000      59.5         62.5  1.000
+ logN_larval1 mp050 space  1000   FALSE -0.01860 0.961       64.8          67.5   0.965      62.1         61.7  0.390
+ logN_larval1 mp050 space  1000    TRUE -0.01780 0.959       64.8          67.5   0.963      62.3         61.6  0.321
+ logN_larval1 mp050 space  5000   FALSE -0.02050 1.000       64.2          66.6   0.999      60.5         61.0  0.807
+ logN_larval1 mp050 space  5000    TRUE -0.02080 1.000       64.2          66.6   1.000      60.5         61.1  0.795
+ logN_larval1 mp050  time  1000   FALSE -0.00934 0.843       64.6          67.9   0.978      64.1         62.9  0.211
+ logN_larval1 mp050  time  1000    TRUE -0.00919 0.866       64.6          67.9   0.982      64.1         62.9  0.223
+ logN_larval1 mp050  time  5000   FALSE -0.01340 0.999       64.1          67.0   1.000      61.3         62.1  0.894
+ logN_larval1 mp050  time  5000    TRUE -0.01390 0.999       64.2          67.0   1.000      61.3         62.2  0.898
+ logN_larval1 mp100 space  1000   FALSE -0.01460 0.903       63.7          66.6   0.966      62.3         62.2  0.474
+ logN_larval1 mp100 space  1000    TRUE -0.01460 0.915       63.7          66.6   0.975      62.3         62.3  0.493
+ logN_larval1 mp100 space  5000   FALSE -0.02060 1.000       62.8          65.8   1.000      61.2         61.3  0.604
+ logN_larval1 mp100 space  5000    TRUE -0.02010 1.000       62.8          65.7   1.000      61.2         61.3  0.562
+ logN_larval1 mp100  time  1000   FALSE -0.01150 0.912       63.6          66.9   0.972      64.4         63.8  0.335
+ logN_larval1 mp100  time  1000    TRUE -0.01160 0.916       63.6          67.0   0.976      64.4         63.7  0.332
+ logN_larval1 mp100  time  5000   FALSE -0.01770 1.000       63.0          65.9   1.000      62.5         62.6  0.596
+ logN_larval1 mp100  time  5000    TRUE -0.01720 1.000       63.0          65.9   1.000      62.5         62.6  0.606
+  logN_adult1 mp050 space  1000   FALSE -0.01650 0.952       65.8          67.3   0.852      59.4         62.2  0.971
+  logN_adult1 mp050 space  1000    TRUE -0.01660 0.947       65.8          67.3   0.844      59.4         62.2  0.973
+  logN_adult1 mp050 space  5000   FALSE -0.01760 1.000       64.7          66.7   0.999      59.9         61.3  0.985
+  logN_adult1 mp050 space  5000    TRUE -0.01790 0.999       64.7          66.6   0.995      59.9         61.3  0.981
+  logN_adult1 mp050  time  1000   FALSE -0.02110 0.986       64.8          67.7   0.967      61.6         63.2  0.869
+  logN_adult1 mp050  time  1000    TRUE -0.02090 0.991       64.8          67.7   0.970      61.6         63.2  0.840
+  logN_adult1 mp050  time  5000   FALSE -0.01430 0.996       64.3          67.0   1.000      60.7         62.3  0.989
+  logN_adult1 mp050  time  5000    TRUE -0.01440 0.999       64.3          67.0   1.000      60.7         62.4  0.991
+  logN_adult1 mp100 space  1000   FALSE -0.01410 0.919       66.1          66.4   0.604      60.3         62.3  0.911
+  logN_adult1 mp100 space  1000    TRUE -0.01480 0.921       66.1          66.4   0.579      60.3         62.3  0.915
+  logN_adult1 mp100 space  5000   FALSE -0.02390 1.000       63.3          65.8   0.998      59.7         61.5  0.997
+  logN_adult1 mp100 space  5000    TRUE -0.02370 1.000       63.3          65.8   0.999      59.7         61.6  0.994
+  logN_adult1 mp100  time  1000   FALSE -0.00957 0.873       65.4          66.7   0.778      61.7         63.5  0.889
+  logN_adult1 mp100  time  1000    TRUE -0.00989 0.870       65.4          66.7   0.795      61.7         63.6  0.923
+  logN_adult1 mp100  time  5000   FALSE -0.01750 1.000       63.3          66.0   1.000      60.8         62.9  1.000
+  logN_adult1 mp100  time  5000    TRUE -0.01730 1.000       63.3          66.1   1.000      60.8         63.0  0.999
