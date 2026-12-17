@@ -28,7 +28,10 @@ these genes, so the test must not rest on them (section 4).
 - Orthologs: one-way best BLASTP hits, e ≤ 1e-10
   (`_data/sexsel-orthologs.csv`; `_R/sexsel-design.md`, section 2),
   mapped from UniProt to FlyBase genes (FBgn) with FlyBase FB2026_03
-  `fbgn_NAseq_Uniprot` (lowest FBgn where several, as before).
+  `fbgn_NAseq_Uniprot` (lowest FBgn where several, as before), falling
+  back to the fly gene's current FlyBase symbol (`fb_synonym`) where the
+  UniProt entry isn't in that table (227 genes, Neto among them; rule
+  added 2026-12-17 for `_R/top10-category-check.R`).
 - GO: FlyBase FB2026_03 `gene_association.fb`
   (`~/_data/flybase/gene_association_fb_2026_03.gaf.gz`, downloaded
   2026-12-17, owner approved). Annotations with a `NOT` qualifier or
@@ -36,7 +39,7 @@ these genes, so the test must not rest on them (section 4).
   term is extended to its ancestors with GO.db 3.23.1, so a gene is in a
   set if any of its terms is the set's term or a descendant of it.
 - Background: *T. gracilentus* genes with a fly best hit that has at
-  least one GO annotation (9,969 genes) and at least one SNP in its
+  least one GO annotation (10,186 genes) and at least one SNP in its
   window. Genes without a hit or without GO are in no set and not in
   the background.
 
@@ -47,13 +50,12 @@ the SNP requirement and the exclusion of section 4).
 
 | Set | GO terms | Genes |
 |---|---|---|
-| Neural (primary) | nervous system development (GO:0007399) or synapse (GO:0045202) | 1,524 |
-| Cytoskeletal (primary) | cytoskeleton organization (GO:0007010) or microtubule-based process (GO:0007017) | 796 |
-| Control | RNA splicing (GO:0008380) | 283 |
+| Neural (primary) | nervous system development (GO:0007399) or synapse (GO:0045202) | 1,583 |
+| Cytoskeletal (primary) | cytoskeleton organization (GO:0007010) or microtubule-based process (GO:0007017) | 819 |
+| Control | RNA splicing (GO:0008380) | 289 |
 
-The four component terms are reported too (1,309, 386, 694, and 489
-genes), but only the two primary sets count toward support. Neural and
-cytoskeletal share 315 genes. The control set has no predicted link to
+The four component terms are reported too, but only the two primary sets count toward support. Neural and
+cytoskeletal share 328 genes. The control set has no predicted link to
 abundance; it shows whether any well-annotated category of this size
 looks enriched (in the sexual-selection test, both male- and
 female-fertility genes came out borderline enriched).
@@ -90,7 +92,7 @@ with the sets above.
   gene.
 - Primary score, sparse (owner, 2026-12-17: the signal may be in a few
   genes): the number of set genes among the top 1% of background genes,
-  ranked by −log10(minimum `p_emp`) in the window (~100 genes; about 15
+  ranked by −log10(minimum `p_emp`) in the window (~100 genes; about 16
   neural and 8 cytoskeletal genes expected by their share of the
   background). The 1% cutoff is fixed; 0.5% and 2% are reported as
   sensitivity, not used for support.
