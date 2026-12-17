@@ -72,6 +72,20 @@
       `pool-qc-extra/`, `nonsn-checks/`, `baypass-beta/`, 3 SNAPE
       archives).
 
+- [ ] **Starvation / consumer-resource genes near the top
+      `logN_larval1` SNPs? (owner, 2026-12-17; open).** The 10 genes
+      nearest the top regions (`_data/baypass-env-top-genes.csv`) have no
+      starvation, feeding, or metabolic phenotype in FlyBase FB2026_03;
+      most are neural or cytoskeletal (Dhc1, kat-60L1, Cyfip, Neto). The
+      one lead, kat-60L1's "fat cell" and "abnormal size" records, comes
+      from microtubule organization around larval fat-body nuclei
+      (Sun et al. 2019, Dev. Cell 49:731; nuclear size and position) and
+      the size of the mechanotransduction organelle in sensory cilia
+      (Sun et al. 2021, J. Cell Biol. 220:e202004184); PDFs in `_refs/`.
+      Neither is about nutrition or starvation. Owner doubts a gene-set
+      mean-shift test fits (the signal may be in one or a few genes);
+      options for a sparse-signal test under discussion.
+
 - [ ] **Auditory / swarm-detection gene-set test (owner, 2026-12-04: next
       item, not started yet).** Prompted by Dhc1's FlyBase auditory
       phenotypes (Johnston's organ, chordotonal neurons; male midges find
