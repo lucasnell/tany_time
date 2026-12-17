@@ -100,6 +100,16 @@
       top-1% (sparse) score primary, shift secondary (owner,
       2026-12-17); `logN_larval1` primary, `logN_adult1` for comparison;
       support at p <= 0.025. Not run.
+      Owner's question instead (2026-12-17): how likely is the count of
+      neural / cytoskeletal genes among the 10 top regions' genes by
+      chance? `_R/top10-category-check.R` → `_data/top10-category-check.txt`:
+      4 of 10 regions have a neural or cytoskeletal gene (Dhc1, kat-60L1,
+      Cyfip, Neto); expected 1.43 for random genes (P = 0.042) but 2.07
+      under 2,000 circular permutations, which keep top regions' bias
+      toward genes with many SNPs (P = 0.125). Cytoskeletal alone: 3 of
+      10, P = 0.031 (permutation); neural alone 3, P = 0.21; control
+      (RNA splicing) 0. Optimistic: the categories were named after
+      seeing these genes.
 
 - [ ] **Auditory / swarm-detection gene-set test (owner, 2026-12-04: next
       item, not started yet).** Prompted by Dhc1's FlyBase auditory

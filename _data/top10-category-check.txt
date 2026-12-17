@@ -1,0 +1,35 @@
+Neural and cytoskeletal genes among the genes of the 10 top logN_larval1 regions:
+how often by chance? (_R/top10-category-check.R)
+
+Caution: the categories were named after seeing these genes, so these probabilities are
+optimistic; they don't count the other categories that could have been noticed instead.
+
+T. gracilentus genes: 14548 ; with a fly best hit: 10779 (FBgn via UniProt 10508 , via symbol 227 ); with GO: 10186
+Set sizes (T. gracilentus genes): neural 1583; cyto 819; control 289; neural_or_cyto 2074
+
+Genes of the 10 top regions and their sets:
+ rank           tg_gene dmel_gene     via has_go neural  cyto control
+    1  CONTIG39-_g_7105      Dhc1 uniprot   TRUE  FALSE  TRUE   FALSE
+    2 CONTIG40-_g_12788    CG7365 uniprot   TRUE  FALSE FALSE   FALSE
+    3  CONTIG39-_g_6665  kat-60L1 uniprot   TRUE   TRUE  TRUE   FALSE
+    4 CONTIG11+_g_10604     Cyfip uniprot   TRUE   TRUE  TRUE   FALSE
+    5 CONTIG40-_g_13220      Dsp1 uniprot   TRUE  FALSE FALSE   FALSE
+    6 CONTIG41-_g_11937      Neto  symbol   TRUE   TRUE FALSE   FALSE
+    7 CONTIG45+_g_10228   Hs3st-A uniprot   TRUE  FALSE FALSE   FALSE
+    8 CONTIG41+_g_12426      <NA>    <NA>  FALSE  FALSE FALSE   FALSE
+    9 CONTIG40+_g_13023    CG7248 uniprot   TRUE  FALSE FALSE   FALSE
+   10  CONTIG20-_g_4880      Saft uniprot   TRUE  FALSE FALSE   FALSE
+
+Regions (of 10) with a set gene: observed, expected, and P(as many or more)
+random genes: hypergeometric; permutation: 2000 circular shifts of the SNP statistics
+            set observed expected_random p_random expected_perm p_perm
+         neural        3            1.09   0.0861          1.65 0.2110
+           cyto        3            0.56   0.0158          0.73 0.0305
+        control        0            0.20   1.0000          0.15 1.0000
+ neural_or_cyto        4            1.43   0.0423          2.07 0.1250
+
+Permutation distribution (regions with a set gene: share of permutations)
+  neural          0: 0.157  1: 0.330  2: 0.303  3: 0.145  4: 0.054  5: 0.009  6: 0.001  7: 0.001
+  cyto            0: 0.458  1: 0.389  2: 0.123  3: 0.028  4: 0.003
+  control         0: 0.856  1: 0.137  2: 0.008
+  neural_or_cyto  0: 0.096  1: 0.256  2: 0.303  3: 0.221  4: 0.086  5: 0.032  6: 0.006  7: 0.001
