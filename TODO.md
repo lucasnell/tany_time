@@ -1755,6 +1755,17 @@ Follow `_bash/RERUN-CHECKLIST.md`.
       Ne is low (low diversity), so such regions reach high BFs more
       often. Spatial and SN pools' window θ_π correlate 0.984, so the
       two pool sets aren't independent in practice.
+      Follow-up (owner, 2026-12-17; descriptive): `_R/balsel-bf-gradient.R`
+      → `_data/balsel-bf-gradient.txt`, all 943,757 SNPs, 5
+      single-generation covariates. No graded relationship: the share
+      of SNPs >= 20 dB is flat across θ_π deciles (except the most
+      diverse decile for logN_larval1, 0.031% vs. ~0.06%); within
+      frequency x depth strata, Spearman ρ(θ_π, BF) is -0.005 to -0.008
+      for every covariate, negative in 60-71% of strata. So a very weak
+      negative association, the same for temperature, δ13C, and cohort
+      as for abundance: general (linked selection or the single-Ω
+      artifact), not specific to abundance, and too weak to drive the
+      high-BF tail.
 
 ## Housekeeping
 

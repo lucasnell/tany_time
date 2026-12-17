@@ -99,6 +99,8 @@ windows around top SNPs vs. matched controls) wasn't supported: the top
 SNPs' windows are 4-9% *less* diverse in every analysis
 (`_data/balsel-test.txt`), which fits linked selection or BayPass's single
 Ω understating drift where local Ne is low; the test can't tell which.
+Across all SNPs the association of diversity with BF is very weak and the
+same for every covariate (ρ -0.005 to -0.008; `_data/balsel-bf-gradient.txt`).
 Planned (owner, 2026-12-11; `_R/timeseries-design.md`): a Stan model in
 which each SNP's logit frequency follows the cumulative sum of a
 covariate (constant selection coefficient), with a per-SNP trend, Ne

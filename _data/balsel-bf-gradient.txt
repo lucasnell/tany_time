@@ -1,0 +1,32 @@
+BayPass BF vs. local diversity, all SNPs (_R/balsel-bf-gradient.R; descriptive, chosen after
+_data/balsel-test.txt)
+
+SNPs: mp075, relative depth >= 0.5, with 1-kb window theta_pi in the 18 spatial pools: 943757
+No p-values: SNPs are linked and clustered.
+
+== 1. Share of SNPs with median BF >= 20 dB (%) by decile of window theta_pi (1 = least diverse)
+    covariate    d1    d2    d3    d4    d5    d6    d7    d8    d9   d10 ratio_d1_d10
+ logN_larval1 0.057 0.060 0.071 0.064 0.053 0.064 0.058 0.068 0.057 0.031        1.860
+  logN_adult1 0.020 0.030 0.028 0.031 0.016 0.015 0.017 0.024 0.028 0.039        0.514
+      wtemp_1 0.065 0.063 0.056 0.073 0.063 0.068 0.072 0.060 0.039 0.066        0.984
+       d13C_1 0.019 0.026 0.015 0.023 0.032 0.033 0.047 0.042 0.037 0.020        0.947
+       cohort 0.058 0.052 0.048 0.031 0.042 0.052 0.049 0.053 0.045 0.038        1.530
+
+Median theta_pi per decile: 0.0025 0.00385 0.00487 0.00584 0.00683 0.00795 0.00927 0.011 0.0136 0.0192
+
+99.9th percentile of median BF (dB) by decile
+    covariate   d1   d2   d3   d4   d5   d6   d7   d8   d9  d10
+ logN_larval1 18.1 18.0 18.3 18.5 17.8 18.3 18.1 18.4 17.8 16.5
+  logN_adult1 14.0 15.1 14.6 13.8 14.2 14.3 13.8 13.9 14.0 15.3
+      wtemp_1 18.0 18.3 17.7 18.3 17.9 18.2 18.7 17.8 17.0 18.4
+       d13C_1 14.4 14.7 14.1 14.7 15.3 14.5 16.4 15.6 15.2 14.4
+       cohort 17.6 17.3 17.2 16.0 16.2 17.1 17.0 17.4 16.8 15.3
+
+== 2. Within-stratum Spearman correlation of theta_pi with BF (strata: frequency x depth x
+pools with data, >= 100 SNPs), weighted by SNPs
+    covariate strata   snps rho_weighted strata_negative
+ logN_larval1    160 943757     -0.00847           0.600
+  logN_adult1    160 943757     -0.00629           0.638
+      wtemp_1    160 943757     -0.00791           0.712
+       d13C_1    160 943757     -0.00508           0.619
+       cohort    160 943757     -0.00679           0.675
