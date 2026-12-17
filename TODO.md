@@ -1734,10 +1734,12 @@ Follow `_bash/RERUN-CHECKLIST.md`.
 - [ ] Time-series analysis for balancing selection — after 1–6.
       Design note (owner, 2026-12-17; draft for review):
       `_R/balsel-design.md`: are the top `logN_larval1` SNPs (1,000 by
-      median BF) in 10-kb windows with higher π or Tajima's D (npstat,
-      2019 spatial pools primary) than SNPs matched on frequency, depth,
-      and missing data? Bergland et al. 2014 as the model; support at
-      p <= 0.025. Local only; needs the data drive. Not run.
+      median BF) in regions of higher θ_π (1-kb windows centred on each
+      SNP, ± 500 bp, owner, 2026-12-17; from SNAPE counts, 2019 spatial
+      pools primary) than SNPs matched on frequency, depth, and missing
+      data? Bergland et al. 2014 as the model; one primary test at
+      p <= 0.05; Tajima-type ratio and npstat 10-kb windows secondary.
+      Local only; needs the data drive. Not run.
 
 ## Housekeeping
 
