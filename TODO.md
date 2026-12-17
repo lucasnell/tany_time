@@ -97,8 +97,9 @@
       `_R/neurocyto-design.md` (2026-12-17, draft for owner review):
       neural (1,524 genes) and cytoskeletal (796) sets from FlyBase GO,
       RNA splicing (283) as control; prompting regions excluded; shift
-      and top-1% scores; `logN_larval1` primary, `logN_adult1` for
-      comparison; support at p <= 0.0125. Not run.
+      top-1% (sparse) score primary, shift secondary (owner,
+      2026-12-17); `logN_larval1` primary, `logN_adult1` for comparison;
+      support at p <= 0.025. Not run.
 
 - [ ] **Auditory / swarm-detection gene-set test (owner, 2026-12-04: next
       item, not started yet).** Prompted by Dhc1's FlyBase auditory

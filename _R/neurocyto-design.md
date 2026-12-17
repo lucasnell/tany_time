@@ -73,6 +73,11 @@ were already seen, still favours these categories. The prompting genes
 would otherwise make the sets look enriched by construction. The test
 with them included is reported alongside, labelled as not independent.
 
+Limit of the sparse score with this exclusion: it can detect further
+strong genes in a category, not confirm the ones already seen. If the
+pattern is only the prompting genes themselves, the test will find
+nothing, and it can't tell that case from no pattern.
+
 ## 5. Test
 
 Reuses `_R/sexsel-geneset-test.R` (`_R/sexsel-design.md`, section 5),
@@ -83,12 +88,15 @@ with the sets above.
   < 0.5 already dropped).
 - Gene window: gene ± 2 kb; transcripts with the same `geneID` form one
   gene.
-- Two scores per set, both primary:
-  - Shift: mean over set genes of the gene score, mean −log10(`p_emp`)
-    of the window's SNPs; enrichment = set mean / background mean.
-  - Sparse (a few strong genes; owner, 2026-12-17): the number of set
-    genes among the top 1% of background genes, ranked by
-    −log10(minimum `p_emp`) in the window.
+- Primary score, sparse (owner, 2026-12-17: the signal may be in a few
+  genes): the number of set genes among the top 1% of background genes,
+  ranked by −log10(minimum `p_emp`) in the window (~100 genes; about 15
+  neural and 8 cytoskeletal genes expected by their share of the
+  background). The 1% cutoff is fixed; 0.5% and 2% are reported as
+  sensitivity, not used for support.
+- Secondary score, shift: mean over set genes of the gene score, mean
+  −log10(`p_emp`) of the window's SNPs; enrichment = set mean /
+  background mean. Reported, not used for support.
 - Null: 10,000 circular permutations per run: the run's SNP statistics
   are shifted along the concatenated contigs by a random offset, with
   gene windows fixed. This keeps linkage, SNP density, and SNPs per
@@ -104,11 +112,11 @@ with the sets above.
 
 ## 6. What counts as support
 
-Fixed before running. With 2 primary sets × 2 scores, a primary result
-counts at permutation p ≤ 0.0125 (0.05 / 4).
+Fixed before running. With 2 primary sets and the sparse score only, a
+primary result counts at permutation p ≤ 0.025 (0.05 / 2).
 
-- Support for a pattern: neural or cytoskeletal set, either score, with
-  the prompting genes excluded, p ≤ 0.0125 (median over subsamples) for
+- Support for a pattern: neural or cytoskeletal set, sparse score, with
+  the prompting genes excluded, p ≤ 0.025 (median over subsamples) for
   `logN_larval1` in at least 2 of the 3 settings, and the control set not
   meeting the same rule.
 - Control set also enriched: the result reflects a general bias of
