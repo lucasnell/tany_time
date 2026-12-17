@@ -85,6 +85,15 @@
       Neither is about nutrition or starvation. Owner doubts a gene-set
       mean-shift test fits (the signal may be in one or a few genes);
       options for a sparse-signal test under discussion.
+      Owner (2026-12-17): consider a gene-set test for neural and/or
+      cytoskeletal genes, to see whether the top genes form a pattern.
+      The local T. gracilentus GO annotation (eggNOG,
+      `~/_data/midgenomes/go-terms/Tgraci_go-terms.tsv`) is too sparse
+      for it: 6,414 of 14,548 genes, ~3 terms each, mostly molecular
+      function; Dhc1 has none; propagated with GO.db 3.23.1, "nervous
+      system development" covers 41 genes. FlyBase GO annotations via
+      the one-way best hits (`_data/sexsel-orthologs.csv`) would be
+      needed (download pending owner approval). Design open.
 
 - [ ] **Auditory / swarm-detection gene-set test (owner, 2026-12-04: next
       item, not started yet).** Prompted by Dhc1's FlyBase auditory
