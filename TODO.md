@@ -1732,6 +1732,12 @@ Follow `_bash/RERUN-CHECKLIST.md`.
 - [ ] Check `n_eff` formula in `make-time-series-data.R` against Feder et al.
       2012 (one reviewer questioned the denominator).
 - [ ] Time-series analysis for balancing selection — after 1–6.
+      Design note (owner, 2026-12-17; draft for review):
+      `_R/balsel-design.md`: are the top `logN_larval1` SNPs (1,000 by
+      median BF) in 10-kb windows with higher π or Tajima's D (npstat,
+      2019 spatial pools primary) than SNPs matched on frequency, depth,
+      and missing data? Bergland et al. 2014 as the model; support at
+      p <= 0.025. Local only; needs the data drive. Not run.
 
 ## Housekeeping
 
