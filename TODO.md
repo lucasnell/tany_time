@@ -103,6 +103,14 @@
         generations > 78,000 (mp050; `_data/ne-bound.csv`).
       - All talk figures are written as SVG (and PDF) (owner, 2026-12-18).
 
+- [ ] **Microbes and parasites before midge declines (owner,
+      2026-12-18; exploratory).** Design note `_R/kraken-crash-design.md`
+      (draft for review): 21 QC-passed pools; outcome change in
+      log(1 + N) (SN + KS) from t to t + 1, conditioning on log(1 + N)_t
+      (the cycle); 9 primary groups (SILVA parasite groups, Wolbachia,
+      Spiroplasma, viruses) plus an exploratory genus scan; Freedman–Lane
+      permutation; figures for taxa near significance (owner). Not run.
+
 - [ ] **Starvation / consumer-resource genes near the top
       `logN_larval1` SNPs? (owner, 2026-12-17; open).** The 10 genes
       nearest the top regions (`_data/baypass-env-top-genes.csv`) have no
