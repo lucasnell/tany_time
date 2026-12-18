@@ -742,7 +742,8 @@ the submit server, in each step's folder, after `git pull`.
       `./check-step.sh 02-allele-freqs/04-combine-syncs-time21` (21 pools).
 - [ ] **N2.** (Changed 2026-12-18: the abundance file now comes with
       the job from `_data/`, so the staging sample-info tar is unchanged
-      and no upload is needed.) From
+      and no upload is needed. Submitted 2026-12-18 as cluster 12859089,
+      owner.) From
       `03-select-time/`: `condor_submit InfoFile=baypass_inputs_n21_info.txt
       00-baypass-inputs.sub`. Check with
       `INPUTS_INFO=baypass_inputs_n21_info.txt ./check-step.sh 03-select-time/00-baypass-inputs`.
