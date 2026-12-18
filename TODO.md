@@ -1111,6 +1111,9 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         flye/NECAT/NextDenovo/SMARTdenovo assemblies are built from that
         same individual's nanopore reads (owner, 2026-12-01), so they add
         no other individuals).
+        Split-read / discordant-pair calls (option 3): design draft
+        `_R/sv-design.md` (2026-12-18; remap without `-M`, merging, or
+        MAPQ filter, then Delly); not started, owner undecided.
         Option 1, copy number from read depth (owner, 2026-12-01;
         `_R/cnv-depth-screen.R` → `_data/cnv-depth-screen.{txt,csv}`): 1-kb
         windows, depth normalized per pool and GC-corrected, Pearson r with
