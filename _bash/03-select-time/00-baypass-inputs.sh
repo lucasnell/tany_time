@@ -10,7 +10,7 @@
 #'     && cd _data \
 #'     && export SAMP_DIR=tany-sample-info \
 #'     && mkdir ${SAMP_DIR} \
-#'     && cp full-sample-info.csv tany-abundances.csv tany-abundances-snks.csv ./${SAMP_DIR}/ \
+#'     && cp full-sample-info.csv tany-abundances.csv ./${SAMP_DIR}/ \
 #'     && tar -cz --no-xattrs --exclude ".*" -f ${SAMP_DIR}.tar.gz ${SAMP_DIR} \
 #'     && scp ${SAMP_DIR}.tar.gz transfer.chtc:/staging/l/lnell/
 #'
@@ -44,7 +44,8 @@ export MIN_PROP_POOLS=$2
 #'    `count_masked_time` with SN abundance (`tany-abundances.csv`);
 #'    `time21` = the 21 pools of `count_masked_time21`
 #'    (`02-allele-freqs/04-combine-syncs-time21.sub`) with SN + KS
-#'    abundance (`tany-abundances-snks.csv`; owner, 2026-12-16). Give a
+#'    abundance (`tany-abundances-snks.csv`, transferred with the job
+#'    from `_data/`; owner, 2026-12-16). Give a
 #'    tag of its own (e.g. `mp075n21`), since outputs are named by tag.
 export POOL_SET=${3:-time}
 if [[ "${POOL_SET}" == "time21" ]]; then
@@ -87,9 +88,19 @@ cd ${OUT_DIR}
 tar -xzf ${DATA_TAR_FULL_PATH} -C ./
 check_exit_status "cp, extract sample info tar" $?
 cd $(basename ${DATA_TAR_FULL_PATH%.tar.gz})
-mv ${SAMPLE_INFO} ${ABUNDANCES} ../
+mv ${SAMPLE_INFO} ../
+if [[ "${POOL_SET}" == "time" ]]; then
+    mv ${ABUNDANCES} ../
+fi
 cd ..
 rm -r $(basename ${DATA_TAR_FULL_PATH%.tar.gz})
+#' The 21-pool set's abundance file comes with the job from the repo
+#' (`00-baypass-inputs.sub`), not from the staging tar (2026-12-18: the
+#' transfer node was down, and this leaves the staging tar unchanged).
+if [[ "${POOL_SET}" == "time21" ]]; then
+    mv ../${ABUNDANCES} ./
+    check_exit_status "abundance file for time21" $?
+fi
 
 
 # Files containing counts and info:

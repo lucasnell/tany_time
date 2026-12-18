@@ -14,7 +14,8 @@ arguments = $(MpTag) $(MinProp) $(PoolSet)
 batch_name = "baypass-inputs"
 
 should_transfer_files = YES
-transfer_input_files = ../bin
+# SN + KS abundance for the 21-pool set (unused by the `time` set):
+transfer_input_files = ../bin, ../../_data/tany-abundances-snks.csv
 when_to_transfer_output = ON_EXIT
 requirements = (HasCHTCStaging == true)
 
@@ -28,6 +29,5 @@ request_disk = 20GB
 #' `baypass_inputs_info.txt` (tag,min_prop_pools,pool_set) is written by
 #' `_R/make-job-lists.R`; the 21-pool set (owner, 2026-12-16) is submitted
 #' with `condor_submit InfoFile=baypass_inputs_n21_info.txt 00-baypass-inputs.sub`
-#' after `02-allele-freqs/04-combine-syncs-time21.sub` and after uploading
-#' the sample-info tar with `tany-abundances-snks.csv` (script header).
+#' after `02-allele-freqs/04-combine-syncs-time21.sub`.
 queue MpTag,MinProp,PoolSet from $(InfoFile:baypass_inputs_info.txt)
