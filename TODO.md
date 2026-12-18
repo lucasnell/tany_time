@@ -65,10 +65,8 @@
       outside the model, e.g. the pairwise estimate of
       `_R/ne-model-check.R` re-estimated per simulated replicate, or
       stage-1 uncertainty carried into the null; not chosen). Not
-      before the January 2027 talk. Still pending: `git pull` in
-      `/home/lnell/tany_time` once CHTC is back from its OS upgrade
-      (down 2026-12-16); sync LAN_4TB_SSD to
-      lan_images4 (`tsim/`, `abc/sims/` older outputs,
+      before the January 2027 talk. Still pending: sync LAN_4TB_SSD to
+      lan_images4 (`balsel/`, `tsim/`, `abc/sims/` older outputs,
       `pool-qc-extra/`, `nonsn-checks/`, `baypass-beta/`, 3 SNAPE
       archives).
 
@@ -1549,8 +1547,9 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         `mp075n21`; `_bash/RERUN-CHECKLIST.md`, section N): 21-pool mode
         of `04-combine-syncs`, pool set `time21` in `00-baypass-inputs`
         (pool-name parsing for any site, tested locally on toy counts),
-        job lists, covariate files (`_R/baypass-covariates-n21.R`). Waits
-        for CHTC (down for an OS upgrade). Other users of
+        job lists, covariate files (`_R/baypass-covariates-n21.R`). Running
+        since 2026-12-17 (`_bash/RERUN-CHECKLIST.md`, section N: N1 and N2
+        passed, N3 submitted 2026-12-18). Other users of
         `tany-abundances.csv` not switched. Users of
         `tany-abundances.csv`: `baypass-covariates.R` (all BayPass
         covariate runs, SNPs and indels), `ne-model-check.R`,

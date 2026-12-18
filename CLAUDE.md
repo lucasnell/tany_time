@@ -69,8 +69,12 @@ Planned (owner, 2026-12-16; `_bash/RERUN-CHECKLIST.md`, section N): BayPass
 on 21 pools (17 SN + H-1-11, H-1-06, KS-1-77, KS-1-11) with SN + KS
 abundance, larval (t) and adult (t − 1) abundance covariates only, tag
 `mp075n21`; SNPs first, then indels; the SN-only results stay as the
-fallback for the January 2027 talk. Prepared; waits for CHTC (down for an
-OS upgrade, 2026-12-16).
+fallback for the January 2027 talk. Running: combine (N1) and inputs
+(N2) passed 2026-12-18 (962,809 SNPs); the 3 Ω jobs (N3, cluster
+12859117) were submitted 2026-12-18, ~27-36 h each.
+A test of whether parasite or microbe reads (Kraken2) predict the next
+generation's change in abundance, given current abundance, found nothing
+(`_R/kraken-crash-design.md`, `_data/kraken-crash.txt`, 2026-12-18).
 The ABC test of crashes vs. immigration (`_R/abc-design.md`; main run
 2026-11-23) supports immigration by the design's rule, but only through an
 excess of rare alleles that a pre-1977 expansion could also explain. The
