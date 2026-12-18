@@ -101,6 +101,12 @@ SNPs' windows are 4-9% *less* diverse in every analysis
 Ω understating drift where local Ne is low; the test can't tell which.
 Across all SNPs the association of diversity with BF is very weak and the
 same for every covariate (ρ -0.005 to -0.008; `_data/balsel-bf-gradient.txt`).
+For the January 2027 talk (2026-12-17, `TODO.md`): effective size over the
+crash generations stayed >= ~9,000 (97.5% bound; `_data/ne-bound.txt`),
+though the data can't place drift in the crashes specifically; figures of
+F_ST vs. distance (`_plots/connectivity-fst.svg`) and the Dhc1 SNP
+(`_plots/dhc1-snp.svg`), and Ne through the crashes (`_plots/ne-crash.svg`); talk
+figures are SVG (owner, 2026-12-18).
 Planned (owner, 2026-12-11; `_R/timeseries-design.md`): a Stan model in
 which each SNP's logit frequency follows the cumulative sum of a
 covariate (constant selection coefficient), with a per-SNP trend, Ne
@@ -215,7 +221,7 @@ See `PROJECT_INDEX.md` for the file map and `TODO.md` for open items.
 - `_R/` — current (2025) local R analysis. Run from the repo root.
 - `_data/` — small inputs and derived datasets. `*.rds`, `*.gz`, and `*.pdf`
   are git-ignored, so derived `.rds` files exist only locally.
-- `_plots/` — figures (git-ignored PDFs).
+- `_plots/` — figures (git-ignored: PDF, SVG, PNG; owner, 2026-12-18). The HTML report pages there are tracked.
 - `_refs/` — reference documents (BayPass v2.31 and v3.1 manuals; git-ignored
   PDFs).
 - `_legacy/` — older analyses (mostly 2020–2022) formerly at the repo root (previous

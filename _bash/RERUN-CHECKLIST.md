@@ -731,7 +731,9 @@ The SN-only results stay as they are (fallback for the January 2027
 talk). All SNP runs (N1-N6) finish before any indel job (N7-N9). Run from
 the submit server, in each step's folder, after `git pull`.
 
-- [ ] **N1.** Check that `/staging/l/lnell/dna/snape/` has
+- [x] **N1.** (Passed `check-step.sh` 2026-12-18: 3.3 h, 21 pools,
+      9,221,240 of 91,827,299 sites written. Submitted 2026-12-17 as cluster 12856352, owner; the four
+      archives were there; staging 846 of 1,000 GB, 8,668 files.) Check that `/staging/l/lnell/dna/snape/` has
       `<pool>_snape.tar` for H-1-11_S9, H-1-06_S42, KS-1-77_S47, and
       KS-1-11_S45 (SNAPE ran on all non-SN pools 2026-10-31). From
       `02-allele-freqs/`: `mkdir -p logs/04-combine-syncs-time21`, then

@@ -160,6 +160,10 @@ are written by `_R/make-job-lists.R`.
 | `myvatn-site-fst.R` | Pairwise F_ST (Hivert et al. 2018, poolfstat) between Mývatn sites in the same generation (2019; H vs. KS 2011), with SN gen 1 vs. 2 and other-lake pairs for scale → `_data/myvatn-site-fst.{csv,txt}` |
 | `myks-19-b-check.R` | Is MyKS-19-B a 7-male pool? Within-pool spectrum vs. pools of 20-80 haplotypes and simulations, mixture fit on 35 pools, divergence profile, DNA yield per male (Box records) → `_data/myks-19-b-check.txt` |
 | `ne-model-check.R` | Does drift between SN pools follow trap abundance (Ne ∝ N + m) or time (constant Ne)? NNLS fits of pairwise divergence → `_data/ne-model-check.txt` (`ABUND=snks`: SN + KS abundance → `_data/ne-model-check-snks.txt`) |
+| `ne-bound-design.md`, `ne-bound.R` | Lower bound on effective size during the crash generations from pairwise divergence (normal vs. crash drift terms, block bootstrap, placebo timing) → `_data/ne-bound.{txt,csv}`, `_data/ne-bound-const.csv` |
+| `plot-connectivity.R` | Talk figure: F_ST between Mývatn sites and Mývatn vs. nearby lakes (2019 pools) → `_plots/connectivity-fst.{pdf,svg}` |
+| `plot-dhc1.R` | Talk figure: the Dhc1 SNP's mapped and raw-read frequencies vs. larval abundance and through time → `_plots/dhc1-snp.{pdf,svg}` |
+| `plot-ne-crash.R` | Talk figure: SN + KS abundance with crash generations shaded, above effective size through the crashes (`_data/ne-bound.csv`) → `_plots/ne-crash.{pdf,svg}` |
 | `cumulative-covariate-check.R` | For a constant-s trajectory model: abundance at t vs. its cumulative sum at the sampled generations, collinearity with time, larval vs. mating timing → `_data/cumulative-covariate-check.txt` |
 | `plot-pool-abundance.R` | SN trap log(1 + N) by generation, 1977-2015, with the 17 SN pools (filled) and the 5 non-SN pools predicted to pass QC (open) → `_plots/pool-abundance.pdf` (`ABUND=snks`: SN + KS, 1977-2023 → `_plots/pool-abundance-snks.pdf`) |
 | `pool-relatedness.R` | Do high-excess pools carry related individuals? Correlation of per-SNP deviations by distance → `_data/pool-relatedness.txt`, `_plots/pool-relatedness.pdf` |

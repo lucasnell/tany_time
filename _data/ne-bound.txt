@@ -1,0 +1,40 @@
+Lower bound on effective size during the crashes (_R/ne-bound.R; design _R/ne-bound-design.md)
+
+Delta_jk = e_j + e_k + b x normal generations + d x crash generations (NNLS); Ne = 1 / (2 x drift
+per generation). Bootstrap: 1000 resamples of 1-Mb blocks; lower bounds are one-sided 97.5%.
+mp050 : SNPs 1019795 ; blocks 118
+mp075 : SNPs 964052 ; blocks 116
+Crash generations (generation t, from 1977 a = 0) by definition:
+  SN + KS < 1,000 (primary): 1997b 1998a 2003a 2003b 2004a 2004b 2005a 2005b 2011a 2011b 2012a 2012b
+  SN + KS < 100: 2004a 2004b 2011b 2012a
+  SN alone < 100: 1998a 2003a 2003b 2004a 2004b 2005a 2005b 2011a 2011b 2012a
+
+== Crash model
+   tag                 crash_def crash_gens_1992_2015 pairs_spanning        d   d_q975 d_zero_share Ne_crash_est
+ mp050 SN + KS < 1,000 (primary)                   12            105 3.49e-05 5.38e-05        0.002        14300
+ mp050             SN + KS < 100                    4             90 9.81e-05 1.57e-04        0.047         5100
+ mp050            SN alone < 100                   10            105 3.67e-05 5.59e-05        0.001        13600
+ mp075 SN + KS < 1,000 (primary)                   12            105 2.87e-05 4.82e-05        0.009        17400
+ mp075             SN + KS < 100                    4             90 7.98e-05 1.39e-04        0.088         6270
+ mp075            SN alone < 100                   10            105 3.03e-05 4.95e-05        0.007        16500
+ Ne_crash_lower b Ne_normal_est Ne_normal_lower
+           9290 0           Inf           77800
+           3180 0           Inf           37600
+           8940 0           Inf           57000
+          10400 0           Inf           51900
+           3590 0           Inf           36700
+          10100 0           Inf           47100
+
+d_zero_share: share of bootstrap fits with d = 0 (no extra drift in crash generations).
+
+== Placebo (added after the first results): crash term on 2000 random sets of the same
+number of generations between the first and last pool; p_sse: share fitting at least as
+well (lower SSE); p_d: share with a crash coefficient at least as large
+   tag  k    obs_d placebo_d_median  obs_sse placebo_sse_median  p_sse   p_d
+ mp050 12 3.49e-05         1.55e-05 3.81e-05           3.85e-05 0.0665 0.376
+ mp075 12 2.87e-05         1.30e-05 3.62e-05           3.65e-05 0.1400 0.396
+
+== Constant-Ne model (no crash term)
+   tag        b   b_q025   b_q975 Ne_est Ne_lower Ne_upper
+ mp050 1.17e-05 4.29e-06 1.94e-05  42700    25700   116000
+ mp075 9.76e-06 2.96e-06 1.72e-05  51200    29000   169000

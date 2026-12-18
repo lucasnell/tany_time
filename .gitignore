@@ -14,6 +14,9 @@ summ_scaffs
 _bash/references/*.fai
 
 *.pdf
+# Figures stay local (owner, 2026-12-18):
+_plots/*.svg
+_plots/*.png
 
 *.rds
 *.xz

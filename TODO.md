@@ -72,6 +72,37 @@
       `pool-qc-extra/`, `nonsn-checks/`, `baypass-beta/`, 3 SNAPE
       archives).
 
+- [ ] **Results for the January 2027 talk (owner, 2026-12-17: wants
+      results to present, estimates rather than more yes/no tests).**
+      - Effective size through the crashes (`_R/ne-bound-design.md`,
+        `_R/ne-bound.R` → `_data/ne-bound.txt`): pairwise divergence
+        fit with drift split into normal and crash generations (SN + KS
+        < 1,000: 12 generations in 1992-2015), 1-Mb block bootstrap.
+        Harmonic-mean Ne over the crash generations: ~14,000 (mp050) to
+        17,000 (mp075), one-sided 97.5% lower bound ~9,300-10,400; over
+        the 4 deepest generations (SN + KS < 100) >= ~3,200-3,600;
+        drift in normal generations estimated at 0 (Ne_normal >=
+        ~37,000-78,000). Placebo (added after the first results): random
+        sets of 12 generations fit almost as well (p 0.07-0.14), so the
+        data don't show that drift is concentrated in the crashes; the
+        result is the bound, i.e. even attributing all drift to the
+        crashes, Ne stayed above ~9,000 while the traps caught
+        <= ~300 midges per generation.
+      - Connectivity figure (`_R/plot-connectivity.R` →
+        `_plots/connectivity-fst.{pdf,svg}`): 2019 pools only; F_ST
+        between Mývatn sites 0.0004-0.0006, Mývatn vs. nearby lakes
+        0.0009 (Svartárvatn, 33 km) to 0.0031 (Víkingavatn, 55 km),
+        rising with distance.
+      - Dhc1 figure (`_R/plot-dhc1.R` → `_plots/dhc1-snp.{pdf,svg}`):
+        frequency vs. larval abundance, mapped r = -0.82, raw reads
+        -0.78 and -0.79; time series beside it.
+      - Ne figure (`_R/plot-ne-crash.R` → `_plots/ne-crash.{pdf,svg}`;
+        owner, 2026-12-18): SN + KS abundance with crash generations
+        shaded and pool generations marked, above Ne (log scale): crash
+        estimate ~14,000 (> 9,300), 4 deepest generations > 3,200, other
+        generations > 78,000 (mp050; `_data/ne-bound.csv`).
+      - All talk figures are written as SVG (and PDF) (owner, 2026-12-18).
+
 - [ ] **Starvation / consumer-resource genes near the top
       `logN_larval1` SNPs? (owner, 2026-12-17; open).** The 10 genes
       nearest the top regions (`_data/baypass-env-top-genes.csv`) have no
