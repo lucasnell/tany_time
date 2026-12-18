@@ -740,7 +740,11 @@ the submit server, in each step's folder, after `git pull`.
       `condor_submit 04-combine-syncs-time21.sub` (one set; the 3-set job
       took 15.9 h). Check with
       `./check-step.sh 02-allele-freqs/04-combine-syncs-time21` (21 pools).
-- [ ] **N2.** (Changed 2026-12-18: the abundance file now comes with
+- [x] **N2.** (Passed `check-step.sh` 2026-12-18: 0.2 h; 1,966,614 SNPs
+      read, 1,677,344 with data in >= 75% of the 21 pools, 962,809 kept
+      (17-pool mp075: 964,052); 21 pool sizes and the SN + KS larval
+      abundance in the inputs match `covariates/logN_snks.txt`.
+      Changed 2026-12-18: the abundance file now comes with
       the job from `_data/`, so the staging sample-info tar is unchanged
       and no upload is needed. Submitted 2026-12-18 as cluster 12859089,
       owner.) From
