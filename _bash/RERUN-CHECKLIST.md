@@ -751,7 +751,8 @@ the submit server, in each step's folder, after `git pull`.
       `03-select-time/`: `condor_submit InfoFile=baypass_inputs_n21_info.txt
       00-baypass-inputs.sub`. Check with
       `INPUTS_INFO=baypass_inputs_n21_info.txt ./check-step.sh 03-select-time/00-baypass-inputs`.
-- [ ] **N3.** `condor_submit InfoFile=baypass_init_n21_info.txt
+- [ ] **N3.** (Submitted 2026-12-18 as cluster 12859117, owner.)
+      `condor_submit InfoFile=baypass_init_n21_info.txt
       01-baypass-init.sub` (3 jobs; mp075 took 18-20 h with 17 pools).
       Check with `INIT_INFO=baypass_init_n21_info.txt ./check-step.sh
       03-select-time/01-baypass-init`.
