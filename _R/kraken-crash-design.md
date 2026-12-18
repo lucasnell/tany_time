@@ -1,7 +1,7 @@
 # Design: microbes and parasites before midge declines
 
-Status: draft, 2026-12-18, for the owner's review; choices 1-3 below are
-the owner's (2026-12-18). Written before any taxon was compared with
+Status: approved by the owner 2026-12-18 (choices 1-3 are the owner's);
+run the same day (`_data/kraken-crash.txt`, `TODO.md`). Written before any taxon was compared with
 abundance. Exploratory and low-powered (owner): results are for
 generating hypotheses, not for claims.
 

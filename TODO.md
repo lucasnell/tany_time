@@ -109,7 +109,24 @@
       log(1 + N) (SN + KS) from t to t + 1, conditioning on log(1 + N)_t
       (the cycle); 9 primary groups (SILVA parasite groups, Wolbachia,
       Spiroplasma, viruses) plus an exploratory genus scan; Freedman–Lane
-      permutation; figures for taxa near significance (owner). Not run.
+      permutation; figures for taxa near significance (owner).
+      Approved and run 2026-12-18 (`_R/kraken-crash.R` →
+      `_data/kraken-crash.{txt,csv}`). Primary: only 3 of 9 groups had
+      >= 10 reads in >= 5 pools (Wolbachia, Spiroplasma, Microsporidia);
+      none near significance (p 0.35-0.82). Viruses, Apicomplexa,
+      Entomophthorales, mites, nematodes, oomycetes too sparse.
+      Exploratory, 54 genera: 3.7% at p <= 0.05 (chance: 5%); smallest
+      Rahnella, p = 0.009, q = 0.50, c > 0 (more reads before a *rise*),
+      reads in only 6 pools and the fit leans on SN-2-99 (change +4.9);
+      figure `_plots/kraken-crash-rahnella.{pdf,svg}`. Nothing here
+      predicts declines.
+      - [ ] **Two bugs in `_R/kraken-summary.R` (found 2026-12-18, not
+        fixed):** viruses are rank `R1` in these PlusPF reports, not `D`,
+        so `Viruses` is 0 in `_data/kraken-groups.csv`; and the SILVA
+        group sums count nested names twice (Entomophthorales within
+        Entomophthoromycotina), so Entomophthorales reads in
+        `_data/kraken-silva-groups.csv` are doubled. `_R/kraken-crash.R`
+        handles both.
 
 - [ ] **Starvation / consumer-resource genes near the top
       `logN_larval1` SNPs? (owner, 2026-12-17; open).** The 10 genes
