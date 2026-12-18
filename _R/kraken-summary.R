@@ -38,7 +38,9 @@ groups <- tribble(
     "Unclassified",  "U",   "unclassified",
     "Bacteria",      "D",   "Bacteria",
     "Archaea",       "D",   "Archaea",
-    "Viruses",       "D",   "Viruses",
+    #' Viruses are rank R1 (below root) in these reports, not a domain
+    #' (fixed 2026-12-18; before, Viruses read 0 in every pool):
+    "Viruses",       "R1",  "Viruses",
     "Eukaryota",     "D",   "Eukaryota",
     "Fungi",         "K",   "Fungi",
     "Homo sapiens",  "S",   "Homo sapiens")
@@ -170,7 +172,9 @@ ggsave("_plots/kraken-groups.pdf", p, width = 9, height = 8)
 
 #' SILVA taxonomy names differ from NCBI's, so each group lists candidate
 #' names; reads are summed over the names found within a group (clade
-#' counts, so a group's names must not be nested in each other). Groups
+#' counts; where a group's names are nested, e.g. Entomophthorales within
+#' Entomophthoromycotina, only the outermost is counted: fixed 2026-12-18,
+#' before which nested names were counted twice). Groups
 #' can overlap (e.g., "Fungi (all)" includes Microsporidia and
 #' Blastocladiomycota in SILVA), so don't sum across groups.
 #' The script reports which names matched nothing in any report, so
@@ -221,13 +225,29 @@ if (nrow(silva_df) == 0) {
         group_by(pool) |>
         summarize(n_reads = sum(clade_reads), .groups = "drop")
 
-    silva_groups_df <- crossing(pool = unique(silva_df$pool), silva_groups) |>
-        left_join(silva_df |> select(pool, name, clade_reads) |>
-                      distinct(pool, name, .keep_all = TRUE),
-                  by = c("pool", "names" = "name")) |>
-        mutate(clade_reads = replace_na(clade_reads, 0)) |>
-        group_by(pool, label) |>
-        summarize(clade_reads = sum(clade_reads), .groups = "drop") |>
+    #' Reads in a group for one report: clade reads of rows whose name is
+    #' one of the group's names and none of whose ancestors is.
+    outer_reads <- function(name, depth, clade_reads, names) {
+        stack <- character(0)
+        total <- 0
+        for (i in seq_along(name)) {
+            stack <- c(stack[seq_len(depth[i])], name[i])
+            if (name[i] %in% names && !any(head(stack, -1) %in% names)) {
+                total <- total + clade_reads[i]
+            }
+        }
+        total
+    }
+    group_names <- split(silva_groups$names, silva_groups$label)
+    silva_groups_df <- silva_df |>
+        group_by(pool) |>
+        group_modify(\(r, k) {
+            tibble(label = names(group_names),
+                   clade_reads = map_dbl(group_names, \(nm) {
+                       outer_reads(r$name, r$depth, r$clade_reads, nm)
+                   }))
+        }) |>
+        ungroup() |>
         left_join(silva_tot, by = "pool")
 
     #' `map_rate` per pool, or NA without pool QC metrics:

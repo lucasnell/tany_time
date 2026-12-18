@@ -120,13 +120,18 @@
       reads in only 6 pools and the fit leans on SN-2-99 (change +4.9);
       figure `_plots/kraken-crash-rahnella.{pdf,svg}`. Nothing here
       predicts declines.
-      - [ ] **Two bugs in `_R/kraken-summary.R` (found 2026-12-18, not
-        fixed):** viruses are rank `R1` in these PlusPF reports, not `D`,
-        so `Viruses` is 0 in `_data/kraken-groups.csv`; and the SILVA
-        group sums count nested names twice (Entomophthorales within
-        Entomophthoromycotina), so Entomophthorales reads in
-        `_data/kraken-silva-groups.csv` are doubled. `_R/kraken-crash.R`
-        handles both.
+      - [x] **Two bugs in `_R/kraken-summary.R` (found and fixed
+        2026-12-18, owner):** viruses are rank `R1` in these PlusPF
+        reports, not `D`, so `Viruses` read 0 in every pool of
+        `_data/kraken-groups.csv` (now: reads in 35 of 62 pools, most in
+        SN-2-13-B, 6,339 of 1 million, a pool that failed QC with 2%
+        mapped); and the SILVA group sums counted nested names twice, so
+        Entomophthorales (18 pools) and Blastocladiomycota (17) reads in
+        `_data/kraken-silva-groups.csv` were doubled (e.g. SN-2-96: 1,368,
+        not 2,736). Rerun 2026-12-18; per-million-total rates are now
+        filled wherever pool QC exists (`pool-qc-files.tsv`). Genus-level
+        tables and the parasite notes above (from genus counts) are
+        unaffected.
 
 - [ ] **Starvation / consumer-resource genes near the top
       `logN_larval1` SNPs? (owner, 2026-12-17; open).** The 10 genes
