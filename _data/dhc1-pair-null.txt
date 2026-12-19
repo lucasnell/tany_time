@@ -1,0 +1,12 @@
+Changes a -> b of the Dhc1 SNP vs. all SNPs (`_R/dhc1-pair-null.R`, 2026-12-19).
+Post hoc. mp075, relative depth >= 0.5, data in all 10 pools of the 5 a/b years ('97 '99 '02 '07 '08).
+Background: 237153 SNPs with mean frequency 0.45-0.75 (of 702357).
+
+Dhc1 SNP: mean |change| 0.274; |mean change| 0.274; same sign in 5 of 5 years.
+
+Background quantiles (50 / 90 / 99 / 99.9%):
+  mean_abs    0.109 / 0.164 / 0.216 / 0.258; Dhc1 SNP at the 99.96 percentile
+  mean_signed 0.043 / 0.105 / 0.165 / 0.213; Dhc1 SNP at the 100.00 percentile
+
+Background SNPs with same sign in all 5 years: 6.2% (1/16 = 6.2% if each year's sign were a coin flip).
+Background SNPs with mean |change| >= the Dhc1 SNP's: 93; with |mean change| >= its: 4.

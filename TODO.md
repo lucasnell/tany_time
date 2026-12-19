@@ -128,6 +128,21 @@
         logN slope unchanged with cohort in the model (-0.096 vs.
         -0.101). Out-of-sample test: the 2016-2026 samples should show
         T higher in low-abundance generations.
+        Filtered linked variant? (`_R/dhc1-unmasked.R` →
+        `_data/dhc1-unmasked.txt`, unmasked SNAPE counts +/- 50 kb):
+        of 1,897 variant sites dropped before BayPass and testable,
+        2 pass the linkage cut, both rare (max frequency 0.17 and
+        0.21), too rare to drive changes of ~0.4; 30 untestable, none
+        within 1 kb; no 500-bp window's depth tracks the SNP (max |r|
+        0.65), so no deletion haplotype. Not excluded: insertions or
+        sequence absent from the reference. Vs. all SNPs
+        (`_R/dhc1-pair-null.R` → `_data/dhc1-pair-null.txt`): its a → b
+        changes are at the 99.96th percentile (mean |change|) and 4 of
+        237,153 similar-frequency SNPs move as consistently, but it was
+        picked for its association with logN, which is lower in every
+        b, so this isn't independent evidence. Leading reading: the
+        extreme of ~1M tests (no SNP at q <= 0.10), with an unmapped
+        linked insertion the remaining biological option.
       - Ne figure (`_R/plot-ne-crash.R` → `_plots/ne-crash.{pdf,svg}`;
         owner, 2026-12-18): SN + KS abundance with crash generations
         shaded and pool generations marked, above Ne (log scale): crash
