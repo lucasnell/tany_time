@@ -25,7 +25,7 @@
 library(tidyverse)
 library(patchwork)
 source("_R/data-dir.R")
-options(width = 150)
+options(width = 175)
 set.seed(20261218)
 
 n_perm <- 10000
@@ -207,6 +207,7 @@ res <- d |>
     group_modify(\(g, k) {
         g <- arrange(g, match(pool, pools))
         main <- fl_test(g$delta, g$x, g$logN, perm)
+        nol <- fl_test(g$delta, g$x, NULL, perm)
         yr <- fl_test(g$delta, g$x, cbind(g$logN, g$year), perm)
         loo <- map_dbl(seq_len(P), \(i) {
             coef(lm(delta ~ logN + x, data = g[-i, ]))[["x"]]
@@ -217,6 +218,7 @@ res <- d |>
                p_crash = fl_test(g$crash, g$x, g$logN, perm)[["p"]],
                c_min2 = coef(lm(delta_min2 ~ logN + x, data = g))[["x"]],
                p_min2 = fl_test(g$delta_min2, g$x, g$logN, perm)[["p"]],
+               c_nologN = nol[["c"]], p_nologN = nol[["p"]],
                c_with_year = yr[["c"]], p_with_year = yr[["p"]],
                c_loo_min = min(loo), c_loo_max = max(loo),
                rho_year = cor(g$x, g$year, method = "spearman"),
@@ -381,7 +383,12 @@ cat("Model per taxon: delta = a + b log(1 + N)_t + c x; delta = log(1 + N)",
     "at t + 1 minus at t (SN + KS);\nx = log10(1 + reads per million total",
     "reads). p: two-sided Freedman-Lane permutation,", n_perm,
     "permutations;\nq: Benjamini-Hochberg within set. c < 0: more reads",
-    "before a fall. 21 pools.\n\n")
+    "before a fall. 21 pools.\n")
+cat("c_nologN, p_nologN: the same test without log(1 + N)_t (sensitivity,",
+    "owner 2026-12-19).\nThe term is in the model because delta depends on",
+    "log(1 + N)_t through the cycle\n(12% of its variance over 1977-2023,",
+    "5% in these 21 pools), not because x needs\nit: x is a load per",
+    "midge, so a taxon that merely tracks midge numbers is flat.\n\n")
 cat("Pools: outcome and current abundance\n")
 pool_df |>
     select(pool, year, gen, N, logN, delta, crash, delta_min2, map_rate) |>
@@ -395,16 +402,16 @@ tested |> filter(set == "primary") |>
 cat("\n")
 res |> filter(set == "primary") |>
     select(source, taxon, c, p, q, partial_rho, p_crash, p_min2,
-           c_with_year, p_with_year, c_loo_min, c_loo_max, rho_year,
-           rho_map, rho_logN) |>
+           c_nologN, p_nologN, c_with_year, p_with_year, c_loo_min,
+           c_loo_max, rho_year, rho_map, rho_logN) |>
     fmt() |> as.data.frame() |> print(row.names = FALSE)
 cat("\n== Exploratory genera (PlusPF, >= ", min_reads, " reads in >= ",
     min_pools, " pools): ", sum(res$set == "exploratory"),
     " tested; the 15 smallest p\n", sep = "")
 res |> filter(set == "exploratory") |> slice_head(n = 15) |>
     select(taxon, pools_ge, c, p, q, partial_rho, p_crash, p_min2,
-           p_with_year, c_loo_min, c_loo_max, rho_year, rho_map,
-           rho_logN) |>
+           c_nologN, p_nologN, p_with_year, c_loo_min, c_loo_max,
+           rho_year, rho_map, rho_logN) |>
     fmt() |> as.data.frame() |> print(row.names = FALSE)
 cat("\nFigures (design section 6):",
     if (nrow(fig_taxa) == 0) "none" else paste(fig_taxa$taxon, collapse = ", "),

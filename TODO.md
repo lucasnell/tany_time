@@ -118,6 +118,15 @@
       reads in only 6 pools and the fit leans on SN-2-99 (change +4.9);
       figure `_plots/kraken-crash-rahnella.{pdf,svg}`. Nothing here
       predicts declines.
+      Sensitivity added 2026-12-19 (owner): the same test without
+      log(1 + N)_t, as `c_nologN`/`p_nologN`. It changes nothing (the
+      same 2 of 57 at p <= 0.05, Rahnella and Janthinobacterium, both
+      still c > 0). The term stays because delta depends on
+      log(1 + N)_t through the cycle (12% of its variance over
+      1977-2023, 5% in these 21 pools), not to correct x: x is a load
+      per midge, so a taxon that merely tracks midge numbers is flat
+      (owner, 2026-12-19). 8 of 57 taxa flip the sign of c between the
+      two, all with p >= 0.1 both ways, so the flips are noise.
       - [x] **Load per midge vs. current abundance (owner, 2026-12-19;
         section 8 of the design note; approved and run 2026-12-19,
         mapping rate a check only).** Samples are rinsed males, so x is

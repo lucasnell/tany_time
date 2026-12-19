@@ -67,6 +67,15 @@ to its fitted values), two-sided. Primary: Benjamini–Hochberg q over the
 Partial Spearman correlation of x with Δ given log(1 + N)_t is reported
 alongside as a rank-based check.
 
+log(1 + N)_t is in the model because Δ depends on it whatever the taxon:
+over 1977-2023 current abundance explains 12% of the variance in Δ
+(r = -0.35, 93 transitions), 5% in these 21 pools. Any x correlated with
+abundance would otherwise inherit an association with Δ through that
+path. It is not there to correct x, which is already a load per midge
+(section 8): a taxon that merely tracks midge numbers gives a flat x.
+Sensitivity (owner, 2026-12-19; reported, not used for the ranking): the
+same test without the term, as `c_nologN` and `p_nologN`.
+
 ## 5. Checks reported for each taxon
 
 - Spearman correlation of x with sample year (storage time), mapping
