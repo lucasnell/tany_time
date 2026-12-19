@@ -69,3 +69,19 @@ Aligned residue (local BLASTP HSP covering it) for T. gracilentus residue 2956 (
 
 Human DNAH5 region at residue 2929: AAA 4
 (UniProt Q8TE73 regions, by similarity: Stem 1-1941; AAA 1 1942-2164; AAA 2 2224-2443; AAA 3 2550-2803; AAA 4 2916-3170; Stalk 3185-3482; AAA 5 3567-3797; AAA 6 4012-4226)
+
+== 3. The SNP 72 bp away (CONTIG39:4267536; BayPass ref A, alt G)
+
+                       tx cds_pos codon_number pos_in_codon codon_ref codon_alt
+ CONTIG39-_anno1.g7240.t1    8796         2932            3       TTT       TTC
+ CONTIG39-_anno2.g7581.t1    8832         2944            3       TTT       TTC
+ aa_ref aa_alt blosum62
+      F      F        6
+      F      F        6
+
+ target target_pos target_aa             hsp_range hsp_identity
+    fly       2980         V  q 9-4651 / s 35-4700       76.752
+  human       2905         H q 12-4651 / s 20-4624       54.305
+          query_window         target_window
+ KVYEPVGDMEFLRERLKMFLL KVYEPVHSHEVLRERLVMFLA
+ KVYEPVGDMEFLRERLKMFLL KIYEPIESFSHLKERLNMFLQ

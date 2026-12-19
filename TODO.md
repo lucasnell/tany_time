@@ -101,15 +101,22 @@
         The SNP is synonymous (GTT/GTA, Val 2956; Val in fly Dhc1 and
         human DNAH5), in the AAA4 motor domain by alignment to DNAH5.
         Figure retitled "A synonymous SNP in Dhc1" (2026-12-19).
-        Neighbours (`_R/dhc1-region.R` → `_data/dhc1-region.txt`): the
-        signal is a haplotype, not one site. A SNP 72 bp away has
-        r = 0.96 with it across pools (BF 23 dB) and one 5.6 kb away
-        r = -0.85 (BF 25.5); 13 of Dhc1's other 355 SNPs have BF
-        >= 10 dB and 3 >= 20 dB (genome 99.9th percentile 18 dB), from
-        -1 kb to +6 kb; none beyond the null; no indel within 20 kb
-        above 8 dB. A causal variant could sit anywhere on that
-        haplotype, and LD-shared BF is expected under drift too, so
-        this argues against a single-site artefact, not for selection.
+        Neighbours (`_R/dhc1-region.R` → `_data/dhc1-region.txt`): 13
+        of Dhc1's other 355 SNPs have BF >= 10 dB and 3 >= 20 dB
+        (genome 99.9th percentile 18 dB), from -1 kb to +6 kb; none
+        beyond the null; no indel within 20 kb above 8 dB.
+        Haplotype (`_R/dhc1-haplotype.R` → `_data/dhc1-haplotype.txt`;
+        membership |r| >= 0.73 with the focal SNP, the genome 99th
+        percentile for SNPs 1-20 kb apart; rule set before running):
+        only the SNP 72 bp away (r 0.96, BF 23 dB, also synonymous,
+        Phe) is linked by the rule; 3 SNPs at +5.6 kb (r -0.77 to
+        -0.85) fall just short (bin P 0.0013 vs. 0.001). The other
+        high-BF neighbours have r 0.43-0.68, about what shared
+        association with logN alone gives, so the data can't say
+        whether they are the same haplotype partly broken by
+        recombination or separate signals. No ~7-kb haplotype claim:
+        the figure stays on the single SNP, caption naming the 72-bp
+        neighbour. Linked BF is expected under drift too.
       - Ne figure (`_R/plot-ne-crash.R` → `_plots/ne-crash.{pdf,svg}`;
         owner, 2026-12-18): SN + KS abundance with crash generations
         shaded and pool generations marked, above Ne (log scale): crash

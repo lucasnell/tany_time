@@ -1,0 +1,90 @@
+Haplotype around the Dhc1 SNP, CONTIG39:4,267,464 (`_R/dhc1-haplotype.R`, 2026-12-19).
+Post hoc. mp075 inputs, 17 SN pools; rules in the script header.
+
+Reference |r| (20000 random same-contig pairs 1-20 kb apart): median 0.23, 95th 0.59, 99th (membership cut, r99) 0.73.
+SNPs within 100 kb with >= 14 pools: 2976; members: 7 (0.2%; 1% expected by chance).
+
+== Members per 1-kb bin, -20 to +20 kb (enriched: binomial P < 0.001 vs. 1%)
+
+ from_kb snps members      p enriched
+     -20   19       1 0.1700    FALSE
+     -19   15       0 1.0000    FALSE
+     -18    6       0 1.0000    FALSE
+     -17   11       0 1.0000    FALSE
+     -16   10       0 1.0000    FALSE
+     -15   11       0 1.0000    FALSE
+     -14    6       0 1.0000    FALSE
+     -13   12       0 1.0000    FALSE
+     -12    7       0 1.0000    FALSE
+     -11    6       0 1.0000    FALSE
+     -10    1       0 1.0000    FALSE
+      -9    2       0 1.0000    FALSE
+      -8   22       0 1.0000    FALSE
+      -7   23       0 1.0000    FALSE
+      -6   28       0 1.0000    FALSE
+      -5   24       0 1.0000    FALSE
+      -4   37       0 1.0000    FALSE
+      -3   20       0 1.0000    FALSE
+      -2   29       0 1.0000    FALSE
+      -1   20       0 1.0000    FALSE
+       0   18       1 0.1700    FALSE
+       1   23       1 0.2100    FALSE
+       2   24       0 1.0000    FALSE
+       3   16       0 1.0000    FALSE
+       4   16       0 1.0000    FALSE
+       5   22       3 0.0013    FALSE
+       6   16       0 1.0000    FALSE
+       7   18       0 1.0000    FALSE
+       8   16       0 1.0000    FALSE
+       9   13       0 1.0000    FALSE
+      10   24       0 1.0000    FALSE
+      11   28       0 1.0000    FALSE
+      12   21       0 1.0000    FALSE
+      13   29       0 1.0000    FALSE
+      14    6       0 1.0000    FALSE
+      15   18       0 1.0000    FALSE
+      16   12       0 1.0000    FALSE
+      17   33       0 1.0000    FALSE
+      18   16       0 1.0000    FALSE
+      19   19       0 1.0000    FALSE
+
+Enriched bins farther out (beyond +/-20 kb): 0 of 157
+
+== Span
+
+Bins 0 to 0 kb; outermost members 4267464-4267536 (0.1 kb; 0 to +72 bp from the focal SNP).
+SNPs tested in the span: 1; members: 1 plus the focal SNP.
+Median |r| among all pairs of span members (incl. focal): 0.96 (1 pairs).
+Members by location: CDS 1.
+
+Genes overlapping the span (Dmel best hit):
+          gene_id   start     end strand dmel_gene
+ CONTIG39-_g_7105 4260738 4277422      -      Dhc1
+ CONTIG39-_g_7105 4260738 4278842      -      Dhc1
+
+Span members (r with focal; BF: mp075, logN, NA = dropped for depth):
+     pos dist    r where bf_db
+ 4267536   72 0.96   CDS  23.1
+
+== Haplotype frequency per pool (members oriented to the focal SNP)
+
+        pool hap_freq focal_freq year gen   logN
+ SN-2-97_S37    0.937      0.950 1997   b  5.509
+ SN-1-13_S56    0.798      0.846 2013   a  6.657
+ SN-1-97_S61    0.590      0.576 1997   a  6.746
+ SN-2-99_S38    0.731      0.739 1999   b  7.869
+ SN-2-15_S34    0.705      0.667 2015   b  7.992
+ SN-2-08_S32    0.776      0.812 2008   b  8.058
+ SN-1-99_S28    0.628      0.632 1999   a  8.104
+ SN-1-10_S26    0.749      0.741 2010   a  8.283
+ SN-2-02_S30    0.558      0.536 2002   b  8.358
+ SN-2-07_S31    0.646      0.635 2007   b  8.559
+ SN-1-09_S25    0.485      0.464 2009   a  9.082
+ SN-1-08_S24    0.420      0.386 2008   a  9.522
+ SN-2-92_S35    0.664      0.646 1992   b  9.882
+ SN-1-02_S55    0.473      0.464 2002   a 10.018
+ SN-2-00_S29    0.325      0.308 2000   b 10.095
+ SN-1-07_S23    0.349      0.245 2007   a 11.036
+ SN-1-14_S27    0.468      0.417 2014   a 11.613
+
+r with logN: haplotype -0.80, focal SNP -0.82, haplotype without the focal SNP -0.76.

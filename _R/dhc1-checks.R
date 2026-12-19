@@ -32,6 +32,9 @@ set.seed(20261219)
 out <- "_data/dhc1-checks.txt"
 ctg <- "CONTIG39"
 snp_pos <- 4267464L
+#' SNP 72 bp away whose pool frequencies track the focal SNP's (r = 0.96;
+#' `_data/dhc1-haplotype.txt`); its coding effect is reported too.
+nb_pos <- 4267536L
 pools <- read_lines("_bash/samples/time-pools.txt")
 n_perm <- 10000
 
@@ -39,6 +42,7 @@ n_perm <- 10000
 # ---- 1. Pool size ----
 # ============================================================================*
 
+nb_alleles <- NULL
 tmp <- tempfile()
 untar(tany_dir("baypass-inputs", "baypass-inputs_mp075_3.tar.gz"),
       exdir = tmp)
@@ -47,6 +51,8 @@ mapped <- map(1:3, \(k) {
     det <- read_table(file.path(d, paste0("tany.snpdet.sub", k)),
                       col_names = c("contig", "pos", "ref", "alt"),
                       col_types = "cdcc")
+    i_nb <- which(det$contig == ctg & det$pos == nb_pos)
+    if (length(i_nb) == 1) nb_alleles <<- c(det$ref[i_nb], det$alt[i_nb])
     i <- which(det$contig == ctg & det$pos == snp_pos)
     if (length(i) == 0) return(NULL)
     g <- as.matrix(data.table::fread(
@@ -193,7 +199,7 @@ map_residue <- function(query, acc, i, flank = 10) {
            target_window = paste(t[w], collapse = ""))
 }
 
-coding <- feat |>
+codon_effect <- function(snp_pos, snp_ref, snp_alt) feat |>
     group_by(tx) |>
     group_modify(\(g, k) {
         strand <- unique(g$strand)
@@ -236,6 +242,9 @@ coding <- feat |>
                protein = aa)
     }) |>
     ungroup()
+coding <- codon_effect(snp_pos, snp_ref, snp_alt)
+stopifnot(length(nb_alleles) == 2)
+coding_nb <- codon_effect(nb_pos, nb_alleles[1], nb_alleles[2])
 
 #' Both annotations give the same protein? Map from the first.
 same_protein <- n_distinct(coding$protein) == 1
@@ -243,6 +252,10 @@ q_prot <- AAString(str_remove(coding$protein[1], "\\*$"))
 res_i <- coding$codon_number[1]
 maps <- imap(uni, \(a, nm) map_residue(q_prot, a, res_i) |>
                  mutate(target = nm, .before = 1)) |>
+    list_rbind()
+maps_nb <- imap(uni, \(a, nm) map_residue(q_prot, a,
+                                          coding_nb$codon_number[1]) |>
+                    mutate(target = nm, .before = 1)) |>
     list_rbind()
 h_pos <- maps$target_pos[maps$target == "human"]
 h_region <- human_regions |> filter(start <= h_pos, end >= h_pos) |>
@@ -308,5 +321,17 @@ cat("\nHuman DNAH5 region at residue ", h_pos, ": ", h_region, "\n",
     "(UniProt Q8TE73 regions, by similarity: ",
     paste(sprintf("%s %d-%d", human_regions$region, human_regions$start,
                   human_regions$end), collapse = "; "), ")\n", sep = "")
+
+cat("\n== 3. The SNP 72 bp away (CONTIG39:", nb_pos, "; BayPass ref ",
+    nb_alleles[1], ", alt ", nb_alleles[2], ")\n\n", sep = "")
+coding_nb |>
+    select(tx, cds_pos, codon_number, pos_in_codon, codon_ref, codon_alt,
+           aa_ref, aa_alt, blosum62) |>
+    as.data.frame() |>
+    print(row.names = FALSE)
+cat("\n")
+maps_nb |>
+    as.data.frame() |>
+    print(row.names = FALSE)
 sink()
 cat(readLines(out), sep = "\n")

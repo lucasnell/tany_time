@@ -108,7 +108,9 @@ p <- (pa | (pb / pc)) +
                         "BayPass median BF at the ceiling (60 dB) and beyond",
                         "the POD null in all\nthree missing-data settings.",
                         "Raw reads: counted without mapping, from 20-bp",
-                        "anchors either side of the SNP."),
+                        "anchors either side of the SNP.\nA second",
+                        "synonymous SNP 72 bp away tracks it across pools",
+                        "(r = 0.96)."),
         theme = theme(plot.title = element_text(size = 11),
                       plot.caption = element_text(size = 8, hjust = 0,
                                                   color = "grey35")))
