@@ -30,7 +30,8 @@
 #' sites; git-ignored) and `_data/balsel-diversity.txt` (summary).
 #'
 #' `BALSEL_TEST=<contig>` (e.g. CONTIG18): one pool per set and that
-#' contig only, output `_data/balsel-diversity-test.*`, no cache.
+#' contig only, writes `_data/balsel-diversity-test.{rds,txt}`; the
+#' per-pool bin cache is neither read nor written.
 #'
 
 library(tidyverse)
