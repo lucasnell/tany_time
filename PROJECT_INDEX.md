@@ -169,6 +169,8 @@ are written by `_R/make-job-lists.R`.
 | `dhc1-magnitude.R` | Post hoc: per-generation change of the Dhc1 SNP between a and b pools of the same year, implied selection coefficient, logN slope with cohort → `_data/dhc1-magnitude.txt` |
 | `dhc1-unmasked-extract.sh` | Extracts CONTIG39 ± 50 kb of the Dhc1 SNP from the 17 SN pools' unmasked SNAPE syncs → `tany_dir("dhc1-unmasked")` |
 | `dhc1-unmasked.R` | Variants dropped by SNAPE's mask or the BayPass filters near the Dhc1 SNP: linkage to it, and depth tracking its frequency → `_data/dhc1-unmasked.txt` |
+| `dhc1-insertion-reads.sh` | Collects read pairs from the Dhc1 SNP ± 1.6 kb and the +5.6 kb SNP cluster from the 17 SN pools' trimmed reads → `tany_dir("dhc1-reads")` |
+| `dhc1-insertion.R` | Insertion check at the Dhc1 SNP: clipped-read junctions, orphan mates, small indels vs. the SNP's frequency → `_data/dhc1-insertion.txt` |
 | `dhc1-pair-null.R` | The Dhc1 SNP's a → b changes against all SNPs of similar frequency → `_data/dhc1-pair-null.txt` |
 | `plot-ne-crash.R` | Talk figure: SN + KS abundance with crash generations shaded, above effective size through the crashes (`_data/ne-bound.csv`) → `_plots/ne-crash.{pdf,svg}` |
 | `cumulative-covariate-check.R` | For a constant-s trajectory model: abundance at t vs. its cumulative sum at the sampled generations, collinearity with time, larval vs. mating timing → `_data/cumulative-covariate-check.txt` |

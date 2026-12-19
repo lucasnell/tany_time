@@ -143,6 +143,14 @@
         b, so this isn't independent evidence. Leading reading: the
         extreme of ~1M tests (no SNP at q <= 0.10), with an unmapped
         linked insertion the remaining biological option.
+        Insertion check (`_R/dhc1-insertion-reads.sh`,
+        `_R/dhc1-insertion.R` → `_data/dhc1-insertion.txt`, 2026-12-19):
+        read pairs from the SNP +/- 1.6 kb and the +5.6 kb cluster,
+        17 pools, placed by reference 31-mers. No junction (clipped
+        reads; 8 found, |r| <= 0.49), orphan-mate bin (|r| <= 0.48),
+        or small indel (|r| <= 0.45) tracks the SNP. No linked insertion
+        there; the remaining reading is chance. Settled until the
+        2016-2026 samples.
       - Ne figure (`_R/plot-ne-crash.R` → `_plots/ne-crash.{pdf,svg}`;
         owner, 2026-12-18): SN + KS abundance with crash generations
         shaded and pool generations marked, above Ne (log scale): crash
