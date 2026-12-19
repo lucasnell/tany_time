@@ -1,0 +1,21 @@
+Size of the Dhc1 SNP's changes between consecutive generations (`_R/dhc1-magnitude.R`, 2026-12-19).
+Post hoc. f = frequency of allele T (mapped, mp075). SE from binomial sampling of chromosomes (2 x males)
+and reads. dlogit = logit(f_b) - logit(f_a) = log(1 + s) for one generation of constant haploid selection.
+
+ year   f_a   f_b logN_a logN_b change se_change     z dlogit se_dlogit
+ 2002 0.464 0.536  10.00   8.36 0.0714     0.123 0.581  0.286     0.494
+ 2007 0.245 0.635  11.00   8.56 0.3900     0.109 3.580  1.680     0.531
+ 2008 0.386 0.812   9.52   8.06 0.4250     0.092 4.620  1.920     0.493
+ 1997 0.576 0.950   6.75   5.51 0.3740     0.111 3.360  2.640     1.320
+ 1999 0.632 0.739   8.10   7.87 0.1070     0.143 0.753  0.502     0.648
+ s_implied
+     0.331
+     4.350
+     5.850
+    13.000
+     0.652
+
+Pooled over the five pairs: mean dlogit 1.41 (SE 0.34); implied s for the mean 3.08.
+In every pair the b generation had lower logN than a: TRUE
+
+logN slope, all 17 pools: without cohort -0.101 (SE 0.018); with cohort -0.096 (SE 0.018); cohort coefficient 0.063 (SE 0.057).

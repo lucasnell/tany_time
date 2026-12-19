@@ -117,6 +117,17 @@
         recombination or separate signals. No ~7-kb haplotype claim:
         the figure stays on the single SNP, caption naming the 72-bp
         neighbour. Linked BF is expected under drift too.
+        Size of changes (`_R/dhc1-magnitude.R` →
+        `_data/dhc1-magnitude.txt`, 2026-12-19): in the 5 years with
+        a and b pools, T rises a → b each time (b always less
+        abundant); mean change in logit frequency 1.41 (SE 0.34) per
+        generation, i.e. T carriers ~4x as fit, far beyond codon-usage
+        selection (Ne s ~ 1 in Drosophila). If real, the cause is a
+        linked variant of very large effect or something not captured
+        by pool frequencies, not the synonymous site's translation.
+        logN slope unchanged with cohort in the model (-0.096 vs.
+        -0.101). Out-of-sample test: the 2016-2026 samples should show
+        T higher in low-abundance generations.
       - Ne figure (`_R/plot-ne-crash.R` → `_plots/ne-crash.{pdf,svg}`;
         owner, 2026-12-18): SN + KS abundance with crash generations
         shaded and pool generations marked, above Ne (log scale): crash

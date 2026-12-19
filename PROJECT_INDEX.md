@@ -166,6 +166,7 @@ are written by `_R/make-job-lists.R`.
 | `dhc1-checks.R` | Post hoc checks of the Dhc1 SNP: association without the small pools and given males per pool; codon change and its place in the protein (BLASTP to fly Dhc1 and human DNAH5) → `_data/dhc1-checks.txt` |
 | `dhc1-region.R` | Post hoc: BayPass evidence and pool-frequency correlation of SNPs and indels around the Dhc1 SNP, against random windows → `_data/dhc1-region.txt` |
 | `dhc1-haplotype.R` | Post hoc: SNPs whose pool frequencies track the Dhc1 SNP (membership cut from genome-wide pairs), span, haplotype frequency per pool → `_data/dhc1-haplotype.txt`, `_data/dhc1-haplotype-{snps,pools}.csv` |
+| `dhc1-magnitude.R` | Post hoc: per-generation change of the Dhc1 SNP between a and b pools of the same year, implied selection coefficient, logN slope with cohort → `_data/dhc1-magnitude.txt` |
 | `plot-ne-crash.R` | Talk figure: SN + KS abundance with crash generations shaded, above effective size through the crashes (`_data/ne-bound.csv`) → `_plots/ne-crash.{pdf,svg}` |
 | `cumulative-covariate-check.R` | For a constant-s trajectory model: abundance at t vs. its cumulative sum at the sampled generations, collinearity with time, larval vs. mating timing → `_data/cumulative-covariate-check.txt` |
 | `plot-pool-abundance.R` | SN trap log(1 + N) by generation, 1977-2015, with the 17 SN pools (filled) and the 5 non-SN pools predicted to pass QC (open) → `_plots/pool-abundance.pdf` (`ABUND=snks`: SN + KS, 1977-2023 → `_plots/pool-abundance-snks.pdf`) |
