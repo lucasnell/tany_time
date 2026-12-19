@@ -75,6 +75,13 @@ fallback for the January 2027 talk. Running: combine (N1) and inputs
 A test of whether parasite or microbe reads (Kraken2) predict the next
 generation's change in abundance, given current abundance, found nothing
 (`_R/kraken-crash-design.md`, `_data/kraken-crash.txt`, 2026-12-18).
+Load per midge (samples are rinsed males) vs. current abundance
+(design section 8, 2026-12-19): Spiroplasma is higher at low abundance
+(p 0.015, q 0.04 of 3 groups), but pools from low-abundance generations
+hold fewer males (14-24 vs. 40), and with males per pool added or only
+40-male pools used it isn't distinguishable; DNA yield
+(`_data/dna-yields.csv`, from the Box records via `_R/dna-yields.R`)
+leaves it in place (`_data/kraken-load-check.txt`).
 The ABC test of crashes vs. immigration (`_R/abc-design.md`; main run
 2026-11-23) supports immigration by the design's rule, but only through an
 excess of rare alleles that a pre-1977 expansion could also explain. The

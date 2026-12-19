@@ -118,6 +118,36 @@
       reads in only 6 pools and the fit leans on SN-2-99 (change +4.9);
       figure `_plots/kraken-crash-rahnella.{pdf,svg}`. Nothing here
       predicts declines.
+      - [x] **Load per midge vs. current abundance (owner, 2026-12-19;
+        section 8 of the design note; approved and run 2026-12-19,
+        mapping rate a check only).** Samples are rinsed males, so x is
+        a load per midge; x ~ log(1 + N)_t, permutation p, BH q
+        (`_data/kraken-crash.txt`, last section). Spiroplasma lower
+        load at high abundance: b = -0.114 log10 units per unit
+        log(1 + N), p 0.015, q 0.044 (3 testable groups); unchanged
+        with mapping rate or year added, every leave-one-out b < 0.
+        Genus scan: 11% at p <= 0.05 (5% by chance), nearly all b < 0,
+        smallest Aspergillus p 0.005, q 0.27. Post hoc
+        (`_R/kraken-load-check.R` → `_data/kraken-load-check.txt`): the
+        4 pools of 14-24 males are all low-abundance generations
+        (rho 0.63); with log(males) added Spiroplasma b -0.092, p 0.12;
+        in the 17 pools of 40 males b -0.027, p 0.55 (those pools span
+        log(1 + N) 8.4-12.4 only, missing every low-abundance
+        generation). The genera near p 0.05 (Bradyrhizobium,
+        Paraburkholderia, Caldimonas, Aspergillus) lose their slope with
+        pool size too. But DNA yield (owner, 2026-12-19;
+        `_data/dna-yields.csv` from the Box PicoGreen sheet via
+        `_R/dna-yields.R`; all 21 from the MAIN round, none
+        re-extracted, 8-2,410 ng) does not: with log(yield) or
+        log(yield per male) added, Spiroplasma b -0.115, p 0.016-0.020,
+        and Aspergillus p 0.006-0.010. Yield correlates with abundance
+        at only 0.30 (males per pool 0.63), so if low DNA input were the
+        cause, yield should have absorbed it. Male count and yield
+        disagree, and with 21 pools (4 of them small) abundance and pool
+        size can't be separated. Context: across
+        1977-2023, the change to t + 1 correlates with log(1 + N)_t at
+        r = -0.35 (p = 0.0006, 93 transitions), but +0.23 (p = 0.32) in
+        the 21 pools; the decline test keeps log(1 + N)_t.
       - [x] **Two bugs in `_R/kraken-summary.R` (found and fixed
         2026-12-18, owner):** viruses are rank `R1` in these PlusPF
         reports, not `D`, so `Viruses` read 0 in every pool of

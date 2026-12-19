@@ -15,6 +15,12 @@
 #' `_plots/kraken-crash-<taxon>.{pdf,svg}` (not tracked) for taxa near
 #' significance (design section 6).
 #'
+#' Section 8 of the design (approved 2026-12-19): load per midge vs.
+#' current abundance, x = a + b log(1 + N)_t, permutation p for b (x
+#' permuted across pools), checks with mapping rate or year added
+#' (Freedman–Lane) and leaving out each pool. Rows with `test == "load"`
+#' in the csv; figures `_plots/kraken-load-<taxon>.{pdf,svg}`.
+#'
 
 library(tidyverse)
 library(patchwork)
@@ -165,7 +171,7 @@ stopifnot(!anyNA(pool_df$delta), !anyNA(pool_df$delta_min2))
 
 #' Freedman–Lane permutation p for c in y ~ logN_t + x (+ year if asked).
 fl_test <- function(y, x, z, perm) {
-    Z <- cbind(1, z)
+    Z <- cbind(rep(1, length(y)), z)
     X <- cbind(Z, x)
     red <- lm.fit(Z, y)
     fit_r <- y - red$residuals
@@ -222,9 +228,40 @@ res <- d |>
     mutate(q = p.adjust(p, "BH"), n_tested = n()) |>
     ungroup() |>
     left_join(tested, by = c("set", "source", "taxon")) |>
-    arrange(set != "primary", p)
+    arrange(set != "primary", p) |>
+    mutate(test = "decline", .before = 1)
 
-write_csv(res, out_csv)
+
+#' Load per midge vs. current abundance (design section 8). With no
+#' nuisance covariate, Freedman–Lane reduces to permuting x across pools.
+load_res <- d |>
+    semi_join(filter(tested, testable), by = c("set", "source", "taxon")) |>
+    group_by(set, source, taxon) |>
+    group_modify(\(g, k) {
+        g <- arrange(g, match(pool, pools))
+        main <- fl_test(g$x, g$logN, NULL, perm)
+        mp <- fl_test(g$x, g$logN, g$map_rate, perm)
+        yr <- fl_test(g$x, g$logN, g$year, perm)
+        loo <- map_dbl(seq_len(P), \(i) {
+            coef(lm(x ~ logN, data = g[-i, ]))[["logN"]]
+        })
+        tibble(b = main[["c"]], p = main[["p"]],
+               rho_logN = cor(g$x, g$logN, method = "spearman"),
+               b_with_map = mp[["c"]], p_with_map = mp[["p"]],
+               b_with_year = yr[["c"]], p_with_year = yr[["p"]],
+               b_loo_min = min(loo), b_loo_max = max(loo),
+               rho_year = cor(g$x, g$year, method = "spearman"),
+               rho_map = cor(g$x, g$map_rate, method = "spearman"))
+    }) |>
+    ungroup() |>
+    group_by(set) |>
+    mutate(q = p.adjust(p, "BH"), n_tested = n()) |>
+    ungroup() |>
+    left_join(tested, by = c("set", "source", "taxon")) |>
+    arrange(set != "primary", p) |>
+    mutate(test = "load", .before = 1)
+
+write_csv(bind_rows(res, load_res), out_csv)
 
 
 
@@ -283,6 +320,51 @@ for (i in seq_len(nrow(fig_taxa))) {
     ggsave(sprintf("_plots/kraken-crash-%s.svg", nm), p, width = 9, height = 4)
 }
 
+load_fig <- bind_rows(
+    load_res |> filter(set == "primary", p <= 0.10),
+    load_res |> filter(set == "exploratory", p <= 0.01) |>
+        slice_min(p, n = 5, with_ties = FALSE))
+for (i in seq_len(nrow(load_fig))) {
+    r <- load_fig[i, ]
+    g <- d |> filter(set == r$set, source == r$source, taxon == r$taxon)
+    pa <- ggplot(g, aes(logN, x)) +
+        geom_smooth(method = "lm", formula = y ~ x, se = FALSE,
+                    color = "grey40", linewidth = 0.5) +
+        geom_point(aes(fill = map_rate), shape = 21, size = 2.6) +
+        scale_fill_viridis_c("Mapping\nrate", option = "C") +
+        labs(x = "log(1 + N) at t, SN + KS",
+             y = sprintf("%s: log10(1 + reads per million)", r$taxon)) +
+        theme_classic(base_size = 10)
+    pb <- ggplot(ab_t, aes(time, logN)) +
+        geom_line(color = "grey60", linewidth = 0.4) +
+        geom_point(data = g, aes(time, logN, size = x), shape = 21,
+                   fill = "#c75b12", alpha = 0.8) +
+        scale_size_area(sprintf("%s\nlog10(1 + rpm)", r$taxon),
+                        max_size = 5) +
+        labs(x = "Year", y = "log(1 + N), SN + KS") +
+        theme_classic(base_size = 10)
+    p <- (pa | pb) +
+        plot_annotation(
+            title = sprintf("%s load per midge and midge abundance (exploratory)",
+                            r$taxon),
+            caption = sprintf(paste("%s set, %d taxa tested. Slope b = %.3f",
+                                    "log10 units per unit log(1 + N);",
+                                    "permutation p = %.3f, q = %.2f.",
+                                    "\n21 pools (17 SN, 4 KS/H), rinsed",
+                                    "males; reads from %s; %s at >= %d",
+                                    "reads in %d pools. Low power: a",
+                                    "hypothesis, not a result."),
+                              str_to_sentence(r$set), r$n_tested, r$b, r$p,
+                              r$q, r$source, r$taxon, min_reads,
+                              r$pools_ge),
+            theme = theme(plot.title = element_text(size = 11),
+                          plot.caption = element_text(size = 8, hjust = 0,
+                                                      color = "grey35")))
+    nm <- str_replace_all(tolower(r$taxon), "[^a-z0-9]+", "-")
+    ggsave(sprintf("_plots/kraken-load-%s.pdf", nm), p, width = 9, height = 4)
+    ggsave(sprintf("_plots/kraken-load-%s.svg", nm), p, width = 9, height = 4)
+}
+
 
 
 # =============================================================================*
@@ -329,6 +411,31 @@ cat("\nFigures (design section 6):",
     "\n")
 cat("Exploratory p-values: share of tested genera with p <= 0.05:",
     round(mean(res$p[res$set == "exploratory"] <= 0.05), 3),
+    "(0.05 expected with no relation)\n")
+cat("\n\n== Load per midge vs. current abundance (design section 8,",
+    "approved 2026-12-19)\n")
+cat("Model per taxon: x = a + b log(1 + N)_t. Samples are rinsed males, so",
+    "x is a load per midge;\nb != 0: load changes with midge density.",
+    "p: two-sided, x permuted across pools,", n_perm, "permutations;\n",
+    "checks: b with mapping rate or year added (Freedman-Lane), b leaving",
+    "out each pool.\n\n")
+cat("Primary groups\n")
+load_res |> filter(set == "primary") |>
+    select(source, taxon, pools_ge, b, p, q, rho_logN, b_with_map,
+           p_with_map, b_with_year, p_with_year, b_loo_min, b_loo_max,
+           rho_year, rho_map) |>
+    fmt() |> as.data.frame() |> print(row.names = FALSE)
+cat("\nExploratory genera: ", sum(load_res$set == "exploratory"),
+    " tested; the 15 smallest p\n", sep = "")
+load_res |> filter(set == "exploratory") |> slice_head(n = 15) |>
+    select(taxon, pools_ge, b, p, q, rho_logN, b_with_map, p_with_map,
+           p_with_year, b_loo_min, b_loo_max, rho_year, rho_map) |>
+    fmt() |> as.data.frame() |> print(row.names = FALSE)
+cat("\nFigures:",
+    if (nrow(load_fig) == 0) "none" else paste(load_fig$taxon, collapse = ", "),
+    "\n")
+cat("Exploratory p-values: share of tested genera with p <= 0.05:",
+    round(mean(load_res$p[load_res$set == "exploratory"] <= 0.05), 3),
     "(0.05 expected with no relation)\n")
 sink()
 read_lines(out_txt) |>

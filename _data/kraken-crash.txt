@@ -66,3 +66,36 @@ Pools: outcome and current abundance
 
 Figures (design section 6): Rahnella
 Exploratory p-values: share of tested genera with p <= 0.05: 0.037 (0.05 expected with no relation)
+
+
+== Load per midge vs. current abundance (design section 8, approved 2026-12-19)
+Model per taxon: x = a + b log(1 + N)_t. Samples are rinsed males, so x is a load per midge;
+b != 0: load changes with midge density. p: two-sided, x permuted across pools, 10000 permutations;
+ checks: b with mapping rate or year added (Freedman-Lane), b leaving out each pool.
+
+Primary groups
+ source         taxon pools_ge       b      p      q rho_logN b_with_map p_with_map b_with_year p_with_year b_loo_min b_loo_max rho_year rho_map
+ PlusPF   Spiroplasma        9 -0.1140 0.0145 0.0435  -0.3790    -0.1140      0.013     -0.1160      0.0126   -0.1420  -0.04230   -0.271  -0.306
+  SILVA Microsporidia        5 -0.0145 0.4110 0.4330  -0.3920    -0.0148      0.356     -0.0133      0.4180   -0.0227  -0.00666    0.193  -0.197
+ PlusPF     Wolbachia        6 -0.0359 0.4330 0.4330   0.0351    -0.0365      0.403     -0.0371      0.4150   -0.0651   0.01810   -0.285  -0.208
+
+Exploratory genera: 54 tested; the 15 smallest p
+               taxon pools_ge       b      p     q rho_logN b_with_map p_with_map p_with_year b_loo_min b_loo_max rho_year rho_map
+         Aspergillus       10 -0.1480 0.0049 0.265   -0.445    -0.1480     0.0025      0.0047   -0.1810   -0.1040 -0.10400 -0.2320
+         Spiroplasma        9 -0.1140 0.0145 0.391   -0.379    -0.1140     0.0130      0.0126   -0.1420   -0.0423 -0.27100 -0.3060
+    Paraburkholderia        6 -0.0474 0.0256 0.429   -0.398    -0.0477     0.0184      0.0155   -0.0594   -0.0344 -0.05690 -0.3990
+       Rickettsiella        5 -0.1420 0.0404 0.429   -0.331    -0.1430     0.0200      0.0360   -0.1730   -0.0897  0.40300 -0.3120
+      Bradyrhizobium       21 -0.2420 0.0414 0.429   -0.448    -0.2430     0.0400      0.0293   -0.3150   -0.1880 -0.07090 -0.1970
+          Caldimonas       10 -0.0784 0.0477 0.429   -0.367    -0.0789     0.0338      0.0381   -0.0994   -0.0547 -0.09120 -0.4680
+       Stutzerimonas        5 -0.0475 0.0719 0.515   -0.375    -0.0478     0.0623      0.0794   -0.0591   -0.0220 -0.18400 -0.2710
+        Burkholderia        7 -0.0428 0.0902 0.515   -0.356    -0.0430     0.0762      0.0489   -0.0554   -0.0312 -0.23800 -0.5470
+    Methylobacterium        8 -0.0359 0.0934 0.515   -0.183    -0.0362     0.0695      0.0901   -0.0484   -0.0134 -0.10600 -0.6140
+        Pseudolabrys        5 -0.0272 0.1010 0.515   -0.442    -0.0273     0.0976      0.1030   -0.0348   -0.0131  0.08810 -0.0117
+          Malassezia        8 -0.0509 0.1130 0.515   -0.337    -0.0515     0.0776      0.0998   -0.0673   -0.0320  0.12800 -0.4800
+       Streptococcus       12 -0.0461 0.1140 0.515   -0.307    -0.0468     0.0505      0.1030   -0.0614   -0.0294  0.02860 -0.7190
+ Candidatus Tisiphia        6  0.1020 0.1410 0.572    0.153     0.1000     0.0766      0.1290    0.0198    0.1340 -0.01150 -0.1600
+            Massilia        9  0.1230 0.1510 0.572    0.327     0.1210     0.1050      0.1550    0.0250    0.1540 -0.42800 -0.3410
+    Rhodopseudomonas       13 -0.0855 0.1630 0.572   -0.418    -0.0863     0.1330      0.1650   -0.1270   -0.0543  0.00976 -0.3110
+
+Figures: Spiroplasma, Aspergillus
+Exploratory p-values: share of tested genera with p <= 0.05: 0.111 (0.05 expected with no relation)

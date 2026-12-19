@@ -1,0 +1,16 @@
+Diversity in 1-kb windows centred on each BayPass SNP (_R/balsel-diversity.R, TEST: CONTIG18)
+
+SNPs (any setting): 13820
+Pools: time 1; space 1
+
+Per pool: SNP windows with >= 500 callable sites, and median theta_pi and theta_W over them
+   set        pool windows callable theta_pi theta_w
+ space   Ash-19_S5   12766      892   0.0125  0.0121
+  time SN-1-02_S55   13300      899   0.0131  0.0123
+
+Per set: SNPs with >= 1 pool, pools per SNP, and medians over SNPs
+   set  snps pools_min pools_median theta_pi theta_w   tdr
+ space 12766         1            1   0.0125  0.0121 0.039
+  time 13300         1            1   0.0131  0.0123 0.066
+
+Correlation of SNP-window theta_pi between the two pool sets (Spearman): 0.889

@@ -2,7 +2,9 @@
 
 Status: approved by the owner 2026-12-18 (choices 1-3 are the owner's);
 run the same day (`_data/kraken-crash.txt`, `TODO.md`). Written before any taxon was compared with
-abundance. Exploratory and low-powered (owner): results are for
+abundance. Section 8 (load per midge vs. abundance) added and
+approved 2026-12-19 (mapping rate as a check only, owner), run the
+same day; post hoc pool-size checks in `_R/kraken-load-check.R`. Exploratory and low-powered (owner): results are for
 generating hypotheses, not for claims.
 
 Question: do any parasites or microbes in the pools carry more reads
@@ -92,3 +94,44 @@ tested. SVG and PDF in `_plots/` (not tracked).
 `_R/kraken-crash.R` → `_data/kraken-crash.{txt,csv}`, figures
 `_plots/kraken-crash-<taxon>.{pdf,svg}`. Needs LAN_4TB_SSD or
 lan_images4 (`kraken/` reports). Local only.
+
+## 8. Load per midge and current abundance (approved 2026-12-19)
+
+Question (owner, 2026-12-19): does a taxon's load per midge change with
+midge abundance in the same generation?
+
+- Samples are adult males from emergence traps, rinsed before
+  extraction, so the unmapped reads come from the midges, not from the
+  lake. x (section 3) is then a taxon's DNA per unit of midge DNA: a
+  load per midge. A taxon whose numbers rise and fall in proportion to
+  the midges gives a flat x; a slope means the load per midge depends
+  on density, which bears on crashes.
+- The direction can't be read as cause: higher load at low abundance
+  fits parasites that depress the population, but also hosts that are
+  starved or stressed when few emerge, or the aftermath of a crash.
+- Not testable here: trap crowding. A trap from a dense generation holds
+  more insects, so microbial growth after collection could differ with
+  N itself. Rinsing doesn't remove gut contents or microbes that grow in
+  the preservative.
+
+Test, per taxon (same taxa, pools, and sparsity rule as sections 2-3):
+x = a + b log(1 + N)_t + error; the statistic is b. p from 10,000
+permutations of x across pools, two-sided; Benjamini–Hochberg q within
+the 9 primary groups and within the genus scan, reported separately
+from the decline test. Spearman ρ of x with log(1 + N)_t alongside.
+H-1-11 and KS-1-11 share a generation's abundance; both are kept.
+
+Checks: b with mapping rate added (non-midge DNA, sample quality); b
+with sample year added (storage); b leaving out each pool (range).
+
+Figures: primary groups with p ≤ 0.10, genera with p ≤ 0.01 (at most
+5): x against log(1 + N)_t, and both through time. Same labelling as
+section 6.
+
+Outputs: added to `_R/kraken-crash.R`, as a separate section of
+`_data/kraken-crash.txt` and rows of `_data/kraken-crash.csv` marked by
+test; figures `_plots/kraken-load-<taxon>.{pdf,svg}`.
+
+The decline test (section 4) stays as approved, with log(1 + N)_t:
+the two answer separate questions (load tracking density now; load
+predicting the next change beyond the cycle).

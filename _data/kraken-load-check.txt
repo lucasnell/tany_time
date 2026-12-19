@@ -1,0 +1,55 @@
+Load per midge vs. abundance: pool-size checks (_R/kraken-load-check.R; post hoc, 2026-12-19)
+
+Pools by abundance: males, DNA yield (ng), yield per male
+        pool n_males yield_ng yield_per_male  logN
+ SN-2-97_S37      19   118.00          6.190  5.71
+   H-1-11_S9      40  1620.00         40.400  6.64
+ KS-1-11_S45      24   101.00          4.220  6.64
+ SN-1-13_S56      14    17.30          1.230  7.46
+ SN-1-97_S61      24   176.00          7.340  7.83
+ SN-2-15_S34      40   111.00          2.780  8.44
+  H-1-06_S42      40   310.00          7.740  8.62
+ SN-2-02_S30      40   217.00          5.410  8.64
+ SN-2-07_S31      40   637.00         15.900  9.31
+ SN-2-08_S32      40   306.00          7.660  9.46
+ KS-1-77_S47      40     8.14          0.204  9.50
+ SN-1-09_S25      40   814.00         20.400  9.63
+ SN-1-99_S28      40  1030.00         25.800  9.73
+ SN-1-10_S26      40   436.00         10.900 10.00
+ SN-2-99_S38      40  1500.00         37.400 10.10
+ SN-1-02_S55      40   191.00          4.780 10.60
+ SN-2-92_S35      40   638.00         15.900 11.00
+ SN-1-08_S24      40  2410.00         60.300 11.20
+ SN-2-00_S29      40   294.00          7.350 11.60
+ SN-1-07_S23      40    98.70          2.470 11.70
+ SN-1-14_S27      40   375.00          9.370 12.40
+
+Spearman rho vs. log(1 + N)_t: males per pool 0.629 ; DNA yield 0.299 ; yield per male 0.247
+Spearman rho, DNA yield vs. males per pool: 0.507
+
+1. Signs of b across the 54 exploratory genera: 33 negative, 21 positive; binomial p = 0.134
+   (genera share pools, so they are not independent; descriptive)
+
+2-4. b with log(males per pool), log(DNA yield) or log(yield per male) added;
+b in the 17 pools of 40 males (x permuted within them)
+         set            taxon       b      p b_with_nmales p_with_nmales b_40only p_40only pools_ge_40only rho_nmales
+     primary      Spiroplasma -0.1140 0.0145      -0.09240        0.1160 -0.02690    0.545               6    -0.2930
+     primary    Microsporidia -0.0145 0.4110      -0.03520        0.0967 -0.04090    0.123               4     0.0661
+     primary        Wolbachia -0.0359 0.4330      -0.03690        0.5220 -0.00746    0.896               5     0.0921
+ exploratory      Aspergillus -0.1480 0.0049      -0.03120        0.4460  0.00523    0.882               6    -0.6270
+ exploratory      Spiroplasma -0.1140 0.0145      -0.09240        0.1160 -0.02690    0.548               6    -0.2930
+ exploratory Paraburkholderia -0.0474 0.0256      -0.01210        0.5920 -0.00572    0.799               2    -0.5960
+ exploratory    Rickettsiella -0.1420 0.0404      -0.13100        0.1330 -0.08640    0.313               2    -0.3690
+ exploratory   Bradyrhizobium -0.2420 0.0414      -0.08140        0.5370 -0.08650    0.587              17    -0.5810
+ exploratory       Caldimonas -0.0784 0.0477      -0.00561        0.8870 -0.00467    0.908               6    -0.5900
+
+         set            taxon       b      p b_with_yield p_with_yield b_with_yield_male p_with_yield_male rho_yield
+     primary      Spiroplasma -0.1140 0.0145      -0.1150       0.0204           -0.1150            0.0158   -0.1850
+     primary    Microsporidia -0.0145 0.4110      -0.0122       0.4670           -0.0126            0.4540   -0.0784
+     primary        Wolbachia -0.0359 0.4330      -0.0362       0.4480           -0.0360            0.4360    0.1220
+ exploratory      Aspergillus -0.1480 0.0049      -0.1290       0.0097           -0.1410            0.0058   -0.3970
+ exploratory      Spiroplasma -0.1140 0.0145      -0.1150       0.0204           -0.1150            0.0158   -0.1850
+ exploratory Paraburkholderia -0.0474 0.0256      -0.0289       0.0360           -0.0383            0.0088   -0.6580
+ exploratory    Rickettsiella -0.1420 0.0404      -0.1250       0.0731           -0.1330            0.0514   -0.2580
+ exploratory   Bradyrhizobium -0.2420 0.0414      -0.1770       0.0920           -0.2110            0.0451   -0.5320
+ exploratory       Caldimonas -0.0784 0.0477      -0.0423       0.0674           -0.0607            0.0178   -0.7890
