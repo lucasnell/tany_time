@@ -3,9 +3,9 @@
 #' (CONTIG39:4,267,464), the strongest single association with larval
 #' abundance (`logN` = logN_larval1): median BF at the ceiling (60 dB) and
 #' beyond the POD null in mp050, mp075, and mp100 (2026-11 runs,
-#' `TODO.md`); a coding SNP in the T. gracilentus ortholog of
-#' *D. melanogaster* Dhc1 (reciprocal best hit). One locus, not evidence of
-#' a genome-wide pattern.
+#' `TODO.md`); a synonymous SNP (`_data/dhc1-checks.txt`) in the
+#' T. gracilentus ortholog of *D. melanogaster* Dhc1 (reciprocal best
+#' hit). One locus, not evidence of a genome-wide pattern.
 #'
 #' Frequencies of the alternate allele per SN pool: mapped (BayPass mp075
 #' inputs) and from raw reads anchored either side of the SNP, without
@@ -102,7 +102,7 @@ pc <- ggplot(ab, aes(time, logN)) +
 p <- (pa | (pb / pc)) +
     plot_layout(widths = c(1.1, 1)) +
     plot_annotation(
-        title = expression("A coding SNP in " * italic("Dhc1") *
+        title = expression("A synonymous SNP in " * italic("Dhc1") *
                                " (dynein heavy chain) tracks larval abundance"),
         caption = paste("CONTIG39:4,267,464; 17 SN pools, 1992-2015.",
                         "BayPass median BF at the ceiling (60 dB) and beyond",

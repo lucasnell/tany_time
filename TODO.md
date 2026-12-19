@@ -94,6 +94,22 @@
       - Dhc1 figure (`_R/plot-dhc1.R` → `_plots/dhc1-snp.{pdf,svg}`):
         frequency vs. larval abundance, mapped r = -0.82, raw reads
         -0.78 and -0.79; time series beside it.
+        Checks (`_R/dhc1-checks.R` → `_data/dhc1-checks.txt`,
+        2026-12-19, post hoc): not carried by the small pools (14
+        pools of 40 males r = -0.79; slope given log(males per pool)
+        -0.104 vs. -0.101 without; leave-one-out r -0.76 to -0.87).
+        The SNP is synonymous (GTT/GTA, Val 2956; Val in fly Dhc1 and
+        human DNAH5), in the AAA4 motor domain by alignment to DNAH5.
+        Figure retitled "A synonymous SNP in Dhc1" (2026-12-19).
+        Neighbours (`_R/dhc1-region.R` → `_data/dhc1-region.txt`): the
+        signal is a haplotype, not one site. A SNP 72 bp away has
+        r = 0.96 with it across pools (BF 23 dB) and one 5.6 kb away
+        r = -0.85 (BF 25.5); 13 of Dhc1's other 355 SNPs have BF
+        >= 10 dB and 3 >= 20 dB (genome 99.9th percentile 18 dB), from
+        -1 kb to +6 kb; none beyond the null; no indel within 20 kb
+        above 8 dB. A causal variant could sit anywhere on that
+        haplotype, and LD-shared BF is expected under drift too, so
+        this argues against a single-site artefact, not for selection.
       - Ne figure (`_R/plot-ne-crash.R` → `_plots/ne-crash.{pdf,svg}`;
         owner, 2026-12-18): SN + KS abundance with crash generations
         shaded and pool generations marked, above Ne (log scale): crash

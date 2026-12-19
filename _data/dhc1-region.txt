@@ -1,0 +1,105 @@
+Evidence around the Dhc1 SNP, CONTIG39:4,267,464 (`_R/dhc1-region.R`, 2026-12-19).
+Post hoc. Covariate logN (larval abundance, pool's own generation); SNPs with median relative depth < 0.5 dropped;
+focal SNP excluded throughout.
+
+== 1. Median BF (dB) by distance from the focal SNP
+
+mean_bf: mean of the SNPs' median BFs; beyond: SNPs beyond the POD null.
+null_*: around 2000 random SNPs genome-wide (median of window means; mean count beyond).
+pctile: percentile of the focal window's mean_bf among the random windows.
+
+   tag       bin snps mean_bf beyond null_mean_bf_median null_beyond_mean
+ mp050    0-1 kb   38   -3.09      0               -8.43           0.0000
+ mp050    1-5 kb  190   -7.01      0               -8.24           0.0005
+ mp050   5-20 kb  523   -7.39      0               -8.17           0.0010
+ mp050 20-100 kb 2452   -8.22      0               -8.11           0.0085
+ mp075    0-1 kb   38   -3.44      0               -8.73           0.0000
+ mp075    1-5 kb  190   -7.03      0               -8.58           0.0005
+ mp075   5-20 kb  496   -7.66      0               -8.48           0.0005
+ mp075 20-100 kb 2275   -8.53      0               -8.39           0.0035
+ mp100    0-1 kb   32   -3.57      0               -9.12           0.0000
+ mp100    1-5 kb  170   -7.27      0               -8.92           0.0015
+ mp100   5-20 kb  281   -7.98      0               -8.82           0.0005
+ mp100 20-100 kb 1543   -8.58      0               -8.78           0.0030
+ pctile
+   97.0
+   84.6
+   84.2
+   38.9
+   97.2
+   88.0
+   84.5
+   35.4
+   95.9
+   86.5
+   83.8
+   67.9
+
+== 2. SNPs in the Dhc1 transcript (4260738-4277422), median BF (dB) with logN
+
+Other SNPs per setting: count, BF quantiles, number >= 10 and >= 20 dB, number beyond the null.
+Genome-wide 99th and 99.9th percentiles of BF for comparison.
+   tag genome_q99 genome_q999 snps median  q90  max n_ge_10 n_ge_20 beyond
+ mp050       9.03        18.2  355  -8.29 3.82 23.3      13       2      0
+ mp075       8.83        18.1  355  -8.58 3.49 25.5      13       3      0
+ mp100       8.75        18.0  306  -8.91 4.44 22.9      11       2      0
+
+SNPs in Dhc1 with BF >= 10 dB in any setting (focal marked):
+     pos  dist focal bf_db_mp050 bf_db_mp075 bf_db_mp100
+ 4266414 -1050 FALSE        13.0        13.7        13.3
+ 4266741  -723 FALSE        19.2        20.2        20.4
+ 4266798  -666 FALSE        10.7         8.2        10.5
+ 4267449   -15 FALSE        10.3         8.6         8.4
+ 4267464     0  TRUE        60.0        60.0        60.0
+ 4267536    72 FALSE        23.1        23.1        22.9
+ 4269563  2099 FALSE        13.4        15.0        14.2
+ 4269568  2104 FALSE        17.0        17.1        16.9
+ 4272816  5352 FALSE        11.6        11.8        11.0
+ 4272879  5415 FALSE         7.8        10.7         8.0
+ 4272960  5496 FALSE        10.8        11.4         9.3
+ 4273023  5559 FALSE        13.9        12.3        12.3
+ 4273061  5597 FALSE        23.3        25.5          NA
+ 4273110  5646 FALSE        18.3        18.5        18.7
+ 4273137  5673 FALSE        11.4        10.7        10.2
+ 4273878  6414 FALSE        10.0        10.4         7.2
+ 4275423  7959 FALSE         9.1         9.2        10.5
+
+== 3. Pool-frequency correlation with the focal SNP (mp075, 17 pools)
+
+     bin snps median_abs_r max_abs_r n_abs_r_ge_0.6
+  0-1 kb   38        0.376     0.958              7
+  1-5 kb  190        0.168     0.784              8
+ 5-20 kb  496        0.307     0.848             32
+
+Reference: |r| between 5000 random pairs of SNPs >= 1 kb apart within the same 40-kb window:
+median 0.24, 95th percentile 0.62, 99th 0.76.
+
+The 10 SNPs within 20 kb with the largest |r| (bf_db: mp075, logN; NA = dropped for depth):
+ sub     pos   dist      r pools  bf_db
+   1 4267536     72  0.958    17 23.100
+   1 4273061   5597 -0.848    16 25.500
+   2 4248253 -19211  0.822    14  9.850
+   3 4268640   1176  0.784    17  3.090
+   3 4273137   5673 -0.777    17 10.700
+   2 4273110   5646 -0.769    17 18.500
+   2 4267449    -15 -0.726    17  8.580
+   2 4284555  17091 -0.723    17 -9.020
+   2 4268556   1092 -0.723    17  4.800
+   1 4268598   1134  0.722    17 -0.391
+
+== 4. Indels within 20 kb, median BF (dB) with logN
+
+Genome-wide (both indel sets): 99th percentile 6.2 dB, 99.9th 15.1 dB.
+
+95 indels within 20 kb; 1 at or above the genome-wide 99th percentile. The 10 largest:
+   set     pos   dist          ref    alt n_pools rel_depth bf_db
+ nonhp 4253520 -13944         ATAA      A      17      0.90   8.1
+ nonhp 4260278  -7186 TTTAAGCGTTCA      T      17      0.67   3.2
+ nonhp 4269248   1784            T     TA      17      0.76   3.2
+ nonhp 4280449  12985            A    AAT      15      1.22   1.4
+ nonhp 4258323  -9141            T   TAGA      17      0.93   0.9
+ nonhp 4260364  -7100       GCTGTA      G      17      0.86  -3.0
+ nonhp 4269017   1553          AAT      A      17      0.91  -3.6
+ nonhp 4273662   6198            T     TA      17      0.70  -4.1
+ nonhp 4276777   9313        TAACG      T      17      1.00  -4.6
+ nonhp 4261094  -6370            A AAAATT      16      1.00  -5.3

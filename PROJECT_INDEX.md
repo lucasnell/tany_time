@@ -163,6 +163,8 @@ are written by `_R/make-job-lists.R`.
 | `ne-bound-design.md`, `ne-bound.R` | Lower bound on effective size during the crash generations from pairwise divergence (normal vs. crash drift terms, block bootstrap, placebo timing) → `_data/ne-bound.{txt,csv}`, `_data/ne-bound-const.csv` |
 | `plot-connectivity.R` | Talk figure: F_ST between Mývatn sites and Mývatn vs. nearby lakes (2019 pools) → `_plots/connectivity-fst.{pdf,svg}` |
 | `plot-dhc1.R` | Talk figure: the Dhc1 SNP's mapped and raw-read frequencies vs. larval abundance and through time → `_plots/dhc1-snp.{pdf,svg}` |
+| `dhc1-checks.R` | Post hoc checks of the Dhc1 SNP: association without the small pools and given males per pool; codon change and its place in the protein (BLASTP to fly Dhc1 and human DNAH5) → `_data/dhc1-checks.txt` |
+| `dhc1-region.R` | Post hoc: BayPass evidence and pool-frequency correlation of SNPs and indels around the Dhc1 SNP, against random windows → `_data/dhc1-region.txt` |
 | `plot-ne-crash.R` | Talk figure: SN + KS abundance with crash generations shaded, above effective size through the crashes (`_data/ne-bound.csv`) → `_plots/ne-crash.{pdf,svg}` |
 | `cumulative-covariate-check.R` | For a constant-s trajectory model: abundance at t vs. its cumulative sum at the sampled generations, collinearity with time, larval vs. mating timing → `_data/cumulative-covariate-check.txt` |
 | `plot-pool-abundance.R` | SN trap log(1 + N) by generation, 1977-2015, with the 17 SN pools (filled) and the 5 non-SN pools predicted to pass QC (open) → `_plots/pool-abundance.pdf` (`ABUND=snks`: SN + KS, 1977-2023 → `_plots/pool-abundance-snks.pdf`) |
@@ -279,6 +281,9 @@ Tracked CSVs (column descriptions for the two sample sheets are in
   the end of `make-time-series-data.R`.
 - `dna-yields.csv` — per-pool DNA extraction yields (PicoGreen, MAIN round,
   August 2021), from the Box records via `_R/dna-yields.R` (2026-12-19).
+- `uniprot/` — UniProt FASTA and region tables for D. melanogaster Dhc1
+  isoform F (A0A0B4K648) and human DNAH5 (Q8TE73), downloaded 2026-12-19
+  from rest.uniprot.org; read by `_R/dhc1-checks.R`.
 
 Local-only (`.rds`, git-ignored): `bed-summs.rds`, `allele-freqs-time.rds`,
 `allele-freqs-time-crash.rds`, `crash-mod{1,3}-cV.rds`, `candi_df.rds`,

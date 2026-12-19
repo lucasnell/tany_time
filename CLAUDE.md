@@ -117,7 +117,9 @@ For the January 2027 talk (2026-12-17, `TODO.md`): effective size over the
 crash generations stayed >= ~9,000 (97.5% bound; `_data/ne-bound.txt`),
 though the data can't place drift in the crashes specifically; figures of
 F_ST vs. distance (`_plots/connectivity-fst.svg`) and the Dhc1 SNP
-(`_plots/dhc1-snp.svg`), and Ne through the crashes (`_plots/ne-crash.svg`); talk
+(`_plots/dhc1-snp.svg`; synonymous, not carried by the
+small pools, and part of a ~7-kb haplotype, `_data/dhc1-checks.txt`,
+`_data/dhc1-region.txt`), and Ne through the crashes (`_plots/ne-crash.svg`); talk
 figures are SVG (owner, 2026-12-18).
 Planned (owner, 2026-12-11; `_R/timeseries-design.md`): a Stan model in
 which each SNP's logit frequency follows the cumulative sum of a
