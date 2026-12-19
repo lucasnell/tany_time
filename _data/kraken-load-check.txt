@@ -1,31 +1,39 @@
 Load per midge vs. abundance: pool-size checks (_R/kraken-load-check.R; post hoc, 2026-12-19)
 
-Pools by abundance: males, DNA yield (ng), yield per male
-        pool n_males yield_ng yield_per_male  logN
- SN-2-97_S37      19   118.00          6.190  5.71
-   H-1-11_S9      40  1620.00         40.400  6.64
- KS-1-11_S45      24   101.00          4.220  6.64
- SN-1-13_S56      14    17.30          1.230  7.46
- SN-1-97_S61      24   176.00          7.340  7.83
- SN-2-15_S34      40   111.00          2.780  8.44
-  H-1-06_S42      40   310.00          7.740  8.62
- SN-2-02_S30      40   217.00          5.410  8.64
- SN-2-07_S31      40   637.00         15.900  9.31
- SN-2-08_S32      40   306.00          7.660  9.46
- KS-1-77_S47      40     8.14          0.204  9.50
- SN-1-09_S25      40   814.00         20.400  9.63
- SN-1-99_S28      40  1030.00         25.800  9.73
- SN-1-10_S26      40   436.00         10.900 10.00
- SN-2-99_S38      40  1500.00         37.400 10.10
- SN-1-02_S55      40   191.00          4.780 10.60
- SN-2-92_S35      40   638.00         15.900 11.00
- SN-1-08_S24      40  2410.00         60.300 11.20
- SN-2-00_S29      40   294.00          7.350 11.60
- SN-1-07_S23      40    98.70          2.470 11.70
- SN-1-14_S27      40   375.00          9.370 12.40
+Pools by abundance: preservative era, males, DNA yield (ng), yield per male
+        pool year      era n_males yield_ng yield_per_male  logN
+ SN-2-97_S37 1997       EG      19   118.00          6.190  5.71
+   H-1-11_S9 2011       PG      40  1620.00         40.400  6.64
+ KS-1-11_S45 2011       PG      24   101.00          4.220  6.64
+ SN-1-13_S56 2013       PG      14    17.30          1.230  7.46
+ SN-1-97_S61 1997       EG      24   176.00          7.340  7.83
+ SN-2-15_S34 2015       PG      40   111.00          2.780  8.44
+  H-1-06_S42 2006       EG      40   310.00          7.740  8.62
+ SN-2-02_S30 2002       EG      40   217.00          5.410  8.64
+ SN-2-07_S31 2007       EG      40   637.00         15.900  9.31
+ SN-2-08_S32 2008    2008?      40   306.00          7.660  9.46
+ KS-1-77_S47 1977 formalin      40     8.14          0.204  9.50
+ SN-1-09_S25 2009       PG      40   814.00         20.400  9.63
+ SN-1-99_S28 1999       EG      40  1030.00         25.800  9.73
+ SN-1-10_S26 2010       PG      40   436.00         10.900 10.00
+ SN-2-99_S38 1999       EG      40  1500.00         37.400 10.10
+ SN-1-02_S55 2002       EG      40   191.00          4.780 10.60
+ SN-2-92_S35 1992 formalin      40   638.00         15.900 11.00
+ SN-1-08_S24 2008    2008?      40  2410.00         60.300 11.20
+ SN-2-00_S29 2000       EG      40   294.00          7.350 11.60
+ SN-1-07_S23 2007       EG      40    98.70          2.470 11.70
+ SN-1-14_S27 2014       PG      40   375.00          9.370 12.40
 
 Spearman rho vs. log(1 + N)_t: males per pool 0.629 ; DNA yield 0.299 ; yield per male 0.247
 Spearman rho, DNA yield vs. males per pool: 0.507
+
+Pools per era, and mean log(1 + N)_t:
+      era pools mean_logN min_logN max_logN
+ formalin     2     10.20     9.50     11.0
+       EG    10      9.38     5.71     11.7
+    2008?     2     10.30     9.46     11.2
+       PG     7      8.75     6.64     12.4
+Kruskal-Wallis, log(1 + N)_t across eras: p = 0.616
 
 1. Signs of b across the 54 exploratory genera: 33 negative, 21 positive; binomial p = 0.134
    (genera share pools, so they are not independent; descriptive)
@@ -53,3 +61,27 @@ b in the 17 pools of 40 males (x permuted within them)
  exploratory    Rickettsiella -0.1420 0.0404      -0.1250       0.0731           -0.1330            0.0514   -0.2580
  exploratory   Bradyrhizobium -0.2420 0.0414      -0.1770       0.0920           -0.2110            0.0451   -0.5320
  exploratory       Caldimonas -0.0784 0.0477      -0.0423       0.0674           -0.0607            0.0178   -0.7890
+
+5. b with preservative era added (era_f_p: F test for era itself)
+         set            taxon       b      p b_with_era p_with_era era_f_p
+     primary      Spiroplasma -0.1140 0.0145   -0.13000     0.0042   0.161
+     primary    Microsporidia -0.0145 0.4110   -0.00858     0.5980   0.569
+     primary        Wolbachia -0.0359 0.4330   -0.03810     0.3820   0.400
+ exploratory      Aspergillus -0.1480 0.0049   -0.14000     0.0070   0.891
+ exploratory      Spiroplasma -0.1140 0.0145   -0.13000     0.0042   0.161
+ exploratory Paraburkholderia -0.0474 0.0256   -0.05040     0.0084   0.131
+ exploratory    Rickettsiella -0.1420 0.0404   -0.11500     0.0842   0.422
+ exploratory   Bradyrhizobium -0.2420 0.0414   -0.22100     0.0441   0.259
+ exploratory       Caldimonas -0.0784 0.0477   -0.07950     0.0313   0.235
+
+Mean log10(1 + reads per million) by era, for these taxa
+         set            taxon formalin     EG   2008?     PG
+ exploratory      Aspergillus   0.0395 0.3320 0.00538 0.3710
+ exploratory   Bradyrhizobium   3.0800 2.5300 1.34000 2.8600
+ exploratory       Caldimonas   0.5230 0.1620 0.00788 0.3430
+ exploratory Paraburkholderia   0.2950 0.0620 0.00250 0.1620
+ exploratory    Rickettsiella   0.0000 0.0983 0.00788 0.6020
+ exploratory      Spiroplasma   0.0109 0.4070 0.26500 0.1110
+     primary    Microsporidia   0.0272 0.0235 0.01020 0.1230
+     primary      Spiroplasma   0.0109 0.4070 0.26500 0.1110
+     primary        Wolbachia   0.0000 0.3310 0.06210 0.0797

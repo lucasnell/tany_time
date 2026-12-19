@@ -81,7 +81,8 @@ Load per midge (samples are rinsed males) vs. current abundance
 hold fewer males (14-24 vs. 40), and with males per pool added or only
 40-male pools used it isn't distinguishable; DNA yield
 (`_data/dna-yields.csv`, from the Box records via `_R/dna-yields.R`)
-leaves it in place (`_data/kraken-load-check.txt`).
+and the trap preservative leave it in place
+(`_data/kraken-load-check.txt`).
 The ABC test of crashes vs. immigration (`_R/abc-design.md`; main run
 2026-11-23) supports immigration by the design's rule, but only through an
 excess of rare alleles that a pre-1977 expansion could also explain. The
@@ -178,6 +179,10 @@ recorded 7 (`_data/myks-19-b-check.txt`); cause unknown.
   traps: *T. gracilentus*, *Cricotopus sylvestris*, *Simulium vittatum*
   (black fly), *Eukiefferiella minor*, *Micropsectra lindrothi*,
   *Procladius islandicus*, *Chironomus islandicus*.
+- Trap preservative, by collection year (owner, 2026-12-19): formalin
+  before 1996, ethylene glycol 1996-2007, unknown for 2008, propylene
+  glycol 2009 on. Formalin cross-links DNA. Of the pools in use only
+  SN-2-92 (17 SN pools) and KS-1-77 (21-pool set) are formalin.
 - Archived samples were stored in plastic containers in a basement for
   years; some were stored poorly (some dried out), which likely degraded
   DNA. Older samples were probably more affected, but quality doesn't track

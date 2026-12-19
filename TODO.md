@@ -151,7 +151,16 @@
         log(yield per male) added, Spiroplasma b -0.115, p 0.016-0.020,
         and Aspergillus p 0.006-0.010. Yield correlates with abundance
         at only 0.30 (males per pool 0.63), so if low DNA input were the
-        cause, yield should have absorbed it. Male count and yield
+        cause, yield should have absorbed it. Preservative era (owner,
+        2026-12-19; formalin, ethylene glycol, 2008 unknown, propylene
+        glycol: 2, 10, 2, 7 pools) doesn't absorb it either: with era
+        added Spiroplasma b -0.130, p 0.004 and Aspergillus p 0.007,
+        era itself never significant (F p 0.13-0.89), and abundance
+        doesn't differ across eras (Kruskal-Wallis p 0.62). The two
+        formalin pools do have near-zero Spiroplasma and Wolbachia and
+        are both high-abundance, which would bias b downward, but era
+        gives them their own intercept and b gets stronger, not
+        weaker. Male count and yield
         disagree, and with 21 pools (4 of them small) abundance and pool
         size can't be separated. Context: across
         1977-2023, the change to t + 1 correlates with log(1 + N)_t at
