@@ -277,6 +277,8 @@ Tracked CSVs (column descriptions for the two sample sheets are in
   2026-12-16).
 - `timeseries-data.csv` — 33 SNPs × 17 pools = 561 rows; columns described at
   the end of `make-time-series-data.R`.
+- `dna-yields.csv` — per-pool DNA extraction yields (PicoGreen, MAIN round,
+  August 2021), from the Box records via `_R/dna-yields.R` (2026-12-19).
 
 Local-only (`.rds`, git-ignored): `bed-summs.rds`, `allele-freqs-time.rds`,
 `allele-freqs-time-crash.rds`, `crash-mod{1,3}-cV.rds`, `candi_df.rds`,

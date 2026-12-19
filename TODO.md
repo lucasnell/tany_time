@@ -103,7 +103,7 @@
 
 - [ ] **Microbes and parasites before midge declines (owner,
       2026-12-18; exploratory).** Design note `_R/kraken-crash-design.md`
-      (draft for review): 21 QC-passed pools; outcome change in
+      (approved 2026-12-18; section 8 added 2026-12-19): 21 QC-passed pools; outcome change in
       log(1 + N) (SN + KS) from t to t + 1, conditioning on log(1 + N)_t
       (the cycle); 9 primary groups (SILVA parasite groups, Wolbachia,
       Spiroplasma, viruses) plus an exploratory genus scan; Freedman–Lane
