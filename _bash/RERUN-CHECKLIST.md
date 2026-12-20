@@ -751,11 +751,15 @@ the submit server, in each step's folder, after `git pull`.
       `03-select-time/`: `condor_submit InfoFile=baypass_inputs_n21_info.txt
       00-baypass-inputs.sub`. Check with
       `INPUTS_INFO=baypass_inputs_n21_info.txt ./check-step.sh 03-select-time/00-baypass-inputs`.
-- [ ] **N3.** (Submitted 2026-12-18 as cluster 12859117, owner.)
+- [x] **N3.** (Submitted 2026-12-18 as cluster 12859117, owner.)
       `condor_submit InfoFile=baypass_init_n21_info.txt
       01-baypass-init.sub` (3 jobs; mp075 took 18-20 h with 17 pools).
       Check with `INIT_INFO=baypass_init_n21_info.txt ./check-step.sh
       03-select-time/01-baypass-init`.
+      2026-12-19: PASS, 3 of 3 finished OK (25.4, 28.7, 33.5 h; longest
+      mp075n21-sub1), 3 outputs on staging; outputs and the n21 inputs
+      copied to LAN_4TB_SSD (`baypass-init/`, `baypass-inputs/`; MD5s
+      match), to lan_images4 at the next sync.
 - [ ] **N4.** `condor_submit Tags=mp075n21 02-check-omegas.sub`; check
       with `OMEGA_TAGS=mp075n21 ./check-step.sh 03-select-time/02-check-omegas`.
 - [ ] **N5.** `condor_submit InfoFile=baypass_beta_n21_info.txt

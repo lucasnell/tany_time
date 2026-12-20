@@ -71,7 +71,7 @@ abundance, larval (t) and adult (t − 1) abundance covariates only, tag
 `mp075n21`; SNPs first, then indels; the SN-only results stay as the
 fallback for the January 2027 talk. Running: combine (N1) and inputs
 (N2) passed 2026-12-18 (962,809 SNPs); the 3 Ω jobs (N3, cluster
-12859117) were submitted 2026-12-18, ~27-36 h each.
+12859117) passed 2026-12-19 (25-34 h each; copied to LAN_4TB_SSD).
 A test of whether parasite or microbe reads (Kraken2) predict the next
 generation's change in abundance, given current abundance, found nothing
 (`_R/kraken-crash-design.md`, `_data/kraken-crash.txt`, 2026-12-18).
