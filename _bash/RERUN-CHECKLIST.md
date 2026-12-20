@@ -762,9 +762,16 @@ the submit server, in each step's folder, after `git pull`.
       match), to lan_images4 at the next sync.
 - [ ] **N4.** `condor_submit Tags=mp075n21 02-check-omegas.sub`; check
       with `OMEGA_TAGS=mp075n21 ./check-step.sh 03-select-time/02-check-omegas`.
-      Submitted 2026-12-19 as cluster 12862039.
+      Submitted 2026-12-19 as cluster 12862039. PASS 2026-12-19
+      (FMD between subsamples 0.26-0.29, all < 0.5).
 - [ ] **N5.** `condor_submit InfoFile=baypass_beta_n21_info.txt
-      03-baypass-beta.sub` (60 jobs). The first `logN_lag1_snks` job
+      03-baypass-beta.sub` (60 jobs). Submitted 2026-12-19 in two
+      clusters so the `logN_snks` jobs run first (owner): job list split
+      with grep into `logs/03-baypass-beta/n21-logN_snks.txt` and
+      `n21-logN_lag1_snks.txt` (30 each; git-ignored), `logN_snks` as
+      cluster 12862055 with `-append "priority = 10"`, then
+      `logN_lag1_snks` as cluster 12862056 (priority 0). Staging before:
+      849 of 1,000 GB, 8,676 files. The first `logN_lag1_snks` job
       should report 20 pools used, the `logN_snks` jobs 21. Check with
       `BETA_INFO=baypass_beta_n21_info.txt ./check-step.sh
       03-select-time/03-baypass-beta`; copy outputs to both drives.
