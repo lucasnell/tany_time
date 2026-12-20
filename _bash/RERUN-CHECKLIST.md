@@ -762,6 +762,7 @@ the submit server, in each step's folder, after `git pull`.
       match), to lan_images4 at the next sync.
 - [ ] **N4.** `condor_submit Tags=mp075n21 02-check-omegas.sub`; check
       with `OMEGA_TAGS=mp075n21 ./check-step.sh 03-select-time/02-check-omegas`.
+      Submitted 2026-12-19 as cluster 12862039.
 - [ ] **N5.** `condor_submit InfoFile=baypass_beta_n21_info.txt
       03-baypass-beta.sub` (60 jobs). The first `logN_lag1_snks` job
       should report 20 pools used, the `logN_snks` jobs 21. Check with
