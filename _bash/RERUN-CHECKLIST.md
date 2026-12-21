@@ -771,7 +771,10 @@ the submit server, in each step's folder, after `git pull`.
       `n21-logN_lag1_snks.txt` (30 each; git-ignored), `logN_snks` as
       cluster 12862055 with `-append "priority = 10"`, then
       `logN_lag1_snks` as cluster 12862056 (priority 0). Staging before:
-      849 of 1,000 GB, 8,676 files. The first `logN_lag1_snks` job
+      849 of 1,000 GB, 8,676 files.
+      2026-12-21: 54 finished outputs copied to LAN_4TB_SSD
+      (`baypass-beta/`, MD5s match staging); the last 6 (5 `logN_snks`,
+      1 `logN_lag1_snks`) still running. The first `logN_lag1_snks` job
       should report 20 pools used, the `logN_snks` jobs 21. Check with
       `BETA_INFO=baypass_beta_n21_info.txt ./check-step.sh
       03-select-time/03-baypass-beta`; copy outputs to both drives.
