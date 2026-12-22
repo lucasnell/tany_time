@@ -30,4 +30,9 @@ request_disk = 8GB
 #' The 17 SN pools used for BayPass.
 #' Default: the 17 SN pools. The 4 non-SN pools of the 21-pool runs:
 #' `condor_submit PoolFile=../samples/n21-extra-pools.txt 06-snp-maxcov.sub`.
-queue Pool from $(PoolFile:../samples/time-pools.txt)
+#' (`$(PoolFile:../samples/...)` fails here: HTCondor 26.2 doesn't expand a
+#' default holding a path in `queue ... from`, so the default is set below.)
+if ! defined PoolFile
+    PoolFile = ../samples/time-pools.txt
+endif
+queue Pool from $(PoolFile)
