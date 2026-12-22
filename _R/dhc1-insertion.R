@@ -51,9 +51,37 @@ snp_pos <- L$pos
 k <- 31L
 r_cut <- 0.73
 wins <- L$wins
-pools <- read_lines("_bash/samples/time-pools.txt")
-f0 <- read_csv(L$out("haplotype-pools", "csv"), show_col_types = FALSE) |>
-    select(pool, f0 = focal_freq)
+#' Pools: `L$ins_pools`. Focal SNP frequency per pool: from the locus's
+#' haplotype check (17 SN pools), or, with `L$ins_tag` set, from those
+#' BayPass inputs (mapped counts; the allele BayPass calls alt).
+pools <- read_lines(L$ins_pools)
+if (is.na(L$ins_tag)) {
+    f0 <- read_csv(L$out("haplotype-pools", "csv"), show_col_types = FALSE) |>
+        select(pool, f0 = focal_freq)
+} else {
+    f0 <- local({
+        tmp <- tempfile()
+        untar(tany_dir("baypass-inputs",
+                       sprintf("baypass-inputs_%s_3.tar.gz", L$ins_tag)),
+              exdir = tmp)
+        d <- file.path(tmp, paste0("baypass-inputs_", L$ins_tag))
+        x <- map(1:3, \(s) {
+            det <- read_table(file.path(d, paste0("tany.snpdet.sub", s)),
+                              col_names = c("contig", "pos", "ref", "alt"),
+                              col_types = "cdcc")
+            i <- which(det$contig == ctg & det$pos == snp_pos)
+            if (length(i) == 0) return(NULL)
+            g <- as.matrix(data.table::fread(
+                file.path(d, paste0("tany.genobaypass.sub", s)),
+                header = FALSE))[i, ]
+            a <- g[seq(2, length(g), 2)]
+            a / (a + g[seq(1, length(g), 2)])
+        }) |> compact()
+        unlink(tmp, recursive = TRUE)
+        stopifnot(length(x) == 1, length(x[[1]]) == length(pools))
+        tibble(pool = pools, f0 = x[[1]])
+    })
+}
 
 asm <- readDNAStringSet("~/_data/midgenomes/assemblies/Tgraci_assembly.fasta.gz")
 names(asm) <- str_remove(names(asm), "\\s.*$")
@@ -279,7 +307,7 @@ cat("Insertion check at ", L$label, " (focal SNP ", ctg, ":", snp_pos,
     "Post hoc. Read pairs with a reference 31-mer of ",
     paste(names(wins), map_chr(wins, \(w) paste(w, collapse = "-")),
           collapse = " or "),
-    "; 17 SN pools.\nRules in the script header.\n", sep = "")
+    "; ", length(pools), " pools.\nRules in the script header.\n", sep = "")
 cat("\nReads per pool (mates with >= 10 hits on their main diagonal):\n")
 anch |>
     count(pool, win) |>

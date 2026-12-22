@@ -170,6 +170,11 @@ are written by `_R/make-job-lists.R`.
 | `dhc1-unmasked-extract.sh` | Extracts CONTIG39 ± 50 kb of the Dhc1 SNP from the 17 SN pools' unmasked SNAPE syncs → `tany_dir("dhc1-unmasked")` |
 | `dhc1-unmasked.R` | Variants dropped by SNAPE's mask or the BayPass filters near the Dhc1 SNP: linkage to it, and depth tracking its frequency → `_data/dhc1-unmasked.txt` |
 | `dhc1-insertion-reads.sh` | Collects read pairs from the Dhc1 SNP ± 1.6 kb and the +5.6 kb SNP cluster from the 17 SN pools' trimmed reads → `tany_dir("dhc1-reads")` |
+| `locus-settings.R` | Settings of the single-locus checks (`dhc1-haplotype.R`, `dhc1-unmasked.R`, `dhc1-insertion.R` and their extraction scripts): `locus_name` `dhc1` (default) or `c39_362`; outputs `_data/<locus>-*` |
+| `c45-gap-blast.R` | CONTIG45 ~3.16 Mb gene-free stretch: BLASTX against fly and T. gracilentus proteins, copies in its own genome, conservation in 9 chironomids and Culicoides → `_data/c45-gap-blast.txt`, `_data/c45-gap-blast-hsps.csv` |
+| `c45-gap-rna-reads.sh` | Collects adult and larval RNA-seq pairs from CONTIG45:3,139,000-3,197,000 → `tany_dir("c45-gap-rna")` |
+| `c45-gap.R` | Transcription of the CONTIG45 stretch: placement by genome-unique 31-mers, 200-bp coverage, splice junctions vs. annotated introns → `_data/c45-gap-rna.txt`, `_data/c45-gap-rna-bins.csv` |
+| `baypass-n21-report-data.R` | Data and page of the 21-pool SNP report (`baypass-n21-report.html.in`) → `_data/baypass-n21-report.json`, `_data/baypass-n21-top-genes.csv`, `_plots/baypass-n21-report.html` (claude.ai artifact "BayPass 21-pool scan") |
 | `dhc1-insertion.R` | Insertion check at the Dhc1 SNP: clipped-read junctions, orphan mates, small indels vs. the SNP's frequency → `_data/dhc1-insertion.txt` |
 | `dhc1-pair-null.R` | The Dhc1 SNP's a → b changes against all SNPs of similar frequency → `_data/dhc1-pair-null.txt` |
 | `plot-ne-crash.R` | Talk figure: SN + KS abundance with crash generations shaded, above effective size through the crashes (`_data/ne-bound.csv`) → `_plots/ne-crash.{pdf,svg}` |

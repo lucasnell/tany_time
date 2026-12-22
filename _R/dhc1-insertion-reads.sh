@@ -17,6 +17,8 @@
 # <data dir>/<LOCUS>-reads) and WINS, its read windows as
 # "start-end,start-end" on CONTIG (default CONTIG39), e.g.
 #   LOCUS=c39_362 WINS=3620800-3623800 bash _R/dhc1-insertion-reads.sh
+# POOLS sets the pool list (default `_bash/samples/time-pools.txt`; for
+# the 21-pool set's other 4 pools, `_bash/samples/n21-extra-pools.txt`).
 # Run from the repo root: bash _R/dhc1-insertion-reads.sh
 # Matching: each mate's 31-mers at every 10th position are looked up in
 # a Perl hash of the reference 31-mers (a regex of 8,354 alternatives
@@ -86,4 +88,4 @@ scan() {
 export -f scan
 export OUT TRIM PAT
 
-xargs -P 5 -I{} bash -c 'scan {}' < _bash/samples/time-pools.txt
+xargs -P 5 -I{} bash -c 'scan {}' < ${POOLS:-_bash/samples/time-pools.txt}

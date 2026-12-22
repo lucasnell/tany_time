@@ -151,6 +151,37 @@
         or small indel (|r| <= 0.45) tracks the SNP. No linked insertion
         there; the remaining reading is chance. Settled until the
         2016-2026 samples.
+      - CONTIG39 ~3.62 Mb (owner, 2026-12-22; top with adult abundance
+        with 17 and 21 pools; same scripts, `locus_name <- "c39_362"`,
+        `_R/locus-settings.R`; focal SNP 3,621,862, the region's highest
+        17-pool BF). A real haplotype, unlike Dhc1: 37 linked SNPs over
+        4.8 kb (3,619,052-3,623,859; median pairwise |r| 0.75), across
+        three tandem CG3823 paralogs (g_7010-7012; CG3823: predicted
+        lipid-binding, late endosome; viable and fertile mutants) and
+        g_7013; haplotype r with logN_lag1 -0.83, -0.83 without the focal
+        SNP (`_data/c39_362-haplotype.txt`). Rarer form 0.01-0.34, more
+        common after abundant parent generations. 32 more linked SNPs
+        were dropped before BayPass, mostly by the 10% mean-frequency
+        cutoff; no depth signal (`_data/c39_362-unmasked.txt`). Insertion
+        check on 21 pools (`_data/c39_362-insertion.txt`): reads turn
+        non-reference at 3,621,960 (98 bp from focal; 17 pools, ~10% of
+        reads, |r| 0.82) and a 6-bp insertion at 3,623,026 (|r| 0.88)
+        ride on the haplotype. Next: what the non-reference read ends
+        are (divergent old haplotype, as at CONTIG18, or an insertion).
+      - CONTIG45 ~3.163-3.164 Mb, the only 21-pool top regions with no
+        gene within 10 kb (`logN_snks` ranks 1 and 6; 17-pool BF 9.4 and
+        5.1). They sit in a 34.3-kb gene-free stretch (top 0.7% of
+        intergenic gaps; gene number g_9330 missing). No BLASTX hit to fly
+        or T. gracilentus proteins; 8.9 kb of the stretch is multi-copy;
+        conserved non-coding blocks shared with Chironomus and
+        Polypedilum lie 4-17 kb away, none within 500 bp of a SNP
+        (`_R/c45-gap-blast.R` → `_data/c45-gap-blast.txt`). Adult and
+        larval RNA-seq (`_R/c45-gap-rna-reads.sh`, `_R/c45-gap.R` →
+        `_data/c45-gap-rna.txt`): the flanking genes are expressed and
+        spliced, the gap isn't (median 0 reads per measurable 200-bp
+        bin, no spliced reads); but the SNPs' own neighbourhood has few
+        genome-unique 31-mers, so it can't be measured there. No sign of
+        an unannotated gene; nothing marks a regulatory element either.
       - Ne figure (`_R/plot-ne-crash.R` → `_plots/ne-crash.{pdf,svg}`;
         owner, 2026-12-18): SN + KS abundance with crash generations
         shaded and pool generations marked, above Ne (log scale): crash
