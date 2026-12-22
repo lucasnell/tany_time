@@ -28,4 +28,9 @@ request_disk = 8GB
 
 #' The 17 SN pools and 18 spatial pools (`../samples/indel-pools.txt`,
 #' written by `_R/make-job-lists.R`).
-queue readbase from ../samples/indel-pools.txt
+#' Default: the 35 indel pools. The 4 non-SN pools of the 21-pool set:
+#' `condor_submit PoolFile=../samples/n21-extra-pools.txt 06-bam-index.sub`.
+if ! defined PoolFile
+    PoolFile = ../samples/indel-pools.txt
+endif
+queue readbase from $(PoolFile)

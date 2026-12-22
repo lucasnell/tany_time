@@ -22,7 +22,11 @@
 #' `01-baypass-init` (21-pool set: `baypass_inputs_n21_info.txt`,
 #' `baypass_init_n21_info.txt`). For `02-allele-freqs/06-snp-maxcov`, set
 #' MAXCOV_POOLS to the pool list in `samples/` (default `time-pools.txt`;
-#' the 21-pool extras: `n21-extra-pools.txt`).
+#' the 21-pool extras: `n21-extra-pools.txt`). For
+#' `02-allele-freqs/05-freebayes`, FB_TAG=n21 checks the 21-pool calls
+#' (`dna/freebayes-n21/`, logs `n21-<chunk>.*`). For
+#' `01-variant-calling/06-bam-index`, BAM_INDEX_POOLS sets the pool list
+#' (default `indel-pools.txt`).
 #'
 #' Ends with `RESULT: PASS` (exit 0) or `RESULT: <n> problem(s)` (exit 1).
 #' Warnings don't count as problems. Uses GNU `date` (or python3) to read
@@ -244,7 +248,7 @@ case "${STEP_PATH}" in
         for p in ${JOB_IDS[@]}; do FILES+=(${S}/dna/bwa/${p}_bwa_cov.bed.gz); done ;;
 
     01-variant-calling/06-bam-index)
-        JOB_IDS=($(cat ${SAMPLES}/indel-pools.txt))
+        JOB_IDS=($(cat ${SAMPLES}/${BAM_INDEX_POOLS:-indel-pools.txt}))
         for p in ${JOB_IDS[@]}; do FILES+=(${S}/dna/bwa/${p}_bwa.bam.bai); done
         extra () {
             # Each job checks its index by counting reads on CONTIG1:
@@ -477,8 +481,8 @@ case "${STEP_PATH}" in
 
     02-allele-freqs/05-freebayes)
         while IFS=, read -r ch ctg st en; do
-            JOB_IDS+=(${ch})
-            FILES+=(${S}/dna/freebayes/indels_${ch}.vcf.gz ${S}/dna/freebayes/indels_${ch}.vcf.gz.csi)
+            JOB_IDS+=(${FB_TAG:+${FB_TAG}-}${ch})
+            FILES+=(${S}/dna/freebayes${FB_TAG:+-${FB_TAG}}/indels_${ch}.vcf.gz ${S}/dna/freebayes${FB_TAG:+-${FB_TAG}}/indels_${ch}.vcf.gz.csi)
         done < ${BASH_DIR}/02-allele-freqs/freebayes_regions.txt
         extra () {
             # Indel records per chunk (from each job's log), total:

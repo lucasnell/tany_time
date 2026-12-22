@@ -1,0 +1,128 @@
+Haplotype around CONTIG39 ~3.62 Mb, focal SNP CONTIG39:3,621,862 (`_R/dhc1-haplotype.R`, locus c39_362).
+Covariate: logN_lag1 (shown as logN below). Post hoc. mp075 inputs, 17 SN pools; rules in the script header.
+
+Reference |r| (20000 random same-contig pairs 1-20 kb apart): median 0.23, 95th 0.59, 99th (membership cut, r99) 0.73.
+SNPs within 100 kb with >= 14 pools: 3074; members: 45 (1.5%; 1% expected by chance).
+
+== Members per 1-kb bin, -20 to +20 kb (enriched: binomial P < 0.001 vs. 1%)
+
+ from_kb snps members       p enriched
+     -20   16       0 1.0e+00    FALSE
+     -19   15       0 1.0e+00    FALSE
+     -18   15       0 1.0e+00    FALSE
+     -17   24       0 1.0e+00    FALSE
+     -16   23       0 1.0e+00    FALSE
+     -15   19       0 1.0e+00    FALSE
+     -14   22       0 1.0e+00    FALSE
+     -13   15       0 1.0e+00    FALSE
+     -12   25       0 1.0e+00    FALSE
+     -11   12       0 1.0e+00    FALSE
+     -10   14       0 1.0e+00    FALSE
+      -9    4       0 1.0e+00    FALSE
+      -8   11       0 1.0e+00    FALSE
+      -7   13       0 1.0e+00    FALSE
+      -6   10       0 1.0e+00    FALSE
+      -5   26       0 1.0e+00    FALSE
+      -4   19       0 1.0e+00    FALSE
+      -3   28       6 3.1e-07     TRUE
+      -2   31       3 3.6e-03    FALSE
+      -1   35       7 5.3e-08     TRUE
+       0   48      16 1.7e-20     TRUE
+       1   32       5 1.6e-05     TRUE
+       2   29       1 2.5e-01    FALSE
+       3   16       0 1.0e+00    FALSE
+       4   14       0 1.0e+00    FALSE
+       5   13       0 1.0e+00    FALSE
+       6   22       0 1.0e+00    FALSE
+       7   12       0 1.0e+00    FALSE
+       8   27       0 1.0e+00    FALSE
+       9   16       0 1.0e+00    FALSE
+      10   18       0 1.0e+00    FALSE
+      11   22       0 1.0e+00    FALSE
+      12   20       0 1.0e+00    FALSE
+      13   33       0 1.0e+00    FALSE
+      14    5       0 1.0e+00    FALSE
+      15   23       0 1.0e+00    FALSE
+      16   32       0 1.0e+00    FALSE
+      17   28       0 1.0e+00    FALSE
+      18   34       0 1.0e+00    FALSE
+      19   10       0 1.0e+00    FALSE
+
+Enriched bins farther out (beyond +/-20 kb): 0 of 150
+
+== Span
+
+Bins -3 to 1 kb; outermost members 3619052-3623859 (4.8 kb; -2810 to +1997 bp from the focal SNP).
+SNPs tested in the span: 171; members: 37 plus the focal SNP.
+Median |r| among all pairs of span members (incl. focal): 0.75 (703 pairs).
+Members by location: CDS 15; intergenic 11; intron/UTR 11.
+
+Genes overlapping the span (Dmel best hit):
+          gene_id   start     end strand dmel_gene
+ CONTIG39-_g_7010 3618994 3619990      -    CG3823
+ CONTIG39-_g_7011 3620541 3621622      -    CG3823
+ CONTIG39-_g_7012 3622010 3623070      -    CG3823
+ CONTIG39-_g_7013 3623499 3624258      -      <NA>
+
+Span members (r with focal; BF: mp075, logN, NA = dropped for depth):
+     pos  dist     r      where bf_db
+ 3619052 -2810  0.82 intron/UTR   4.1
+ 3619055 -2807 -0.80 intron/UTR   9.0
+ 3619089 -2773 -0.76 intron/UTR   1.5
+ 3619096 -2766  0.77 intron/UTR   1.2
+ 3619774 -2088 -0.81        CDS   0.9
+ 3619847 -2015 -0.74        CDS  -4.0
+ 3620045 -1817  0.85 intergenic  12.3
+ 3620535 -1327 -0.80 intergenic  13.1
+ 3620639 -1223 -0.74 intron/UTR   5.5
+ 3620959  -903  0.76        CDS  -0.7
+ 3621438  -424 -0.84 intron/UTR  16.1
+ 3621458  -404  0.77 intron/UTR  15.4
+ 3621545  -317 -0.86        CDS  27.9
+ 3621562  -300  0.87        CDS  11.6
+ 3621778   -84 -0.97 intergenic  27.5
+ 3621820   -42  0.99 intergenic  54.6
+ 3621870     8 -0.84 intergenic   8.4
+ 3621871     9  0.86 intergenic  10.5
+ 3621961    99  0.89 intergenic  28.9
+ 3621976   114 -0.89 intergenic  34.4
+ 3621980   118 -0.89 intergenic  26.9
+ 3622158   296 -0.80        CDS  25.4
+ 3622208   346 -0.89        CDS  26.3
+ 3622221   359  0.86        CDS  26.9
+ 3622224   362 -0.85        CDS  28.6
+ 3622356   494  0.87        CDS  15.5
+ 3622557   695  0.79        CDS   4.4
+ 3622598   736 -0.88        CDS   8.9
+ 3622679   817 -0.80 intron/UTR   8.2
+ 3622717   855 -0.81 intron/UTR   8.5
+ 3622743   881  0.73 intron/UTR   2.5
+ 3622772   910 -0.85        CDS  13.8
+ 3622880  1018  0.85        CDS   6.6
+ 3623088  1226 -0.95 intergenic  58.5
+ 3623168  1306 -0.93 intergenic  23.1
+ 3623568  1706 -0.79 intron/UTR  -0.5
+ 3623859  1997  0.73        CDS   3.7
+
+== Haplotype frequency per pool (members oriented to the focal SNP)
+
+        pool hap_freq focal_freq year gen   logN
+ SN-1-13_S56    0.987      1.000 2013   a  4.913
+ SN-1-99_S28    0.900      0.947 1999   a  6.111
+ SN-1-14_S27    0.912      0.924 2014   a  6.293
+ SN-1-10_S26    0.916      1.000 2010   a  6.452
+ SN-2-97_S37    0.918      0.974 1997   b  6.746
+ SN-1-07_S23    0.873      0.879 2007   a  6.812
+ SN-1-09_S25    0.879      0.904 2009   a  8.058
+ SN-2-99_S38    0.898      0.918 1999   b  8.104
+ SN-1-08_S24    0.862      0.885 2008   a  8.559
+ SN-2-15_S34    0.779      0.802 2015   b  8.842
+ SN-1-97_S61    0.866      0.863 1997   a  9.478
+ SN-2-08_S32    0.786      0.750 2008   b  9.522
+ SN-1-02_S55    0.750      0.699 2002   a  9.695
+ SN-2-02_S30    0.852      0.867 2002   b 10.018
+ SN-2-07_S31    0.768      0.738 2007   b 11.036
+ SN-2-92_S35    0.837      0.817 1992   b 11.862
+ SN-2-00_S29    0.662      0.586 2000   b 12.105
+
+r with logN: haplotype -0.83, focal SNP -0.84, haplotype without the focal SNP -0.83.

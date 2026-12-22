@@ -21,9 +21,12 @@
 #' locally.
 #'
 #' Arguments: chunk name, contig, start, end (1-based, inclusive; from
-#' `freebayes_regions.txt`, written by `_R/make-job-lists.R`).
+#' `freebayes_regions.txt`, written by `_R/make-job-lists.R`); optional:
+#' the pool list (transferred with the job; default `indel-pools.txt`) and
+#' the output folder under `/staging/l/lnell/dna/` (default `freebayes`;
+#' the 21-pool set uses `trajectory-pools.txt` and `freebayes-n21`).
 #'
-#' Output: `/staging/l/lnell/dna/freebayes/indels_<chunk>.vcf.gz` (+ .csi).
+#' Output: `/staging/l/lnell/dna/<folder>/indels_<chunk>.vcf.gz` (+ .csi).
 #'
 
 
@@ -35,7 +38,8 @@ export THREADS=$(count_threads)
 
 # Edit these for your system:
 export PARENT_DIR_IN="/staging/l/lnell/dna/bwa"
-export PARENT_DIR_OUT="/staging/l/lnell/dna/freebayes"
+export POOL_FILE=${5:-indel-pools.txt}
+export PARENT_DIR_OUT="/staging/l/lnell/dna/${6:-freebayes}"
 export GENOME_FULL_PATH="/staging/l/lnell/Tgraci_assembly.fasta.gz"
 
 
@@ -49,7 +53,8 @@ export REGION=${CONTIG}:$((START - 1))-${END}
 export PAD_REGION=${CONTIG}:$(( START > 1000 ? START - 1000 : 1 ))-$((END + 1000))
 export OUT_VCF=indels_${CHUNK}.vcf.gz
 
-POOLS=($(cat indel-pools.txt))
+POOLS=($(cat ${POOL_FILE}))
+echo "Pools: ${#POOLS[@]} (${POOL_FILE}); output: ${PARENT_DIR_OUT}"
 BAMS=()
 for p in ${POOLS[@]}; do
     BAMS+=(${PARENT_DIR_IN}/${p}_bwa.bam ${PARENT_DIR_IN}/${p}_bwa.bam.bai)

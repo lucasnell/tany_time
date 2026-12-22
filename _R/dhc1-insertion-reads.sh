@@ -13,6 +13,10 @@
 # matching read comes with it even when it carries no reference 31-mer.
 #
 # Writes <data dir>/dhc1-reads/<pool>.tsv.gz: name1, seq1, name2, seq2.
+# Another locus (`_R/locus-settings.R`): set LOCUS (output folder
+# <data dir>/<LOCUS>-reads) and WINS, its read windows as
+# "start-end,start-end" on CONTIG (default CONTIG39), e.g.
+#   LOCUS=c39_362 WINS=3620800-3623800 bash _R/dhc1-insertion-reads.sh
 # Run from the repo root: bash _R/dhc1-insertion-reads.sh
 # Matching: each mate's 31-mers at every 10th position are looked up in
 # a Perl hash of the reference 31-mers (a regex of 8,354 alternatives
@@ -30,7 +34,9 @@ else
     D=/Volumes/LAN_4TB_SSD/tany_time
     TRIM=/Volumes/LAN_4TB_SSD/sequencing/ill/dna/trimmed
 fi
-OUT=${D}/dhc1-reads
+LOCUS=${LOCUS:-dhc1}; CONTIG=${CONTIG:-CONTIG39}
+WINS=${WINS:-4265900-4269100,4272500-4273700}
+OUT=${D}/${LOCUS}-reads
 mkdir -p "${OUT}"
 PAT=${OUT}/kmers.txt
 
@@ -39,8 +45,8 @@ Rscript -e '
 suppressMessages(library(Biostrings))
 a <- readDNAStringSet("~/_data/midgenomes/assemblies/Tgraci_assembly.fasta.gz")
 names(a) <- sub("[[:space:]].*", "", names(a))
-s <- a[["CONTIG39"]]
-w <- list(c(4265900L, 4269100L), c(4272500L, 4273700L))
+s <- a[[commandArgs(TRUE)[2]]]
+w <- lapply(strsplit(strsplit(commandArgs(TRUE)[3], ",")[[1]], "-"), as.integer)
 k <- 31L
 km <- unlist(lapply(w, function(x) {
     r <- as.character(subseq(s, x[1], x[2]))
@@ -50,7 +56,7 @@ km <- km[!grepl("N", km) & !grepl("(A{6}|C{6}|G{6}|T{6})", km)]
 km <- unique(c(km, as.character(reverseComplement(DNAStringSet(km)))))
 writeLines(km, commandArgs(TRUE)[1])
 cat(length(km), "patterns\n")
-' "${PAT}"
+' "${PAT}" "${CONTIG}" "${WINS}"
 
 scan() {
     pool=$1

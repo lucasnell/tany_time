@@ -6,17 +6,34 @@
 #' finish (`_apptainer/_build.sh`); then back to `tany_time.sif`.
 container_image = file:///staging/l/lnell/tany_time_v2.7.0.sif
 
-log = logs/05-freebayes/$(Chunk).log
-error = logs/05-freebayes/$(Chunk).err
-output = logs/05-freebayes/$(Chunk).out
+#' Pool set: default the 35 pools of `indel-pools.txt` (17 SN + 18
+#' spatial), outputs in `/staging/l/lnell/dna/freebayes/`. The 21-pool set
+#' (`_bash/RERUN-CHECKLIST.md`, N8; owner, 2026-12-22):
+#' `condor_submit PoolFile=../samples/trajectory-pools.txt OutTag=n21 05-freebayes.sub`
+#' → `/staging/l/lnell/dna/freebayes-n21/`, logs `logs/05-freebayes/n21-<chunk>.*`.
+#' (Defaults are set with if/endif: HTCondor 26.2 doesn't expand a path in
+#' a `$(Macro:default)`.)
+if ! defined PoolFile
+    PoolFile = ../samples/indel-pools.txt
+endif
+if ! defined OutTag
+    LogPrefix =
+    OutDir = freebayes
+else
+    LogPrefix = $(OutTag)-
+    OutDir = freebayes-$(OutTag)
+endif
+log = logs/05-freebayes/$(LogPrefix)$(Chunk).log
+error = logs/05-freebayes/$(LogPrefix)$(Chunk).err
+output = logs/05-freebayes/$(LogPrefix)$(Chunk).out
 
 executable = 05-freebayes.sh
-arguments = $(Chunk) $(Contig) $(Start) $(End)
+arguments = $(Chunk) $(Contig) $(Start) $(End) $Fnx(PoolFile) $(OutDir)
 
 batch_name = "freebayes"
 
 should_transfer_files = YES
-transfer_input_files = ../bin, ../samples/indel-pools.txt
+transfer_input_files = ../bin, $(PoolFile)
 when_to_transfer_output = ON_EXIT
 requirements = (HasCHTCStaging == true)
 

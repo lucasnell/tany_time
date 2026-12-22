@@ -1,4 +1,4 @@
-Insertion check at the Dhc1 SNP (`_R/dhc1-insertion.R`, 2026-12-19).
+Insertion check at the Dhc1 SNP (focal SNP CONTIG39:4267464; `_R/dhc1-insertion.R`, locus dhc1).
 Post hoc. Read pairs with a reference 31-mer of W1 4265900-4269100 or W2 4272500-4273700; 17 SN pools.
 Rules in the script header.
 

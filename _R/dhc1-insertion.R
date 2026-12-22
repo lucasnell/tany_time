@@ -38,18 +38,21 @@
 #' Writes `_data/dhc1-insertion.txt`.
 #'
 
+#' Locus: `_R/locus-settings.R` (default the Dhc1 SNP; set `locus_name`
+#' before sourcing for another; outputs then `_data/<name>-...`).
 library(Biostrings)
 library(tidyverse)
 source("_R/data-dir.R")
+source("_R/locus-settings.R")
 
-out <- "_data/dhc1-insertion.txt"
-ctg <- "CONTIG39"
-snp_pos <- 4267464L
+out <- L$out("insertion")
+ctg <- L$ctg
+snp_pos <- L$pos
 k <- 31L
 r_cut <- 0.73
-wins <- list(W1 = c(4265900L, 4269100L), W2 = c(4272500L, 4273700L))
+wins <- L$wins
 pools <- read_lines("_bash/samples/time-pools.txt")
-f0 <- read_csv("_data/dhc1-haplotype-pools.csv", show_col_types = FALSE) |>
+f0 <- read_csv(L$out("haplotype-pools", "csv"), show_col_types = FALSE) |>
     select(pool, f0 = focal_freq)
 
 asm <- readDNAStringSet("~/_data/midgenomes/assemblies/Tgraci_assembly.fasta.gz")
@@ -143,7 +146,7 @@ place <- function(s) {
 }
 
 reads <- map(pools, \(p) {
-    f <- tany_dir("dhc1-reads", paste0(p, ".tsv.gz"))
+    f <- tany_dir(paste0(L$name, "-reads"), paste0(p, ".tsv.gz"))
     stopifnot(file.exists(f))
     x <- read_tsv(f, col_names = c("n1", "s1", "n2", "s2"),
                   col_types = "cccc") |>
@@ -271,9 +274,11 @@ show <- function(x, n = Inf) {
         print(row.names = FALSE)
 }
 sink(out)
-cat("Insertion check at the Dhc1 SNP (`_R/dhc1-insertion.R`, 2026-12-19).\n",
-    "Post hoc. Read pairs with a reference 31-mer of W1 ",
-    paste(wins$W1, collapse = "-"), " or W2 ", paste(wins$W2, collapse = "-"),
+cat("Insertion check at ", L$label, " (focal SNP ", ctg, ":", snp_pos,
+    "; `_R/dhc1-insertion.R`, locus ", L$name, ").\n",
+    "Post hoc. Read pairs with a reference 31-mer of ",
+    paste(names(wins), map_chr(wins, \(w) paste(w, collapse = "-")),
+          collapse = " or "),
     "; 17 SN pools.\nRules in the script header.\n", sep = "")
 cat("\nReads per pool (mates with >= 10 hits on their main diagonal):\n")
 anch |>

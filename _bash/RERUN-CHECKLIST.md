@@ -790,15 +790,39 @@ the submit server, in each step's folder, after `git pull`.
       `_data/baypass-bf-n21.rds`, `_data/baypass-snp-depth-n21.rds`;
       summary `_R/baypass-n21-summary.R` → `_data/baypass-n21-summary.txt`
       (948,927 SNPs after the depth filter; all 60 runs read).
-- [ ] **N7.** Indels, after N6: `06-snp-maxcov` coverage ceilings for
-      the 4 non-SN pools (freebayes called all pools together, so no new
-      calling).
+- [x] **N7.** Indels, after N6: `06-snp-maxcov` coverage ceilings for
+      the 4 non-SN pools. (Correction 2026-12-22: freebayes called only
+      `samples/indel-pools.txt`, the 17 SN + 18 spatial pools, not the 4
+      non-SN pools; their indels need calling before N8, which stopped
+      on this check.)
       From `02-allele-freqs/`: `condor_submit
       PoolFile=../samples/n21-extra-pools.txt 06-snp-maxcov.sub` (4 jobs;
       the list comes from `_R/make-job-lists.R`). Check with
       `MAXCOV_POOLS=n21-extra-pools.txt ./check-step.sh
       02-allele-freqs/06-snp-maxcov`.
+      Submitted 2026-12-22 as cluster 12866699; PASS 2026-12-22 (4 of 4,
+      0.1 h each; 44 contigs with unmasked sites per pool); outputs
+      copied to LAN_4TB_SSD (`snp-maxcov/`, MD5s match).
 - [ ] **N8.** `_R/indel-combine.R` with the 21 pools (mp075 rule),
       inputs `indel-inputs_mp075n21.tar.gz`.
+      Prepared 2026-12-22: `pool_set <- "n21"` in `_R/indel-combine.R`
+      and `_R/indel-snp-maxcov.R` (`_data/indel-snp-maxcov-n21.csv`
+      written; the 17 SN pools' rows match the 17-pool file). Blocked:
+      the freebayes VCFs lack H-1-11, H-1-06, KS-1-77, and KS-1-11.
+      Owner (2026-12-22): rerun freebayes on all 77 chunks with the 21
+      pools called together (not only the 4 at known sites: a different
+      calling for 4 mostly low-abundance pools could mimic association).
+      - [ ] N8a. From `01-variant-calling/`: `condor_submit
+        PoolFile=../samples/n21-extra-pools.txt 06-bam-index.sub` (the 4
+        BAMs had no index). Check: `BAM_INDEX_POOLS=n21-extra-pools.txt
+        ./check-step.sh 01-variant-calling/06-bam-index`.
+      - [ ] N8b. From `02-allele-freqs/`: `condor_submit
+        PoolFile=../samples/trajectory-pools.txt OutTag=n21
+        05-freebayes.sub` (77 jobs → `dna/freebayes-n21/`; the 35-pool
+        calls stay in `dna/freebayes/`). Check: `FB_TAG=n21
+        ./check-step.sh 02-allele-freqs/05-freebayes`. Copy to
+        `freebayes-n21/` on both drives.
+      - [ ] N8c. Locally: `pool_set <- "n21"` in `_R/indel-combine.R`
+        (reads `tany_dir("freebayes-n21")`).
 - [ ] **N9.** Indel beta runs with Ω of `mp075n21` subsample 1, the
       same two covariates.

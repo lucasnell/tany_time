@@ -47,12 +47,35 @@
 #'   indel-inputs_mp075.tar.gz       the five files, for the cluster
 #' and `_data/indel-combine.txt` (summary).
 #'
+#' 21-pool set (`_bash/RERUN-CHECKLIST.md`, N8): set `pool_set <- "n21"`
+#' before sourcing. Pools: `_bash/samples/trajectory-pools.txt`; tag
+#' `mp075n21` in every output name above (`indel-inputs_mp075n21.tar.gz`);
+#' pool sizes from `baypass-inputs_mp075n21.tar.gz`; SNP ceilings from
+#' `_data/indel-snp-maxcov-n21.csv` (`_R/indel-snp-maxcov.R` with the same
+#' setting); summary `_data/indel-combine-n21.txt`. Rules unchanged
+#' (step 6: data in >= 16 of 21 pools).
+#'
 
 library(tidyverse)
 
 source("_R/data-dir.R")
 
-pools <- read_lines("_bash/samples/time-pools.txt")
+if (!exists("pool_set")) pool_set <- "sn17"
+stopifnot(pool_set %in% c("sn17", "n21"))
+if (pool_set == "sn17") {
+    pools <- read_lines("_bash/samples/time-pools.txt")
+    tag <- "mp075"
+    maxcov_file <- "_data/indel-snp-maxcov.csv"
+    def_sum_file <- "_data/indel-combine.txt"
+} else {
+    pools <- read_lines("_bash/samples/trajectory-pools.txt")
+    tag <- "mp075n21"
+    maxcov_file <- "_data/indel-snp-maxcov-n21.csv"
+    def_sum_file <- "_data/indel-combine-n21.txt"
+}
+#' freebayes calls: the 35-pool run for the 17 SN pools; the 21-pool run
+#' (2026-12, `05-freebayes.sub` with `OutTag=n21`) for the 21.
+fb_dir <- tany_dir(if (pool_set == "sn17") "freebayes" else "freebayes-n21")
 P <- length(pools)
 min_cov <- 10
 min_prop_pools <- 0.75
@@ -69,8 +92,8 @@ chunks <- read_csv("_bash/02-allele-freqs/freebayes_regions.txt",
 #' For a quick check, set `test_chunks <- <n>` (and `out_dir`, `sum_file`)
 #' before sourcing to read only the first n chunks.
 if (exists("test_chunks")) chunks <- head(chunks, test_chunks)
-if (!exists("sum_file")) sum_file <- "_data/indel-combine.txt"
-maxcov <- read_csv("_data/indel-snp-maxcov.csv", show_col_types = FALSE)
+if (!exists("sum_file")) sum_file <- def_sum_file
+maxcov <- read_csv(maxcov_file, show_col_types = FALSE)
 stopifnot(setequal(maxcov$pool, pools))
 
 
@@ -95,7 +118,7 @@ rm(fa)
 # ============================================================================*
 
 read_chunk <- function(ch) {
-    f <- file.path(tany_dir("freebayes"), paste0("indels_", ch, ".vcf.gz"))
+    f <- file.path(fb_dir, paste0("indels_", ch, ".vcf.gz"))
     l <- read_lines(f)
     hdr <- str_split(l[str_starts(l, "#CHROM")], "\t")[[1]]
     body <- l[!str_starts(l, "#")]
@@ -215,7 +238,8 @@ v <- v |>
            f8 = f7 & rel_depth >= min_rel_depth)
 n_step["4 not in repeats"] <- sum(v$f4)
 n_step["5 >= 2 reads in >= 2 pools"] <- sum(v$f5)
-n_step["6 data in >= 13 of 17 pools (mp075)"] <- sum(v$f6)
+n_step[sprintf("6 data in >= %i of %i pools (mp075)",
+               ceiling(min_prop_pools * P), P)] <- sum(v$f6)
 n_step["7 mean non-indel share in (0.1, 0.9)"] <- sum(v$f7)
 n_step["8 median relative depth >= 0.5"] <- sum(v$f8)
 
@@ -260,11 +284,13 @@ cand <- cand |>
                          labels = c("1-5", "6-20", ">20")))
 
 ptmp <- tempfile()
-untar(tany_dir("baypass-inputs", "baypass-inputs_mp075.tar.gz"),
-      files = "baypass-inputs_mp075/tany.poolsize", exdir = ptmp)
-psize <- read_lines(file.path(ptmp, "baypass-inputs_mp075/tany.poolsize"))
+untar(tany_dir("baypass-inputs", sprintf("baypass-inputs_%s.tar.gz", tag)),
+      files = sprintf("baypass-inputs_%s/tany.poolsize", tag), exdir = ptmp)
+psize <- read_lines(file.path(ptmp, sprintf("baypass-inputs_%s/tany.poolsize",
+                                            tag)))
 stopifnot(length(str_split(str_trim(psize), "\\s+")[[1]]) == P)
-write_lines(str_trim(psize), file.path(out_dir, "indels-mp075.poolsize"))
+write_lines(str_trim(psize), file.path(out_dir,
+                                       sprintf("indels-%s.poolsize", tag)))
 
 for (set in c("nonhp", "hp")) {
     w <- which(cand$homopolymer == (set == "hp"))
@@ -272,19 +298,20 @@ for (set in c("nonhp", "hp")) {
                cnt_ao[w, , drop = FALSE])
     g <- g[, as.vector(rbind(seq_len(P), P + seq_len(P))), drop = FALSE]
     write_lines(apply(g, 1, paste, collapse = " "),
-                file.path(out_dir, sprintf("indels-mp075-%s.genobaypass",
+                file.path(out_dir, sprintf("indels-%s-%s.genobaypass", tag,
                                            set)))
     cand[w, ] |>
         transmute(contig, pos, ref, alt, len, hp_run, n_pools,
                   mean_freq = round(mean_freq, 4),
                   rel_depth = round(rel_depth, 3), support) |>
-        write_tsv(file.path(out_dir, sprintf("indels-mp075-%s.details",
+        write_tsv(file.path(out_dir, sprintf("indels-%s-%s.details", tag,
                                              set)))
 }
 
 fmt_tab <- \(x) print(as.data.frame(x), row.names = FALSE)
 sink(sum_file)
-cat("Indel BayPass inputs, 17 SN pools, mp075 (_R/indel-combine.R)\n\n")
+cat(sprintf("Indel BayPass inputs, %i pools (%s), %s (_R/indel-combine.R)\n\n",
+            P, pool_set, tag))
 cat("Chunks read:", nrow(chunks), "; duplicated records (same contig,",
     "position, REF, ALT) dropped:", n_dup, "\n")
 cat("Pool x record cells with no SNP ceiling (contig fully masked in",
@@ -314,18 +341,20 @@ write_lines(str_remove(out, "\\s+$"), sum_file)
 #' five files above.
 make_indel_tar <- function(out_dir) {
     tmp <- tempfile()
-    dir.create(file.path(tmp, "indel-inputs_mp075"), recursive = TRUE)
-    f <- c(sprintf("indels-mp075-%s.%s", rep(c("nonhp", "hp"), each = 2),
-                   c("genobaypass", "details")), "indels-mp075.poolsize")
+    td <- paste0("indel-inputs_", tag)
+    dir.create(file.path(tmp, td), recursive = TRUE)
+    f <- c(sprintf("indels-%s-%s.%s", tag, rep(c("nonhp", "hp"), each = 2),
+                   c("genobaypass", "details")),
+           sprintf("indels-%s.poolsize", tag))
     stopifnot(file.copy(file.path(out_dir, f),
-                        file.path(tmp, "indel-inputs_mp075")))
-    tarf <- file.path(out_dir, "indel-inputs_mp075.tar.gz")
+                        file.path(tmp, td)))
+    tarf <- file.path(out_dir, paste0(td, ".tar.gz"))
     # No macOS metadata files (`._*`) in the archive:
     Sys.setenv(COPYFILE_DISABLE = "1")
     old <- setwd(tmp)
     on.exit(setwd(old))
     stopifnot(system2("tar", c("--no-mac-metadata", "--no-xattrs", "-czf",
-                               shQuote(tarf), "indel-inputs_mp075")) == 0)
+                               shQuote(tarf), td)) == 0)
     tarf
 }
 make_indel_tar(out_dir)

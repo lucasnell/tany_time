@@ -20,13 +20,19 @@
 #' `/staging/l/lnell/dna/snape/maxcov/`).
 #' Output: `_data/indel-snp-maxcov.csv` (pool, contig, n_unmasked, max_cov,
 #' pct95_check) and `_data/indel-snp-maxcov.txt` (summary).
+#' With `pool_set <- "n21"` set before sourcing: the 21 pools of
+#' `_bash/samples/trajectory-pools.txt` → `_data/indel-snp-maxcov-n21.{csv,txt}`.
 #'
 
 library(tidyverse)
 
 source("_R/data-dir.R")
 
-pools <- read_lines("_bash/samples/time-pools.txt")
+if (!exists("pool_set")) pool_set <- "sn17"
+stopifnot(pool_set %in% c("sn17", "n21"))
+pools <- read_lines(if (pool_set == "sn17") "_bash/samples/time-pools.txt" else
+                        "_bash/samples/trajectory-pools.txt")
+sfx <- if (pool_set == "sn17") "" else "-n21"
 max_cov_frac <- 0.95
 in_dir <- tany_dir("snp-maxcov")
 
@@ -54,9 +60,9 @@ res <- map_dfr(pools, \(p) {
     mutate(contig = factor(contig, levels = paste0("CONTIG", 1:45))) |>
     arrange(pool, contig)
 
-write_csv(res, "_data/indel-snp-maxcov.csv")
+write_csv(res, sprintf("_data/indel-snp-maxcov%s.csv", sfx))
 
-sink("_data/indel-snp-maxcov.txt")
+sink(sprintf("_data/indel-snp-maxcov%s.txt", sfx))
 cat("SNP-mask coverage ceiling per SN pool and contig (_R/indel-snp-maxcov.R)\n\n")
 cat("max_cov: largest coverage at an unmasked site (part-masked sync).\n")
 cat("pct95_check: the mask's percentile rule on the unmasked sync's",

@@ -1,5 +1,5 @@
-Haplotype around the Dhc1 SNP, CONTIG39:4,267,464 (`_R/dhc1-haplotype.R`, 2026-12-19).
-Post hoc. mp075 inputs, 17 SN pools; rules in the script header.
+Haplotype around the Dhc1 SNP, focal SNP CONTIG39:4,267,464 (`_R/dhc1-haplotype.R`, locus dhc1).
+Covariate: logN (shown as logN below). Post hoc. mp075 inputs, 17 SN pools; rules in the script header.
 
 Reference |r| (20000 random same-contig pairs 1-20 kb apart): median 0.23, 95th 0.59, 99th (membership cut, r99) 0.73.
 SNPs within 100 kb with >= 14 pools: 2976; members: 7 (0.2%; 1% expected by chance).

@@ -27,13 +27,16 @@
 #' (haplotype frequency per pool).
 #'
 
+#' Locus: `_R/locus-settings.R` (default the Dhc1 SNP; set `locus_name`
+#' before sourcing for another; outputs then `_data/<name>-...`).
 library(tidyverse)
 source("_R/data-dir.R")
+source("_R/locus-settings.R")
 set.seed(20261219)
 
-out <- "_data/dhc1-haplotype.txt"
-ctg <- "CONTIG39"
-snp_pos <- 4267464L
+out <- L$out("haplotype")
+ctg <- L$ctg
+snp_pos <- L$pos
 win <- 100e3
 min_pools <- 14L
 n_ref <- 20000
@@ -104,7 +107,7 @@ stopifnot(length(i0) == 1)
 near_i <- which(snps$contig == ctg & abs(snps$pos - snp_pos) <= win &
                     seq_len(nrow(snps)) != i0)
 q_df <- read_rds("_data/baypass-qvalues.rds") |>
-    filter(tag == "mp075", covariate == "logN", contig == ctg) |>
+    filter(tag == "mp075", covariate == L$cov, contig == ctg) |>
     transmute(sub, pos = as.integer(pos), bf_db, rel_depth)
 near <- snps[near_i, ] |>
     mutate(idx = near_i, dist = pos - snp_pos,
@@ -151,7 +154,7 @@ fo <- fmat[hap_i, , drop = FALSE]
 fo[sgn < 0, ] <- 1 - fo[sgn < 0, ]
 hf <- colMeans(fo, na.rm = TRUE)
 cov <- read_csv("_data/baypass-covariates.csv", show_col_types = FALSE) |>
-    select(pool, year, gen, logN)
+    select(pool, year, gen, logN = all_of(L$cov))
 hap_pools <- tibble(pool = pools, hap_freq = hf,
                     focal_freq = fmat[i0, ]) |>
     left_join(cov, by = "pool")
@@ -190,15 +193,16 @@ near |>
     transmute(pos, dist, r = round(r, 3), member,
               in_span = member & pos >= span_lim[1] & pos <= span_lim[2],
               bf_db = round(bf_db, 2)) |>
-    write_csv("_data/dhc1-haplotype-snps.csv")
+    write_csv(L$out("haplotype-snps", "csv"))
 hap_pools |>
     mutate(across(c(hap_freq, focal_freq), \(v) round(v, 4))) |>
-    write_csv("_data/dhc1-haplotype-pools.csv")
+    write_csv(L$out("haplotype-pools", "csv"))
 
 sink(out)
-cat("Haplotype around the Dhc1 SNP, CONTIG39:4,267,464 (`_R/dhc1-haplotype.R`, ",
-    "2026-12-19).\nPost hoc. mp075 inputs, 17 SN pools; rules in the script ",
-    "header.\n", sep = "")
+cat("Haplotype around ", L$label, ", focal SNP ", ctg, ":",
+    format(snp_pos, big.mark = ","), " (`_R/dhc1-haplotype.R`, locus ",
+    L$name, ").\nCovariate: ", L$cov, " (shown as logN below). Post hoc. ",
+    "mp075 inputs, 17 SN pools; rules in the script header.\n", sep = "")
 cat("\nReference |r| (", n_ref, " random same-contig pairs 1-20 kb apart): ",
     "median ", sprintf("%.2f", median(ref_r)), ", 95th ",
     sprintf("%.2f", quantile(ref_r, 0.95)), ", 99th (membership cut, r99) ",

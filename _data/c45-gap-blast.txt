@@ -1,0 +1,92 @@
+Coding potential and conservation of CONTIG45:3151900-3186178 (34.3-kb gene-free stretch;
+SNPs 3163085, 3164371; `_R/c45-gap-blast.R`, 2026-12-22). Post hoc, descriptive.
+Annotated repeats in the stretch: 59 (7628 bp). SNPs in a repeat: FALSE, FALSE.
+
+== 1. BLASTX of the stretch (e <= 1e-5); positions on CONTIG45
+
+  (none)
+
+== 2. Copies elsewhere in the T. gracilentus genome (>= 90% identity, >= 100 bp)
+
+    from      to              hit length pident
+ 3151900 3152155 CONTIG41:2213941    256 99.609
+ 3152154 3152642     CONTIG2:2547    489 99.182
+ 3152154 3152642  CONTIG29:944216    490 97.755
+ 3152154 3152642 CONTIG41:3872392    489 96.524
+ 3152154 3152642 CONTIG44:9197021    489 94.888
+ 3152365 3152474  CONTIG42:865614    110 92.727
+ 3152469 3152642 CONTIG44:6525548    177 92.090
+ 3152469 3152638 CONTIG44:6524905    173 91.908
+ 3152469 3152642  CONTIG35:396971    177 92.090
+ 3152469 3152642  CONTIG35:396525    177 91.525
+ 3152479 3152642 CONTIG37:2180341    164 95.122
+ 3152479 3152642 CONTIG36:4283879    164 95.122
+ 3152479 3152623  CONTIG42:866657    146 95.205
+ 3152494 3152642 CONTIG45:7580952    150 92.667
+ 3152494 3152642     CONTIG2:2418    149 94.631
+ 3152494 3152642  CONTIG29:944085    149 97.315
+ 3152494 3152642 CONTIG41:3872262    149 97.315
+ 3152494 3152642 CONTIG44:9197481    149 94.631
+ 3152496 3152642  CONTIG23:674322    148 95.946
+ 3152496 3152642  CONTIG23:674990    148 95.946
+ 3152510 3152642 CONTIG45:3146277    133 92.481
+ 3152538 3152642 CONTIG37:2180509    105 98.095
+ 3152538 3152642 CONTIG36:4284047    105 98.095
+ 3152540 3152642  CONTIG42:865513    103 96.117
+ 3152644 3160612    CONTIG30:3522   7976 99.812
+ 3152644 3160612    CONTIG30:3892   7976 99.799
+ 3152644 3160612    CONTIG30:9624   7976 99.787
+ 3152644 3160612    CONTIG30:2042   7977 99.762
+ 3152644 3160612   CONTIG30:17205   8008 99.363
+ 3152644 3153452   CONTIG30:25927    811 99.383
+SNPs inside such a hit: FALSE, FALSE
+Total such hits: 1615; stretch positions covered: 8884 bp.
+
+== 3. Conservation (dc-megablast, e <= 1e-5). counted: HSPs >= 50 bp outside
+repeats and BLASTX hits; near_snp: counted HSPs within 500 bp of a SNP; covers_snp:
+counted HSPs spanning a SNP
+
+       code                                 species hsps counted counted_bp
+     Bantar                      Belgica antarctica    2       0          0
+     Cmarin                          Clunio marinus    2       0          0
+     Cripar                     Chironomus riparius    9       5         64
+ Ctenta2023                      Chironomus tentans    8       4         64
+     Pakamu                     Polypedilum akamusi    0       0          0
+     Ppemba                      Polypedilum pembai    7       3        127
+     Pstein                     Parochlus steinenii    0       0          0
+     Pvande                Polypedilum vanderplanki    9       7         50
+     Saterr                        Smittia aterrima    1       0          0
+     Csonor Culicoides sonorensis (Ceratopogonidae)    0       0          0
+ near_snp covers_snp
+        0          0
+        0          0
+        0          0
+        0          0
+        0          0
+        0          0
+        0          0
+        0          0
+        0          0
+        0          0
+
+Counted HSPs (positions on CONTIG45):
+       code g_start   g_end length pident   evalue near_snp covers_snp
+     Cripar 3168708 3168778     71 91.549 1.07e-18    FALSE      FALSE
+ Ctenta2023 3168708 3168778     71 91.549 1.04e-18    FALSE      FALSE
+     Pvande 3168708 3168789     82 86.585 8.09e-18    FALSE      FALSE
+     Ppemba 3168712 3168789     78 87.179 2.91e-17    FALSE      FALSE
+     Cripar 3168989 3169042     55 92.727 1.22e-11    FALSE      FALSE
+ Ctenta2023 3168989 3169042     55 92.727 1.18e-11    FALSE      FALSE
+     Pvande 3169605 3169659     56 89.286 1.37e-08    FALSE      FALSE
+     Cripar 3173283 3173410    128 77.344 3.07e-19    FALSE      FALSE
+     Pvande 3178427 3178476     50 88.000 1.67e-07    FALSE      FALSE
+     Pvande 3178427 3178476     50 88.000 1.67e-07    FALSE      FALSE
+     Pvande 3178525 3178579     56 89.286 1.12e-09    FALSE      FALSE
+     Pvande 3178525 3178579     56 89.286 1.12e-09    FALSE      FALSE
+     Ppemba 3179298 3179373     80 87.500 1.24e-15    FALSE      FALSE
+     Ppemba 3179298 3179373     80 87.500 1.24e-15    FALSE      FALSE
+     Pvande 3179298 3179373     80 87.500 1.20e-15    FALSE      FALSE
+ Ctenta2023 3179316 3179373     58 91.379 9.70e-13    FALSE      FALSE
+     Cripar 3179322 3179373     52 94.231 3.50e-12    FALSE      FALSE
+     Cripar 3180770 3180889    120 92.500 8.78e-39    FALSE      FALSE
+ Ctenta2023 3180770 3180889    120 92.500 8.49e-39    FALSE      FALSE

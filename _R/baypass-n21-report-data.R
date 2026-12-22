@@ -1,0 +1,100 @@
+#'
+#' Data for the HTML report of the 21-pool BayPass SNP runs
+#' (`_plots/baypass-n21-report.html`; owner, 2026-12-22): the numbers of
+#' `_R/baypass-n21-summary.R` for the two 21-pool covariates, beside the
+#' 17-pool runs with the same timing, plus each covariate's top 50 SNPs
+#' along the genome and the genes and FlyBase hits at the 21-pool top
+#' regions. Left out by the owner's request: the POD null (not run for
+#' this data set) and the 2026-11 beyond-null regions.
+#'
+#' Names follow the 2026-12 convention (owner, 2026-12-08): larval
+#' abundance (t) is `logN_larval1`, adult abundance (t - 1) `logN_adult1`;
+#' the set (21 or 17 pools) is a separate field. BayPass names: 21 pools
+#' `logN_snks`, `logN_lag1_snks`; 17 pools `logN`, `logN_lag1`.
+#'
+#' Sources `_R/baypass-n21-summary.R` and `_R/baypass-env-top-genes.R`
+#' (on `_data/baypass-n21-top-regions.csv` → `_data/baypass-n21-top-genes.csv`).
+#' Output: `_data/baypass-n21-report.json` and the page
+#' `_plots/baypass-n21-report.html` (from `_R/baypass-n21-report.html.in`).
+#'
+
+library(tidyverse)
+library(jsonlite)
+
+source("_R/baypass-n21-summary.R")
+top_regions_file <- "_data/baypass-n21-top-regions.csv"
+top_genes_file <- "_data/baypass-n21-top-genes.csv"
+source("_R/baypass-env-top-genes.R")
+
+key_of <- c(logN_snks = "larval1_21", logN_lag1_snks = "adult1_21",
+            logN = "larval1_17", logN_lag1 = "adult1_17")
+kk <- \(x) unname(key_of[as.character(x)])
+defs <- tribble(
+    ~key,         ~name,          ~set,       ~agent,                            ~value,                                ~window, ~pools,
+    "larval1_21", "logN_larval1", "21 pools", "Abundance during larval growth",  "log(1 + N), N = SN + KS trap counts", "t",     21L,
+    "adult1_21",  "logN_adult1",  "21 pools", "Abundance at mating",             "log(1 + N), N = SN + KS trap counts", "t-1",   20L,
+    "larval1_17", "logN_larval1", "17 pools", "Abundance during larval growth",  "log(1 + N), N = SN trap count",       "t",     17L,
+    "adult1_17",  "logN_adult1",  "17 pools", "Abundance at mating",             "log(1 + N), N = SN trap count",       "t-1",   17L)
+stopifnot(setequal(defs$key, key_of))
+
+#' Genome axis: contigs in assembly order, each as long as its last
+#' 21-pool BayPass SNP, laid end to end.
+contig_len <- n21 |>
+    filter(covariate == "logN_snks") |>
+    mutate(contig = factor(contig, levels = paste0("CONTIG", 1:45))) |>
+    group_by(contig) |>
+    summarize(len = max(pos), .groups = "drop") |>
+    arrange(contig) |>
+    mutate(offset = cumsum(lag(len, default = 0)))
+
+top_snps <- both |>
+    group_by(covariate) |>
+    arrange(desc(bf_db), desc(z), .by_group = TRUE) |>
+    slice_head(n = 50) |>
+    ungroup() |>
+    mutate(contig = as.character(contig)) |>
+    inner_join(contig_len |> mutate(contig = as.character(contig)) |>
+                   select(contig, offset), by = "contig") |>
+    transmute(key = kk(covariate), contig, pos, x = offset + pos,
+              bf = round(bf_db, 2), z = round(z, 2),
+              rel_depth = round(rel_depth, 2))
+
+out <- list(
+    snps_before = n21_all,
+    snps_after = n_distinct(n21$sub, n21$mrk),
+    snps_17 = n_distinct(p17$sub, p17$mrk),
+    covariates = defs,
+    dist = dist_tab |>
+        mutate(key = kk(covariate),
+               across(c(q50, q99, q999, q9999, max), \(x) round(x, 2))) |>
+        select(key, everything(), -covariate),
+    agree = agree |>
+        mutate(key = kk(covariate), vs = kk(vs),
+               spearman = round(spearman, 3)) |>
+        select(key, vs, everything(), -covariate),
+    top_regions = top_regions |>
+        mutate(key = kk(covariate), contig = as.character(contig),
+               across(c(max_bf, med_bf, max_z, med_z, min_rel_depth, bf_17),
+                      \(x) round(x, 2))) |>
+        select(key, everything(), -covariate),
+    top_genes = genes |>
+        mutate(key = kk(covariate),
+               fly = coalesce(fb_symbol, dmel_gene),
+               pident = round(pident, 1),
+               evalue = signif(evalue, 2)) |>
+        select(key, rank, tg_gene, dist, fly, fb_fullname, fbgn,
+               pident, evalue, rbh),
+    top_snps = top_snps,
+    contigs = contig_len |>
+        mutate(contig = as.character(contig)) |>
+        select(contig, offset, len))
+
+write_json(out, "_data/baypass-n21-report.json", dataframe = "rows",
+           na = "null", auto_unbox = TRUE, digits = NA)
+
+#' The report page: `_R/baypass-n21-report.html.in` with the data inlined.
+tmpl <- read_file("_R/baypass-n21-report.html.in")
+json <- read_file("_data/baypass-n21-report.json") |> str_trim()
+stopifnot(str_count(tmpl, fixed("/*DATA*/")) == 1)
+write_file(str_replace(tmpl, fixed("/*DATA*/"), json),
+           "_plots/baypass-n21-report.html")

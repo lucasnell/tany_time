@@ -105,14 +105,15 @@ top_regions <- n21 |>
                                row_number() == 1)) |>
     group_by(covariate, region) |>
     summarize(contig = first(contig), from = min(pos), to = max(pos),
-              snps = n(), max_bf = max(bf_db), max_z = max(z),
+              snps = n(), max_bf = max(bf_db), med_bf = median(bf_db),
+              max_z = max(z), med_z = median(z),
               min_rel_depth = min(rel_depth), .groups = "drop_last") |>
     arrange(desc(max_bf), desc(max_z), .by_group = TRUE) |>
     slice_head(n = 10) |>
     mutate(rank = row_number()) |>
     ungroup() |>
-    select(covariate, rank, contig, from, to, snps, max_bf, max_z,
-           min_rel_depth)
+    select(covariate, rank, contig, from, to, snps, max_bf, med_bf, max_z,
+           med_z, min_rel_depth)
 #' Max 17-pool BF (same timing) in each top region, for comparison.
 top_regions <- top_regions |>
     mutate(bf_17 = pmap_dbl(list(covariate, contig, from, to),
@@ -202,7 +203,8 @@ cat("\nPOD null of the 17-pool covariates (400,000 simulated SNPs before",
 pr(pod_tab)
 
 cat("\n== 2. Top 10 regions per covariate (top 50 SNPs merged within",
-    "1,000 bp);\nbf_17: max median BF of the 17-pool covariate with the",
+    "1,000 bp); med_bf, med_z:\nmedians over the region's SNPs among the",
+    "top 50; bf_17: max median BF of the 17-pool covariate with the",
     "same timing in the region\n")
 for (cv in n21_covs) {
     cat("\n", cv, ": ", cov_labels[[cv]], "\n", sep = "")

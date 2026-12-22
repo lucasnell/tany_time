@@ -31,18 +31,21 @@
 #' Writes `_data/dhc1-unmasked.txt`.
 #'
 
+#' Locus: `_R/locus-settings.R` (default the Dhc1 SNP; set `locus_name`
+#' before sourcing for another; outputs then `_data/<name>-...`).
 library(tidyverse)
 source("_R/data-dir.R")
+source("_R/locus-settings.R")
 
-out <- "_data/dhc1-unmasked.txt"
-ctg <- "CONTIG39"
-snp_pos <- 4267464L
+out <- L$out("unmasked")
+ctg <- L$ctg
+snp_pos <- L$pos
 r_cut <- 0.73
 pools <- read_lines("_bash/samples/time-pools.txt")
 alleles <- c("A", "T", "C", "G", "del")
 
 raw <- map(pools, \(p) {
-    f <- tany_dir("dhc1-unmasked", paste0(p, ".txt.gz"))
+    f <- tany_dir(paste0(L$name, "-unmasked"), paste0(p, ".txt.gz"))
     stopifnot(file.exists(f))
     read_tsv(f, col_names = c("contig", "pos", "ref", "counts", "snape"),
              col_types = "ciccc") |>
@@ -66,9 +69,11 @@ arr <- array(0L, c(n_pos, length(pools), length(alleles)))
 for (a in seq_along(alleles)) arr[cbind(pi, pj, a)] <- cnt[, a]
 dep <- apply(arr, c(1, 2), sum)
 
-#' Focal SNP raw frequency (T, as in BayPass).
+#' Focal SNP raw frequency: its second most common allele over pools
+#' (T at the Dhc1 SNP, as in BayPass). Only |r| is used.
 i0 <- which(pos_levels == snp_pos)
-f0 <- arr[i0, , "T" == alleles] / dep[i0, ]
+f0_allele <- order(-colSums(arr[i0, , , drop = TRUE]))[2]
+f0 <- arr[i0, , f0_allele] / dep[i0, ]
 stopifnot(all(is.finite(f0)))
 
 tot <- apply(arr, c(1, 3), sum)
@@ -137,11 +142,13 @@ fmt <- \(x) mutate(x, across(where(\(v) is.double(v) && any(v != round(v),
                                                            na.rm = TRUE)),
                              \(v) signif(v, 3)))
 sink(out)
-cat("Variants around the Dhc1 SNP before SNAPE's mask and the BayPass ",
-    "filters (`_R/dhc1-unmasked.R`, 2026-12-19).\nUnmasked SNAPE syncs, ",
+cat("Variants around ", L$label, " (focal SNP ", ctg, ":", snp_pos,
+    ") before SNAPE's mask and the BayPass ",
+    "filters (`_R/dhc1-unmasked.R`, locus ", L$name,
+    ").\nUnmasked SNAPE syncs, ",
     "17 SN pools, CONTIG39 ", min(pos_levels), "-", max(pos_levels),
     " (", n_pos, " positions). Rules in the script header.\n", sep = "")
-cat("Focal SNP raw T frequency range: ", sprintf("%.2f-%.2f", min(f0),
+cat("Focal SNP raw ", alleles[f0_allele], " frequency range: ", sprintf("%.2f-%.2f", min(f0),
                                                  max(f0)), ".\n", sep = "")
 
 cat("\n== Variant sites\n\n")
