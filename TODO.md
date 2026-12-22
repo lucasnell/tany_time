@@ -1655,9 +1655,11 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         `mp075n21`; `_bash/RERUN-CHECKLIST.md`, section N): 21-pool mode
         of `04-combine-syncs`, pool set `time21` in `00-baypass-inputs`
         (pool-name parsing for any site, tested locally on toy counts),
-        job lists, covariate files (`_R/baypass-covariates-n21.R`). Running
-        since 2026-12-17 (`_bash/RERUN-CHECKLIST.md`, section N: N1 and N2
-        passed, N3 submitted 2026-12-18). Other users of
+        job lists, covariate files (`_R/baypass-covariates-n21.R`). SNP
+        runs (`_bash/RERUN-CHECKLIST.md`, section N): N1-N5 passed (Ω
+        2026-12-19, FMD 0.26-0.29; 60 beta jobs 2026-12-22, outputs on
+        LAN_4TB_SSD); next N6, depth filter and median-BF summary, then
+        indels (N7-N9). Other users of
         `tany-abundances.csv` not switched. Users of
         `tany-abundances.csv`: `baypass-covariates.R` (all BayPass
         covariate runs, SNPs and indels), `ne-model-check.R`,
