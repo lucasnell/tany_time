@@ -812,16 +812,18 @@ the submit server, in each step's folder, after `git pull`.
       Owner (2026-12-22): rerun freebayes on all 77 chunks with the 21
       pools called together (not only the 4 at known sites: a different
       calling for 4 mostly low-abundance pools could mimic association).
-      - [ ] N8a. From `01-variant-calling/`: `condor_submit
+      - [x] N8a. From `01-variant-calling/`: `condor_submit
         PoolFile=../samples/n21-extra-pools.txt 06-bam-index.sub` (the 4
         BAMs had no index). Check: `BAM_INDEX_POOLS=n21-extra-pools.txt
-        ./check-step.sh 01-variant-calling/06-bam-index`.
+        ./check-step.sh 01-variant-calling/06-bam-index`. Cluster
+        12866983, PASS 2026-12-22.
       - [ ] N8b. From `02-allele-freqs/`: `condor_submit
         PoolFile=../samples/trajectory-pools.txt OutTag=n21
         05-freebayes.sub` (77 jobs → `dna/freebayes-n21/`; the 35-pool
         calls stay in `dna/freebayes/`). Check: `FB_TAG=n21
         ./check-step.sh 02-allele-freqs/05-freebayes`. Copy to
-        `freebayes-n21/` on both drives.
+        `freebayes-n21/` on both drives. Submitted 2026-12-22 as cluster
+        12866986 (staging before: 865 of 1,000 GB, 8,748 files).
       - [ ] N8c. Locally: `pool_set <- "n21"` in `_R/indel-combine.R`
         (reads `tany_dir("freebayes-n21")`).
 - [ ] **N9.** Indel beta runs with Ω of `mp075n21` subsample 1, the
