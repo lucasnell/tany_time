@@ -20,7 +20,9 @@
 #' list, e.g. `BETA_INFO=baypass_beta_env_info.txt _bash/check-step.sh ...`;
 #' likewise INPUTS_INFO for `00-baypass-inputs` and INIT_INFO for
 #' `01-baypass-init` (21-pool set: `baypass_inputs_n21_info.txt`,
-#' `baypass_init_n21_info.txt`).
+#' `baypass_init_n21_info.txt`). For `02-allele-freqs/06-snp-maxcov`, set
+#' MAXCOV_POOLS to the pool list in `samples/` (default `time-pools.txt`;
+#' the 21-pool extras: `n21-extra-pools.txt`).
 #'
 #' Ends with `RESULT: PASS` (exit 0) or `RESULT: <n> problem(s)` (exit 1).
 #' Warnings don't count as problems. Uses GNU `date` (or python3) to read
@@ -495,7 +497,7 @@ case "${STEP_PATH}" in
         while read -r p; do
             JOB_IDS+=(${p})
             FILES+=(${S}/dna/snape/maxcov/${p}_maxcov.tsv ${S}/dna/snape/maxcov/${p}_covhist.tsv)
-        done < ${SAMPLES}/time-pools.txt
+        done < ${SAMPLES}/${MAXCOV_POOLS:-time-pools.txt}
         extra () {
             # Contigs with unmasked sites per pool (from each job's log):
             grep -h "Contigs with unmasked sites" ${LOG_DIR}/*.out 2> /dev/null \

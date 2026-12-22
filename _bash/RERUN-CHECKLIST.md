@@ -793,6 +793,11 @@ the submit server, in each step's folder, after `git pull`.
 - [ ] **N7.** Indels, after N6: `06-snp-maxcov` coverage ceilings for
       the 4 non-SN pools (freebayes called all pools together, so no new
       calling).
+      From `02-allele-freqs/`: `condor_submit
+      PoolFile=../samples/n21-extra-pools.txt 06-snp-maxcov.sub` (4 jobs;
+      the list comes from `_R/make-job-lists.R`). Check with
+      `MAXCOV_POOLS=n21-extra-pools.txt ./check-step.sh
+      02-allele-freqs/06-snp-maxcov`.
 - [ ] **N8.** `_R/indel-combine.R` with the 21 pools (mp075 rule),
       inputs `indel-inputs_mp075n21.tar.gz`.
 - [ ] **N9.** Indel beta runs with Ω of `mp075n21` subsample 1, the

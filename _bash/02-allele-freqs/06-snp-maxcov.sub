@@ -28,4 +28,6 @@ request_memory = 2GB
 request_disk = 8GB
 
 #' The 17 SN pools used for BayPass.
-queue Pool from ../samples/time-pools.txt
+#' Default: the 17 SN pools. The 4 non-SN pools of the 21-pool runs:
+#' `condor_submit PoolFile=../samples/n21-extra-pools.txt 06-snp-maxcov.sub`.
+queue Pool from $(PoolFile:../samples/time-pools.txt)

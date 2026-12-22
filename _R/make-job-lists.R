@@ -11,6 +11,8 @@
 #'   _bash/samples/time-pools-extra.txt     non-SN Mývatn pools for QC
 #'                                          (`03-pool-qc-extra`)
 #'   _bash/samples/trajectory-pools.txt     pools for the trajectory model
+#'   _bash/samples/n21-extra-pools.txt      its 4 non-SN pools (SNP coverage
+#'                                          ceilings for the 21-pool indels)
 #'   _bash/samples/time-pools-cov30.txt     time pools with median coverage
 #'                                          >= 30 (the 2025 set; sensitivity)
 #'   _bash/samples/space-pools-cov30.txt    spatial pools, same criterion
@@ -86,6 +88,10 @@ write_lines(extra_pools, "_bash/samples/time-pools-extra.txt")
 read_lines("_bash/samples/time-pools.txt") |>
     c(setdiff(extra_pools, "KS-2-09-B_S48")) |>
     write_lines("_bash/samples/trajectory-pools.txt")
+#' Its 4 non-SN pools alone: `06-snp-maxcov` for the 21-pool indels
+#' (`_bash/RERUN-CHECKLIST.md`, N7; the 17 SN pools ran 2026-12-10).
+setdiff(extra_pools, "KS-2-09-B_S48") |>
+    write_lines("_bash/samples/n21-extra-pools.txt")
 
 
 #'
