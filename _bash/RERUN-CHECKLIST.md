@@ -783,9 +783,13 @@ the submit server, in each step's folder, after `git pull`.
       should report 20 pools used, the `logN_snks` jobs 21. Check with
       `BETA_INFO=baypass_beta_n21_info.txt ./check-step.sh
       03-select-time/03-baypass-beta`; copy outputs to both drives.
-- [ ] **N6.** Locally: depth filter and median-BF summary for
+- [x] **N6.** Locally: depth filter and median-BF summary for
       `mp075n21` (scripts to adapt: `_R/baypass-snp-depth.R`,
       `_R/baypass-read-bf.R`).
+      Done 2026-12-22: `bf_set <- "n21"` / `depth_set <- "n21"` modes →
+      `_data/baypass-bf-n21.rds`, `_data/baypass-snp-depth-n21.rds`;
+      summary `_R/baypass-n21-summary.R` → `_data/baypass-n21-summary.txt`
+      (948,927 SNPs after the depth filter; all 60 runs read).
 - [ ] **N7.** Indels, after N6: `06-snp-maxcov` coverage ceilings for
       the 4 non-SN pools (freebayes called all pools together, so no new
       calling).

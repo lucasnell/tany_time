@@ -1658,8 +1658,15 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         job lists, covariate files (`_R/baypass-covariates-n21.R`). SNP
         runs (`_bash/RERUN-CHECKLIST.md`, section N): N1-N5 passed (Ω
         2026-12-19, FMD 0.26-0.29; 60 beta jobs 2026-12-22, outputs on
-        LAN_4TB_SSD); next N6, depth filter and median-BF summary, then
-        indels (N7-N9). Other users of
+        LAN_4TB_SSD); N6 done 2026-12-22 (`_R/baypass-n21-summary.R` →
+        `_data/baypass-n21-summary.txt`; median BFs only, no POD). The
+        Dhc1 SNP stays at the ceiling with larval abundance (median
+        59.96, 6 of 10 runs at it; 10 of 10 with 17 pools) and the
+        CONTIG39:~3.62 Mb region stays top with adult abundance (58.45).
+        Otherwise the tail reshuffles: per-SNP BF with 21 vs. 17 pools,
+        same timing, Spearman 0.39 (larval) and 0.49 (adult); 167 and
+        270 of the top 1,000 shared. Four added pools changing the tail
+        this much fits most of it being noise. Next: indels (N7-N9). Other users of
         `tany-abundances.csv` not switched. Users of
         `tany-abundances.csv`: `baypass-covariates.R` (all BayPass
         covariate runs, SNPs and indels), `ne-model-check.R`,

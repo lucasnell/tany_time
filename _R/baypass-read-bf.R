@@ -15,6 +15,12 @@
 #' `_R/baypass-env-summary.R`:
 #'   Rscript -e 'bf_set <- "env"; source("_R/baypass-read-bf.R")'
 #'
+#' With `bf_set <- "n21"`, reads the 21-pool runs with SN + KS abundance
+#' (tag `mp075n21`, covariates `logN_snks` and `logN_lag1_snks`;
+#' `_bash/RERUN-CHECKLIST.md`, section N) and writes
+#' `_data/baypass-bf-n21.rds` (same columns), read by
+#' `_R/baypass-n21-summary.R`.
+#'
 
 library(tidyverse)
 
@@ -41,13 +47,17 @@ source("_R/data-dir.R")
 
 if (!exists("allow_partial")) allow_partial <- FALSE
 if (!exists("bf_set")) bf_set <- "rerun"
-stopifnot(bf_set %in% c("rerun", "env"))
+stopifnot(bf_set %in% c("rerun", "env", "n21"))
 
 beta_dir <- tany_dir("baypass-beta")
 if (bf_set == "rerun") {
     mp_tags <- c("mp050", "mp075", "mp100")
     covariates <- c("hm_logN_6", "logN", "logN_lag1")
     out_rds <- "_data/baypass-bf.rds"
+} else if (bf_set == "n21") {
+    mp_tags <- "mp075n21"
+    covariates <- c("logN_snks", "logN_lag1_snks")
+    out_rds <- "_data/baypass-bf-n21.rds"
 } else {
     mp_tags <- "mp075"
     covariates <- c("logN_adult6", "logN_larval6", "wtemp_1", "wtemp_6",

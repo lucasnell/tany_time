@@ -22,7 +22,11 @@ library(tidyverse)
 
 source("_R/data-dir.R")
 
-tags <- c("mp050", "mp075", "mp100")
+#' With `depth_set <- "n21"` set before sourcing: the 21-pool SNPs (tag
+#' `mp075n21`; no POD) → `_data/baypass-snp-depth-n21.rds` (same columns).
+if (!exists("depth_set")) depth_set <- "rerun"
+stopifnot(depth_set %in% c("rerun", "n21"))
+tags <- if (depth_set == "rerun") c("mp050", "mp075", "mp100") else "mp075n21"
 
 depth_of <- function(g) {
     ref <- g[, seq(1, ncol(g), 2)]
@@ -35,8 +39,10 @@ rel_of <- function(dep, med) {
          missing = rowSums(is.na(dep)))
 }
 
-ptmp <- tempfile()
-untar(tany_dir("baypass-pod", "baypass-pod-inputs.tar.gz"), exdir = ptmp)
+if (depth_set == "rerun") {
+    ptmp <- tempfile()
+    untar(tany_dir("baypass-pod", "baypass-pod-inputs.tar.gz"), exdir = ptmp)
+}
 
 real <- list()
 pod <- list()
@@ -65,17 +71,24 @@ for (tag in tags) {
     }) |>
         list_rbind()
     rm(subs)
+    cat(tag, ": real SNPs", nrow(real[[tag]]), "; median relative depth",
+        round(median(real[[tag]]$rel_depth), 3), "\n")
+    if (depth_set == "n21") next
     gp <- depth_of(as.matrix(data.table::fread(
         file.path(ptmp, paste0("baypass-pod_", tag), "tany-pod.genobaypass"),
         header = FALSE)))
     x <- rel_of(gp, med)
     pod[[tag]] <- tibble(tag = tag, rel_depth = x$rel_depth, missing = x$missing)
-    cat(tag, ": real SNPs", nrow(real[[tag]]), "; POD SNPs", nrow(pod[[tag]]),
-        "; median relative depth real", round(median(real[[tag]]$rel_depth), 3),
-        "POD", round(median(pod[[tag]]$rel_depth), 3), "\n")
+    cat(tag, ": POD SNPs", nrow(pod[[tag]]), "; median relative depth POD",
+        round(median(pod[[tag]]$rel_depth), 3), "\n")
 }
-unlink(ptmp, recursive = TRUE)
 
-write_rds(list_rbind(real), "_data/baypass-snp-depth.rds", compress = "gz")
-write_rds(list_rbind(pod), tany_dir("baypass-pod", "pod-rel-depth.rds"),
-          compress = "gz")
+if (depth_set == "n21") {
+    write_rds(list_rbind(real), "_data/baypass-snp-depth-n21.rds",
+              compress = "gz")
+} else {
+    unlink(ptmp, recursive = TRUE)
+    write_rds(list_rbind(real), "_data/baypass-snp-depth.rds", compress = "gz")
+    write_rds(list_rbind(pod), tany_dir("baypass-pod", "pod-rel-depth.rds"),
+              compress = "gz")
+}

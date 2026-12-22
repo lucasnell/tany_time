@@ -76,7 +76,10 @@ the Ω check (N4) passed 2026-12-19; the 60 beta jobs (N5) were
 submitted 2026-12-19, the 30 `logN_snks` first (cluster 12862055,
 priority 10), then the 30 `logN_lag1_snks` (12862056); all 60 passed
 2026-12-22 (21-40 h each) and are on LAN_4TB_SSD (`baypass-beta/`);
-next is N6 (depth filter and median-BF summary).
+N6 (median BFs, `_data/baypass-n21-summary.txt`, 2026-12-22): the Dhc1
+SNP and the CONTIG39:~3.62 Mb region stay at or near the ceiling, but
+the rest of the tail reshuffles (Spearman 0.39-0.49 with the 17-pool
+BFs); next are the indels (N7-N9).
 A test of whether parasite or microbe reads (Kraken2) predict the next
 generation's change in abundance, given current abundance, found nothing
 (`_R/kraken-crash-design.md`, `_data/kraken-crash.txt`, 2026-12-18).
