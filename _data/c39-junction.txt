@@ -1,0 +1,76 @@
+Non-reference sequence at CONTIG39 ~3.62 Mb (`_R/c39-junction.R`, 2026-12-22). Post hoc.
+21 pools; rules in the script header.
+
+Right tails (reads leaving the reference within 3 bp of 3621960): 251 reads in 19 pools; length 20-108 bp.
+Left tails (reads joining the reference within 3 bp of 3622019): 790 reads in 21 pools; length 20-111 bp.
+
+Right-tail consensus (107 bp, read 5'->3' from the break):
+AAGTTATAGAGTCCTGCCCAATAATTTCTCAAAATTGCACATCTGCATCAGTTAATTTTTTCCACAGTCTTTTTCTTCAGAAATCAGCCAATTTTCGTCATTAACAA
+Left-tail consensus (110 bp, ending at the join):
+ACTATTTGGTAATTTTTTTTTTTTGACTTAAAAACATAAAGAAGTTTAGAGAGTCATGCTCAATAATTTCTCAAAATTGCACATCTGCATCAATTAATTTTTTCCACGTC
+Reference after the break (3621961-3622018, 58 bp):
+TAGTTATAGAGAGTCATGCTCAATAATTTCTCAAAATTGCACATCTGCATCAATTTAT
+
+== Consensus vs. the reference (CONTIG39:3,621,900-3,622,100; subject positions 1-201)
+               qseqid              sseqid  pident length qstart qend sstart
+ right_tail_consensus ref_3621900_3622100  83.000    100      8  107     71
+ right_tail_consensus ref_3621900_3622100 100.000      9     53   61    177
+ right_tail_consensus ref_3621900_3622100 100.000      9     53   61     30
+ right_tail_consensus ref_3621900_3622100 100.000      7     52   58     16
+ right_tail_consensus ref_3621900_3622100 100.000      7     89   95    100
+ right_tail_consensus ref_3621900_3622100 100.000      7     31   37    145
+ right_tail_consensus ref_3621900_3622100 100.000      7     20   26    185
+  left_tail_consensus ref_3621900_3622100  95.238    105      1  104     21
+  left_tail_consensus ref_3621900_3622100 100.000     11      9   19    178
+  left_tail_consensus ref_3621900_3622100 100.000     10     45   54    170
+  left_tail_consensus ref_3621900_3622100 100.000      9     95  103     30
+  left_tail_consensus ref_3621900_3622100 100.000      9     95  103    177
+  left_tail_consensus ref_3621900_3622100 100.000      8     93  100     17
+  left_tail_consensus ref_3621900_3622100 100.000      7     37   43      2
+  left_tail_consensus ref_3621900_3622100 100.000      7     92   98     11
+  left_tail_consensus ref_3621900_3622100 100.000      7     12   18    118
+  left_tail_consensus ref_3621900_3622100 100.000      7     73   79    145
+  left_tail_consensus ref_3621900_3622100 100.000      7     18   24    174
+  left_tail_consensus ref_3621900_3622100 100.000      7     17   23    174
+  left_tail_consensus ref_3621900_3622100 100.000      7     16   22    174
+  left_tail_consensus ref_3621900_3622100 100.000      7     15   21    174
+  left_tail_consensus ref_3621900_3622100 100.000      7     14   20    174
+  left_tail_consensus ref_3621900_3622100 100.000      7     62   68    185
+ send   evalue
+  157 1.86e-20
+  169 5.90e-02
+   38 5.90e-02
+   10 9.20e-01
+   94 9.20e-01
+  139 9.20e-01
+  191 9.20e-01
+  125 6.54e-45
+  168 4.00e-03
+  161 1.50e-02
+   38 6.00e-02
+  169 6.00e-02
+   10 2.40e-01
+    8 9.40e-01
+   17 9.40e-01
+  124 9.40e-01
+  139 9.40e-01
+  168 9.40e-01
+  168 9.40e-01
+  168 9.40e-01
+  168 9.40e-01
+  168 9.40e-01
+  191 9.40e-01
+
+== Right-tail vs. left-tail consensus
+ qseqid sseqid  pident length qstart qend sstart send   evalue
+  right   left  94.828     58      8   65     50  107 2.65e-24
+  right   left 100.000      9     53   61     10   18 3.20e-02
+  right   left 100.000      7     89   95     79   73 5.00e-01
+
+== Consensus vs. the whole assembly (e <= 1e-3)
+               qseqid   sseqid pident length qstart qend  sstart    send
+ right_tail_consensus CONTIG39 82.407    108      2  107 3621962 3622056
+  left_tail_consensus CONTIG39 95.238    105      1  104 3621920 3622024
+   evalue
+ 1.94e-25
+ 4.44e-40

@@ -166,8 +166,19 @@
         check on 21 pools (`_data/c39_362-insertion.txt`): reads turn
         non-reference at 3,621,960 (98 bp from focal; 17 pools, ~10% of
         reads, |r| 0.82) and a 6-bp insertion at 3,623,026 (|r| 0.88)
-        ride on the haplotype. Next: what the non-reference read ends
-        are (divergent old haplotype, as at CONTIG18, or an insertion).
+        ride on the haplotype. The non-reference read ends
+        (`_R/c39-junction.R` → `_data/c39-junction.txt`; 251 reads
+        leaving the reference at 3,621,960, 790 rejoining at 3,622,019)
+        are a divergent version of the same stretch, not inserted
+        sequence: their consensus is 83% identical to the reference over
+        100 bp (with ~13 bp net extra length) and 95% over 105 bp, the
+        two overlap (95%), and nothing else in the assembly matches. So
+        the rarer haplotype carries an old, strongly diverged allele, as
+        at CONTIG18, between g_7012's 3' end and ~340-430 bp upstream of
+        g_7011 (both on the minus strand), where a promoter of g_7011
+        would be. Reads from such an allele map poorly, which may
+        distort the mapped frequencies (raw-read r 0.71-0.77 vs. mapped
+        0.89 at 3,623,088).
       - CONTIG45 ~3.163-3.164 Mb, the only 21-pool top regions with no
         gene within 10 kb (`logN_snks` ranks 1 and 6; 17-pool BF 9.4 and
         5.1). They sit in a 34.3-kb gene-free stretch (top 0.7% of
