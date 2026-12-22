@@ -826,7 +826,9 @@ the submit server, in each step's folder, after `git pull`.
         12866986 (staging before: 865 of 1,000 GB, 8,748 files). Job .39
         (CONTIG37_002) held at the 6 GB memory limit, as in the 35-pool
         run; raised to 16 GB with `condor_qedit` and released
-        2026-12-22 (that run's peak was 11.9 GB).
+        2026-12-22 (that run's peak was 11.9 GB). 59 finished chunks' VCFs
+        (+ .csi) copied to LAN_4TB_SSD `freebayes-n21/` 2026-12-22 (MD5s
+        match; 21 samples per VCF); 18 still running.
       - [ ] N8c. Locally: `pool_set <- "n21"` in `_R/indel-combine.R`
         (reads `tany_dir("freebayes-n21")`).
 - [ ] **N9.** Indel beta runs with Ω of `mp075n21` subsample 1, the
