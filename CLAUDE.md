@@ -74,7 +74,9 @@ fallback for the January 2027 talk. Running: combine (N1) and inputs
 12859117) passed 2026-12-19 (25-34 h each; copied to LAN_4TB_SSD);
 the Ω check (N4) passed 2026-12-19; the 60 beta jobs (N5) were
 submitted 2026-12-19, the 30 `logN_snks` first (cluster 12862055,
-priority 10), then the 30 `logN_lag1_snks` (12862056).
+priority 10), then the 30 `logN_lag1_snks` (12862056); all 60 passed
+2026-12-22 (21-40 h each) and are on LAN_4TB_SSD (`baypass-beta/`);
+next is N6 (depth filter and median-BF summary).
 A test of whether parasite or microbe reads (Kraken2) predict the next
 generation's change in abundance, given current abundance, found nothing
 (`_R/kraken-crash-design.md`, `_data/kraken-crash.txt`, 2026-12-18).

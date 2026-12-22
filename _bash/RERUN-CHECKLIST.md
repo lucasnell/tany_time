@@ -764,7 +764,7 @@ the submit server, in each step's folder, after `git pull`.
       with `OMEGA_TAGS=mp075n21 ./check-step.sh 03-select-time/02-check-omegas`.
       Submitted 2026-12-19 as cluster 12862039. PASS 2026-12-19
       (FMD between subsamples 0.26-0.29, all < 0.5).
-- [ ] **N5.** `condor_submit InfoFile=baypass_beta_n21_info.txt
+- [x] **N5.** `condor_submit InfoFile=baypass_beta_n21_info.txt
       03-baypass-beta.sub` (60 jobs). Submitted 2026-12-19 in two
       clusters so the `logN_snks` jobs run first (owner): job list split
       with grep into `logs/03-baypass-beta/n21-logN_snks.txt` and
@@ -774,7 +774,12 @@ the submit server, in each step's folder, after `git pull`.
       849 of 1,000 GB, 8,676 files.
       2026-12-21: 54 finished outputs copied to LAN_4TB_SSD
       (`baypass-beta/`, MD5s match staging); the last 6 (5 `logN_snks`,
-      1 `logN_lag1_snks`) still running. The first `logN_lag1_snks` job
+      1 `logN_lag1_snks`) still running.
+      2026-12-22: PASS, 60 of 60 finished OK (`logN_lag1_snks` 21.2-37.5 h,
+      median 32.8; `logN_snks` 23.6-40.2 h, median 33.2; longest
+      sub3-logN_snks-run8); logs report 21 pools for `logN_snks` and 20
+      for `logN_lag1_snks`, as expected. All 60 outputs on LAN_4TB_SSD
+      (MD5s match); to lan_images4 at the next sync. The first `logN_lag1_snks` job
       should report 20 pools used, the `logN_snks` jobs 21. Check with
       `BETA_INFO=baypass_beta_n21_info.txt ./check-step.sh
       03-select-time/03-baypass-beta`; copy outputs to both drives.
