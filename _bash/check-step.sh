@@ -26,7 +26,9 @@
 #' `02-allele-freqs/05-freebayes`, FB_TAG=n21 checks the 21-pool calls
 #' (`dna/freebayes-n21/`, logs `n21-<chunk>.*`). For
 #' `01-variant-calling/06-bam-index`, BAM_INDEX_POOLS sets the pool list
-#' (default `indel-pools.txt`).
+#' (default `indel-pools.txt`). For `03-select-time/03-baypass-beta-indel`,
+#' INDEL_INFO sets the job list (21-pool set:
+#' `baypass_beta_indel_n21_info.txt`).
 #'
 #' Ends with `RESULT: PASS` (exit 0) or `RESULT: <n> problem(s)` (exit 1).
 #' Warnings don't count as problems. Uses GNU `date` (or python3) to read
@@ -418,7 +420,7 @@ case "${STEP_PATH}" in
         while IFS=, read -r b r seed t k cv d; do
             JOB_IDS+=(${t}-${d}-${cv}-beta${b}-run${r})
             FILES+=(${S}/dna/baypass/beta/baypass-${t}-${d}-${cv}-beta${b}-run${r}.tar)
-        done < ${ST}/baypass_beta_indel_info.txt
+        done < ${ST}/${INDEL_INFO:-baypass_beta_indel_info.txt}
         rt_group () { echo "$1" | awk -F- '{print $2 "-" $3 "-" $4}'; } ;;
 
     03-select-time/04-baypass-pod)

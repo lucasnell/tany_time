@@ -27,6 +27,7 @@
 #'   _bash/03-select-time/baypass_beta_info.txt    ising_beta,run,seed,tag,subsample,covariate
 #'   _bash/03-select-time/baypass_beta_env_info.txt  same columns; covariate timing by mechanism
 #'   _bash/03-select-time/baypass_beta_indel_info.txt  same plus data (indel set)
+#'   _bash/03-select-time/baypass_beta_indel_n21_info.txt  the same, 21-pool set
 #'   _bash/03-select-time/baypass_pod_info.txt     run,seed,tag,covariate,covariate_file
 #'   _bash/03-select-time/baypass_pod_test_info.txt tag,variant,seed
 #'   _bash/03-select-time/baypass_pod_spike_info.txt run,seed
@@ -207,6 +208,17 @@ crossing(as_tibble(x), tag = "mp075", subsample = 1L,
     arrange(data, covariate, run) |>
     select(beta, run, seed, tag, subsample, covariate, data) |>
     write_csv("_bash/03-select-time/baypass_beta_indel_info.txt",
+              col_names = FALSE)
+#' The same for the 21-pool indel sets (`indel-inputs_mp075n21.tar.gz`;
+#' `_bash/RERUN-CHECKLIST.md`, N9): Ω of `mp075n21` subsample 1, the two
+#' abundance covariates of the 21-pool SNP runs; 40 jobs.
+crossing(as_tibble(x), tag = "mp075n21", subsample = 1L,
+         covariate = c("logN_snks", "logN_lag1_snks"),
+         data = c("indel-nonhp", "indel-hp")) |>
+    filter(beta == 0) |>
+    arrange(data, covariate, run) |>
+    select(beta, run, seed, tag, subsample, covariate, data) |>
+    write_csv("_bash/03-select-time/baypass_beta_indel_n21_info.txt",
               col_names = FALSE)
 
 #' POD runs (`04-baypass-pod`, BF cutoff calibration; 2026-11-07): for each

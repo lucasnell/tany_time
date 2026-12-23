@@ -27,5 +27,6 @@ request_disk = 10GB
 
 #' `baypass_beta_indel_info.txt` (ising_beta,run,seed,tag,subsample,
 #' covariate,data; subsample = the SNP subsample whose Ω is used) is written
-#' by `_R/make-job-lists.R`.
-queue IsingBeta,RunNumber,RNGSeed,MpTag,Subsample,Covariate,Data from baypass_beta_indel_info.txt
+#' by `_R/make-job-lists.R`. 21-pool indel sets:
+#' `condor_submit InfoFile=baypass_beta_indel_n21_info.txt 03-baypass-beta-indel.sub`.
+queue IsingBeta,RunNumber,RNGSeed,MpTag,Subsample,Covariate,Data from $(InfoFile:baypass_beta_indel_info.txt)

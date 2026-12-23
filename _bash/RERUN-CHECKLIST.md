@@ -842,3 +842,11 @@ the submit server, in each step's folder, after `git pull`.
         mean frequency 0.12, 21 pools).
 - [ ] **N9.** Indel beta runs with Ω of `mp075n21` subsample 1, the
       same two covariates.
+      Set up 2026-12-23: job list `baypass_beta_indel_n21_info.txt`
+      (`_R/make-job-lists.R`; 2 sets x 2 covariates x 10 runs = 40),
+      `indel-inputs_mp075n21.tar.gz` uploaded to
+      `/staging/l/lnell/dna/baypass/` (MD5 matches). From
+      `03-select-time/`: `condor_submit
+      InfoFile=baypass_beta_indel_n21_info.txt 03-baypass-beta-indel.sub`.
+      Check: `INDEL_INFO=baypass_beta_indel_n21_info.txt ./check-step.sh
+      03-select-time/03-baypass-beta-indel`.
