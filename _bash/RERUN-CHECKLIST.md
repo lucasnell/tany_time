@@ -803,7 +803,7 @@ the submit server, in each step's folder, after `git pull`.
       Submitted 2026-12-22 as cluster 12866699; PASS 2026-12-22 (4 of 4,
       0.1 h each; 44 contigs with unmasked sites per pool); outputs
       copied to LAN_4TB_SSD (`snp-maxcov/`, MD5s match).
-- [ ] **N8.** `_R/indel-combine.R` with the 21 pools (mp075 rule),
+- [x] **N8.** `_R/indel-combine.R` with the 21 pools (mp075 rule),
       inputs `indel-inputs_mp075n21.tar.gz`.
       Prepared 2026-12-22: `pool_set <- "n21"` in `_R/indel-combine.R`
       and `_R/indel-snp-maxcov.R` (`_data/indel-snp-maxcov-n21.csv`
@@ -832,7 +832,13 @@ the submit server, in each step's folder, after `git pull`.
         3.2 h, longest 7.6 h, CONTIG45_004), 154 of 154 outputs,
         1,445,689 indel records (35-pool run: 1,982,932); all 154 files
         on LAN_4TB_SSD `freebayes-n21/` (MD5s match staging).
-      - [ ] N8c. Locally: `pool_set <- "n21"` in `_R/indel-combine.R`
-        (reads `tany_dir("freebayes-n21")`).
+      - [x] N8c. Locally: `pool_set <- "n21"` in `_R/indel-combine.R`
+        (reads `tany_dir("freebayes-n21")`). Done 2026-12-23
+        (`_data/indel-combine-n21.txt`): 1,445,689 records → 215,427
+        (17 pools: 209,849); non-homopolymer 179,187, homopolymer 36,240;
+        42 columns per genobaypass row; `indel-inputs_mp075n21.tar.gz`
+        in `tany_dir("indels")`. The 6-bp insertion on the CONTIG39
+        ~3.62 Mb haplotype is in the set (3,623,023 left-aligned,
+        mean frequency 0.12, 21 pools).
 - [ ] **N9.** Indel beta runs with Ω of `mp075n21` subsample 1, the
       same two covariates.
