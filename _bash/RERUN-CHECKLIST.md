@@ -849,4 +849,5 @@ the submit server, in each step's folder, after `git pull`.
       `03-select-time/`: `condor_submit
       InfoFile=baypass_beta_indel_n21_info.txt 03-baypass-beta-indel.sub`.
       Check: `INDEL_INFO=baypass_beta_indel_n21_info.txt ./check-step.sh
-      03-select-time/03-baypass-beta-indel`.
+      03-select-time/03-baypass-beta-indel`. Submitted 2026-12-23 as
+      cluster 12870249 (staging before: 865 of 1,000 GB, 2,035 files).
