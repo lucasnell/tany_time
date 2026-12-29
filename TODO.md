@@ -1708,7 +1708,20 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         Otherwise the tail reshuffles: per-SNP BF with 21 vs. 17 pools,
         same timing, Spearman 0.39 (larval) and 0.49 (adult); 167 and
         270 of the top 1,000 shared. Four added pools changing the tail
-        this much fits most of it being noise. Next: indels (N7-N9). Other users of
+        this much fits most of it being noise. Indels (N7-N9) done
+        2026-12-29 (`_R/baypass-n21-indel-summary.R` →
+        `_data/baypass-n21-indel-summary.txt`; no null): of 179,187
+        non-homopolymer indels, 71 (larval) and 33 (adult) have median BF
+        >= 20 dB (17 pools: 50 of 173,464 and 17); for indels in both
+        sets, Spearman 0.36-0.45 with the 17-pool BFs, 212-409 of the
+        top 1,000 shared. Top larval indel CONTIG20:300,597 (ceiling in
+        both) failed the 2026-12-16 raw-read check; the other new top
+        indels haven't been checked against raw reads. In the CONTIG39
+        ~3.62 Mb haplotype, a 13-bp insertion (3,622,018; 24.6 dB, rank
+        11) and a 2-bp deletion (3,621,967; 23.3 dB, rank 17) are near
+        the top for adult abundance and mark the edges of the diverged
+        stretch found from read ends; the 6-bp insertion (3,623,023) is
+        at 11.9 dB (rank 205). Other users of
         `tany-abundances.csv` not switched. Users of
         `tany-abundances.csv`: `baypass-covariates.R` (all BayPass
         covariate runs, SNPs and indels), `ne-model-check.R`,

@@ -1,0 +1,113 @@
+Indel BayPass median BFs (dB), 21 pools, SN + KS abundance, mp075n21 (_R/baypass-n21-indel-summary.R)
+
+No null for these runs: no indel is called significant. Medians over 10 runs.
+nonhp = non-homopolymer, hp = homopolymer (reference run >= 8 bp).
+
+Covariates:
+  logN_snks       larval abundance (t), 21 pools
+  logN_lag1_snks  adult abundance (t - 1), 20 pools
+
+== 1. Runs: P(delta) (posterior mean; min-max over 10 runs) and indels >= 20 dB per run
+   set      covariate indels p_delta_mean p_delta_min p_delta_max ge20_min ge20_max
+    hp logN_lag1_snks  36240      0.00206     0.00199     0.00214        3        8
+    hp      logN_snks  36240      0.00563     0.00529     0.00599       14       27
+ nonhp logN_lag1_snks 179187      0.00201     0.00190     0.00207       30       47
+ nonhp      logN_snks 179187      0.00561     0.00551     0.00572       79      101
+
+== 2. Distribution of median BF (n_ceiling: all 10 runs at 59.96 dB)
+ timing            what      n    q50  q99  q999   max n_ge20 n_ge30 pct_ge20 n_ceiling
+ larval 21 pools, nonhp 179187 -11.63 7.94 16.15 59.96     71      5     0.04         0
+ larval 17 pools, nonhp 173464 -12.52 6.12 15.10 59.96     50      7     0.03         2
+ larval    21 pools, hp  36240 -11.30 7.94 16.41 39.25     16      2     0.04         0
+ larval    17 pools, hp  36385 -12.26 6.57 15.40 29.17      9      0     0.02         0
+ larval   21 pools, SNP 948927  -9.50 9.70 18.37 59.96    652     95     0.07         3
+  adult 21 pools, nonhp 179187 -20.04 3.71 12.42 59.96     33      3     0.02         1
+  adult 17 pools, nonhp 173464 -20.04 2.11 11.03 32.69     17      2     0.01         0
+  adult    21 pools, hp  36240 -20.04 4.07 13.03 33.31      5      1     0.01         0
+  adult    17 pools, hp  36385 -20.04 2.41 12.05 34.67      3      1     0.01         0
+  adult   21 pools, SNP 948927 -13.14 6.49 15.65 58.45    298     22     0.03         0
+
+== 3. Top 10 regions per set and covariate (top 50 indels merged within 1,000 bp).
+top_*: the region's highest-BF indel (length: + insertion, - deletion); dir: + if the
+indel allele rises with the covariate; bf_17: highest 17-pool indel BF in the region;
+snp_1kb: highest 21-pool SNP BF within 1,000 bp
+
+nonhp, larval abundance (t), 21 pools
+ rank   contig     from       to indels max_bf med_bf max_z top_len dir top_freq top_rel_depth bf_17 snp_1kb
+    1 CONTIG20   300597   300597      1  59.96  59.96  4.99       1   +     0.19          0.69 59.96   37.54
+    2 CONTIG39  3823605  3823605      1  59.96  59.96  4.63      -6   -     0.39          0.62 -3.80   37.42
+    3 CONTIG27   202134   202134      1  48.72  48.72  3.79       1   -     0.27          0.53    NA   24.00
+    4 CONTIG45  2524230  2524230      1  41.67  41.67  4.07      -6   +     0.39          1.09 -3.63   35.20
+    5 CONTIG40  3007625  3007625      1  32.55  32.55  2.93       1   +     0.31          0.85  5.27   10.45
+    6 CONTIG44 11345440 11345440      1  29.91  29.91  2.45       1   +     0.26          1.10    NA   25.38
+    7 CONTIG44  4569189  4569189      1  29.19  29.19  2.28       1   +     0.34          0.94  4.59   14.11
+    8 CONTIG37   508473   508473      1  28.74  28.74  2.28       1   +     0.34          1.03  0.11   17.27
+    9 CONTIG45  8316883  8316883      1  28.48  28.48  2.20       1   +     0.25          1.11 -0.72   59.96
+   10 CONTIG44 11188586 11188586      1  28.46  28.46  2.23      -2   -     0.32          0.92 26.63   10.54
+
+nonhp, adult abundance (t - 1), 20 pools
+ rank   contig    from      to indels max_bf med_bf max_z top_len dir top_freq top_rel_depth bf_17 snp_1kb
+    1 CONTIG41 4559667 4559667      1  59.96  59.96  4.88       5   +     0.10          0.62 21.61    0.07
+    2 CONTIG39 2621727 2621727      1  38.37  38.37  4.05      -1   +     0.15          1.16 11.64   50.92
+    3 CONTIG43 3900618 3901399      3  30.95  26.04  2.71       1   +     0.43          0.84 16.05   30.02
+    4 CONTIG43 3843831 3843831      1  28.70  28.70  2.29      -1   +     0.42          0.77 25.32   12.09
+    5 CONTIG32 1864093 1864107      2  27.99  26.56  2.11      -1   +     0.19          0.54 13.80   20.20
+    6 CONTIG45 4148908 4148908      1  27.15  27.15  1.98       1   +     0.26          1.09 17.79   30.82
+    7 CONTIG33  955976  955976      1  26.11  26.11  1.79      -2   +     0.38          0.62  4.10   13.92
+    8 CONTIG30  293016  293066      2  25.35  23.65  1.66      -2   +     0.17          0.95 -4.01   18.17
+    9 CONTIG39 3621967 3622018      2  24.64  23.96  1.57      13   +     0.12          0.82 31.64   49.55
+   10 CONTIG36 4423773 4423773      1  24.53  24.53  1.54      -1   -     0.34          1.09  3.52   22.42
+
+hp, larval abundance (t), 21 pools
+ rank   contig     from       to indels max_bf med_bf max_z top_len dir top_freq top_rel_depth bf_17 snp_1kb
+    1 CONTIG43  5471724  5471724      1  39.25  39.25  3.77      -1   +     0.40          0.92 26.07   16.02
+    2 CONTIG31  1355551  1355551      1  31.57  31.57  2.77      -1   -     0.28          0.94  5.37   10.01
+    3 CONTIG37  3036330  3036330      1  26.05  26.05  1.79      -1   +     0.12          1.15  9.74   -3.85
+    4 CONTIG44  6630796  6630796      1  24.99  24.99  1.57      -1   -     0.24          0.83 10.32   10.54
+    5 CONTIG43  7896284  7896284      1  23.95  23.95  1.46      -1   +     0.12          0.69  4.44   56.94
+    6 CONTIG40   796715   796715      1  23.32  23.32  1.36      -2   +     0.10          0.94 -7.51    0.03
+    7 CONTIG44  4742160  4742160      1  23.05  23.05  1.31      -1   +     0.30          1.01  4.42   21.24
+    8 CONTIG37  6676751  6676751      1  22.50  22.50  1.22      -1   -     0.39          0.92 -3.12    8.76
+    9 CONTIG44 10541136 10541136      1  21.74  21.74  1.13       1   -     0.32          0.75  7.54   24.35
+   10 CONTIG42  1256724  1256724      1  21.48  21.48  1.10      -1   +     0.51          0.70 -7.80   -8.76
+
+hp, adult abundance (t - 1), 20 pools
+ rank   contig    from      to indels max_bf med_bf max_z top_len dir top_freq top_rel_depth bf_17 snp_1kb
+    1 CONTIG39 3714114 3714114      1  33.31  33.31  3.15       2   +     0.28          0.92 14.21   25.93
+    2 CONTIG37 5572940 5572940      1  23.64  23.64  1.40      -1   +     0.43          0.78  5.07   17.61
+    3 CONTIG45 4132269 4132269      1  21.83  21.83  1.17      -1   +     0.16          0.83 10.13   10.22
+    4 CONTIG33  441548  441548      1  21.18  21.18  1.07      -1   +     0.24          1.05  5.16   21.54
+    5 CONTIG25  433013  433013      1  20.92  20.92  1.05      -1   -     0.29          1.00 14.67   10.89
+    6 CONTIG43 6162728 6162728      1  18.68  18.68  0.81       1   +     0.37          1.12  7.90   22.88
+    7 CONTIG45 8257255 8257255      1  17.82  17.82  0.74      -1   +     0.13          0.89 -0.84   -1.38
+    8 CONTIG43 3508660 3508690      2  17.62  14.56  0.72      -1   +     0.13          1.18 23.01    7.48
+    9 CONTIG13   62209   62209      1  17.39  17.39  0.71      -1   -     0.22          0.81  7.38    6.00
+   10 CONTIG37 3513162 3513162      1  16.87  16.87  0.67      -1   +     0.15          1.15 14.14    7.87
+
+== 4. Agreement with the 17-pool indel runs, same timing (indels with the same position
+and alleles in both)
+   set      covariate   n_21   n_17 shared spearman top1000_both ge20_both ge20_21_only ge20_17_only
+    hp logN_lag1_snks  36240  36385  34825     0.45          409         0            5            3
+    hp      logN_snks  36240  36385  34825     0.36          285         1           14            6
+ nonhp logN_lag1_snks 179187 173464 160465     0.45          349         4           28           10
+ nonhp      logN_snks 179187 173464 160465     0.36          212         6           50           38
+
+== 5. Indels in the CONTIG39 ~3.62 Mb haplotype (3619052-3623859); rank: within
+set and covariate
+   set     pos len mean_freq rel_depth bf_adult z_adult rank_adult bf_larval
+ nonhp 3619652  -1      0.33      0.99   -20.04    0.00      83335     -5.42
+ nonhp 3621219  -1      0.40      1.05   -14.02    0.02      44633     -6.61
+ nonhp 3621631   3      0.38      1.06    -7.93    0.04      15595    -14.02
+    hp 3621931   8      0.33      1.05    11.72    0.37         48    -17.03
+ nonhp 3621967  -2      0.14      1.09    23.28    1.33         17    -14.02
+ nonhp 3622018  13      0.12      0.82    24.64    1.57         11    -11.63
+ nonhp 3622909   2      0.15      1.04   -20.04    0.01      83335    -14.02
+ nonhp 3623023   6      0.12      1.04    11.89    0.38        205    -12.26
+ nonhp 3623468  -3      0.20      1.05   -14.02    0.02      44633      0.25
+ nonhp 3623550   4      0.35      1.00   -14.02    0.02      44633     -9.64
+ nonhp 3623580  -1      0.36      1.08   -14.02    0.02      44633     -1.76
+
+The 6-bp insertion on that haplotype (3623023):
+   set      covariate ref     alt mean_freq rel_depth  bf_db bf_min bf_max    z m_beta   rank
+ nonhp logN_lag1_snks   G GGTTCTC      0.12      1.04  11.89  10.29  18.35 0.38  -0.01    205
+ nonhp      logN_snks   G GGTTCTC      0.12      1.04 -12.26 -20.04   3.52 0.02   0.00 102172

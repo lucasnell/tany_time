@@ -840,7 +840,7 @@ the submit server, in each step's folder, after `git pull`.
         in `tany_dir("indels")`. The 6-bp insertion on the CONTIG39
         ~3.62 Mb haplotype is in the set (3,623,023 left-aligned,
         mean frequency 0.12, 21 pools).
-- [ ] **N9.** Indel beta runs with Ω of `mp075n21` subsample 1, the
+- [x] **N9.** Indel beta runs with Ω of `mp075n21` subsample 1, the
       same two covariates.
       Set up 2026-12-23: job list `baypass_beta_indel_n21_info.txt`
       (`_R/make-job-lists.R`; 2 sets x 2 covariates x 10 runs = 40),
@@ -851,3 +851,9 @@ the submit server, in each step's folder, after `git pull`.
       Check: `INDEL_INFO=baypass_beta_indel_n21_info.txt ./check-step.sh
       03-select-time/03-baypass-beta-indel`. Submitted 2026-12-23 as
       cluster 12870249 (staging before: 865 of 1,000 GB, 2,035 files).
+      PASS (checked 2026-12-29): 40 of 40 (hp 2.7-4.3 h, nonhp
+      18.1-26.1 h); 21 pools used for `logN_snks`, 20 for
+      `logN_lag1_snks`; outputs (3.6 GB) on LAN_4TB_SSD `baypass-beta/`
+      (MD5s match), to lan_images4 at the next sync. Median BFs:
+      `_R/baypass-n21-indel-summary.R` →
+      `_data/baypass-n21-indel-summary.txt`.

@@ -84,8 +84,11 @@ freebayes reruns on all 77 chunks with the 21 pools together (owner,
 2026-12-22; cluster 12866986, → `dna/freebayes-n21/`; passed
 2026-12-22, 1,445,689 indel records, on LAN_4TB_SSD); indel inputs
 (N8c, 2026-12-23): 215,427 indels (179,187 non-homopolymer, 36,240
-homopolymer); the 40 indel BayPass jobs (N9) submitted 2026-12-23 as
-cluster 12870249.
+homopolymer); the 40 indel BayPass jobs (N9, cluster 12870249) all
+passed (checked 2026-12-29; on LAN_4TB_SSD); median BFs in
+`_data/baypass-n21-indel-summary.txt` (no null): the tail again mostly
+differs from the 17-pool run's, and the top larval indel
+(CONTIG20:300,597) had already failed the raw-read check.
 A test of whether parasite or microbe reads (Kraken2) predict the next
 generation's change in abundance, given current abundance, found nothing
 (`_R/kraken-crash-design.md`, `_data/kraken-crash.txt`, 2026-12-18).
