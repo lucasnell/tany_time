@@ -2,6 +2,32 @@
 
 ## Next
 
+- [ ] **1. Raw-read check of the top 21-pool indels (owner,
+      2026-12-29).** Do it before anyone reads into them. Adapt
+      `_R/indel-raw-reads.R` (17-pool version, 2026-12-16) to the top
+      regions in `_data/baypass-n21-indel-top-regions.csv` and any indel
+      at the ceiling in all 10 runs, with the 21 pools
+      (`_bash/samples/trajectory-pools.txt`), the covariates `logN_snks`
+      and `logN_lag1_snks`, and mapped counts from
+      `tany_dir("indels")/indels-mp075n21-*`. Write to new `-n21` files.
+      Needs the trimmed reads: lan_images4 (`ill/dna/trimmed/`) or
+      LAN_4TB_SSD (`sequencing/ill/dna/trimmed/`). CONTIG20:300,597
+      (top larval indel) already failed the 17-pool check. Afterwards:
+      an indel report page like `_plots/baypass-indel-report.html`.
+- [ ] **2. Repeat screen of the top 21-pool SNPs (owner, 2026-12-29).**
+      Before the January 2027 talk. The CONTIG45 ~3.16 Mb SNPs
+      (`logN_snks` ranks 1 and 6) turned out to be in a 5.4-kb tandem
+      repeat that the repeat annotation misses
+      (`_data/c45-gap-repeat.txt`). Do the same for each covariate's top
+      50 SNPs (`_data/baypass-bf-n21.rds`, depth filter >= 0.5): BLASTN
+      of the 201 bp around each SNP against the whole assembly, without
+      the low-complexity filter, counting copies nearby as well as
+      elsewhere (`_R/c45-gap-repeat.R` is the starting point). Set the
+      copy-number rule before looking at the results, and run matched
+      random SNPs for the background rate. Then flag or remove the
+      affected SNPs in the claude.ai artifact "BayPass 21-pool scan"
+      (`_R/baypass-n21-report-data.R`), which still lists CONTIG45 at
+      ranks 1 and 6. Screen the top indels too.
 - [ ] **ABC: low-cost checks only (owner, 2026-12-16).** Immigration
       is no longer claimed (owner, 2026-12-16: withdrawn until the error
       model is fixed), and the ABC stays out of the January 2027 talk;
