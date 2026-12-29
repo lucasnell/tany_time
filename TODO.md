@@ -169,7 +169,7 @@
         ride on the haplotype. The non-reference read ends
         (`_R/c39-junction.R` → `_data/c39-junction.txt`; 251 reads
         leaving the reference at 3,621,960, 790 rejoining at 3,622,019)
-        are a divergent version of the same stretch, not inserted
+        are a divergent version of the same stretch, not foreign inserted
         sequence: their consensus is 83% identical to the reference over
         100 bp (with ~13 bp net extra length) and 95% over 105 bp, the
         two overlap (95%), and nothing else in the assembly matches. So
@@ -193,6 +193,13 @@
         bin, no spliced reads); but the SNPs' own neighbourhood has few
         genome-unique 31-mers, so it can't be measured there. No sign of
         an unannotated gene; nothing marks a regulatory element either.
+        **Correction (2026-12-29):** both SNPs are inside a tandem
+        repeat array, 3,160,611-3,166,010, with 28 other copies of the
+        sequence at each SNP (88-100% identity; `_R/c45-gap-repeat.R` →
+        `_data/c45-gap-repeat.txt`); the BLAST check had counted only
+        copies outside the stretch. Reads can't be assigned to one copy,
+        so these BFs (and CONTIG45:3,164,363's, d13C_1) aren't
+        interpretable: drop the locus.
       - Ne figure (`_R/plot-ne-crash.R` → `_plots/ne-crash.{pdf,svg}`;
         owner, 2026-12-18): SN + KS abundance with crash generations
         shaded and pool generations marked, above Ne (log scale): crash

@@ -173,6 +173,7 @@ are written by `_R/make-job-lists.R`.
 | `locus-settings.R` | Settings of the single-locus checks (`dhc1-haplotype.R`, `dhc1-unmasked.R`, `dhc1-insertion.R` and their extraction scripts): `locus_name` `dhc1` (default) or `c39_362`; outputs `_data/<locus>-*` |
 | `c39-junction.R` | Non-reference read ends at CONTIG39 ~3.62 Mb (21 pools): tails at the break and rejoin points, consensus, BLASTN against the reference stretch and the assembly → `_data/c39-junction.txt` |
 | `c45-gap-blast.R` | CONTIG45 ~3.16 Mb gene-free stretch: BLASTX against fly and T. gracilentus proteins, copies in its own genome, conservation in 9 chironomids and Culicoides → `_data/c45-gap-blast.txt`, `_data/c45-gap-blast-hsps.csv` |
+| `c45-gap-repeat.R` | Copies of the sequence around the CONTIG45 ~3.16 Mb SNPs within the stretch (tandem repeat) → `_data/c45-gap-repeat.txt` |
 | `c45-gap-rna-reads.sh` | Collects adult and larval RNA-seq pairs from CONTIG45:3,139,000-3,197,000 → `tany_dir("c45-gap-rna")` |
 | `c45-gap.R` | Transcription of the CONTIG45 stretch: placement by genome-unique 31-mers, 200-bp coverage, splice junctions vs. annotated introns → `_data/c45-gap-rna.txt`, `_data/c45-gap-rna-bins.csv` |
 | `baypass-n21-report-data.R` | Data and page of the 21-pool SNP report (`baypass-n21-report.html.in`) → `_data/baypass-n21-report.json`, `_data/baypass-n21-top-genes.csv`, `_plots/baypass-n21-report.html` (claude.ai artifact "BayPass 21-pool scan") |

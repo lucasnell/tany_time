@@ -1,0 +1,8 @@
+Copies of the 201 bp around each CONTIG45 SNP within the stretch (`_R/c45-gap-repeat.R`, 2026-12-29)
+
+     snp other_copies covering_snp pident_min pident_max median_spacing    from
+ 3163085           32           28     90.196    100.000            179 3160611
+ 3164371           31           28     88.152     98.507            179 3160611
+      to
+ 3166010
+ 3166010
