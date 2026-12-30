@@ -93,7 +93,11 @@ differs from the 17-pool run's, and the top larval indel
 regions are in repeated sequence, so not interpretable (CONTIG45:3,164,371
 and 3,163,085, CONTIG35:254,650, CONTIG39:3,228,242); no adult ones. Raw-read check of the top 40 indels
 (2026-12-30, `_data/indel-raw-reads-n21.txt`): most hold up, with weaker
-associations. Reports: `_plots/baypass-n21-report.html` (SNPs) and
+associations. Raw-read and linkage checks of the top SNPs (2026-12-30,
+`_data/n21-snp-raw-reads.txt`, `_data/n21-haplotypes.txt`): of the
+unflagged top 10, 1 of 6 larval and 6 of 10 adult SNPs fully hold in raw
+reads; CONTIG39:~3.62 Mb (adult) is the only region with many high-BF
+linked SNPs. Reports: `_plots/baypass-n21-report.html` (SNPs) and
 `_plots/baypass-n21-indel-report.html`.
 A test of whether parasite or microbe reads (Kraken2) predict the next
 generation's change in abundance, given current abundance, found nothing

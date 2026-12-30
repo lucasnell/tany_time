@@ -1,0 +1,27 @@
+Linkage check of the top 21-pool SNPs (`_R/n21-haplotypes.R`, 2026-12-30). Post hoc.
+Rules in the script header. Linked: |r| >= 0.70 (99th percentile of random pairs; median 0.21).
+
+linked: SNPs in the span; r_focal, r_linked: r with the covariate of the focal SNP and of
+the linked SNPs' mean frequency (focal left out); linked_bf_max, linked_bf20: highest BF
+among them, and number >= 20 dB.
+
+ timing rank               snp   bf tested_1kb max_r_1kb linked span_kb r_focal r_linked linked_bf_max linked_bf20        call
+  adult    1  CONTIG39:3623088 58.5         72      0.96     27     2.3    0.84     0.80          49.6          13   haplotype
+  adult    2  CONTIG39:2621670 50.9         28      0.79      1     0.0    0.74     0.56           6.5           0        pair
+  adult    3  CONTIG41:4594922 50.9         59      0.84      8     0.5   -0.80    -0.65          15.5           0   haplotype
+  adult    4  CONTIG44:4204463 50.7         14      0.57      0     0.0    0.83       NA            NA           0 single site
+  adult    5 CONTIG44:10849538 42.4         18      0.98      6     2.2   -0.61    -0.58          41.7           1   haplotype
+  adult    6   CONTIG36:186849 42.3         14      0.87      4     0.5    0.76     0.35          14.6           0   haplotype
+  adult    7   CONTIG31:198421 40.7         37      0.97      6     0.2   -0.76    -0.73          21.6           1   haplotype
+  adult    8     CONTIG8:86310 36.2         38      0.86      6     0.6   -0.69    -0.56          18.4           0   haplotype
+  adult    9  CONTIG43:1725172 35.7         36      0.63      0     0.0   -0.56       NA            NA           0 single site
+  adult   10  CONTIG33:1770736 34.8         11      0.73      2     0.4    0.81     0.42           9.2           0        pair
+ larval    2  CONTIG39:3418261 60.0         32      0.63      0     0.0    0.85       NA            NA           0 single site
+ larval    4  CONTIG44:8095639 60.0         12      0.67      0     0.0    0.85       NA            NA           0 single site
+ larval    7 CONTIG45:10372897 60.0         36      1.00     12     0.7   -0.66    -0.31          17.0           0   haplotype
+ larval    8  CONTIG37:3153966 60.0         32      0.95      2     0.1    0.78     0.73          48.5           1        pair
+ larval    9  CONTIG45:8316876 60.0         13      0.99      4     0.2    0.68     0.54          32.1           2   haplotype
+ larval   10  CONTIG44:7363697 60.0         34      0.97      6     0.9    0.59     0.12          25.4           1   haplotype
+ larval Dhc1  CONTIG39:4267464 60.0         37      0.96      5     1.2   -0.65    -0.57          17.2           0   haplotype
+
+1,000 random SNPs: with 0 linked SNPs 16%, 1-2 29%, >= 3 54%; >= 10 16%. Median span where >= 3: 0.8 kb.

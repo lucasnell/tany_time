@@ -2,6 +2,27 @@
 
 ## Next
 
+- [x] **Raw-read and linkage checks of the top 21-pool SNPs (done
+      2026-12-30).** The 16 top-10 SNPs that passed the repeat screen,
+      plus Dhc1 (`_R/n21-top-snps.R`); rules in the script headers, set
+      before running. Raw reads (`_R/n21-snp-raw-reads.R` →
+      `_data/n21-snp-raw-reads.txt`; "holds" = every usable anchor has
+      raw-mapped r >= 0.7 and at least two-thirds of the mapped r with
+      abundance): larval, holds for CONTIG39:3,418,261 and Dhc1; partly
+      CONTIG45:10,372,897, CONTIG37:3,153,966, CONTIG44:7,363,697; fails
+      CONTIG44:8,095,639 (raw r 0.45-0.49 vs. 0.85) and
+      CONTIG45:8,316,876 (allele on a diverged haplotype, whose sequence
+      gives 0.38-0.49 vs. 0.68). Adult, holds for CONTIG39 ~3.62 Mb,
+      CONTIG39:2,621,670, CONTIG44:4,204,463, CONTIG44:10,849,538,
+      CONTIG43:1,725,172, CONTIG33:1,770,736; partly CONTIG36:186,849 and
+      CONTIG31:198,421; fails CONTIG8:86,310; CONTIG41:4,594,922 fails by
+      the rule (70% of reads "other"), but the assembly's sequence there
+      follows the mapped frequency (r -0.96) and abundance (0.77).
+      Linkage (`_R/n21-haplotypes.R` → `_data/n21-haplotypes.txt`; |r| >=
+      0.70, >= 3 linked SNPs = haplotype): 10 of 17 are haplotypes, as
+      are 54% of random SNPs; only CONTIG39 ~3.62 Mb has many high-BF
+      linked SNPs (13 of 27 >= 20 dB; <= 2 elsewhere). Open: add these to
+      the 21-pool SNP report page.
 - [x] **1. Report page for the 21-pool indels (done 2026-12-30).**
       `_plots/baypass-n21-indel-report.html`
       (`_R/baypass-n21-indel-report-data.R`; private claude.ai artifact
