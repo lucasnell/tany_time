@@ -102,11 +102,35 @@ copy. Percentiles are among 980 random control genes.
 - Not controlled: the haplotypes carried by the RNA-seq animals are unknown,
   and reads from a copy that differs from the assembly are partly missed.
 
+## Expression of AGAP002835 in *Anopheles gambiae*
+
+From VectorBase's "RNA-Seq Transcription Summary" graph (owner, 2026-12-30).
+Values were read off the graph by eye, and its points don't name the samples.
+TPM: transcripts per million.
+
+| Samples | log2(TPM + 1) | ~TPM |
+|---|---|---|
+| Antennae and maxillary palps (Hodges 2014) | 3.9, 5.7 | 14, 52 |
+| Chemosensory appendages, both sexes (Pitts 2011) | 2.9-7.5 | 6-180 |
+| Whole body, blood-meal study (Vannini 2014) | 3.3 | 9 |
+| Male reproductive organs (Izquierdo 2019) | 2.1, 5.1 | 3, 33 |
+| Testes, unmated and mated (Pitts 2014) | 1.0, 1.3 | 1, 1.5 |
+| Sex tissues vs. carcass (Papa 2017) | two groups: 0-0.7 and 3.4-6.3 | 0-0.6 and 10-80 |
+| Gut regions, sugar-fed females (Hixson 2022) | 0-0.2 | ~0 |
+
+- Highest in some chemosensory samples; low in testes, as for fly CG3823; near
+  zero in gut.
+- One male reproductive sample is fairly high. Testes are low in Pitts 2014, so
+  it may be accessory glands, but the graph doesn't say.
+- Papa 2017 matters most: if the low group is ovaries, that argues against a
+  role inside the ovary. The sample names are needed.
+- AGAP002835 is only 28-31% identical to g_7010-7012, so this is weak evidence
+  about them.
+
 ## What would help
 
-1. VectorBase expression data for AGAP002835: ovary, females before and after
-   a blood meal, males vs. females, and before vs. after mating. It is only
-   28–31% identical to g_7010–7012, so it speaks to the family.
+1. Sample names for the Papa 2017 and Izquierdo 2019 points in VectorBase's
+   AGAP002835 graph (above).
 2. Expression of g_7010–7012 in females, ovaries, or eggs. The existing adult
    RNA sample is males only, because adult females can't be told apart by
    species.
