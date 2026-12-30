@@ -1,0 +1,11 @@
+CONTIG39 ~3.62 Mb: adult-abundance signal by gene, 21 pools (`_R/c39-genes-n21.R`)
+Linked: |r| >= 0.7 with the lead SNP (1% of random pairs).
+
+         where snps max_bf bf10 bf20 linked_top max_r_top linked_focal max_r_focal
+        g_7010   32    7.3    0    0          5      0.79            7        0.81
+ gap 7010-7011   12   10.9    1    0          4      0.85            2        0.82
+        g_7011   43   27.8    6    1          2      0.75            5        0.86
+ gap 7011-7012   17   49.6    8    6          8      0.94            8        1.00
+        g_7012   47   29.2   11    6         13      0.91           12        0.84
+ gap 7012-7013   11   58.5    2    1          2      1.00            2        0.94
+        g_7013   20    4.9    0    0          3      0.80            3        0.78

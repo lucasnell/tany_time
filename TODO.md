@@ -43,7 +43,12 @@
       reproductive tissue (`_data/c39-papa-expression.txt`): the only
       reproductive link found, by expression. But AGAP002835's ortholog is
       g_7008, outside the haplotype; g_7010-7012 group with chironomid
-      genes only (`_data/c39-agam-orthologs.txt`).
+      genes only (`_data/c39-agam-orthologs.txt`). Possible next step:
+      expression of their counterparts in other chironomids (Polypedilum
+      and Chironomus dilutus by sex and stage, which cover g_7011 and
+      g_7012; Belgica accessory glands cover only g_7010, which has no
+      signal itself, `_data/c39-genes-n21.txt`; table in the notes, not
+      run).
 - [x] **1. Report page for the 21-pool indels (done 2026-12-30).**
       `_plots/baypass-n21-indel-report.html`
       (`_R/baypass-n21-indel-report-data.R`; private claude.ai artifact

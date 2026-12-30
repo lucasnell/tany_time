@@ -21,6 +21,11 @@ is g_7008, which is outside the associated haplotype.
   (`_data/c39-junction.txt`). So a change in expression is as plausible as a
   change in protein. Neither has been tested.
 - The rarer form is more common after abundant parent generations.
+- **The signal is at g_7011 and g_7012, not g_7010** (21 pools,
+  `_data/c39-genes-n21.txt`). Largest BF: g_7011 27.8 dB, the gap between them
+  49.6, g_7012 29.2, just past g_7012 58.5 (the top SNP), but g_7010 7.3 and
+  g_7013 4.9. g_7010 is at the haplotype's edge: 5-7 of its 32 SNPs are linked
+  to the lead SNPs.
 - Best fly match: CG3823 (FBgn0029863). 19 *T. gracilentus* genes have CG3823
   as their best match: 12 in this tandem cluster (CONTIG39 3.606–3.641 Mb), 6
   more ~1 Mb away on CONTIG39 (4.66–4.68 Mb), and 1 on CONTIG42.
@@ -173,6 +178,23 @@ TPM: transcripts per million.
    expression?
 4. The 2016–2026 samples, to test whether the haplotype follows the parents'
    abundance again. This comes before any functional work.
+
+## RNA-seq from other chironomids
+
+NCBI SRA search of 2026-12-30 (`_R/chironomid-sra-search.R` ->
+`_data/chironomid-sra.csv`). Counterparts are from OrthoFinder
+(`_data/c39-agam-orthologs.txt`). Not analysed yet.
+
+| Study | Species | Useful libraries | Counterparts |
+|---|---|---|---|
+| SRP256509 | *Belgica antarctica* | Male and female accessory glands (2 each), whole males (3), females before (3) and after (3) laying | g_7010 (Bant005172); none for g_7011 and g_7012 |
+| DRP002405 | *Polypedilum vanderplanki* | Eggs, larvae, pupae, adult male, adult female (1 each) | g_7010 (Pvan013115); g_7011 and g_7012 share one (Pvan011991) |
+| SRP153591 | *Chironomus dilutus* | Four larval instars, pupae, adult male, adult female (1 each) | Through *C. tentans*: g_7010 (Cten013898); g_7011 and g_7012 (Cten018468, Cten018469) |
+| ERP112475 | *Clunio marinus* | Head and abdomen of males, females, and larvae (2 each) | g_7010 (four copies); none for g_7011 and g_7012 |
+| SRP580857 | *Propsilocerus akamusi* | Fat body, midgut, Malpighian tubules, hemolymph (1 each) | g_7010 (Paka013309); none for g_7011 and g_7012 |
+
+No ovary or testis libraries were found. *Polypedilum* and *C. dilutus* matter
+most, because only they cover g_7011 and g_7012, where the signal is.
 
 ## Wording for the talk
 
