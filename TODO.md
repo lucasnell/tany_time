@@ -2,18 +2,27 @@
 
 ## Next
 
-- [ ] **1. Raw-read check of the top 21-pool indels (owner,
-      2026-12-29).** Do it before anyone reads into them. Adapt
-      `_R/indel-raw-reads.R` (17-pool version, 2026-12-16) to the top
-      regions in `_data/baypass-n21-indel-top-regions.csv` and any indel
-      at the ceiling in all 10 runs, with the 21 pools
-      (`_bash/samples/trajectory-pools.txt`), the covariates `logN_snks`
-      and `logN_lag1_snks`, and mapped counts from
-      `tany_dir("indels")/indels-mp075n21-*`. Write to new `-n21` files.
-      Needs the trimmed reads: lan_images4 (`ill/dna/trimmed/`) or
-      LAN_4TB_SSD (`sequencing/ill/dna/trimmed/`). CONTIG20:300,597
-      (top larval indel) already failed the 17-pool check. Afterwards:
-      an indel report page like `_plots/baypass-indel-report.html`.
+- [ ] **1. Report page for the 21-pool indels**, like
+      `_plots/baypass-indel-report.html`, with the raw-read results and
+      repeat flags below.
+- [x] **1b. Raw-read check of the top 21-pool indels (done 2026-12-30).**
+      `pool_set <- "n21"` in `_R/indel-raw-reads.R` →
+      `_data/indel-raw-reads-n21.txt` (40 indels, 21 pools). Most hold
+      up: median raw-mapped r 0.79-0.85; median |r| with the covariate
+      falls from 0.65-0.68 mapped to 0.50-0.56 raw, same sign 87-95%.
+      At 20 of 78 anchors raw and mapped disagree; the reads there
+      (`_R/indel-raw-other-n21.R` → `_data/indel-raw-other-n21.txt`, post
+      hoc) mostly carry the indel on a haplotype with other changes
+      nearby, whose share matches the mapped frequency. Not to be
+      interpreted: CONTIG20:300,597 (top larval; no read has the
+      assembly's allele), and by the repeat screen CONTIG41:4,559,667
+      (top adult) and CONTIG32:1,864,107. Weak in raw reads:
+      CONTIG44:6,630,796 (r -0.17 and -0.21 vs. -0.59 mapped) and
+      CONTIG37:508,473. The 13-bp insertion on the CONTIG39 ~3.62 Mb
+      haplotype (3,622,018) isn't specific to the rare haplotype: ~60%
+      of reads carry it (mapped: 12%) and its raw frequency doesn't track
+      abundance (r 0.00); the one insertion-bearing sequence that does
+      (12% of reads, r 0.79) is the rare haplotype found from read ends.
 - [x] **2. Repeat screen of the top 21-pool SNPs and indels (done
       2026-12-30).** `_R/n21-repeat-screen.R` →
       `_data/n21-repeat-screen.txt`; rule set beforehand: >= 1 copy
@@ -1747,10 +1756,11 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         >= 20 dB (17 pools: 50 of 173,464 and 17); for indels in both
         sets, Spearman 0.36-0.45 with the 17-pool BFs, 212-409 of the
         top 1,000 shared. Top larval indel CONTIG20:300,597 (ceiling in
-        both) failed the 2026-12-16 raw-read check; the other new top
-        indels haven't been checked against raw reads. In the CONTIG39
+        both) failed the 2026-12-16 raw-read check; the other top
+        indels: item 1b. In the CONTIG39
         ~3.62 Mb haplotype, a 13-bp insertion (3,622,018; 24.6 dB, rank
-        11) and a 2-bp deletion (3,621,967; 23.3 dB, rank 17) are near
+        11; but see the raw-read check, item 1b: the insertion itself
+        is common) and a 2-bp deletion (3,621,967; 23.3 dB, rank 17) are near
         the top for adult abundance and mark the edges of the diverged
         stretch found from read ends; the 6-bp insertion (3,623,023) is
         at 11.9 dB (rank 205). Other users of

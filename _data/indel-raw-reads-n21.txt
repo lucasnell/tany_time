@@ -1,0 +1,142 @@
+Raw-read check of the top indels (_R/indel-raw-reads.R)
+
+Raw indel frequency: indel / (indel + reference) anchored reads;
+mapped: AO / DP of the BayPass input. Allele call: fewer edits (<= 3) to that allele's stretch than to the other;
+"other": neither. 21 pools.
+
+Indels checked: 40 (nonhp 20 ; hp 20 ); indel x covariate checks: 40
+No suitable anchor (candidates failing each rule: lowcx = N or 6-bp homopolymer,
+variant = covers a tested SNP or indel, repeated = not unique in the assembly):
+                  id  side                             fail
+  CONTIG32:1864107-1 right  lowcx 5, variant 0, repeated 61
+ CONTIG39:3622018+13  left lowcx 17, variant 49, repeated 0
+Indels with no anchor on either side: 0
+
+== 1. Summary by set and indel length: per indel and anchor with >= 10 pools of >= 10 reads.
+ gap = mean raw - mean mapped frequency (> 0: mapping undercounts the indel)
+   set len_class anchors indels med_other med_gap q10_gap q90_gap med_r_raw_map share_r_lt_05
+    hp       1-5      40     20      0.05    0.01   -0.03    0.13          0.85          0.12
+ nonhp       1-5      30     16      0.07    0.02   -0.26    0.12          0.79          0.22
+ nonhp      6-20       5      3      0.22    0.01   -0.39    0.33          0.84          0.33
+
+Anchors with fewer than 10 pools of >= 10 reads: 3 of 78
+
+== 2. Association: r with the covariate the indel was picked for, raw vs. mapped
+(same pools; anchors as in section 1)
+   set  n med_abs_r_map med_abs_r_raw share_same_sign share_raw_half
+    hp 40          0.68          0.56            0.95           0.82
+ nonhp 35          0.65          0.50            0.87           0.77
+share_raw_half: raw |r| at least half the mapped |r|
+
+== 3. Per indel and anchor (sorted by set, covariate, BF)
+
+hp
+    covariate    why                  id  side bf_db reads other pools_10  raw mapped r_raw_map r_map_cov r_raw_cov
+  logN_adult1  top 1  CONTIG39:3714114+2  left 33.31  1278  0.18       21 0.46   0.28      0.19      0.78      0.42
+  logN_adult1  top 1  CONTIG39:3714114+2 right 33.31  1129  0.10       21 0.51   0.28      0.37      0.78      0.42
+  logN_adult1  top 2  CONTIG37:5572940-1  left 23.64  1000  0.02       21 0.44   0.43      0.85      0.65      0.41
+  logN_adult1  top 2  CONTIG37:5572940-1 right 23.64  1028  0.02       21 0.44   0.43      0.95      0.65      0.58
+  logN_adult1  top 3  CONTIG45:4132269-1  left 21.83  1035  0.03       21 0.16   0.16      0.88      0.66      0.67
+  logN_adult1  top 3  CONTIG45:4132269-1 right 21.83  1065  0.03       21 0.15   0.16      0.71      0.66      0.41
+  logN_adult1  top 4   CONTIG33:441548-1  left 21.18  1546  0.14       21 0.29   0.24      0.92      0.75      0.78
+  logN_adult1  top 4   CONTIG33:441548-1 right 21.18  1369  0.10       21 0.29   0.24      0.92      0.75      0.80
+  logN_adult1  top 5   CONTIG25:433013-1  left 20.92  1216  0.03       21 0.26   0.29      0.88     -0.77     -0.58
+  logN_adult1  top 5   CONTIG25:433013-1 right 20.92   925  0.32       20 0.00   0.29      0.15     -0.77      0.05
+  logN_adult1  top 6  CONTIG43:6162728+1  left 18.68   890  0.28       19 0.58   0.37      0.53      0.71      0.19
+  logN_adult1  top 6  CONTIG43:6162728+1 right 18.68   916  0.29       20 0.57   0.37      0.44      0.71      0.30
+  logN_adult1  top 7  CONTIG45:8257255-1  left 17.82  1029  0.02       21 0.13   0.13      0.91      0.67      0.52
+  logN_adult1  top 7  CONTIG45:8257255-1 right 17.82  1030  0.03       21 0.14   0.13      0.92      0.67      0.48
+  logN_adult1  top 8  CONTIG43:3508690-1  left 17.62  1255  0.11       21 0.13   0.13      0.86      0.59      0.66
+  logN_adult1  top 8  CONTIG43:3508690-1 right 17.62  1529  0.05       21 0.14   0.13      0.88      0.59      0.63
+  logN_adult1  top 9    CONTIG13:62209-1  left 17.39   968  0.02       20 0.25   0.22      0.92     -0.68     -0.64
+  logN_adult1  top 9    CONTIG13:62209-1 right 17.39  1023  0.03       21 0.23   0.22      0.95     -0.68     -0.67
+  logN_adult1 top 10  CONTIG37:3513162-1  left 16.87  1399  0.05       21 0.17   0.15      0.85      0.73      0.82
+  logN_adult1 top 10  CONTIG37:3513162-1 right 16.87  1381  0.02       21 0.16   0.15      0.88      0.73      0.71
+ logN_larval1  top 1  CONTIG43:5471724-1  left 39.25  1266  0.11       20 0.47   0.40      0.68      0.68      0.50
+ logN_larval1  top 1  CONTIG43:5471724-1 right 39.25  1069  0.51       16 0.06   0.40      0.23      0.68     -0.26
+ logN_larval1  top 2  CONTIG31:1355551-1  left 31.57  1136  0.04       21 0.26   0.28      0.89     -0.70     -0.75
+ logN_larval1  top 2  CONTIG31:1355551-1 right 31.57  1280  0.05       21 0.27   0.28      0.94     -0.70     -0.57
+ logN_larval1  top 3  CONTIG37:3036330-1  left 26.05  1593  0.04       21 0.13   0.12      0.84      0.68      0.74
+ logN_larval1  top 3  CONTIG37:3036330-1 right 26.05  1919  0.04       21 0.13   0.12      0.80      0.68      0.70
+ logN_larval1  top 4  CONTIG44:6630796-1  left 24.99  1138  0.18       21 0.34   0.24      0.62     -0.59     -0.17
+ logN_larval1  top 4  CONTIG44:6630796-1 right 24.99   950  0.19       21 0.35   0.24      0.61     -0.59     -0.21
+ logN_larval1  top 5  CONTIG43:7896284-1  left 23.95   638  0.02       21 0.05   0.12      0.69      0.59      0.30
+ logN_larval1  top 5  CONTIG43:7896284-1 right 23.95   774  0.05       21 0.12   0.12      0.88      0.59      0.58
+ logN_larval1  top 6   CONTIG40:796715-2  left 23.32  1308  0.07       21 0.09   0.10      0.92      0.57      0.52
+ logN_larval1  top 6   CONTIG40:796715-2 right 23.32  1151  0.07       21 0.12   0.10      0.93      0.57      0.51
+ logN_larval1  top 7  CONTIG44:4742160-1  left 23.05  1046  0.29       21 0.43   0.30      0.72      0.67      0.72
+ logN_larval1  top 7  CONTIG44:4742160-1 right 23.05   885  0.34       21 0.40   0.30      0.78      0.67      0.76
+ logN_larval1  top 8  CONTIG37:6676751-1  left 22.50  1184  0.06       21 0.45   0.39      0.88     -0.75     -0.56
+ logN_larval1  top 8  CONTIG37:6676751-1 right 22.50  1296  0.08       21 0.39   0.39      0.88     -0.75     -0.57
+ logN_larval1  top 9 CONTIG44:10541136+1  left 21.74   802  0.38       18 0.06   0.32      0.52     -0.72     -0.11
+ logN_larval1  top 9 CONTIG44:10541136+1 right 21.74   896  0.01       21 0.34   0.32      0.89     -0.72     -0.52
+ logN_larval1 top 10  CONTIG42:1256724-1  left 21.48  1061  0.01       21 0.53   0.51      0.83      0.63      0.59
+ logN_larval1 top 10  CONTIG42:1256724-1 right 21.48   998  0.03       21 0.52   0.51      0.85      0.63      0.52
+
+nonhp
+    covariate            why                  id  side bf_db reads other pools_10  raw mapped r_raw_map r_map_cov r_raw_cov
+  logN_adult1 top 1, ceiling  CONTIG41:4559667+5  left 59.96   408  0.04       20 0.22   0.10      0.77      0.80      0.58
+  logN_adult1 top 1, ceiling  CONTIG41:4559667+5 right 59.96   632  0.08       20 0.17   0.10      0.92      0.80      0.82
+  logN_adult1          top 2  CONTIG39:2621727-1  left 38.37   965  0.07       20 0.16   0.15      0.77      0.72      0.66
+  logN_adult1          top 2  CONTIG39:2621727-1 right 38.37  1409  0.04       20 0.18   0.15      0.90      0.72      0.77
+  logN_adult1          top 3  CONTIG43:3901399+1  left 30.95  1022  0.51       19 0.01   0.43      0.05      0.54      0.14
+  logN_adult1          top 3  CONTIG43:3901399+1 right 30.95   714  0.51       16 0.71   0.43      0.72      0.54      0.60
+  logN_adult1          top 4  CONTIG43:3843831-1  left 28.70   679  0.06       19 0.44   0.42      0.83      0.78      0.67
+  logN_adult1          top 4  CONTIG43:3843831-1 right 28.70   985  0.03       20 0.44   0.42      0.87      0.78      0.68
+  logN_adult1          top 5  CONTIG32:1864107-1  left 27.99   998  0.60       16 0.00   0.19        NA      0.70        NA
+  logN_adult1          top 6  CONTIG45:4148908+1  left 27.15  1115  0.11       21 0.29   0.26      0.89      0.62      0.76
+  logN_adult1          top 6  CONTIG45:4148908+1 right 27.15  1163  0.37       20 0.01   0.26      0.12      0.62     -0.12
+  logN_adult1          top 7   CONTIG33:955976-2  left 26.11   511  0.05       18 0.52   0.38      0.79      0.71      0.58
+  logN_adult1          top 7   CONTIG33:955976-2 right 26.11   890  0.33       18 0.59   0.38      0.79      0.71      0.48
+  logN_adult1          top 8   CONTIG30:293016-2  left 25.35  1169  0.03       21 0.20   0.17      0.86      0.66      0.51
+  logN_adult1          top 8   CONTIG30:293016-2 right 25.35  1135  0.33       21 0.01   0.17     -0.06      0.66      0.01
+  logN_adult1          top 9 CONTIG39:3622018+13 right 24.64  1196  0.15       21 0.61   0.12      0.27      0.78      0.00
+  logN_adult1         top 10  CONTIG36:4423773-1  left 24.53  1074  0.05       21 0.38   0.34      0.86     -0.60     -0.69
+  logN_adult1         top 10  CONTIG36:4423773-1 right 24.53  1294  0.11       21 0.38   0.34      0.87     -0.60     -0.49
+ logN_larval1          top 1   CONTIG20:300597+1  left 59.96  1175  1.00        0 0.00   0.41        NA        NA        NA
+ logN_larval1          top 1   CONTIG20:300597+1 right 59.96   178  0.15        4 1.00   0.23        NA      0.51        NA
+ logN_larval1          top 2  CONTIG39:3823605-6  left 59.96   851  0.52       18 0.00   0.39        NA     -0.63        NA
+ logN_larval1          top 2  CONTIG39:3823605-6 right 59.96   830  0.48       18 0.00   0.39        NA     -0.63        NA
+ logN_larval1          top 3   CONTIG27:202134+1  left 48.72   973  1.00        0  NaN    NaN        NA        NA        NA
+ logN_larval1          top 3   CONTIG27:202134+1 right 48.72   822  0.01       19 0.31   0.27      0.96     -0.58     -0.47
+ logN_larval1          top 4  CONTIG45:2524230-6  left 41.67  1362  0.06       21 0.41   0.39      0.93      0.65      0.66
+ logN_larval1          top 4  CONTIG45:2524230-6 right 41.67   803  0.22       20 0.48   0.39      0.84      0.65      0.51
+ logN_larval1          top 5  CONTIG40:3007625+1  left 32.55  1149  0.03       21 0.33   0.31      0.84      0.73      0.68
+ logN_larval1          top 5  CONTIG40:3007625+1 right 32.55  1000  0.02       21 0.32   0.31      0.81      0.73      0.59
+ logN_larval1          top 6 CONTIG44:11345440+1  left 29.91  1298  0.06       20 0.23   0.26      0.73      0.63      0.44
+ logN_larval1          top 6 CONTIG44:11345440+1 right 29.91  1008  0.05       20 0.29   0.26      0.78      0.63      0.42
+ logN_larval1          top 7  CONTIG44:4569189+1  left 29.19  1174  0.03       21 0.36   0.34      0.79      0.54      0.28
+ logN_larval1          top 7  CONTIG44:4569189+1 right 29.19   818  0.40       19 0.00   0.34     -0.38      0.54     -0.01
+ logN_larval1          top 8   CONTIG37:508473+1  left 28.74  1179  0.32       20 0.06   0.34      0.30      0.42     -0.04
+ logN_larval1          top 8   CONTIG37:508473+1 right 28.74  1211  0.33       20 0.08   0.34      0.40      0.42     -0.14
+ logN_larval1          top 9  CONTIG45:8316883+1  left 28.48  1398  0.38       20 0.00   0.25        NA      0.70        NA
+ logN_larval1          top 9  CONTIG45:8316883+1 right 28.48  1456  0.39       20 0.00   0.25        NA      0.70        NA
+ logN_larval1         top 10 CONTIG44:11188586-2  left 28.46  1112  0.02       21 0.32   0.32      0.96     -0.52     -0.49
+ logN_larval1         top 10 CONTIG44:11188586-2 right 28.46   971  0.03       20 0.32   0.32      0.92     -0.52     -0.43
+
+== 4. Indels at the BF ceiling: per pool (raw frequency (reads) by anchor, mapped
+frequency (depth), covariate)
+
+CONTIG41:4559667+5, logN_adult1
+        pool       map   cov  raw_left raw_right
+ SN-1-13_S56 0.00 (28)  5.22 0.00 (13) 0.00 (17)
+  H-1-06_S42 0.00 (39)  6.43 0.06 (16) 0.00 (23)
+ SN-1-99_S28 0.00 (35)  7.57 0.10 (20) 0.00 (13)
+ SN-1-14_S27 0.07 (54)  7.81 0.27 (26) 0.24 (37)
+ SN-2-97_S37 0.00 (29)  7.83 0.08 (12) 0.00 (24)
+ SN-1-10_S26 0.08 (24)  8.45 0.16 (19) 0.09 (11)
+   H-1-11_S9 0.00 (34)  9.07 0.43 (14) 0.12 (25)
+ KS-1-11_S45 0.00 (34)  9.07 0.07 (14) 0.04 (23)
+ SN-1-08_S24 0.07 (54)  9.31 0.27 (22) 0.28 (36)
+ SN-1-09_S25 0.22 (37)  9.46 0.50 (10) 0.27 (26)
+ SN-1-97_S61 0.11 (64)  9.53 0.13 (30) 0.17 (47)
+ SN-2-99_S38 0.01 (70)  9.73 0.12 (32) 0.07 (44)
+ SN-1-07_S23 0.18 (62)  9.86 0.24 (29) 0.24 (49)
+ SN-1-02_S55 0.06 (48) 10.08 0.07 (28) 0.07 (27)
+ SN-2-15_S34 0.13 (30) 10.31 0.08 (13) 0.16 (19)
+ SN-2-02_S30 0.16 (58) 10.57 0.21 (33) 0.22 (36)
+ SN-2-08_S32 0.17 (36) 11.18 0.40 (10) 0.23 (26)
+ SN-2-07_S31 0.10 (51) 11.68 0.17 (23) 0.25 (28)
+ SN-2-92_S35 0.21 (58) 14.14 0.15 (13) 0.33 (48)
+ SN-2-00_S29 0.43 (23) 15.00 0.90 (10) 0.62 (21)
+ KS-1-77_S47    NA (0)    NA  0.20 (5)  1.00 (2)

@@ -45,6 +45,15 @@
 #' Run from the repo root: `Rscript _R/indel-raw-reads.R`
 #' (`INDEL_RAW_TEST=1`: 2 pools, output `_data/indel-raw-reads-test.*`).
 #'
+#' 21-pool runs (owner, 2026-12-29): set `pool_set <- "n21"` before
+#' sourcing. Same method and rules, on the top regions of
+#' `_data/baypass-n21-indel-top-regions.csv` and the ceiling indels of
+#' `_data/baypass-bf-indel-n21.rds`; pools of
+#' `_bash/samples/trajectory-pools.txt`, no spatial pools; covariates
+#' `logN_snks` and `logN_lag1_snks` (no KS-1-77 value); anchors avoid the
+#' SNPs and indels of the 17- and 21-pool sets. Cache in
+#' `_data/indel-reads-n21/`; outputs `_data/indel-raw-reads-n21*`.
+#'
 
 library(tidyverse)
 library(seqinr)
@@ -53,8 +62,12 @@ options(width = 160)
 
 source("_R/data-dir.R")
 
-out_file <- "_data/indel-raw-reads.txt"
-cache_dir <- "_data/indel-reads"
+if (!exists("pool_set")) pool_set <- "sn17"
+stopifnot(pool_set %in% c("sn17", "n21"))
+n21 <- pool_set == "n21"
+sfx <- if (n21) "-n21" else ""
+out_file <- sprintf("_data/indel-raw-reads%s.txt", sfx)
+cache_dir <- paste0("_data/indel-reads", sfx)
 dir.create(cache_dir, showWarnings = FALSE)
 
 anc_len <- 20L
@@ -63,20 +76,26 @@ max_edit <- 3L
 covariates <- c("logN", "logN_lag1", "wtemp_1", "d13C_1", "cohort")
 cov_names <- c(logN = "logN_larval1", logN_lag1 = "logN_adult1",
                wtemp_1 = "wtemp_1", d13C_1 = "d13C_1", cohort = "cohort")
+if (n21) {
+    covariates <- c("logN_snks", "logN_lag1_snks")
+    cov_names <- c(logN_snks = "logN_larval1", logN_lag1_snks = "logN_adult1")
+}
 bf_ceiling <- 10 * log10((2 * 5000 - 1) * 0.99 / 0.01)
 
 trim_dir <- c("/Volumes/lan_images4/ill/dna/trimmed",
               "/Volumes/LAN_4TB_SSD/sequencing/ill/dna/trimmed")
 trim_dir <- trim_dir[dir.exists(trim_dir)][1]
 stopifnot(!is.na(trim_dir))
-time_pools <- read_lines("_bash/samples/time-pools.txt")
+time_pools <- read_lines(if (n21) "_bash/samples/trajectory-pools.txt" else
+                             "_bash/samples/time-pools.txt")
 #' Column order of the indel BayPass inputs (`_R/indel-combine.R`).
 input_pools <- time_pools
-space_pools <- read_lines("_bash/samples/space-pools.txt")
+space_pools <- if (n21) character() else
+    read_lines("_bash/samples/space-pools.txt")
 if (nzchar(Sys.getenv("INDEL_RAW_TEST"))) {
     time_pools <- "SN-2-97_S37"
     space_pools <- "Tjornin_S40"
-    out_file <- "_data/indel-raw-reads-test.txt"
+    out_file <- sprintf("_data/indel-raw-reads%s-test.txt", sfx)
 }
 
 revcomp <- \(x) chartr("ACGT", "TGCA", stringi::stri_reverse(x))
@@ -88,10 +107,12 @@ revcomp <- \(x) chartr("ACGT", "TGCA", stringi::stri_reverse(x))
 # =============================================================================*
 
 
-bf_df <- read_rds("_data/baypass-bf-indel.rds") |>
+bf_df <- read_rds(sprintf("_data/baypass-bf-indel%s.rds", sfx)) |>
+    select(-any_of("rank")) |>
     mutate(contig = as.character(contig),
            covariate = as.character(covariate))
-top_reg <- read_csv("_data/baypass-indel-top-regions.csv",
+top_reg <- read_csv(if (n21) "_data/baypass-n21-indel-top-regions.csv" else
+                        "_data/baypass-indel-top-regions.csv",
                     col_types = cols(contig = "c"))
 #' The highest-BF indel of each top region (ties by z, as in the regions):
 top_indels <- top_reg |>
@@ -144,6 +165,16 @@ avoid_indels <- bf_df |>
     distinct(contig, pos, ref) |>
     transmute(contig, pos, end = pos + nchar(ref) - 1L)
 avoid <- bind_rows(avoid_snps, avoid_indels)
+if (n21) {
+    avoid <- bind_rows(
+        avoid,
+        read_rds("_data/baypass-snp-depth-n21.rds") |>
+            transmute(contig = as.character(contig), pos, end = pos),
+        read_rds("_data/baypass-bf-indel.rds") |>
+            distinct(contig = as.character(contig), pos, ref) |>
+            transmute(contig, pos, end = pos + nchar(ref) - 1L)) |>
+        distinct()
+}
 
 n_occ <- function(k) {
     sum(map_int(asm, \(s) {
@@ -307,13 +338,14 @@ raw <- anchors |>
     left_join(raw, by = c("id", "side", "pool")) |>
     mutate(across(starts_with("r_"), \(x) replace_na(x, 0L)))
 
-#' Mapped counts (17 SN pools) from the BayPass inputs: per row, pairs of
+#' Mapped counts (17 SN pools, or the 21) from the BayPass inputs: per row, pairs of
 #' (non-indel, indel) reads per pool.
 mapped <- map(c("nonhp", "hp"), \(s) {
     ii <- filter(indels, set == s)
     if (nrow(ii) == 0) return(NULL)
     g <- as.matrix(data.table::fread(
-        tany_dir("indels", sprintf("indels-mp075-%s.genobaypass", s)),
+        tany_dir("indels", sprintf("indels-mp075%s-%s.genobaypass",
+                                   if (n21) "n21" else "", s)),
         header = FALSE))[ii$mrk, , drop = FALSE]
     P <- length(input_pools)
     tibble(id = rep(ii$id, each = P),
@@ -347,7 +379,8 @@ if (!nzchar(Sys.getenv("INDEL_RAW_TEST"))) {
 # =============================================================================*
 
 
-cov_df <- read_csv("_data/baypass-covariates.csv", col_types = cols()) |>
+cov_df <- read_csv(sprintf("_data/baypass-covariates%s.csv", sfx),
+                   col_types = cols()) |>
     select(pool, all_of(covariates)) |>
     pivot_longer(-pool, names_to = "covariate", values_to = "cov")
 safe_cor <- function(a, b) {
@@ -412,7 +445,7 @@ if (!nzchar(Sys.getenv("INDEL_RAW_TEST"))) {
                       select(id, set, covariate, why, bf_db, len) |>
                       mutate(side = "none")) |>
         arrange(set, covariate, desc(bf_db), id, side) |>
-        write_csv("_data/indel-raw-reads-summary.csv")
+        write_csv(sprintf("_data/indel-raw-reads%s-summary.csv", sfx))
 }
 
 sink(out_file, split = TRUE)
@@ -420,7 +453,8 @@ cat("Raw-read check of the top indels (_R/indel-raw-reads.R)\n\n")
 cat("Raw indel frequency: indel / (indel + reference) anchored reads;\n",
     "mapped: AO / DP of the BayPass input. Allele call: fewer edits",
     " (<= ", max_edit, ") to that allele's stretch than to the other;\n",
-    "\"other\": neither. 17 SN pools unless stated.\n\n", sep = "")
+    "\"other\": neither. ", if (n21) "21 pools" else
+        "17 SN pools unless stated", ".\n\n", sep = "")
 cat("Indels checked:", nrow(indels), "(nonhp", sum(indels$set == "nonhp"),
     "; hp", sum(indels$set == "hp"), "); indel x covariate checks:",
     nrow(checks), "\n")
@@ -500,6 +534,7 @@ for (i in unique(filter(checks, str_detect(why, "ceiling"))$id)) {
     }
 }
 
+if (!n21) {
 cat("\n== 5. 18 spatial pools (2019): raw indel frequency, median and",
     "range over pools,\nper indel at the ceiling\n")
 raw |>
@@ -512,6 +547,7 @@ raw |>
               min = min(f, na.rm = TRUE), max = max(f, na.rm = TRUE),
               .groups = "drop") |>
     pr()
+}
 sink()
 read_lines(out_file) |>
     str_trim("right") |>
