@@ -88,7 +88,10 @@ homopolymer); the 40 indel BayPass jobs (N9, cluster 12870249) all
 passed (checked 2026-12-29; on LAN_4TB_SSD); median BFs in
 `_data/baypass-n21-indel-summary.txt` (no null): the tail again mostly
 differs from the 17-pool run's, and the top larval indel
-(CONTIG20:300,597) had already failed the raw-read check.
+(CONTIG20:300,597) had already failed the raw-read check. Repeat screen
+(2026-12-30, `_data/n21-repeat-screen.txt`): 4 of the top 10 larval SNP
+regions are in repeated sequence, so not interpretable (CONTIG45:3,164,371
+and 3,163,085, CONTIG35:254,650, CONTIG39:3,228,242); no adult ones.
 A test of whether parasite or microbe reads (Kraken2) predict the next
 generation's change in abundance, given current abundance, found nothing
 (`_R/kraken-crash-design.md`, `_data/kraken-crash.txt`, 2026-12-18).

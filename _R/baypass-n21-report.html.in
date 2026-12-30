@@ -120,14 +120,14 @@ code { font: 12.5px var(--font-mono); overflow-wrap: anywhere; }
 
   <section>
     <h2>Where the top SNPs fall</h2>
-    <p class="caption">The 50 SNPs with the highest median BF for each covariate and pool set, along the 45 contigs laid end to end (contigs alternate shading). Darker dots have higher BFs. Hover or tap a dot for its position and BF.</p>
+    <p class="caption">The 50 SNPs with the highest median BF for each covariate and pool set, along the 45 contigs laid end to end (contigs alternate shading). Darker dots have higher BFs; a red ring marks a 21-pool SNP in repeated sequence (17-pool SNPs weren't screened). Hover or tap a dot for its position and BF.</p>
     <div class="legend"><span>BF 20 dB<span class="ramp"></span>60 dB</span></div>
     <div class="scroll"><svg id="strip" role="img" aria-label="Genome positions of the top 50 SNPs per covariate and pool set"></svg></div>
   </section>
 
   <section>
     <h2>Top regions with 21 pools</h2>
-    <p class="caption">The covariate's 50 highest-BF SNPs (21 pools), merged into regions when within 1,000 bp; the 10 regions with the highest BF (ties at the ceiling broken by z = |M_Beta| / SD_Beta). Max and median BF and z are over the region's SNPs among the 50; each SNP's BF and z are already medians over 10 runs. 17 pools: the highest median BF of the 17-pool covariate with the same timing among the region's SNPs. Min depth: lowest median relative read depth among the region's SNPs.</p>
+    <p class="caption">The covariate's 50 highest-BF SNPs (21 pools), merged into regions when within 1,000 bp; the 10 regions with the highest BF (ties at the ceiling broken by z = |M_Beta| / SD_Beta). <b>Copies</b> (red): the sequence around the region's top SNP occurs that many more times in the assembly (≥ 100 bp at ≥ 90% identity), so reads can't be assigned to one place and the BF isn't interpretable. Max and median BF and z are over the region's SNPs among the 50; each SNP's BF and z are already medians over 10 runs. 17 pools: the highest median BF of the 17-pool covariate with the same timing among the region's SNPs. Min depth: lowest median relative read depth among the region's SNPs.</p>
     <div class="controls"><label for="cov-select">Covariate</label><select id="cov-select"></select></div>
     <div class="scroll"><table id="top"></table></div>
     <h3 class="sub">Genes and FlyBase hits at these regions</h3>
@@ -136,7 +136,7 @@ code { font: 12.5px var(--font-mono); overflow-wrap: anywhere; }
   </section>
 
   <footer>
-    <div>Depth filter: SNPs with median relative read depth below 0.5 dropped, each run by its own depths. BFs: median over 10 runs; three thinned subsamples stacked, each with its own Ω. Missing-data rule: data in ≥ 75% of pools.</div>
+    <div>Depth filter: SNPs with median relative read depth below 0.5 dropped, each run by its own depths. BFs: median over 10 runs; three thinned subsamples stacked, each with its own Ω. Repeat screen: <code>_R/n21-repeat-screen.R</code>. Missing-data rule: data in ≥ 75% of pools.</div>
     <div>Sources: <code>_R/baypass-read-bf.R</code> (<code>bf_set &lt;- "n21"</code>) and <code>_R/baypass-snp-depth.R</code> (<code>depth_set &lt;- "n21"</code>); <code>_R/baypass-n21-summary.R</code> → <code>_data/baypass-n21-summary.txt</code>; <code>_R/baypass-n21-report-data.R</code> → <code>_data/baypass-n21-report.json</code> and this page. Runs: <code>_bash/RERUN-CHECKLIST.md</code>, section N.</div>
   </footer>
 </main>
@@ -253,8 +253,8 @@ code { font: 12.5px var(--font-mono); overflow-wrap: anywhere; }
     D.top_snps.slice().sort((a, b) => a.bf - b.bf).forEach(s => {
       const i = keys.indexOf(s.key);
       const y = top + i * rh + rh / 2;
-      const d = el("circle", { cx: x(s.x), cy: y, r: 4.5, fill: seq((s.bf - 20) / 40), stroke: bg, "stroke-width": 1.5 }, svg);
-      const t = `${esc(name(s.key))}<br>${esc(s.contig)}:${fmtInt(s.pos)}<br>BF ${s.bf.toFixed(1)} dB · z ${s.z.toFixed(2)}<br>rel. depth ${s.rel_depth}`;
+      const d = el("circle", { cx: x(s.x), cy: y, r: 4.5, fill: seq((s.bf - 20) / 40), stroke: s.copies > 0 ? css("--warn") : bg, "stroke-width": s.copies > 0 ? 2 : 1.5 }, svg);
+      const t = `${esc(name(s.key))}<br>${esc(s.contig)}:${fmtInt(s.pos)}<br>BF ${s.bf.toFixed(1)} dB · z ${s.z.toFixed(2)}<br>rel. depth ${s.rel_depth}${s.copies > 0 ? `<br>${s.copies} other ${s.copies === 1 ? "copy" : "copies"} in the assembly` : ""}`;
       d.addEventListener("pointermove", ev => showTip(ev, t));
       d.addEventListener("pointerleave", hideTip);
     });
@@ -266,8 +266,8 @@ code { font: 12.5px var(--font-mono); overflow-wrap: anywhere; }
   function topTable() {
     const k = sel.value;
     const rows = D.top_regions.filter(r => r.key === k);
-    let h = `<tr><th>Rank</th><th class="l">Contig</th><th>From</th><th>To</th><th>SNPs</th><th>Max BF</th><th>Median BF</th><th>Max z</th><th>Median z</th><th>17 pools</th><th>Min depth</th></tr>`;
-    rows.forEach(r => h += `<tr><td>${r.rank}</td><td class="l">${esc(r.contig)}</td><td>${fmtInt(r.from)}</td><td>${fmtInt(r.to)}</td><td>${r.snps}</td><td>${r.max_bf.toFixed(1)}</td><td>${r.med_bf.toFixed(1)}</td><td>${r.max_z.toFixed(2)}</td><td>${r.med_z.toFixed(2)}</td><td>${r.bf_17 == null ? "" : r.bf_17.toFixed(1)}</td><td>${r.min_rel_depth.toFixed(2)}</td></tr>`);
+    let h = `<tr><th>Rank</th><th class="l">Contig</th><th>From</th><th>To</th><th>SNPs</th><th>Max BF</th><th>Median BF</th><th>Max z</th><th>Median z</th><th>17 pools</th><th>Min depth</th><th>Copies</th></tr>`;
+    rows.forEach(r => h += `<tr><td>${r.rank}</td><td class="l">${esc(r.contig)}</td><td>${fmtInt(r.from)}</td><td>${fmtInt(r.to)}</td><td>${r.snps}</td><td>${r.max_bf.toFixed(1)}</td><td>${r.med_bf.toFixed(1)}</td><td>${r.max_z.toFixed(2)}</td><td>${r.med_z.toFixed(2)}</td><td>${r.bf_17 == null ? "" : r.bf_17.toFixed(1)}</td><td>${r.min_rel_depth.toFixed(2)}</td><td class="${r.copies > 0 ? "warn" : ""}">${r.copies}</td></tr>`);
     document.getElementById("top").innerHTML = h;
     const genes = D.top_genes.filter(g => g.key === k);
     let gh = `<tr><th>Rank</th><th class="l">T. gracilentus gene</th><th>Distance (bp)</th><th class="l">FlyBase gene</th><th class="l">Full name</th><th class="l">FBgn</th><th>Identity (%)</th><th>E-value</th><th class="l">RBH</th></tr>`;

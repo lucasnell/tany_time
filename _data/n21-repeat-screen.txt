@@ -1,0 +1,97 @@
+Repeat screen of the top 21-pool SNPs and indels (_R/n21-repeat-screen.R)
+
+Copy: BLASTN hit elsewhere covering the position, >= 100 bp at >= 90% identity (query
+201 bp). Repeated: >= 1 copy; tandem: >= 1 within 10 kb. Rules set before running.
+
+== 1. Top 50 per covariate vs. random (p: Fisher's exact test, rough)
+  type          group    n repeated  pct tandem copies_5 p_vs_random
+   SNP logN_lag1_snks   50        0  0.0      0        0        0.17
+   SNP      logN_snks   50        5 10.0      5        2        0.19
+   SNP         random 1000       52  5.2     19        4          NA
+    hp logN_lag1_snks   50        0  0.0      0        0        1.00
+    hp      logN_snks   50        0  0.0      0        0        1.00
+    hp         random  500        6  1.2      3        2          NA
+ nonhp logN_lag1_snks   50        2  4.0      0        0        0.65
+ nonhp      logN_snks   50        0  0.0      0        0        0.63
+ nonhp         random  500       14  2.8      2        0          NA
+
+== 2. Top 10 regions per covariate: copies of the region's highest-BF SNP or indel
+(n_repeated: of the region's tested SNPs or indels)
+
+SNP, logN_lag1_snks
+ rank   contig     from       to max_bf tested n_repeated  top_pos top_copies top_tandem max_pident flagged
+    1 CONTIG39  3621545  3623088   58.5      7          0  3623088          0          0         NA   FALSE
+    2 CONTIG39  2621670  2621670   50.9      1          0  2621670          0          0         NA   FALSE
+    3 CONTIG41  4594922  4594922   50.9      1          0  4594922          0          0         NA   FALSE
+    4 CONTIG44  4204463  4204463   50.7      1          0  4204463          0          0         NA   FALSE
+    5 CONTIG44 10849538 10849541   42.4      2          0 10849538          0          0         NA   FALSE
+    6 CONTIG36   186849   186849   42.3      1          0   186849          0          0         NA   FALSE
+    7 CONTIG31   198421   198421   40.7      1          0   198421          0          0         NA   FALSE
+    8  CONTIG8    86310    86310   36.2      1          0    86310          0          0         NA   FALSE
+    9 CONTIG43  1725172  1725172   35.7      1          0  1725172          0          0         NA   FALSE
+   10 CONTIG33  1770736  1770736   34.8      1          0  1770736          0          0         NA   FALSE
+
+SNP, logN_snks
+ rank   contig     from       to max_bf tested n_repeated  top_pos top_copies top_tandem max_pident flagged
+    1 CONTIG45  3164371  3164371     60      1          1  3164371         27         27       98.5    TRUE
+    2 CONTIG39  3418261  3418261     60      1          0  3418261          0          0         NA   FALSE
+    3 CONTIG35   254650   254650     60      1          1   254650          1          1       98.2    TRUE
+    4 CONTIG44  8095639  8095639     60      1          0  8095639          0          0         NA   FALSE
+    5 CONTIG39  3228242  3228242     60      1          1  3228242          1          1      100.0    TRUE
+    6 CONTIG45  3163085  3163085     60      1          1  3163085         27         27       99.2    TRUE
+    7 CONTIG45 10372897 10372897     60      1          0 10372897          0          0         NA   FALSE
+    8 CONTIG37  3153966  3153985     60      2          0  3153966          0          0         NA   FALSE
+    9 CONTIG45  8316876  8316876     60      1          0  8316876          0          0         NA   FALSE
+   10 CONTIG44  7363697  7363697     60      1          0  7363697          0          0         NA   FALSE
+
+nonhp, logN_lag1_snks
+ rank   contig    from      to max_bf tested n_repeated top_pos top_copies top_tandem max_pident flagged
+    1 CONTIG41 4559667 4559667   60.0      1          1 4559667          1          0       91.9    TRUE
+    2 CONTIG39 2621727 2621727   38.4      1          0 2621727          0          0         NA   FALSE
+    3 CONTIG43 3900618 3901399   30.9      3          0 3901399          0          0         NA   FALSE
+    4 CONTIG43 3843831 3843831   28.7      1          0 3843831          0          0         NA   FALSE
+    5 CONTIG32 1864093 1864107   28.0      2          1 1864107          1          0       90.2    TRUE
+    6 CONTIG45 4148908 4148908   27.1      1          0 4148908          0          0         NA   FALSE
+    7 CONTIG33  955976  955976   26.1      1          0  955976          0          0         NA   FALSE
+    8 CONTIG30  293016  293066   25.4      2          0  293016          0          0         NA   FALSE
+    9 CONTIG39 3621967 3622018   24.6      2          0 3622018          0          0         NA   FALSE
+   10 CONTIG36 4423773 4423773   24.5      1          0 4423773          0          0         NA   FALSE
+
+nonhp, logN_snks
+ rank   contig     from       to max_bf tested n_repeated  top_pos top_copies top_tandem max_pident flagged
+    1 CONTIG20   300597   300597   60.0      1          0   300597          0          0         NA   FALSE
+    2 CONTIG39  3823605  3823605   60.0      1          0  3823605          0          0         NA   FALSE
+    3 CONTIG27   202134   202134   48.7      1          0   202134          0          0         NA   FALSE
+    4 CONTIG45  2524230  2524230   41.7      1          0  2524230          0          0         NA   FALSE
+    5 CONTIG40  3007625  3007625   32.5      1          0  3007625          0          0         NA   FALSE
+    6 CONTIG44 11345440 11345440   29.9      1          0 11345440          0          0         NA   FALSE
+    7 CONTIG44  4569189  4569189   29.2      1          0  4569189          0          0         NA   FALSE
+    8 CONTIG37   508473   508473   28.7      1          0   508473          0          0         NA   FALSE
+    9 CONTIG45  8316883  8316883   28.5      1          0  8316883          0          0         NA   FALSE
+   10 CONTIG44 11188586 11188586   28.5      1          0 11188586          0          0         NA   FALSE
+
+hp, logN_lag1_snks
+ rank   contig    from      to max_bf tested n_repeated top_pos top_copies top_tandem max_pident flagged
+    1 CONTIG39 3714114 3714114   33.3      1          0 3714114          0          0         NA   FALSE
+    2 CONTIG37 5572940 5572940   23.6      1          0 5572940          0          0         NA   FALSE
+    3 CONTIG45 4132269 4132269   21.8      1          0 4132269          0          0         NA   FALSE
+    4 CONTIG33  441548  441548   21.2      1          0  441548          0          0         NA   FALSE
+    5 CONTIG25  433013  433013   20.9      1          0  433013          0          0         NA   FALSE
+    6 CONTIG43 6162728 6162728   18.7      1          0 6162728          0          0         NA   FALSE
+    7 CONTIG45 8257255 8257255   17.8      1          0 8257255          0          0         NA   FALSE
+    8 CONTIG43 3508660 3508690   17.6      2          0 3508690          0          0         NA   FALSE
+    9 CONTIG13   62209   62209   17.4      1          0   62209          0          0         NA   FALSE
+   10 CONTIG37 3513162 3513162   16.9      1          0 3513162          0          0         NA   FALSE
+
+hp, logN_snks
+ rank   contig     from       to max_bf tested n_repeated  top_pos top_copies top_tandem max_pident flagged
+    1 CONTIG43  5471724  5471724   39.3      1          0  5471724          0          0         NA   FALSE
+    2 CONTIG31  1355551  1355551   31.6      1          0  1355551          0          0         NA   FALSE
+    3 CONTIG37  3036330  3036330   26.0      1          0  3036330          0          0         NA   FALSE
+    4 CONTIG44  6630796  6630796   25.0      1          0  6630796          0          0         NA   FALSE
+    5 CONTIG43  7896284  7896284   24.0      1          0  7896284          0          0         NA   FALSE
+    6 CONTIG40   796715   796715   23.3      1          0   796715          0          0         NA   FALSE
+    7 CONTIG44  4742160  4742160   23.1      1          0  4742160          0          0         NA   FALSE
+    8 CONTIG37  6676751  6676751   22.5      1          0  6676751          0          0         NA   FALSE
+    9 CONTIG44 10541136 10541136   21.7      1          0 10541136          0          0         NA   FALSE
+   10 CONTIG42  1256724  1256724   21.5      1          0  1256724          0          0         NA   FALSE

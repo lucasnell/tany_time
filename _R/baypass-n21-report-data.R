@@ -7,6 +7,10 @@
 #' regions. Left out by the owner's request: the POD null (not run for
 #' this data set) and the 2026-11 beyond-null regions.
 #'
+#' Repeat flags (2026-12-30): copies elsewhere in the assembly of the
+#' sequence around each top SNP, from `_R/n21-repeat-screen.R` (run it
+#' first); the 17-pool top SNPs weren't screened.
+#'
 #' Names follow the 2026-12 convention (owner, 2026-12-08): larval
 #' abundance (t) is `logN_larval1`, adult abundance (t - 1) `logN_adult1`;
 #' the set (21 or 17 pools) is a separate field. BayPass names: 21 pools
@@ -58,6 +62,22 @@ top_snps <- both |>
     transmute(key = kk(covariate), contig, pos, x = offset + pos,
               bf = round(bf_db, 2), z = round(z, 2),
               rel_depth = round(rel_depth, 2))
+
+screen <- read_csv("_data/n21-repeat-screen.csv", show_col_types = FALSE) |>
+    filter(type == "SNP", group == "top") |>
+    transmute(key = kk(covariate), contig, pos, copies)
+top_snps <- top_snps |> left_join(screen, by = c("key", "contig", "pos"))
+scr_reg <- read_csv("_data/n21-repeat-screen-regions.csv",
+                    show_col_types = FALSE) |>
+    filter(type == "SNP") |>
+    select(covariate, rank, contig, from, to, copies = top_copies)
+#' The screen must be of the current top SNPs and regions:
+stopifnot(!anyNA(top_snps$copies[str_ends(top_snps$key, "_21")]),
+          nrow(scr_reg) == nrow(top_regions))
+top_regions <- top_regions |>
+    mutate(across(c(covariate, contig), as.character)) |>
+    left_join(scr_reg, by = c("covariate", "rank", "contig", "from", "to"))
+stopifnot(!anyNA(top_regions$copies))
 
 out <- list(
     snps_before = n21_all,

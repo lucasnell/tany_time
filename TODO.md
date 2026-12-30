@@ -14,20 +14,19 @@
       LAN_4TB_SSD (`sequencing/ill/dna/trimmed/`). CONTIG20:300,597
       (top larval indel) already failed the 17-pool check. Afterwards:
       an indel report page like `_plots/baypass-indel-report.html`.
-- [ ] **2. Repeat screen of the top 21-pool SNPs (owner, 2026-12-29).**
-      Before the January 2027 talk. The CONTIG45 ~3.16 Mb SNPs
-      (`logN_snks` ranks 1 and 6) turned out to be in a 5.4-kb tandem
-      repeat that the repeat annotation misses
-      (`_data/c45-gap-repeat.txt`). Do the same for each covariate's top
-      50 SNPs (`_data/baypass-bf-n21.rds`, depth filter >= 0.5): BLASTN
-      of the 201 bp around each SNP against the whole assembly, without
-      the low-complexity filter, counting copies nearby as well as
-      elsewhere (`_R/c45-gap-repeat.R` is the starting point). Set the
-      copy-number rule before looking at the results, and run matched
-      random SNPs for the background rate. Then flag or remove the
-      affected SNPs in the claude.ai artifact "BayPass 21-pool scan"
-      (`_R/baypass-n21-report-data.R`), which still lists CONTIG45 at
-      ranks 1 and 6. Screen the top indels too.
+- [x] **2. Repeat screen of the top 21-pool SNPs and indels (done
+      2026-12-30).** `_R/n21-repeat-screen.R` →
+      `_data/n21-repeat-screen.txt`; rule set beforehand: >= 1 copy
+      elsewhere covering the position, >= 100 bp at >= 90% identity.
+      Four of the top 10 larval SNP regions are in repeated sequence and
+      shouldn't be interpreted: CONTIG45:3,164,371 and 3,163,085 (27
+      tandem copies each), CONTIG35:254,650 (1 copy, 98%), and
+      CONTIG39:3,228,242 (1 copy, 100%, within 10 kb). None of the adult
+      SNP regions, including CONTIG39 ~3.62 Mb. Indels: CONTIG41:4,559,667
+      (top adult; 1 copy, 92%) and CONTIG32:1,864,107 (1 copy, 90%).
+      Over the top 50 lists repeats aren't clearly in excess of random
+      SNPs (10% larval, 0% adult vs. 5%). Flagged in the artifact
+      "BayPass 21-pool scan". Not screened: the 17-pool top SNPs.
 - [ ] **ABC: low-cost checks only (owner, 2026-12-16).** Immigration
       is no longer claimed (owner, 2026-12-16: withdrawn until the error
       model is fixed), and the ABC stays out of the January 2027 talk;
