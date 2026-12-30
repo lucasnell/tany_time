@@ -55,6 +55,13 @@ td.l, th.l { text-align: left; }
 td.lbl { font-family: var(--font-body); color: var(--ink-2); }
 td.warn { color: var(--warn); }
 tr.rep td { background: var(--rep-bg); color: var(--rep-ink); }
+ol.verdicts { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+ol.verdicts li { counter-increment: n; position: relative; background: var(--panel); padding: 10px 12px 10px 42px; font-size: 14px; scroll-margin-top: 16px; }
+ol.verdicts li::before { content: counter(n); position: absolute; left: 12px; top: 10px; }
+ol.verdicts li::before, a.nt { box-sizing: border-box; display: inline-block; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--ink-2); color: var(--bg); font: 600 12px/20px var(--font-body); text-align: center; text-decoration: none; }
+ol.verdicts li:target { outline: 2px solid var(--bar); }
+td a.nt, tr.rep td a.nt { color: var(--bg); margin-left: 6px; }
+a.nt:focus-visible { outline: 2px solid var(--bar); outline-offset: 2px; }
 td .why { font: 12px/1.3 var(--font-body); white-space: normal; max-width: 215px; }
 #top th, #top td { padding-inline: 7px; }
 tr.rep td.warn { color: var(--warn); }
@@ -136,14 +143,15 @@ code { font: 12.5px var(--font-mono); overflow-wrap: anywhere; }
         <p class="caption">At 20 of the 78 anchors, raw and mapped frequencies disagree (r &lt; 0.5). In most of them the indel sits on a haplotype with other changes nearby, which this call puts under “other”; that haplotype's share follows the mapped frequency.</p>
       </div>
     </div>
-    <h3 class="sub">Read these before using a top hit</h3>
-    <div class="verdicts">
-      <div><b>CONTIG20:300,597, top larval</b>Not interpretable. No read in any pool carries the assembly's allele, so the mapped frequency isn't this indel's.</div>
-      <div><b>CONTIG41:4,559,667, top adult, and CONTIG32:1,864,107, adult rank 5</b>Not interpretable. The sequence around each occurs once more in the assembly (92% and 90% identical), so reads can't be assigned to one place.</div>
-      <div><b>CONTIG44:6,630,796, homopolymer, larval rank 4</b>Weak. r with abundance is −0.17 and −0.21 in raw reads, against −0.59 mapped.</div>
-      <div><b>CONTIG37:508,473, larval rank 8</b>Weak. Mapped r with abundance is only 0.42, and the matching read sequence gives 0.14 and 0.52 by anchor.</div>
-      <div><b>CONTIG39:3,622,018, adult rank 9</b>The 13-bp insertion itself is common (about 60% of raw reads) and doesn't track abundance (r 0.00). One sequence carrying it does (12% of reads, r 0.79): the rare, diverged haplotype behind the top adult-abundance SNP region at ~3.62 Mb.</div>
-    </div>
+    <h3 class="sub" id="notes">Read these before using a top hit</h3>
+    <p class="caption">The numbers appear beside the affected regions in the tables at the end.</p>
+    <ol class="verdicts">
+      <li id="note-1"><b>CONTIG20:300,597, top larval</b>Not interpretable. No read in any pool carries the assembly's allele, so the mapped frequency isn't this indel's.</li>
+      <li id="note-2"><b>CONTIG41:4,559,667, top adult, and CONTIG32:1,864,107, adult rank 5</b>Not interpretable. The sequence around each occurs once more in the assembly (92% and 90% identical), so reads can't be assigned to one place.</li>
+      <li id="note-3"><b>CONTIG44:6,630,796, homopolymer, larval rank 4</b>Weak. r with abundance is −0.17 and −0.21 in raw reads, against −0.59 mapped.</li>
+      <li id="note-4"><b>CONTIG37:508,473, larval rank 8</b>Weak. Mapped r with abundance is only 0.42, and the matching read sequence gives 0.14 and 0.52 by anchor.</li>
+      <li id="note-5"><b>CONTIG39:3,622,018, adult rank 9</b>The 13-bp insertion itself is common (about 60% of raw reads) and doesn't track abundance (r 0.00). One sequence carrying it does (12% of reads, r 0.79): the rare, diverged haplotype behind the top adult-abundance SNP region at ~3.62 Mb.</li>
+    </ol>
   </section>
 
   <section>
@@ -155,7 +163,7 @@ code { font: 12.5px var(--font-mono); overflow-wrap: anywhere; }
 
   <section>
     <h2>Top regions</h2>
-    <p class="caption">The 50 highest-BF indels, merged into regions when within 1,000 bp; the 10 regions with the highest BF. <b>Grayed rows</b> (here and in the gene table) shouldn't be interpreted, for the reason given in the row. Max and median BF are over the region's indels among the 50. Length (+ insertion, − deletion), direction (+ if the indel allele rises with the covariate), and frequency are the top indel's. Raw r: its raw-read correlation with the covariate by anchor (left / right). An asterisk marks an anchor where the indel couldn't be called because of nearby changes; the value is then for the read sequence that best matches the mapped frequency, so it isn't fully independent of mapping. A dash means no usable value. 17 pools: highest 17-pool indel BF in the region. SNP: highest 21-pool SNP BF within 1,000 bp.</p>
+    <p class="caption">The 50 highest-BF indels, merged into regions when within 1,000 bp; the 10 regions with the highest BF. <b>Grayed rows</b> (here and in the gene table) shouldn't be interpreted, for the reason given in the row. A circled number links to that numbered note above. Max and median BF are over the region's indels among the 50. Length (+ insertion, − deletion), direction (+ if the indel allele rises with the covariate), and frequency are the top indel's. Raw r: its raw-read correlation with the covariate by anchor (left / right). An asterisk marks an anchor where the indel couldn't be called because of nearby changes; the value is then for the read sequence that best matches the mapped frequency, so it isn't fully independent of mapping. A dash means no usable value. 17 pools: highest 17-pool indel BF in the region. SNP: highest 21-pool SNP BF within 1,000 bp.</p>
     <div class="controls"><label for="set-top">Set</label><select id="set-top"><option value="nonhp">Non-homopolymer</option><option value="hp">Homopolymer</option></select><label for="cov-top">Covariate</label><select id="cov-top"><option value="logN_larval1">logN_larval1: larval growth, t</option><option value="logN_adult1">logN_adult1: mating, t−1</option></select></div>
     <div class="scroll"><table id="top"></table></div>
     <h3 class="sub">Genes and FlyBase hits at these regions</h3>
@@ -320,22 +328,25 @@ code { font: 12.5px var(--font-mono); overflow-wrap: anywhere; }
     if (SETS[s]) selSet.value = s;
     if (covs.includes(c)) selCov.value = c;
   } catch (e) {}
+  // Numbered notes ("Read these before using a top hit"), by the region's top indel.
+  const NOTES = { "CONTIG20:300597": 1, "CONTIG41:4559667": 2, "CONTIG32:1864107": 2, "CONTIG44:6630796": 3, "CONTIG37:508473": 4, "CONTIG39:3622018": 5 };
+  const note = r => { const n = NOTES[`${r.contig}:${r.top_pos}`]; return n ? `<a class="nt" href="#note-${n}" aria-label="See note ${n}" title="See note ${n}">${n}</a>` : ""; };
   const rawVal = (v, hap) => hap != null ? fx(hap, 2) + "*" : fx(v, 2);
   function topTable() {
     const rows = D.top_regions.filter(r => r.set === selSet.value && r.covariate === selCov.value);
     const tr = r => r.why_not ? '<tr class="rep">' : "<tr>";
     $("top").innerHTML =
       `<tr><th>Rank</th><th class="l">Region</th><th>Indels</th><th>Max BF</th><th>Med. BF</th><th>Length</th><th>Dir.</th><th>Freq.</th><th>Mapped r</th><th>Raw r (L / R)</th><th>17 pools</th><th>SNP</th></tr>` +
-      rows.map(r => `${tr(r)}<td>${r.rank}</td><td class="l">${esc(r.contig)}:${fmtInt(r.from)}${r.to > r.from ? "–" + fmtInt(r.to) : ""}${r.why_not ? `<div class="why">Don't interpret: ${esc(r.why_not)}</div>` : ""}</td><td>${r.indels}</td><td>${fx(r.max_bf, 1)}</td><td>${fx(r.med_bf, 1)}</td><td>${r.top_len > 0 ? "+" : "−"}${Math.abs(r.top_len)}</td><td>${r.dir === "+" ? "+" : "−"}</td><td>${r.top_freq.toFixed(2)}</td><td>${fx(r.r_map, 2)}</td><td>${rawVal(r.raw_l, r.hap_l)} / ${rawVal(r.raw_r, r.hap_r)}</td><td>${fx(r.bf_17, 1)}</td><td>${fx(r.snp_1kb, 1)}</td></tr>`).join("");
+      rows.map(r => `${tr(r)}<td>${r.rank}</td><td class="l">${esc(r.contig)}:${fmtInt(r.from)}${r.to > r.from ? "–" + fmtInt(r.to) : ""}${note(r)}${r.why_not ? `<div class="why">Don't interpret: ${esc(r.why_not)}</div>` : ""}</td><td>${r.indels}</td><td>${fx(r.max_bf, 1)}</td><td>${fx(r.med_bf, 1)}</td><td>${r.top_len > 0 ? "+" : "−"}${Math.abs(r.top_len)}</td><td>${r.dir === "+" ? "+" : "−"}</td><td>${r.top_freq.toFixed(2)}</td><td>${fx(r.r_map, 2)}</td><td>${rawVal(r.raw_l, r.hap_l)} / ${rawVal(r.raw_r, r.hap_r)}</td><td>${fx(r.bf_17, 1)}</td><td>${fx(r.snp_1kb, 1)}</td></tr>`).join("");
     let gh = `<tr><th>Rank</th><th class="l">T. gracilentus gene</th><th>Distance (bp)</th><th class="l">FlyBase gene</th><th class="l">Full name</th><th class="l">FBgn</th><th>Identity (%)</th><th>E-value</th><th class="l">RBH</th></tr>`;
     rows.forEach(r => D.top_genes.filter(g => g.set === r.set && g.covariate === r.covariate && g.rank === r.rank).forEach(g => {
       if (g.tg_gene == null) {
-        gh += `${tr(r)}<td>${r.rank}</td><td class="l lbl" colspan="8">no gene within 10 kb</td></tr>`;
+        gh += `${tr(r)}<td>${r.rank}</td><td class="l lbl" colspan="8">no gene within 10 kb${note(r)}</td></tr>`;
       } else if (g.fly == null) {
-        gh += `${tr(r)}<td>${r.rank}</td><td class="l">${esc(g.tg_gene)}</td><td>${fmtInt(g.dist)}</td><td class="l lbl" colspan="6">no D. melanogaster hit at e ≤ 1e-10</td></tr>`;
+        gh += `${tr(r)}<td>${r.rank}</td><td class="l">${esc(g.tg_gene)}${note(r)}</td><td>${fmtInt(g.dist)}</td><td class="l lbl" colspan="6">no D. melanogaster hit at e ≤ 1e-10</td></tr>`;
       } else {
         const fb = g.fbgn ? `<a href="https://flybase.org/reports/${encodeURIComponent(g.fbgn)}" target="_blank" rel="noopener">${esc(g.fbgn)}</a>` : "";
-        gh += `${tr(r)}<td>${r.rank}</td><td class="l">${esc(g.tg_gene)}</td><td>${fmtInt(g.dist)}</td><td class="l"><i>${esc(g.fly)}</i></td><td class="l lbl fn">${esc(g.fb_fullname || "")}</td><td class="l">${fb}</td><td>${g.pident.toFixed(1)}</td><td>${g.evalue === 0 ? "0" : g.evalue.toExponential(1)}</td><td class="l lbl">${g.rbh ? "yes" : "no"}</td></tr>`;
+        gh += `${tr(r)}<td>${r.rank}</td><td class="l">${esc(g.tg_gene)}${note(r)}</td><td>${fmtInt(g.dist)}</td><td class="l"><i>${esc(g.fly)}</i></td><td class="l lbl fn">${esc(g.fb_fullname || "")}</td><td class="l">${fb}</td><td>${g.pident.toFixed(1)}</td><td>${g.evalue === 0 ? "0" : g.evalue.toExponential(1)}</td><td class="l lbl">${g.rbh ? "yes" : "no"}</td></tr>`;
       }
     }));
     $("top-genes").innerHTML = gh;
