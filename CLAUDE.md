@@ -146,7 +146,8 @@ though the data can't place drift in the crashes specifically; figures of
 F_ST vs. distance (`_plots/connectivity-fst.svg`) and the Dhc1 SNP
 (`_plots/dhc1-snp.svg`; synonymous, not carried by the
 small pools, linked only to a synonymous SNP 72 bp away, and to no
-filtered variant or insertion nearby, so most likely chance,
+filtered variant or insertion nearby; dismissed as chance, owner,
+2026-12-30,
 `_data/dhc1-checks.txt`, `_data/dhc1-haplotype.txt`,
 `_data/dhc1-insertion.txt`), and Ne through the crashes (`_plots/ne-crash.svg`); talk
 figures are SVG (owner, 2026-12-18).

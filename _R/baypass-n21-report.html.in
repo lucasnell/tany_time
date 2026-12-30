@@ -55,6 +55,16 @@ td.l, th.l { text-align: left; }
 td.lbl { font-family: var(--font-body); color: var(--ink-2); }
 td.warn { color: var(--warn); }
 tr.rep td { background: var(--rep-bg); color: var(--rep-ink); }
+ol.verdicts { list-style: none; margin: 0; padding: 0; counter-reset: n; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+ol.verdicts li { counter-increment: n; position: relative; background: var(--panel); padding: 10px 12px 10px 42px; font-size: 14px; scroll-margin-top: 16px; }
+ol.verdicts li::before { content: counter(n); position: absolute; left: 12px; top: 10px; }
+ol.verdicts li::before, a.nt { box-sizing: border-box; display: inline-block; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--ink-2); color: var(--bg); font: 600 12px/20px var(--font-body); text-align: center; text-decoration: none; }
+ol.verdicts li:target { outline: 2px solid var(--bar); }
+td a.nt, tr.rep td a.nt { color: var(--bg); margin-left: 6px; }
+a.nt:focus-visible { outline: 2px solid var(--bar); outline-offset: 2px; }
+#top th, #top td { padding-inline: 7px; }
+td.v-holds { color: var(--bar); font-weight: 600; }
+td.v-fails { color: var(--warn); }
 tr.rep td.warn { color: var(--warn); }
 tr.rep td a { color: inherit; }
 tr.grp td { font: 600 12px/1 var(--font-body); color: var(--ink-3); padding-top: 12px; border-bottom: none; text-align: left; }
@@ -129,8 +139,26 @@ code { font: 12.5px var(--font-mono); overflow-wrap: anywhere; }
   </section>
 
   <section>
+    <h2>Checks of the top SNPs: the adult-abundance SNPs hold up better</h2>
+    <p class="caption">The top SNP of each top-10 region that isn't in repeated sequence, 16 in all. <b>Raw reads:</b> allele frequencies counted without mapping, from reads containing a unique 20-bp sequence left (L) or right (R) of the SNP. <i>Holds</i>: on every usable side, raw and mapped frequencies agree (r ≥ 0.7) and the correlation with abundance keeps at least two-thirds of its size; <i>partly</i>: on some sides; <i>fails</i>: on none. <b>Linked SNPs:</b> SNPs nearby whose frequencies move with the top SNP's across pools (|r| ≥ 0.70), how many of them reach 20 dB, and how well they follow abundance without the top SNP. The rules were set before running.</p>
+    <p class="caption">The raw reads are the same sequencing data, so holding up rules out mapping errors, not chance; and some weakening is expected, since these SNPs were picked for high BFs. Having linked SNPs isn't special: 54% of random SNPs have at least three.</p>
+    <div class="scroll"><table id="checks"></table></div>
+    <h3 class="sub">Read these before using a top hit</h3>
+    <p class="caption">The numbers appear beside the affected SNPs and regions in the tables.</p>
+    <ol class="verdicts">
+      <li id="note-1"><b>Repeated sequence, larval ranks 1, 3, 5, and 6</b>Not interpretable. The same sequence occurs elsewhere in the assembly, so reads can't be assigned to one place. These weren't checked further and are grayed out below.</li>
+      <li id="note-2"><b>CONTIG39 ~3.62 Mb, adult rank 1</b>The best-supported region. It is a haplotype with 27 linked SNPs, 13 of them at ≥ 20 dB, and it holds in raw reads. The rarer form carries a strongly diverged stretch between two tandem gene copies. Linked SNPs drift together, so their number isn't evidence for selection.</li>
+      <li id="note-3"><b>CONTIG41:4,594,922, adult rank 3</b>Fails by the rule, but is still plausible. 70% of reads carry other nearby changes, so the SNP can't be called directly; the assembly's version of the sequence follows abundance as strongly as the mapped data (|r| 0.77).</li>
+      <li id="note-4"><b>CONTIG8:86,310, adult rank 8, and CONTIG44:8,095,639, larval rank 4</b>Fail. The link to abundance drops well below the mapped one in raw reads (to 0.45–0.49 from 0.85 for CONTIG44), although raw and mapped frequencies agree at CONTIG44 and on one side at CONTIG8. The high BFs seem to rest on small differences between pools.</li>
+      <li id="note-5"><b>CONTIG45:8,316,876, larval rank 9</b>Fails. The allele sits on a haplotype with several other changes, including an indel 7 bp away that is itself a top hit. That haplotype follows abundance only weakly in raw reads (r 0.38 and 0.49, against 0.68).</li>
+      <li id="note-6"><b>CONTIG44:7,363,697 and CONTIG45:10,372,897, larval ranks 10 and 7, and CONTIG36:186,849, adult rank 6</b>Weak. SNPs linked to these follow abundance far less than the top SNP does, which suggests its own match is partly luck.</li>
+      <li id="note-7"><b>CONTIG39:3,418,261, larval rank 2</b>The only top-10 larval SNP to pass both the repeat screen and the raw-read check. It has no linked SNPs, and its rarer allele averages about 10%.</li>
+    </ol>
+  </section>
+
+  <section>
     <h2>Top regions with 21 pools</h2>
-    <p class="caption">The covariate's 50 highest-BF SNPs (21 pools), merged into regions when within 1,000 bp; the 10 regions with the highest BF (ties at the ceiling broken by z = |M_Beta| / SD_Beta). <b>Copies</b> (rows grayed out here and in the gene table): the sequence around the region's top SNP occurs that many more times in the assembly (≥ 100 bp at ≥ 90% identity), so reads can't be assigned to one place and the BF isn't interpretable. Max and median BF and z are over the region's SNPs among the 50; each SNP's BF and z are already medians over 10 runs. 17 pools: the highest median BF of the 17-pool covariate with the same timing among the region's SNPs. Min depth: lowest median relative read depth among the region's SNPs.</p>
+    <p class="caption">The covariate's 50 highest-BF SNPs (21 pools), merged into regions when within 1,000 bp; the 10 regions with the highest BF (ties at the ceiling broken by z = |M_Beta| / SD_Beta). <b>Copies</b> (rows grayed out here and in the gene table): the sequence around the region's top SNP occurs that many more times in the assembly (≥ 100 bp at ≥ 90% identity), so reads can't be assigned to one place and the BF isn't interpretable. A circled number links to that note above. Raw reads and Linked: results of the checks above for the region's top SNP (linked SNPs, with those at ≥ 20 dB in parentheses). Max and median BF and z are over the region's SNPs among the 50; each SNP's BF and z are already medians over 10 runs. 17 pools: the highest median BF of the 17-pool covariate with the same timing among the region's SNPs. Min depth: lowest median relative read depth among the region's SNPs.</p>
     <div class="controls"><label for="cov-select">Covariate</label><select id="cov-select"></select></div>
     <div class="scroll"><table id="top"></table></div>
     <h3 class="sub">Genes and FlyBase hits at these regions</h3>
@@ -139,7 +167,7 @@ code { font: 12.5px var(--font-mono); overflow-wrap: anywhere; }
   </section>
 
   <footer>
-    <div>Depth filter: SNPs with median relative read depth below 0.5 dropped, each run by its own depths. BFs: median over 10 runs; three thinned subsamples stacked, each with its own Ω. Repeat screen: <code>_R/n21-repeat-screen.R</code>. Missing-data rule: data in ≥ 75% of pools.</div>
+    <div>Depth filter: SNPs with median relative read depth below 0.5 dropped, each run by its own depths. BFs: median over 10 runs; three thinned subsamples stacked, each with its own Ω. Repeat screen: <code>_R/n21-repeat-screen.R</code>; raw reads: <code>_R/n21-snp-raw-reads.R</code>; linkage: <code>_R/n21-haplotypes.R</code>. Missing-data rule: data in ≥ 75% of pools.</div>
     <div>Sources: <code>_R/baypass-read-bf.R</code> (<code>bf_set &lt;- "n21"</code>) and <code>_R/baypass-snp-depth.R</code> (<code>depth_set &lt;- "n21"</code>); <code>_R/baypass-n21-summary.R</code> → <code>_data/baypass-n21-summary.txt</code>; <code>_R/baypass-n21-report-data.R</code> → <code>_data/baypass-n21-report.json</code> and this page. Runs: <code>_bash/RERUN-CHECKLIST.md</code>, section N.</div>
   </footer>
 </main>
@@ -266,11 +294,24 @@ code { font: 12.5px var(--font-mono); overflow-wrap: anywhere; }
   const sel = document.getElementById("cov-select");
   ["larval1_21", "adult1_21"].forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = `${def[k].name}: ${def[k].agent.toLowerCase()}, ${def[k].window}`; sel.appendChild(o); });
   try { const s = localStorage.getItem("bp-n21-cov"); if (s && def[s]) sel.value = s; } catch (e) {}
+  // Numbered notes ("Read these before using a top hit"), by covariate and rank.
+  const NOTES = { larval1_21: { 1: 1, 2: 7, 3: 1, 4: 4, 5: 1, 6: 1, 7: 6, 9: 5, 10: 6 }, adult1_21: { 1: 2, 3: 3, 6: 6, 8: 4 } };
+  const note = r => { const n = NOTES[r.key][r.rank]; return n ? `<a class="nt" href="#note-${n}" aria-label="See note ${n}" title="See note ${n}">${n}</a>` : ""; };
+  const checkOf = r => D.checks.find(c => c.key === r.key && c.rank === r.rank);
+  const fr = v => v == null ? "–" : v.toFixed(2).replace("-", "−");
+  document.getElementById("checks").innerHTML =
+    `<tr><th>Rank</th><th class="l">Top SNP</th><th>Mapped r</th><th>Raw r (L / R)</th><th>Raw vs. mapped (L / R)</th><th class="l">Raw reads</th><th>Linked SNPs</th><th>≥ 20 dB</th><th>Linked r</th></tr>` +
+    ["adult1_21", "larval1_21"].map(k => `<tr class="grp"><td colspan="9">${esc(def[k].name)}: ${esc(def[k].agent.toLowerCase())}, ${esc(def[k].window)}</td></tr>` +
+      D.checks.filter(c => c.key === k).sort((a, b) => a.rank - b.rank).map(c => { const [ct, p] = c.id.split(":");
+        return `<tr><td>${c.rank}</td><td class="l">${esc(ct)}:${fmtInt(+p)}${note(c)}</td><td>${fr(c.r_map)}</td><td>${fr(c.raw_l)} / ${fr(c.raw_r)}</td><td>${fr(c.agree_l)} / ${fr(c.agree_r)}</td><td class="l v-${c.verdict}">${c.verdict}</td><td>${c.linked}</td><td>${c.linked_bf20}</td><td>${fr(c.r_linked)}</td></tr>`; }).join("")).join("");
   function topTable() {
     const k = sel.value;
     const rows = D.top_regions.filter(r => r.key === k);
-    let h = `<tr><th>Rank</th><th class="l">Contig</th><th>From</th><th>To</th><th>SNPs</th><th>Max BF</th><th>Median BF</th><th>Max z</th><th>Median z</th><th>17 pools</th><th>Min depth</th><th>Copies</th></tr>`;
-    rows.forEach(r => h += `<tr${r.copies > 0 ? ' class="rep"' : ""}><td>${r.rank}</td><td class="l">${esc(r.contig)}</td><td>${fmtInt(r.from)}</td><td>${fmtInt(r.to)}</td><td>${r.snps}</td><td>${r.max_bf.toFixed(1)}</td><td>${r.med_bf.toFixed(1)}</td><td>${r.max_z.toFixed(2)}</td><td>${r.med_z.toFixed(2)}</td><td>${r.bf_17 == null ? "" : r.bf_17.toFixed(1)}</td><td>${r.min_rel_depth.toFixed(2)}</td><td class="${r.copies > 0 ? "warn" : ""}">${r.copies}</td></tr>`);
+    let h = `<tr><th>Rank</th><th class="l">Region</th><th>SNPs</th><th>Max BF</th><th>Med. BF</th><th>Max z</th><th>Med. z</th><th>17 pools</th><th>Min depth</th><th>Copies</th><th class="l">Raw reads</th><th>Linked</th></tr>`;
+    rows.forEach(r => {
+      const c = checkOf(r);
+      h += `<tr${r.copies > 0 ? ' class="rep"' : ""}><td>${r.rank}</td><td class="l">${esc(r.contig)}:${fmtInt(r.from)}${r.to > r.from ? "–" + fmtInt(r.to) : ""}${note(r)}</td><td>${r.snps}</td><td>${r.max_bf.toFixed(1)}</td><td>${r.med_bf.toFixed(1)}</td><td>${r.max_z.toFixed(2)}</td><td>${r.med_z.toFixed(2)}</td><td>${r.bf_17 == null ? "" : r.bf_17.toFixed(1)}</td><td>${r.min_rel_depth.toFixed(2)}</td><td class="${r.copies > 0 ? "warn" : ""}">${r.copies}</td><td class="l ${c ? "v-" + c.verdict : ""}">${c ? c.verdict : "–"}</td><td>${c ? `${c.linked} (${c.linked_bf20})` : "–"}</td></tr>`;
+    });
     document.getElementById("top").innerHTML = h;
     const genes = D.top_genes.filter(g => g.key === k);
     let gh = `<tr><th>Rank</th><th class="l">T. gracilentus gene</th><th>Distance (bp)</th><th class="l">FlyBase gene</th><th class="l">Full name</th><th class="l">FBgn</th><th>Identity (%)</th><th>E-value</th><th class="l">RBH</th></tr>`;
@@ -278,12 +319,12 @@ code { font: 12.5px var(--font-mono); overflow-wrap: anywhere; }
       const tr = r.copies > 0 ? '<tr class="rep">' : "<tr>";
       genes.filter(g => g.rank === r.rank).forEach(g => {
         if (g.tg_gene == null) {
-          gh += `${tr}<td>${r.rank}</td><td class="l lbl" colspan="8">no gene within 10 kb</td></tr>`;
+          gh += `${tr}<td>${r.rank}</td><td class="l lbl" colspan="8">no gene within 10 kb${note(r)}</td></tr>`;
         } else if (g.fly == null) {
-          gh += `${tr}<td>${r.rank}</td><td class="l">${esc(g.tg_gene)}</td><td>${fmtInt(g.dist)}</td><td class="l lbl" colspan="6">no D. melanogaster hit at e ≤ 1e-10</td></tr>`;
+          gh += `${tr}<td>${r.rank}</td><td class="l">${esc(g.tg_gene)}${note(r)}</td><td>${fmtInt(g.dist)}</td><td class="l lbl" colspan="6">no D. melanogaster hit at e ≤ 1e-10</td></tr>`;
         } else {
           const fb = g.fbgn ? `<a href="https://flybase.org/reports/${encodeURIComponent(g.fbgn)}" target="_blank" rel="noopener">${esc(g.fbgn)}</a>` : "";
-          gh += `${tr}<td>${r.rank}</td><td class="l">${esc(g.tg_gene)}</td><td>${fmtInt(g.dist)}</td><td class="l"><i>${esc(g.fly)}</i></td><td class="l lbl fn">${esc(g.fb_fullname || "")}</td><td class="l">${fb}</td><td>${g.pident.toFixed(1)}</td><td>${g.evalue === 0 ? "0" : g.evalue.toExponential(1)}</td><td class="l lbl">${g.rbh ? "yes" : "no"}</td></tr>`;
+          gh += `${tr}<td>${r.rank}</td><td class="l">${esc(g.tg_gene)}${note(r)}</td><td>${fmtInt(g.dist)}</td><td class="l"><i>${esc(g.fly)}</i></td><td class="l lbl fn">${esc(g.fb_fullname || "")}</td><td class="l">${fb}</td><td>${g.pident.toFixed(1)}</td><td>${g.evalue === 0 ? "0" : g.evalue.toExponential(1)}</td><td class="l lbl">${g.rbh ? "yes" : "no"}</td></tr>`;
         }
       });
     });

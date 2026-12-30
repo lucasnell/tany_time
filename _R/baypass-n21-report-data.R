@@ -9,7 +9,10 @@
 #'
 #' Repeat flags (2026-12-30): copies elsewhere in the assembly of the
 #' sequence around each top SNP, from `_R/n21-repeat-screen.R` (run it
-#' first); the 17-pool top SNPs weren't screened.
+#' first); the 17-pool top SNPs weren't screened. Raw-read and linkage
+#' checks of the unflagged top SNPs (2026-12-30): `_R/n21-snp-raw-reads.R`
+#' and `_R/n21-haplotypes.R` (run them first too). The numbered notes in the
+#' template are written by hand for these top regions.
 #'
 #' Names follow the 2026-12 convention (owner, 2026-12-08): larval
 #' abundance (t) is `logN_larval1`, adult abundance (t - 1) `logN_adult1`;
@@ -79,7 +82,39 @@ top_regions <- top_regions |>
     left_join(scr_reg, by = c("covariate", "rank", "contig", "from", "to"))
 stopifnot(!anyNA(top_regions$copies))
 
+#' Checks, one row per top region that passed the repeat screen:
+cov_of <- c(larval = "logN_snks", adult = "logN_lag1_snks")
+checks <- read_csv("_data/n21-snp-raw-reads.csv", show_col_types = FALSE) |>
+    filter(rank != "Dhc1") |>
+    group_by(timing, rank, id, verdict) |>
+    summarize(r_map = mean(r_map_cov, na.rm = TRUE),
+              raw_l = r_raw_cov[side == "left"],
+              raw_r = r_raw_cov[side == "right"],
+              agree_l = r_raw_map[side == "left"],
+              agree_r = r_raw_map[side == "right"], .groups = "drop") |>
+    mutate(covariate = unname(cov_of[timing]), rank = as.integer(rank)) |>
+    left_join(read_csv("_data/n21-haplotypes.csv", show_col_types = FALSE) |>
+                  filter(rank != "Dhc1") |>
+                  transmute(covariate, rank = as.integer(rank), linked,
+                            linked_bf20, r_linked, r_focal),
+              by = c("covariate", "rank"))
+stopifnot(nrow(checks) == sum(top_regions$copies == 0), !anyNA(checks$linked),
+          all(checks$id == with(filter(top_regions, copies == 0) |>
+                  arrange(desc(covariate), rank) |>
+                  left_join(read_csv("_data/n21-repeat-screen-regions.csv",
+                                     show_col_types = FALSE) |>
+                                filter(type == "SNP") |>
+                                select(covariate, rank, top_pos),
+                            by = c("covariate", "rank")) |>
+                  (\(x) x[match(paste(checks$covariate, checks$rank),
+                                paste(x$covariate, x$rank)), ])(),
+              paste0(contig, ":", top_pos))))
+
 out <- list(
+    checks = checks |>
+        mutate(key = kk(covariate),
+               across(where(is.double), \(x) round(x, 3))) |>
+        select(key, everything(), -covariate, -timing),
     snps_before = n21_all,
     snps_after = n_distinct(n21$sub, n21$mrk),
     snps_17 = n_distinct(p17$sub, p17$mrk),

@@ -21,8 +21,20 @@
       Linkage (`_R/n21-haplotypes.R` → `_data/n21-haplotypes.txt`; |r| >=
       0.70, >= 3 linked SNPs = haplotype): 10 of 17 are haplotypes, as
       are 54% of random SNPs; only CONTIG39 ~3.62 Mb has many high-BF
-      linked SNPs (13 of 27 >= 20 dB; <= 2 elsewhere). Open: add these to
-      the 21-pool SNP report page.
+      linked SNPs (13 of 27 >= 20 dB; <= 2 elsewhere). Both are
+      in the 21-pool SNP report page (artifact) with numbered notes.
+      Owner, 2026-12-30: the Dhc1 association is dismissed as chance.
+- [ ] **What could the CONTIG39 ~3.62 Mb genes do (owner,
+      2026-12-30)?** g_7010-7012 are CRAL-TRIO (Sec14-like) proteins,
+      which carry small lipids inside cells; best fly match CG3823, whose
+      best A. gambiae match is AGAP002835 (46%). But the closest T.
+      gracilentus relatives of both are other copies in the cluster
+      (g_7008, g_7009, g_7017; 38-43%), not these (28-33%), so function
+      can't be read across (`_data/c39-cg3823-blast.txt`). No study found
+      links insect CRAL-TRIO proteins to reproduction; fly CG3823 mutants
+      are viable and fertile, and it's low in testis (FlyBase). Cheap
+      next step: expression of each copy in the adult vs. larval RNA-seq
+      (no replicates; sex and tissue not separable).
 - [x] **1. Report page for the 21-pool indels (done 2026-12-30).**
       `_plots/baypass-n21-indel-report.html`
       (`_R/baypass-n21-indel-report-data.R`; private claude.ai artifact
