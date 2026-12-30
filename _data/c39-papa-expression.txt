@@ -1,0 +1,54 @@
+AGAP002835 and orthologs: reproductive tissue (RT) vs. carcass (Car)
+(`_R/c39-papa-expression.R`; Papa et al. 2017, Tables S1 and S2)
+
+CPM, three replicates each:
+        species       gene         Female_Car       Female_RT           Male_Car               Male_RT
+    An. gambiae AGAP002835 12.7 / 12.8 / 13.6 0.5 / 0.3 / 0.7  13.8 / 12.8 / 8.9    40.7 / 40.0 / 30.7
+ An. arabiensis AARA004658 24.7 / 20.4 / 20.7 1.9 / 2.1 / 6.1   9.5 / 10.2 / 9.8     11.9 / 6.5 / 16.2
+    An. minimus AMIN000604    5.1 / 5.1 / 5.3 0.1 / 9.3 / 5.3  16.4 / 15.9 / 9.0    13.3 / 11.0 / 21.5
+  An. albimanus AALB008977 21.0 / 23.1 / 19.7 0.9 / 2.0 / 0.8 42.5 / 55.4 / 63.1 121.3 / 102.7 / 109.4
+
+Papa et al.'s log2 fold changes, adjusted p, and class:
+        species log2FC_Carc log2FC_RT log2FC_M log2FC_F padj_Carc  padj_RT  padj_M  padj_F          class
+    An. gambiae        0.16       6.7   -1.200     5.30   7.3e-01  1.1e-31 7.9e-05 4.8e-20 Ma_RT_specific
+ An. arabiensis       -1.10       2.8   -0.970     2.90   3.4e-02  2.7e-10 2.1e-02 5.6e-11   Ma_RT_strong
+    An. minimus        0.97       1.7   -0.049     0.63   3.9e-01  5.2e-02 9.7e-01 4.8e-01       unbiased
+  An. albimanus        1.00       6.7   -0.870     4.80   2.4e-06 4.9e-102 1.4e-05 2.5e-52 Ma_RT_specific
+
+Genes in the two male reproductive classes, for scale:
+        species     n expressed specific strong
+    An. gambiae 13624     10712      684    176
+ An. arabiensis 13678     11300      697    287
+    An. minimus 13128     11165      597    149
+  An. albimanus 12335     10683      720    172
+
+Izquierdo et al. 2019 (value and SE as in the table; TPM):
+       gene                        sample value   se
+ AGAP002835 Male_Acessory_Glands - unique 32.48 3.35
+ AGAP002835               Testes - unique  3.33 0.37
+ AGAP002835          Male_Acessory_Glands 32.54 3.38
+ AGAP002835                        Testes  3.34 0.36
+
+Column definitions (Papa et al.):
+  geneID: Gene identifier
+  Female_Car1: Raw count number for first replicate of Female Carcass sample
+  Female_Car2: Raw count number for second replicate of Female Carcass sample
+  Female_Car3: Raw count number for third replicate of Female Carcass sample
+  Female_RT1: Raw count number for first replicate of Female RT sample
+  Female_RT2: Raw count number for second replicate of Female RT sample
+  Female_RT3: Raw count number for third replicate of Female RT sample
+  Male_Car1: Raw count number for first replicate of Male Carcass sample
+  Male_Car2: Raw count number for second replicate of Male Carcass sample
+  Male_Car3: Raw count number for third replicate of Male Carcass sample
+  Male_RT1: Raw count number for first replicate of Male RT sample
+  Male_RT2: Raw count number for second replicate of Male RT sample
+  Male_RT3: Raw count number for third replicate of Male RT sample
+  log2FC_Carc: log2 (Male_Car/Female_Car) calclulated by DESeq2by combining replicates
+  padj_Carc: Bonferroni corrected p-value calculated by DESeq2 when comparing Male Car vs Female Car
+  log2FC_RT: log2 (Male_RT/Female_RT) calclulated by DESeq2 by combining replicates
+  padj_RT: Bonferroni corrected p-value calculated by DESeq2 when comparing Male RT vs Female RT
+  log2FC_M: log2 (Male_Car/Male_RT) calclulated by DESeq2 by combining replicates
+  padj_M: Bonferroni corrected p-value calculated by DESeq2 when comparing Male Car vs Male RT
+  log2FC_F: log2 (Female_Car/Female_RT) calclulated by DESeq2 by combining replicates
+  padj_F: Bonferroni corrected p-value calculated by DESeq2 when comparing Female Car vs Female RT
+  final.class.corr: final classification resulting from the pipeline

@@ -7,7 +7,10 @@ It isn't a significant result: these runs have no null.
 **Short answer:** no study found links these genes, or insect CRAL-TRIO
 proteins in general, to reproduction. The routes below are hypotheses. In our
 RNA-seq, two of the three genes are mainly expressed in juveniles, not adult
-males; females and eggs weren't sampled.
+males; females and eggs weren't sampled. The mosquito relative
+AGAP002835 is expressed in male accessory glands, which make seminal fluid; this
+is the only reproductive link found, and it is by expression only. Its ortholog
+is g_7008, which is outside the associated haplotype.
 
 ## The genes
 
@@ -34,6 +37,16 @@ males; females and eggs weren't sampled.
 
   *Anopheles gambiae* AGAP002835's best fly match is CG3823 (46%). What is
   known about either gene may not hold for g_7010–7012.
+- **AGAP002835 is the closest *A. gambiae* match to g_7010 and g_7011, but not
+  their ortholog** (`_data/c39-agam-orthologs.txt`). g_7012 matches it and
+  AGAP002559 equally well (142 bits each). AGAP002835 is the best *A. gambiae*
+  match of nearly every copy in the cluster; its own best match is g_7008, and
+  OrthoFinder puts g_7008 with its *A. stephensi* counterpart, one copy per
+  species. AGAP002559's ortholog is on CONTIG41 (76% identical).
+- OrthoFinder places g_7010 in one group, and g_7011 with g_7012 in another,
+  both with chironomid genes only (14 species, 3 of them mosquitoes). So they
+  probably have no one-to-one mosquito counterpart: copies made in the midge
+  lineage, or ones too diverged to place.
 
 ## What the protein family does
 
@@ -58,15 +71,22 @@ males; females and eggs weren't sampled.
 
 ## Possible routes (hypotheses, most to least plausible)
 
-1. **Egg provisioning.** Moving lipids or antioxidants into eggs, or out of the
+1. **Seminal fluid or accessory-gland function in males.** Added after the
+   *Anopheles* data below, which are its only support. The timing fits (mating
+   happens in the parents' generation), but g_7012 and g_7010 are barely
+   expressed in our adult males, so it would have to act through g_7011, and
+   AGAP002835's ortholog is g_7008, outside the haplotype.
+2. **Egg provisioning.** Moving lipids or antioxidants into eggs, or out of the
    stores that supply them. It would matter most if adults feed little, so that
    eggs depend on larval reserves (not checked for *T. gracilentus*).
    Crowded or food-limited generations could then favour different alleles.
-2. **Hormone or pheromone chemistry.** These molecules are fat-soluble too.
+   AGAP002835 is nearly absent from female reproductive tissue, so for the
+   family this could only work through other tissues.
+3. **Hormone or pheromone chemistry.** These molecules are fat-soluble too.
    Juvenile hormone controls egg production in many insects, but flies and
    mosquitoes rely more on ecdysteroids [3]. Nothing found ties CRAL-TRIO
    proteins to either.
-3. **Vision during swarming.** The fly relative PINTA carries the visual pigment
+4. **Vision during swarming.** The fly relative PINTA carries the visual pigment
    and is needed for vision [4]. PINTA is a different family member, so this is
    the weakest link.
 
@@ -118,19 +138,34 @@ TPM: transcripts per million.
 | Sex tissues vs. carcass (Papa 2017) | two groups: 0-0.7 and 3.4-6.3 | 0-0.6 and 10-80 |
 | Gut regions, sugar-fed females (Hixson 2022) | 0-0.2 | ~0 |
 
-- Highest in some chemosensory samples; low in testes, as for fly CG3823; near
-  zero in gut.
-- One male reproductive sample is fairly high. Testes are low in Pitts 2014, so
-  it may be accessory glands, but the graph doesn't say.
-- Papa 2017 matters most: if the low group is ovaries, that argues against a
-  role inside the ovary. The sample names are needed.
-- AGAP002835 is only 28-31% identical to g_7010-7012, so this is weak evidence
-  about them.
+- Highest in some chemosensory samples; near zero in gut.
+- The source tables name the samples (`_R/c39-papa-expression.R` ->
+  `_data/c39-papa-expression.txt`):
+
+| Reproductive samples | Expression |
+|---|---|
+| Male accessory glands vs. testes (Izquierdo 2019) | 32.5 vs. 3.3 TPM |
+| *A. gambiae* (Papa 2017): female carcass, female reproductive tissue, male carcass, male reproductive tissue | 13, 0.5, 12, 37 CPM (counts per million) |
+
+- **AGAP002835 is expressed in male accessory glands, ~10 times more than in
+  testes, and is nearly absent from female reproductive tissue.** Accessory
+  glands make most of the seminal fluid.
+- Papa et al. class it as male-reproductive ("specific" in *A. gambiae* and
+  *A. albimanus*, "strong" in *A. arabiensis*, unbiased in *A. minimus*). In
+  *A. gambiae*, 684 of 10,712 expressed genes (6%) are in the "specific" class.
+- It isn't restricted to that tissue: carcass and antennae express it too.
+- Expression in a gland doesn't show that the protein is in seminal fluid or
+  affects fertility.
+- AGAP002835's ortholog is g_7008, not g_7010-7012 (28-31% identical), so this
+  says little about them. g_7008 is expressed in our adult males (73rd
+  percentile) and juveniles (61st), and is outside the haplotype. In *T. gracilentus*, g_7012 is nearly silent in adult males and
+  g_7010 is low; g_7011 is the only one of the three at a middling level. The
+  adult-male-biased copies nearby (g_7014, g_7015, g_7016, and g_7019) fit a
+  male role better, but the haplotype doesn't include them.
 
 ## What would help
 
-1. Sample names for the Papa 2017 and Izquierdo 2019 points in VectorBase's
-   AGAP002835 graph (above).
+1. Expression of each copy in dissected male accessory glands and testes.
 2. Expression of g_7010–7012 in females, ovaries, or eggs. The existing adult
    RNA sample is males only, because adult females can't be told apart by
    species.
