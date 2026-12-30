@@ -10,7 +10,7 @@
 :root {
   --bg: #fbfbfa; --panel: #f2f3f1; --ink: #16181a; --ink-2: #4b5054; --ink-3: #7b8186;
   --rule: #dcdfdd; --rule-strong: #b9bebc; --bar: #2a78d6; --bar-2: #e07b24; --bar-3: #8a9096;
-  --seq-lo: #e9f1fb; --seq-hi: #0f417f; --band: #eef0ee; --warn: #b3261e;
+  --seq-lo: #e9f1fb; --seq-hi: #0f417f; --band: #eef0ee; --warn: #b3261e; --rep-bg: #e6e8e6; --rep-ink: #63696d;
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
@@ -18,13 +18,13 @@
   :root:not([data-theme="light"]) {
     --bg: #161819; --panel: #1e2122; --ink: #eceeed; --ink-2: #b7bcbf; --ink-3: #868c90;
     --rule: #2d3133; --rule-strong: #454a4d; --bar: #3987e5; --bar-2: #f0913f; --bar-3: #9aa0a5;
-    --seq-lo: #1d2836; --seq-hi: #9cc6f7; --band: #1c1f20; --warn: #f2948c; color-scheme: dark;
+    --seq-lo: #1d2836; --seq-hi: #9cc6f7; --band: #1c1f20; --warn: #f2948c; --rep-bg: #2a2e30; --rep-ink: #9aa0a4; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #161819; --panel: #1e2122; --ink: #eceeed; --ink-2: #b7bcbf; --ink-3: #868c90;
   --rule: #2d3133; --rule-strong: #454a4d; --bar: #3987e5; --bar-2: #f0913f; --bar-3: #9aa0a5;
-  --seq-lo: #1d2836; --seq-hi: #9cc6f7; --band: #1c1f20; --warn: #f2948c; color-scheme: dark;
+  --seq-lo: #1d2836; --seq-hi: #9cc6f7; --band: #1c1f20; --warn: #f2948c; --rep-bg: #2a2e30; --rep-ink: #9aa0a4; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body {
@@ -54,6 +54,9 @@ td { border-bottom: 1px solid var(--rule); font-family: var(--font-mono); }
 td.l, th.l { text-align: left; }
 td.lbl { font-family: var(--font-body); color: var(--ink-2); }
 td.warn { color: var(--warn); }
+tr.rep td { background: var(--rep-bg); color: var(--rep-ink); }
+tr.rep td.warn { color: var(--warn); }
+tr.rep td a { color: inherit; }
 tr.grp td { font: 600 12px/1 var(--font-body); color: var(--ink-3); padding-top: 12px; border-bottom: none; text-align: left; }
 .figs2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
 .fig { min-width: 0; }
@@ -127,7 +130,7 @@ code { font: 12.5px var(--font-mono); overflow-wrap: anywhere; }
 
   <section>
     <h2>Top regions with 21 pools</h2>
-    <p class="caption">The covariate's 50 highest-BF SNPs (21 pools), merged into regions when within 1,000 bp; the 10 regions with the highest BF (ties at the ceiling broken by z = |M_Beta| / SD_Beta). <b>Copies</b> (red): the sequence around the region's top SNP occurs that many more times in the assembly (≥ 100 bp at ≥ 90% identity), so reads can't be assigned to one place and the BF isn't interpretable. Max and median BF and z are over the region's SNPs among the 50; each SNP's BF and z are already medians over 10 runs. 17 pools: the highest median BF of the 17-pool covariate with the same timing among the region's SNPs. Min depth: lowest median relative read depth among the region's SNPs.</p>
+    <p class="caption">The covariate's 50 highest-BF SNPs (21 pools), merged into regions when within 1,000 bp; the 10 regions with the highest BF (ties at the ceiling broken by z = |M_Beta| / SD_Beta). <b>Copies</b> (rows grayed out here and in the gene table): the sequence around the region's top SNP occurs that many more times in the assembly (≥ 100 bp at ≥ 90% identity), so reads can't be assigned to one place and the BF isn't interpretable. Max and median BF and z are over the region's SNPs among the 50; each SNP's BF and z are already medians over 10 runs. 17 pools: the highest median BF of the 17-pool covariate with the same timing among the region's SNPs. Min depth: lowest median relative read depth among the region's SNPs.</p>
     <div class="controls"><label for="cov-select">Covariate</label><select id="cov-select"></select></div>
     <div class="scroll"><table id="top"></table></div>
     <h3 class="sub">Genes and FlyBase hits at these regions</h3>
@@ -267,19 +270,20 @@ code { font: 12.5px var(--font-mono); overflow-wrap: anywhere; }
     const k = sel.value;
     const rows = D.top_regions.filter(r => r.key === k);
     let h = `<tr><th>Rank</th><th class="l">Contig</th><th>From</th><th>To</th><th>SNPs</th><th>Max BF</th><th>Median BF</th><th>Max z</th><th>Median z</th><th>17 pools</th><th>Min depth</th><th>Copies</th></tr>`;
-    rows.forEach(r => h += `<tr><td>${r.rank}</td><td class="l">${esc(r.contig)}</td><td>${fmtInt(r.from)}</td><td>${fmtInt(r.to)}</td><td>${r.snps}</td><td>${r.max_bf.toFixed(1)}</td><td>${r.med_bf.toFixed(1)}</td><td>${r.max_z.toFixed(2)}</td><td>${r.med_z.toFixed(2)}</td><td>${r.bf_17 == null ? "" : r.bf_17.toFixed(1)}</td><td>${r.min_rel_depth.toFixed(2)}</td><td class="${r.copies > 0 ? "warn" : ""}">${r.copies}</td></tr>`);
+    rows.forEach(r => h += `<tr${r.copies > 0 ? ' class="rep"' : ""}><td>${r.rank}</td><td class="l">${esc(r.contig)}</td><td>${fmtInt(r.from)}</td><td>${fmtInt(r.to)}</td><td>${r.snps}</td><td>${r.max_bf.toFixed(1)}</td><td>${r.med_bf.toFixed(1)}</td><td>${r.max_z.toFixed(2)}</td><td>${r.med_z.toFixed(2)}</td><td>${r.bf_17 == null ? "" : r.bf_17.toFixed(1)}</td><td>${r.min_rel_depth.toFixed(2)}</td><td class="${r.copies > 0 ? "warn" : ""}">${r.copies}</td></tr>`);
     document.getElementById("top").innerHTML = h;
     const genes = D.top_genes.filter(g => g.key === k);
     let gh = `<tr><th>Rank</th><th class="l">T. gracilentus gene</th><th>Distance (bp)</th><th class="l">FlyBase gene</th><th class="l">Full name</th><th class="l">FBgn</th><th>Identity (%)</th><th>E-value</th><th class="l">RBH</th></tr>`;
     rows.forEach(r => {
+      const tr = r.copies > 0 ? '<tr class="rep">' : "<tr>";
       genes.filter(g => g.rank === r.rank).forEach(g => {
         if (g.tg_gene == null) {
-          gh += `<tr><td>${r.rank}</td><td class="l lbl" colspan="8">no gene within 10 kb</td></tr>`;
+          gh += `${tr}<td>${r.rank}</td><td class="l lbl" colspan="8">no gene within 10 kb</td></tr>`;
         } else if (g.fly == null) {
-          gh += `<tr><td>${r.rank}</td><td class="l">${esc(g.tg_gene)}</td><td>${fmtInt(g.dist)}</td><td class="l lbl" colspan="6">no D. melanogaster hit at e ≤ 1e-10</td></tr>`;
+          gh += `${tr}<td>${r.rank}</td><td class="l">${esc(g.tg_gene)}</td><td>${fmtInt(g.dist)}</td><td class="l lbl" colspan="6">no D. melanogaster hit at e ≤ 1e-10</td></tr>`;
         } else {
           const fb = g.fbgn ? `<a href="https://flybase.org/reports/${encodeURIComponent(g.fbgn)}" target="_blank" rel="noopener">${esc(g.fbgn)}</a>` : "";
-          gh += `<tr><td>${r.rank}</td><td class="l">${esc(g.tg_gene)}</td><td>${fmtInt(g.dist)}</td><td class="l"><i>${esc(g.fly)}</i></td><td class="l lbl fn">${esc(g.fb_fullname || "")}</td><td class="l">${fb}</td><td>${g.pident.toFixed(1)}</td><td>${g.evalue === 0 ? "0" : g.evalue.toExponential(1)}</td><td class="l lbl">${g.rbh ? "yes" : "no"}</td></tr>`;
+          gh += `${tr}<td>${r.rank}</td><td class="l">${esc(g.tg_gene)}</td><td>${fmtInt(g.dist)}</td><td class="l"><i>${esc(g.fly)}</i></td><td class="l lbl fn">${esc(g.fb_fullname || "")}</td><td class="l">${fb}</td><td>${g.pident.toFixed(1)}</td><td>${g.evalue === 0 ? "0" : g.evalue.toExponential(1)}</td><td class="l lbl">${g.rbh ? "yes" : "no"}</td></tr>`;
         }
       });
     });
