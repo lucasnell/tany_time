@@ -14,7 +14,8 @@
 #' level and r) is what freebayes called as the indel.
 #'
 #' Sources `_R/indel-raw-reads.R` (cached reads, ~3 min). Writes
-#' `_data/indel-raw-other-n21.txt`.
+#' `_data/indel-raw-other-n21.txt` and, for the report page, `.csv` (the
+#' sequence per anchor that best matches the mapped frequency).
 #'
 pool_set <- "n21"
 source("_R/indel-raw-reads.R")
@@ -62,6 +63,14 @@ per <- sh |> select(id, side, seq) |> inner_join(tot, by = c("id", "side"),
     summarize(mapped = mean(map_f, na.rm = TRUE), r_mapped = safe_cor(f, map_f),
               r_cov = safe_cor(f, cov),
               .groups = "drop")
+#' Per anchor, the sequence whose share best matches the mapped frequency
+#' across pools (highest r; the covariate isn't used to pick it):
+sh |> left_join(per, by = c("id", "side", "seq")) |>
+    filter(!is.na(r_mapped)) |>
+    group_by(id, side) |> slice_max(r_mapped, n = 1, with_ties = FALSE) |>
+    ungroup() |>
+    select(id, side, share, d_ref, d_alt, mapped, r_mapped, r_cov, seq) |>
+    write_csv("_data/indel-raw-other-n21.csv")
 o <- "_data/indel-raw-other-n21.txt"
 sink(o)
 cat("Read sequences at anchors where the raw and mapped indel frequencies",

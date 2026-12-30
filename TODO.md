@@ -2,9 +2,11 @@
 
 ## Next
 
-- [ ] **1. Report page for the 21-pool indels**, like
-      `_plots/baypass-indel-report.html`, with the raw-read results and
-      repeat flags below.
+- [x] **1. Report page for the 21-pool indels (done 2026-12-30).**
+      `_plots/baypass-n21-indel-report.html`
+      (`_R/baypass-n21-indel-report-data.R`; private claude.ai artifact
+      "BayPass 21-pool indel scan"), with the raw-read results and repeat
+      flags below.
 - [x] **1b. Raw-read check of the top 21-pool indels (done 2026-12-30).**
       `pool_set <- "n21"` in `_R/indel-raw-reads.R` →
       `_data/indel-raw-reads-n21.txt` (40 indels, 21 pools). Most hold
@@ -35,7 +37,8 @@
       (top adult; 1 copy, 92%) and CONTIG32:1,864,107 (1 copy, 90%).
       Over the top 50 lists repeats aren't clearly in excess of random
       SNPs (10% larval, 0% adult vs. 5%). Flagged in the artifact
-      "BayPass 21-pool scan". Not screened: the 17-pool top SNPs.
+      "BayPass 21-pool scan". The 17-pool top SNPs won't be screened: the
+      January 2027 talk reports the 21-pool results (owner, 2026-12-30).
 - [ ] **ABC: low-cost checks only (owner, 2026-12-16).** Immigration
       is no longer claimed (owner, 2026-12-16: withdrawn until the error
       model is fixed), and the ABC stays out of the January 2027 talk;
@@ -1733,8 +1736,8 @@ Follow `_bash/RERUN-CHECKLIST.md`.
         rerun BayPass with SN + KS abundance on 21 pools (17 SN + H-1-11,
         H-1-06, KS-1-77, KS-1-11), the two single-generation abundance
         covariates only (larval t; adult t - 1, without KS-1-77), SNPs
-        first, indels after all SNP runs; SN-only results kept as the
-        fallback for the January 2027 talk. Prepared 2026-12-16 (tag
+        first, indels after all SNP runs; the January 2027 talk reports
+        the 21-pool results (owner, 2026-12-30), not the SN-only ones. Prepared 2026-12-16 (tag
         `mp075n21`; `_bash/RERUN-CHECKLIST.md`, section N): 21-pool mode
         of `04-combine-syncs`, pool set `time21` in `00-baypass-inputs`
         (pool-name parsing for any site, tested locally on toy counts),

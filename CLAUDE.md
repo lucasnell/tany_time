@@ -68,8 +68,8 @@ lan_images4 at the next sync.
 Planned (owner, 2026-12-16; `_bash/RERUN-CHECKLIST.md`, section N): BayPass
 on 21 pools (17 SN + H-1-11, H-1-06, KS-1-77, KS-1-11) with SN + KS
 abundance, larval (t) and adult (t − 1) abundance covariates only, tag
-`mp075n21`; SNPs first, then indels; the SN-only results stay as the
-fallback for the January 2027 talk. Running: combine (N1) and inputs
+`mp075n21`; SNPs first, then indels; the January 2027 talk
+reports these 21-pool results (owner, 2026-12-30), not the SN-only ones. Running: combine (N1) and inputs
 (N2) passed 2026-12-18 (962,809 SNPs); the 3 Ω jobs (N3, cluster
 12859117) passed 2026-12-19 (25-34 h each; copied to LAN_4TB_SSD);
 the Ω check (N4) passed 2026-12-19; the 60 beta jobs (N5) were
@@ -93,7 +93,8 @@ differs from the 17-pool run's, and the top larval indel
 regions are in repeated sequence, so not interpretable (CONTIG45:3,164,371
 and 3,163,085, CONTIG35:254,650, CONTIG39:3,228,242); no adult ones. Raw-read check of the top 40 indels
 (2026-12-30, `_data/indel-raw-reads-n21.txt`): most hold up, with weaker
-associations.
+associations. Reports: `_plots/baypass-n21-report.html` (SNPs) and
+`_plots/baypass-n21-indel-report.html`.
 A test of whether parasite or microbe reads (Kraken2) predict the next
 generation's change in abundance, given current abundance, found nothing
 (`_R/kraken-crash-design.md`, `_data/kraken-crash.txt`, 2026-12-18).

@@ -727,8 +727,8 @@ Pools: the 17 SN pools plus H-1-11, H-1-06, KS-1-77, KS-1-11
 counts summed per generation, log(1 + N) (`_R/abundance-snks.R`). Tag
 `mp075n21`. Covariates: `logN_snks` (larval, t) and `logN_lag1_snks`
 (adult, t - 1; without KS-1-77) only (`_R/baypass-covariates-n21.R`).
-The SN-only results stay as they are (fallback for the January 2027
-talk). All SNP runs (N1-N6) finish before any indel job (N7-N9). Run from
+The SN-only results stay as they are; the January 2027 talk reports the
+21-pool ones (owner, 2026-12-30). All SNP runs (N1-N6) finish before any indel job (N7-N9). Run from
 the submit server, in each step's folder, after `git pull`.
 
 - [x] **N1.** (Passed `check-step.sh` 2026-12-18: 3.3 h, 21 pools,

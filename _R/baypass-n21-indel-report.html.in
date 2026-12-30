@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BayPass 21-pool indel scan</title>
+<meta name="claude:search" content="Report of a BayPass association scan of small insertions and deletions in pooled midge genomes against larval and adult abundance, using 21 pools. Charts and tables show Bayes factors beside SNPs and an earlier 17-pool scan, a check of the top indels against raw reads, their genome positions, and the top regions with nearby genes. A lab-notebook style results page.">
+<style>
+/* Same look as the earlier BayPass reports (_R/baypass-indel-report.html.in): system fonts, no outside dependencies. */
+:root {
+  --bg: #fbfbfa; --panel: #f2f3f1; --ink: #16181a; --ink-2: #4b5054; --ink-3: #7b8186;
+  --rule: #dcdfdd; --rule-strong: #b9bebc; --bar: #2a78d6; --bar-2: #e07b24; --bar-3: #8a9096;
+  --seq-lo: #e9f1fb; --seq-hi: #0f417f; --band: #eef0ee; --warn: #b3261e; --rep-bg: #e6e8e6; --rep-ink: #63696d;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161819; --panel: #1e2122; --ink: #eceeed; --ink-2: #b7bcbf; --ink-3: #868c90;
+    --rule: #2d3133; --rule-strong: #454a4d; --bar: #3987e5; --bar-2: #f0913f; --bar-3: #9aa0a5;
+    --seq-lo: #1d2836; --seq-hi: #9cc6f7; --band: #1c1f20; --warn: #f2948c; --rep-bg: #2a2e30; --rep-ink: #9aa0a4; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161819; --panel: #1e2122; --ink: #eceeed; --ink-2: #b7bcbf; --ink-3: #868c90;
+  --rule: #2d3133; --rule-strong: #454a4d; --bar: #3987e5; --bar-2: #f0913f; --bar-3: #9aa0a5;
+  --seq-lo: #1d2836; --seq-hi: #9cc6f7; --band: #1c1f20; --warn: #f2948c; --rep-bg: #2a2e30; --rep-ink: #9aa0a4; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.55 var(--font-body); overflow-x: clip;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+main { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+h1, h2 { font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: 30px; line-height: 1.15; }
+h2 { font-size: 20px; line-height: 1.25; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--ink-2); }
+header { display: flex; flex-direction: column; gap: 10px; }
+section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.caption { font-size: 13px; color: var(--ink-2); max-width: 80ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font: 13px/1.4 var(--font-mono); color: var(--ink-2); }
+.facts b { color: var(--ink); font-weight: 500; }
+.note { border-left: 3px solid var(--rule-strong); padding: 8px 12px; background: var(--panel); font-size: 14px; max-width: 80ch; }
+.scroll { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 4px 10px; text-align: right; white-space: nowrap; }
+th { font: 500 12px/1.3 var(--font-body); color: var(--ink-2); border-bottom: 1px solid var(--rule-strong); }
+td { border-bottom: 1px solid var(--rule); font-family: var(--font-mono); }
+td.l, th.l { text-align: left; }
+td.lbl { font-family: var(--font-body); color: var(--ink-2); }
+td.warn { color: var(--warn); }
+tr.rep td { background: var(--rep-bg); color: var(--rep-ink); }
+td .why { font: 12px/1.3 var(--font-body); white-space: normal; max-width: 215px; }
+#top th, #top td { padding-inline: 7px; }
+tr.rep td.warn { color: var(--warn); }
+tr.rep td a { color: inherit; }
+tr.grp td { font: 600 12px/1 var(--font-body); color: var(--ink-3); padding-top: 12px; border-bottom: none; text-align: left; }
+.figs2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.fig { min-width: 0; }
+.fig h3 { font: 600 13px/1.3 var(--font-body); margin: 0 0 6px; }
+svg text { fill: var(--ink-2); font: 11px var(--font-mono); }
+svg .lab { fill: var(--ink-2); font: 12px var(--font-body); }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+svg .axis { stroke: var(--rule-strong); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 12px; color: var(--ink-2); }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -2px; margin-right: 5px; }
+.ramp { display: inline-block; width: 120px; height: 10px; border-radius: 2px; vertical-align: -1px; margin: 0 6px; background: linear-gradient(90deg, var(--seq-lo), var(--seq-hi)); }
+.heat td.c { min-width: 52px; text-align: center; }
+h3.sub { font: 600 14px/1.3 var(--font-body); margin: 10px 0 0; }
+td a { color: var(--bar); }
+td.fn { white-space: normal; min-width: 180px; max-width: 280px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; }
+select { font: 16px var(--font-body); min-height: 40px; padding: 4px 8px; border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--bg); color: var(--ink); }
+select:focus-visible { outline: 2px solid var(--bar); outline-offset: 2px; }
+.verdicts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.verdicts div { background: var(--panel); padding: 10px 12px; font-size: 14px; }
+.verdicts b { display: block; font: 500 13px var(--font-mono); margin-bottom: 4px; }
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--ink); color: var(--bg); font: 12px/1.4 var(--font-mono); padding: 6px 8px; border-radius: 4px; max-width: 280px; }
+footer { font-size: 13px; color: var(--ink-2); display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--rule); padding-top: 14px; }
+code { font: 12.5px var(--font-mono); overflow-wrap: anywhere; }
+@media (max-width: 560px) { h1 { font-size: 24px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Indels with 21 pools: most top hits are real variants, but their links to abundance weaken in raw reads</h1>
+    <p class="lede">Median Bayes factors (dB, over 10 runs) for the association of small insertions and deletions with abundance, from 21 pools: the 17 Syðri Neslönd (SN) pools plus H-1-11, H-1-06, KS-1-77, and KS-1-11. Abundance is the SN and KS trap counts summed per generation. Homopolymer indels (in or extending a run of ≥ 8 identical bases, where calls are often sequencing errors) are a separate set.</p>
+    <div class="facts" id="facts"></div>
+    <p class="note"><b>Median BFs only.</b> No indel is called significant here. Three of the 40 top regions shouldn't be interpreted at all (grayed out in the tables at the end). SNPs are shown for context; they differ from indels in depth, frequency spectrum, and error profile.</p>
+  </header>
+
+  <section>
+    <h2>Covariates</h2>
+    <p class="caption">t is the sampled generation (two per year: a before mid-July, b after). KS-1-77 has no abundance for the generation before it, so the adult covariate uses 20 pools.</p>
+    <div class="scroll"><table>
+      <tr><th class="l">Name</th><th class="l">Selective agent</th><th class="l">Value per generation</th><th class="l">Generation</th><th>Pools</th></tr>
+      <tr><td class="l">logN_larval1</td><td class="l lbl">Abundance during larval growth</td><td class="l lbl">log(1 + N), N = SN + KS trap counts</td><td class="l">t</td><td>21</td></tr>
+      <tr><td class="l">logN_adult1</td><td class="l lbl">Abundance at mating</td><td class="l lbl">log(1 + N), N = SN + KS trap counts</td><td class="l">t−1</td><td>20</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>A smaller share of indels than SNPs reaches 20 dB</h2>
+    <p class="caption">Share of variants whose median BF is at least 20 dB, 21 pools. Counts are at the end of each bar. This could mean less signal or less power in indels; the runs can't tell which.</p>
+    <div class="legend"><span><span class="swatch" style="background:var(--bar)"></span>Non-homopolymer indels</span><span><span class="swatch" style="background:var(--bar-2)"></span>Homopolymer indels</span><span><span class="swatch" style="background:var(--bar-3)"></span>SNPs</span></div>
+    <div class="scroll"><svg id="share" role="img" aria-label="Share of variants with median BF of at least 20 dB"></svg></div>
+  </section>
+
+  <section>
+    <h2>Distribution of median BF</h2>
+    <p class="caption">Percentiles of the median BF per variant (dB), with the 17-pool SN-only runs of the same timing. Ceiling: variants at the BF ceiling (59.96 dB) in all 10 runs.</p>
+    <div class="scroll"><table id="dist"></table></div>
+  </section>
+
+  <section>
+    <h2>Most of the tail changes when four pools are added</h2>
+    <p class="caption">Indels with the same position and alleles in both runs, same timing. Spearman: rank correlation of the median BFs. Top 1,000: indels among the 1,000 highest in both. The last three columns count indels at ≥ 20 dB in both runs or in only one. The two sets were also called separately, and they share 17 pools, so agreement isn't replication.</p>
+    <div class="scroll"><table id="agree"></table></div>
+  </section>
+
+  <section>
+    <h2>Raw reads: the frequencies mostly agree with mapping; the associations weaken</h2>
+    <p class="caption">For the highest-BF indel of each top region, reads containing a unique 20-bp sequence (anchor) on either side were collected from every pool's trimmed reads and called as indel, reference, or other, without mapping. One dot per indel and anchor: the correlation of the covariate with the mapped frequency (x) and with the raw frequency (y), for anchors with ≥ 10 pools of ≥ 10 reads. Dots on the dashed line keep the association. Some weakening is expected without any error, since these indels were picked for their high BFs.</p>
+    <div class="figs2">
+      <div class="fig"><h3>Correlation with the covariate, raw vs. mapped</h3><svg id="scatter" role="img" aria-label="Correlation with the covariate, raw reads against mapped reads"></svg>
+        <div class="legend"><span><span class="swatch" style="background:var(--bar)"></span>Non-homopolymer</span><span><span class="swatch" style="background:var(--bar-2)"></span>Homopolymer</span></div></div>
+      <div class="fig">
+        <h3>Medians over anchors</h3>
+        <div class="scroll"><table id="assoc"></table></div>
+        <p class="caption">At 20 of the 78 anchors, raw and mapped frequencies disagree (r &lt; 0.5). In most of them the indel sits on a haplotype with other changes nearby, which this call puts under “other”; that haplotype's share follows the mapped frequency.</p>
+      </div>
+    </div>
+    <h3 class="sub">Read these before using a top hit</h3>
+    <div class="verdicts">
+      <div><b>CONTIG20:300,597, top larval</b>Not interpretable. No read in any pool carries the assembly's allele, so the mapped frequency isn't this indel's.</div>
+      <div><b>CONTIG41:4,559,667, top adult, and CONTIG32:1,864,107, adult rank 5</b>Not interpretable. The sequence around each occurs once more in the assembly (92% and 90% identical), so reads can't be assigned to one place.</div>
+      <div><b>CONTIG44:6,630,796, homopolymer, larval rank 4</b>Weak. r with abundance is −0.17 and −0.21 in raw reads, against −0.59 mapped.</div>
+      <div><b>CONTIG37:508,473, larval rank 8</b>Weak. Mapped r with abundance is only 0.42, and the matching read sequence gives 0.14 and 0.52 by anchor.</div>
+      <div><b>CONTIG39:3,622,018, adult rank 9</b>The 13-bp insertion itself is common (about 60% of raw reads) and doesn't track abundance (r 0.00). One sequence carrying it does (12% of reads, r 0.79): the rare, diverged haplotype behind the top adult-abundance SNP region at ~3.62 Mb.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where the top indels fall</h2>
+    <p class="caption">The 50 indels with the highest median BF for each set and covariate, along the 45 contigs laid end to end (contigs alternate shading). Darker dots have higher BFs; a red ring marks an indel in repeated sequence. Hover or tap a dot for details.</p>
+    <div class="legend"><span>BF 15 dB<span class="ramp"></span>60 dB</span></div>
+    <div class="scroll"><svg id="strip" role="img" aria-label="Genome positions of the top 50 indels per set and covariate"></svg></div>
+  </section>
+
+  <section>
+    <h2>Top regions</h2>
+    <p class="caption">The 50 highest-BF indels, merged into regions when within 1,000 bp; the 10 regions with the highest BF. <b>Grayed rows</b> (here and in the gene table) shouldn't be interpreted, for the reason given in the row. Max and median BF are over the region's indels among the 50. Length (+ insertion, − deletion), direction (+ if the indel allele rises with the covariate), and frequency are the top indel's. Raw r: its raw-read correlation with the covariate by anchor (left / right). An asterisk marks an anchor where the indel couldn't be called because of nearby changes; the value is then for the read sequence that best matches the mapped frequency, so it isn't fully independent of mapping. A dash means no usable value. 17 pools: highest 17-pool indel BF in the region. SNP: highest 21-pool SNP BF within 1,000 bp.</p>
+    <div class="controls"><label for="set-top">Set</label><select id="set-top"><option value="nonhp">Non-homopolymer</option><option value="hp">Homopolymer</option></select><label for="cov-top">Covariate</label><select id="cov-top"><option value="logN_larval1">logN_larval1: larval growth, t</option><option value="logN_adult1">logN_adult1: mating, t−1</option></select></div>
+    <div class="scroll"><table id="top"></table></div>
+    <h3 class="sub">Genes and FlyBase hits at these regions</h3>
+    <p class="caption">Same regions, same order. T. gracilentus gene: annotated transcripts overlapping the region, or the nearest within 10 kb (distance 0 = overlaps). FlyBase gene: the gene's best BLASTP hit in the D. melanogaster proteome (e ≤ 1e-10), with its FlyBase gene and full name (FB2026_03). RBH: the fly gene's best hit is this gene in return. Listed for orientation; nothing here ranks genes.</p>
+    <div class="scroll"><table id="top-genes"></table></div>
+  </section>
+
+  <section>
+    <h2>By indel length, and agreement among runs</h2>
+    <p class="caption">Left: BFs by length (bp); reads carrying long indels map less well. Right: BayPass's estimated share of associated indels, P(δ), and the number of indels ≥ 20 dB in a single run (range over 10 runs); medians over runs are used everywhere else.</p>
+    <div class="figs2"><div class="scroll"><table id="bylen"></table></div><div class="scroll"><table id="runs"></table></div></div>
+  </section>
+
+  <footer>
+    <div>Indels: freebayes 1.3.10 (pooled-continuous) on the 21 pools together; one allele per position, not in annotated repeats, ≥ 2 reads in ≥ 2 pools, data in ≥ 16 of 21 pools, mean non-indel share in (0.1, 0.9), median relative depth ≥ 0.5, one record per indel within 5 bp (<code>_data/indel-combine-n21.txt</code>). BayPass: one set per type, 10 runs, Ω fixed from SNP subsample 1. Repeated sequence: ≥ 1 other place in the assembly matching ≥ 100 bp at ≥ 90% identity across the indel.</div>
+    <div>Sources: <code>_R/baypass-n21-indel-summary.R</code> → <code>_data/baypass-n21-indel-summary.txt</code>; <code>_R/indel-raw-reads.R</code> (<code>pool_set &lt;- "n21"</code>) → <code>_data/indel-raw-reads-n21.txt</code>; <code>_R/indel-raw-other-n21.R</code> → <code>_data/indel-raw-other-n21.txt</code>; <code>_R/n21-repeat-screen.R</code> → <code>_data/n21-repeat-screen.txt</code>; <code>_R/baypass-n21-indel-report-data.R</code> → <code>_data/baypass-n21-indel-report.json</code> and this page.</div>
+  </footer>
+</main>
+<div id="tip" hidden></div>
+
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+{
+  const D = JSON.parse(document.getElementById("data").textContent);
+  const $ = id => document.getElementById(id);
+  const covs = ["logN_larval1", "logN_adult1"];
+  const SETS = { nonhp: "Non-homopolymer", hp: "Homopolymer" };
+  const fmtInt = n => n.toLocaleString("en-US");
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fx = (v, d) => v == null ? "–" : v.toFixed(d).replace("-", "−");
+  const NS = "http://www.w3.org/2000/svg";
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const el = (tag, attrs, parent, text) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const hex2rgb = h => { h = h.replace("#", ""); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const seq = t => {
+    t = Math.max(0, Math.min(1, t));
+    const a = hex2rgb(css("--seq-lo")), b = hex2rgb(css("--seq-hi"));
+    return "rgb(" + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",") + ")";
+  };
+  const tip = $("tip");
+  const showTip = (ev, html) => {
+    tip.innerHTML = html; tip.hidden = false;
+    tip.style.left = Math.max(8, Math.min(ev.clientX + 12, window.innerWidth - tip.offsetWidth - 8)) + "px";
+    tip.style.top = Math.max(8, ev.clientY - tip.offsetHeight - 10) + "px";
+  };
+  const hover = (node, html) => { node.addEventListener("pointermove", ev => showTip(ev, html)); node.addEventListener("pointerleave", () => { tip.hidden = true; }); };
+  const timing = { logN_larval1: "larval", logN_adult1: "adult" };
+
+  $("facts").innerHTML =
+    `<span><b>${fmtInt(D.n_indels.nonhp)}</b> non-homopolymer indels</span><span><b>${fmtInt(D.n_indels.hp)}</b> homopolymer indels</span>` +
+    `<span><b>${fmtInt(D.n_snps)}</b> SNPs for comparison</span><span><b>21</b> pools (20 for adult abundance)</span><span><b>10</b> runs</span>`;
+
+  function share() {
+    const svg = $("share");
+    svg.innerHTML = "";
+    const W = Math.max(420, svg.parentNode.clientWidth || 640), lw = 110, bh = 15, gap = 12, top = 6;
+    const kinds = [["21 pools, nonhp", "--bar"], ["21 pools, hp", "--bar-2"], ["21 pools, SNP", "--bar-3"]];
+    const gh = kinds.length * bh + gap, H = top + covs.length * gh + 24;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
+    const xmax = 0.08, x = v => lw + (W - lw - 130) * v / xmax;
+    for (let v = 0; v <= xmax + 1e-9; v += 0.02) {
+      el("line", { x1: x(v), x2: x(v), y1: top - 2, y2: H - 22, class: "grid" }, svg);
+      el("text", { x: x(v), y: H - 8, "text-anchor": "middle" }, svg, v.toFixed(2) + "%");
+    }
+    covs.forEach((c, i) => {
+      const y0 = top + i * gh;
+      el("text", { x: lw - 8, y: y0 + kinds.length * bh / 2 + 4, "text-anchor": "end", class: "lab" }, svg, c);
+      kinds.forEach(([k, col], j) => {
+        const r = D.dist.find(d => d.timing === timing[c] && d.what === k), y = y0 + j * bh;
+        const w = Math.max(1, x(r.pct_ge20) - lw);
+        el("rect", { x: lw, y: y, width: w, height: bh - 3, rx: 1, fill: css(col) }, svg);
+        el("text", { x: lw + w + 5, y: y + bh - 5 }, svg, `${r.pct_ge20.toFixed(3)}% (${fmtInt(r.n_ge20)})`);
+      });
+    });
+  }
+
+  const kindName = w => { const [p, s] = w.split(", "); return [s === "SNP" ? "SNPs" : SETS[s] + " indels", p]; };
+  $("dist").innerHTML =
+    `<tr><th class="l">Variants</th><th class="l">Run</th><th>n</th><th>50%</th><th>99%</th><th>99.9%</th><th>Max</th><th>≥ 20 dB</th><th>≥ 30 dB</th><th>Ceiling</th></tr>` +
+    covs.map(c => `<tr class="grp"><td colspan="10">${c}</td></tr>` +
+      D.dist.filter(r => r.timing === timing[c]).map(r => { const [v, p] = kindName(r.what);
+        return `<tr><td class="l lbl">${v}</td><td class="l lbl">${p}</td><td>${fmtInt(r.n)}</td><td>${fx(r.q50, 1)}</td><td>${fx(r.q99, 1)}</td><td>${fx(r.q999, 1)}</td><td>${fx(r.max, 1)}</td><td>${fmtInt(r.n_ge20)}</td><td>${r.n_ge30}</td><td>${r.n_ceiling}</td></tr>`; }).join("")).join("");
+
+  const bySet = rows => ["nonhp", "hp"].flatMap(s => covs.map(c => rows.find(r => r.set === s && r.covariate === c)));
+  $("agree").innerHTML =
+    `<tr><th class="l">Set</th><th class="l">Covariate</th><th>Shared indels</th><th>Spearman</th><th>Top 1,000 in both</th><th>≥ 20 dB, both</th><th>21 pools only</th><th>17 pools only</th></tr>` +
+    bySet(D.agree).map(r => `<tr><td class="l lbl">${SETS[r.set]}</td><td class="l">${r.covariate}</td><td>${fmtInt(r.shared)}</td><td>${r.spearman.toFixed(2)}</td><td>${r.top1000_both}</td><td>${r.ge20_both}</td><td>${r.ge20_21_only}</td><td>${r.ge20_17_only}</td></tr>`).join("");
+  $("runs").innerHTML =
+    `<tr><th class="l">Set</th><th class="l">Covariate</th><th>P(δ)</th><th>≥ 20 dB per run</th></tr>` +
+    bySet(D.runs).map(r => `<tr><td class="l lbl">${SETS[r.set]}</td><td class="l">${r.covariate}</td><td>${r.p_delta_mean.toFixed(4)}</td><td>${r.ge20_min}–${r.ge20_max}</td></tr>`).join("");
+  $("bylen").innerHTML =
+    `<tr><th class="l">Covariate</th><th class="l">Length</th><th>Indels</th><th>99%</th><th>Max</th><th>≥ 20 dB</th></tr>` +
+    ["nonhp", "hp"].map(s => `<tr class="grp"><td colspan="6">${SETS[s]}</td></tr>` + covs.map(c =>
+      D.by_len.filter(r => r.set === s && r.covariate === c).map(r => `<tr><td class="l">${c}</td><td class="l">${esc(r.len_class)}</td><td>${fmtInt(r.n)}</td><td>${fx(r.q99, 1)}</td><td>${fx(r.max, 1)}</td><td>${r.n_ge20}</td></tr>`).join("")).join("")).join("");
+  const as = s => D.raw_assoc.find(r => r.set === s);
+  const asRow = (l, g) => `<tr><td class="l lbl">${l}</td><td>${g(as("nonhp"))}</td><td>${g(as("hp"))}</td></tr>`;
+  $("assoc").innerHTML =
+    `<tr><th class="l"></th><th>Non-homopolymer</th><th>Homopolymer</th></tr>` +
+    asRow("Anchors", r => r.n) + asRow("|r| with the covariate, mapped", r => r.map.toFixed(2)) +
+    asRow("|r| with the covariate, raw", r => r.raw.toFixed(2)) + asRow("Same sign", r => (100 * r.same_sign).toFixed(0) + "%") +
+    asRow("r between raw and mapped frequency", r => r.r_raw_map.toFixed(2)) + asRow("Raw minus mapped frequency", r => fx(r.gap, 2)) +
+    asRow("Reads matching neither allele", r => (100 * r.other).toFixed(0) + "%");
+
+  function scatter() {
+    const svg = $("scatter");
+    svg.innerHTML = "";
+    const S = Math.min(430, Math.max(280, svg.parentNode.clientWidth || 360)), m = 38;
+    svg.setAttribute("viewBox", `0 0 ${S} ${S}`); svg.setAttribute("width", S); svg.setAttribute("height", S);
+    const p = v => m + (S - m - 10) * (v + 1) / 2, q = v => S - m - (S - m - 10) * (v + 1) / 2;
+    [-1, -0.5, 0, 0.5, 1].forEach(v => {
+      el("line", { x1: p(v), x2: p(v), y1: q(-1), y2: q(1), class: "grid" }, svg);
+      el("line", { x1: p(-1), x2: p(1), y1: q(v), y2: q(v), class: "grid" }, svg);
+      el("text", { x: p(v), y: S - m + 14, "text-anchor": "middle" }, svg, v);
+      el("text", { x: m - 6, y: q(v) + 4, "text-anchor": "end" }, svg, v);
+    });
+    el("line", { x1: p(-1), y1: q(-1), x2: p(1), y2: q(1), stroke: css("--rule-strong"), "stroke-dasharray": "4 3" }, svg);
+    el("text", { x: p(0), y: S - 6, "text-anchor": "middle", class: "lab" }, svg, "r, mapped");
+    el("text", { x: 10, y: q(0), "text-anchor": "middle", class: "lab", transform: `rotate(-90 10 ${q(0)})` }, svg, "r, raw reads");
+    D.raw.forEach(r => {
+      const d = el("circle", { cx: p(r.r_map_cov), cy: q(r.r_raw_cov), r: 4, fill: css(r.set === "hp" ? "--bar-2" : "--bar"), "fill-opacity": 0.85, stroke: css("--bg"), "stroke-width": 1 }, svg);
+      hover(d, `${esc(r.id)} (${esc(r.side)} anchor)<br>${esc(r.covariate)}<br>r mapped ${fx(r.r_map_cov, 2)} · raw ${fx(r.r_raw_cov, 2)}<br>raw vs. mapped frequency: r ${fx(r.r_raw_map, 2)}<br>other: ${(100 * r.other).toFixed(0)}% of ${fmtInt(r.reads)} reads`);
+    });
+  }
+
+  function strip() {
+    const svg = $("strip");
+    svg.innerHTML = "";
+    const rows = ["nonhp", "hp"].flatMap(s => covs.map(c => [s, c]));
+    const W = Math.max(640, svg.parentNode.clientWidth || 960), lw = 190, rh = 26, top = 6, H = top + rows.length * rh + 30;
+    const last = D.contigs[D.contigs.length - 1], glen = last.offset + last.len;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
+    const x = v => lw + (W - lw - 10) * Math.min(v, glen) / glen;
+    D.contigs.forEach((c, i) => {
+      if (i % 2 === 0) el("rect", { x: x(c.offset), y: top, width: x(c.offset + c.len) - x(c.offset), height: rows.length * rh, fill: css("--band") }, svg);
+    });
+    [10, 20, 30, 40, 45].forEach(n => {
+      const c = D.contigs.find(d => d.contig === "CONTIG" + n);
+      if (c) el("text", { x: x(c.offset + c.len / 2), y: H - 10, "text-anchor": "middle" }, svg, n);
+    });
+    el("text", { x: lw - 14, y: H - 10, "text-anchor": "end" }, svg, "contig");
+    rows.forEach(([s, c], i) => {
+      const y = top + i * rh + rh / 2;
+      el("text", { x: lw - 8, y: y + 4, "text-anchor": "end", class: "lab" }, svg, `${s === "hp" ? "homopol." : "non-homopol."} · ${c}`);
+      el("line", { x1: lw, x2: W - 10, y1: y, y2: y, class: "grid" }, svg);
+    });
+    D.top_indels.slice().sort((a, b) => a.bf - b.bf).forEach(s => {
+      const i = rows.findIndex(r => r[0] === s.set && r[1] === s.covariate), y = top + i * rh + rh / 2;
+      const d = el("circle", { cx: x(s.x), cy: y, r: 4.5, fill: seq((s.bf - 15) / 45), stroke: css(s.copies > 0 ? "--warn" : "--bg"), "stroke-width": s.copies > 0 ? 2 : 1.5 }, svg);
+      hover(d, `${esc(s.covariate)}<br>${esc(s.contig)}:${fmtInt(s.pos)} (${s.len > 0 ? "+" : "−"}${Math.abs(s.len)} bp)<br>BF ${s.bf.toFixed(1)} dB · z ${s.z.toFixed(2)}<br>frequency ${s.freq} · rel. depth ${s.rel_depth}${s.copies > 0 ? `<br>${s.copies} other ${s.copies === 1 ? "copy" : "copies"} in the assembly` : ""}`);
+    });
+  }
+
+  const selSet = $("set-top"), selCov = $("cov-top");
+  try {
+    const s = localStorage.getItem("bpi21-set"), c = localStorage.getItem("bpi21-cov");
+    if (SETS[s]) selSet.value = s;
+    if (covs.includes(c)) selCov.value = c;
+  } catch (e) {}
+  const rawVal = (v, hap) => hap != null ? fx(hap, 2) + "*" : fx(v, 2);
+  function topTable() {
+    const rows = D.top_regions.filter(r => r.set === selSet.value && r.covariate === selCov.value);
+    const tr = r => r.why_not ? '<tr class="rep">' : "<tr>";
+    $("top").innerHTML =
+      `<tr><th>Rank</th><th class="l">Region</th><th>Indels</th><th>Max BF</th><th>Med. BF</th><th>Length</th><th>Dir.</th><th>Freq.</th><th>Mapped r</th><th>Raw r (L / R)</th><th>17 pools</th><th>SNP</th></tr>` +
+      rows.map(r => `${tr(r)}<td>${r.rank}</td><td class="l">${esc(r.contig)}:${fmtInt(r.from)}${r.to > r.from ? "–" + fmtInt(r.to) : ""}${r.why_not ? `<div class="why">Don't interpret: ${esc(r.why_not)}</div>` : ""}</td><td>${r.indels}</td><td>${fx(r.max_bf, 1)}</td><td>${fx(r.med_bf, 1)}</td><td>${r.top_len > 0 ? "+" : "−"}${Math.abs(r.top_len)}</td><td>${r.dir === "+" ? "+" : "−"}</td><td>${r.top_freq.toFixed(2)}</td><td>${fx(r.r_map, 2)}</td><td>${rawVal(r.raw_l, r.hap_l)} / ${rawVal(r.raw_r, r.hap_r)}</td><td>${fx(r.bf_17, 1)}</td><td>${fx(r.snp_1kb, 1)}</td></tr>`).join("");
+    let gh = `<tr><th>Rank</th><th class="l">T. gracilentus gene</th><th>Distance (bp)</th><th class="l">FlyBase gene</th><th class="l">Full name</th><th class="l">FBgn</th><th>Identity (%)</th><th>E-value</th><th class="l">RBH</th></tr>`;
+    rows.forEach(r => D.top_genes.filter(g => g.set === r.set && g.covariate === r.covariate && g.rank === r.rank).forEach(g => {
+      if (g.tg_gene == null) {
+        gh += `${tr(r)}<td>${r.rank}</td><td class="l lbl" colspan="8">no gene within 10 kb</td></tr>`;
+      } else if (g.fly == null) {
+        gh += `${tr(r)}<td>${r.rank}</td><td class="l">${esc(g.tg_gene)}</td><td>${fmtInt(g.dist)}</td><td class="l lbl" colspan="6">no D. melanogaster hit at e ≤ 1e-10</td></tr>`;
+      } else {
+        const fb = g.fbgn ? `<a href="https://flybase.org/reports/${encodeURIComponent(g.fbgn)}" target="_blank" rel="noopener">${esc(g.fbgn)}</a>` : "";
+        gh += `${tr(r)}<td>${r.rank}</td><td class="l">${esc(g.tg_gene)}</td><td>${fmtInt(g.dist)}</td><td class="l"><i>${esc(g.fly)}</i></td><td class="l lbl fn">${esc(g.fb_fullname || "")}</td><td class="l">${fb}</td><td>${g.pident.toFixed(1)}</td><td>${g.evalue === 0 ? "0" : g.evalue.toExponential(1)}</td><td class="l lbl">${g.rbh ? "yes" : "no"}</td></tr>`;
+      }
+    }));
+    $("top-genes").innerHTML = gh;
+  }
+  [selSet, selCov].forEach(s => s.addEventListener("change", () => {
+    try { localStorage.setItem("bpi21-set", selSet.value); localStorage.setItem("bpi21-cov", selCov.value); } catch (e) {}
+    topTable();
+  }));
+
+  const render = () => { share(); scatter(); strip(); };
+  topTable(); render();
+  const ro = new ResizeObserver(render);
+  ro.observe(document.querySelector("main"));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+  const mo = new MutationObserver(render);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+}
+</script>
+</body>
+</html>
