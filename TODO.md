@@ -30,11 +30,15 @@
       best A. gambiae match is AGAP002835 (46%). But the closest T.
       gracilentus relatives of both are other copies in the cluster
       (g_7008, g_7009, g_7017; 38-43%), not these (28-33%), so function
-      can't be read across (`_data/c39-cg3823-blast.txt`). No study found
+      can't be read across (`_data/c39-cg3823-blast.txt`; notes in
+      `_R/c39-cg3823-notes.md`). No study found
       links insect CRAL-TRIO proteins to reproduction; fly CG3823 mutants
-      are viable and fertile, and it's low in testis (FlyBase). Cheap
-      next step: expression of each copy in the adult vs. larval RNA-seq
-      (no replicates; sex and tissue not separable).
+      are viable and fertile, and it's low in testis (FlyBase). Expression
+      (done 2026-12-30, `_data/c39-expression.txt`; one library per stage,
+      adults all males): g_7012 is nearly silent in adult males and
+      ~100-fold higher in juveniles, g_7011 ~5-fold higher in juveniles,
+      g_7010 low in both. Leans away from an adult-male role; females and
+      eggs not sampled.
 - [x] **1. Report page for the 21-pool indels (done 2026-12-30).**
       `_plots/baypass-n21-indel-report.html`
       (`_R/baypass-n21-indel-report-data.R`; private claude.ai artifact

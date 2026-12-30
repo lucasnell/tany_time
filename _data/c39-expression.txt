@@ -1,0 +1,29 @@
+Expression of the CG3823-related CRAL-TRIO genes, adult vs. juvenile RNA-seq
+(`_R/c39-expression.R`, 2026-12-30). One library per stage: not a test. Rules in the header.
+
+R1 reads: adult 170,338,759, juvenile 207,700,363; juvenile rates scaled by 0.62 (980 controls).
+rate: reads per kb of unique positions per million; pct: percentile among controls.
+CONTIG39 ~3.62 Mb region: g_7010, g_7011, g_7012.
+
+             gene positions adult juvenile rate_a rate_j pct_a pct_j log2_aj           bias region
+ CONTIG39+_g_7172       789   132       28   0.98   0.11    37    10     3.1          adult
+ CONTIG39+_g_7173       801    65     1356   0.48   5.05    28    53    -3.4       juvenile
+ CONTIG39+_g_7174       879    19      117   0.13   0.40    16    18    -1.6 no strong bias
+ CONTIG39+_g_7177       876    80      180   0.54   0.61    29    21    -0.2 no strong bias
+ CONTIG39+_g_7178       798   195      701   1.43   2.62    42    38    -0.9 no strong bias
+ CONTIG39-_g_7008       951  2013     2433  12.43   7.63    73    61     0.7 no strong bias
+ CONTIG39-_g_7009       795  2622     5510  19.36  20.67    79    79    -0.1 no strong bias
+ CONTIG39-_g_7010       783    92      229   0.69   0.87    32    24    -0.3 no strong bias     <-
+ CONTIG39-_g_7011       873   471     4470   3.17  15.27    52    75    -2.3       juvenile     <-
+ CONTIG39-_g_7012       819     9     1982   0.06   7.22    12    60    -6.6       juvenile     <-
+ CONTIG39-_g_7014       789  1647      198  12.25   0.75    73    23     4.0          adult
+ CONTIG39-_g_7015       801   506       86   3.71   0.32    55    17     3.5          adult
+ CONTIG39-_g_7016       783  1054       11   7.90   0.04    66     6     7.3          adult
+ CONTIG39-_g_7017       765     3      134   0.02   0.52     6    20    -4.0       juvenile
+ CONTIG39-_g_7018       846   408     1046   2.83   3.69    52    46    -0.4 no strong bias
+ CONTIG39-_g_7019       861   277       62   1.89   0.21    45    13     3.1          adult
+ CONTIG39-_g_7020       843  1060     3047   7.38  10.78    65    68    -0.5 no strong bias
+ CONTIG39-_g_7171       879  3875     6639  25.88  22.53    82    81     0.2 no strong bias
+ CONTIG42-_g_8841       855    97      204   0.67   0.71    31    23    -0.1 no strong bias
+
+Controls: adult-biased 17%, juvenile-biased 28%, no strong bias 53%, not expressed 2%.
