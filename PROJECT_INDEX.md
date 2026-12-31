@@ -173,6 +173,7 @@ are written by `_R/make-job-lists.R`.
 | `locus-settings.R` | Settings of the single-locus checks (`dhc1-haplotype.R`, `dhc1-unmasked.R`, `dhc1-insertion.R` and their extraction scripts): `locus_name` `dhc1` (default) or `c39_362`; outputs `_data/<locus>-*` |
 | `c39-cg3823-notes.md` | Notes on whether the CONTIG39 ~3.62 Mb genes (CG3823 relatives) could affect reproduction: evidence, hypotheses, references |
 | `c39-expression.R`, `.sh` | Expression of the 19 CG3823-related genes in the adult (male) and juvenile RNA-seq, vs. 1,000 random genes; counts in `tany_dir("c39-expression")` → `_data/c39-expression.{txt,csv}` |
+| `chironomid-expr.R`, `-download.sh`, `-count.sh` | Counterparts of g_7010-7012 in Polypedilum vanderplanki and Chironomus dilutus RNA-seq by sex and stage; reads (ENA) and counts in `tany_dir("chironomid-expr")` → `_data/chironomid-expr.{txt,csv}` |
 | `chironomid-sra-search.R` | All chironomid RNA libraries in NCBI's SRA → `_data/chironomid-sra.csv` |
 | `c39-genes-n21.R` | Adult-abundance signal per gene at CONTIG39 ~3.62 Mb, 21 pools → `_data/c39-genes-n21.txt` |
 | `c39-agam-orthologs.sh` | Best A. gambiae matches of the CONTIG39 ~3.62 Mb cluster (UniProt proteome in `_data/uniprot/`, git-ignored), reverse matches, and OrthoFinder groups → `_data/c39-agam-orthologs.txt` |

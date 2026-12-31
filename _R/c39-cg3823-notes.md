@@ -183,7 +183,8 @@ TPM: transcripts per million.
 
 NCBI SRA search of 2026-12-30 (`_R/chironomid-sra-search.R` ->
 `_data/chironomid-sra.csv`). Counterparts are from OrthoFinder
-(`_data/c39-agam-orthologs.txt`). Not analysed yet.
+(`_data/c39-agam-orthologs.txt`). *Polypedilum* and *C. dilutus* are analysed
+below; the others aren't.
 
 | Study | Species | Useful libraries | Counterparts |
 |---|---|---|---|
@@ -195,6 +196,40 @@ NCBI SRA search of 2026-12-30 (`_R/chironomid-sra-search.R` ->
 
 No ovary or testis libraries were found. *Polypedilum* and *C. dilutus* matter
 most, because only they cover g_7011 and g_7012, where the signal is.
+
+### Results: *Polypedilum* and *C. dilutus*
+
+`_R/chironomid-expr.R` -> `_data/chironomid-expr.txt`. Whole bodies, one library
+per stage or sex, so not a test. Scaled reads (percentile among ~1,000 control
+genes):
+
+| Counterpart of g_7011 and g_7012 | Eggs | Larvae | Pupae | Male | Female |
+|---|---|---|---|---|---|
+| *Polypedilum* Pvan011991 | 16 (37) | 100 (58) | 8 (30) | 256 (80) | 13 (42) |
+| *C. dilutus* copy 1 (Cten018468) | - | 127 (66) | 290 (80) | 568 (90) | 265 (77) |
+| *C. dilutus* copy 2 (Cten018469) | - | 108 (64) | 9 (32) | 58 (57) | 26 (46) |
+
+Larvae: 4th instar for *C. dilutus*.
+
+- All three are higher in males than females: ~20-fold in *Polypedilum*, but
+  ~2-fold in *C. dilutus*, below the preset 4-fold cutoff. In *Polypedilum*, 21%
+  of control genes pass the same male-over-female cutoff.
+- Low in *Polypedilum* females and eggs, so no sign of loading into eggs. Those
+  eggs already express hemoglobin at larval levels, so they include late embryos
+  and say little about what mothers deposit.
+- *T. gracilentus* differs: g_7011 and g_7012 are higher in juveniles than in
+  adult males; two of these three counterparts are higher in males than larvae
+  (2.6- and 4.5-fold).
+- Label checks passed except one: sperm-tail genes (tektins) weren't higher in
+  the *Polypedilum* male (0.6-fold). Yolk protein was 137-fold higher in the
+  female, so the sexes aren't swapped, but that male may have had little active
+  testis.
+- **Conclusion: this doesn't tell us what g_7011 and g_7012 do.** The
+  stage pattern differs between *T. gracilentus* and these midges, and between
+  the two *C. dilutus* copies, so expression in relatives can't be carried over.
+  With one library each, real differences between species can't be told from
+  differences in the samples. No female *T. gracilentus* were sequenced, so the
+  male-over-female pattern can't be checked in the species of interest.
 
 ## Wording for the talk
 

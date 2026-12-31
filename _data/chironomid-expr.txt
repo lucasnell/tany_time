@@ -1,0 +1,81 @@
+Counterparts of the CONTIG39 ~3.62 Mb genes in two other chironomids (`_R/chironomid-expr.R`, 2026-12-30)
+One whole-body library per stage or sex: not a test. Rules in the script header.
+
+==== Polypedilum vanderplanki
+
+Million reads: egg 15.4, larva 15, pupa 10.8, male 13.2, female 12.1
+Reads assigned to controls (thousands): egg 634, larva 673, pupa 416, male 393, female 616
+Scale factors: egg 1.19, larva 0.93, pupa 0.74, male 0.71, female 1.63
+Controls used for scaling: 369
+
+Reads:
+       gene         set positions egg larva pupa male female
+ Pvan011991 g_7011/7012       697  19    93    6  183     21
+ Pvan013115      g_7010       831 453   508  552  489    606
+
+Scaled reads:
+       gene         set positions   egg larva  pupa  male female
+ Pvan011991 g_7011/7012       697  16.0  99.7   8.1 256.2   12.9
+ Pvan013115      g_7010       831 381.8 544.7 744.8 684.5  372.2
+
+Percentile among controls (reads per position):
+       gene         set positions egg larva pupa male female
+ Pvan011991 g_7011/7012       697  37    58   30   80     42
+ Pvan013115      g_7010       831  86    87   93   91     82
+
+>= 4-fold higher in the first (>= 50 reads); % of controls that pass:
+  first second Pvan011991 Pvan013115 controls
+ female   male          -          -       9%
+   male female        yes          -      21%
+   male  larva          -          -       7%
+  larva   male          -          -      12%
+ female  larva          -          -      10%
+  larva female        yes          -      25%
+    egg female          -          -      13%
+ female    egg          -          -       6%
+
+Label checks (summed scaled reads):
+       marker genes      expected  fold    ok    egg  larva pupa male female
+ vitellogenin     1 female > male 137.2  TRUE     99     86 6884 1201 164869
+       tektin     3 male > female   0.6 FALSE    405    131  162  169    296
+   hemoglobin    42  larva > male  82.6  TRUE 253546 291075 3731 3523    536
+
+==== Chironomus dilutus (C. tentans genes)
+
+Million reads: larva1 18, larva2 18.6, larva3 18.8, larva4 18.8, pupa 22.1, male 19.7, female 19.4
+Reads assigned to controls (thousands): larva1 478, larva2 518, larva3 509, larva4 460, pupa 515, male 542, female 596
+Scale factors: larva1 0.78, larva2 0.69, larva3 0.67, larva4 0.8, pupa 1.23, male 1.43, female 1.74
+Controls used for scaling: 306
+
+Reads:
+       gene         set positions larva1 larva2 larva3 larva4 pupa male female
+ Cten018468 g_7011/7012       836    113     72     82    102  356  809    463
+ Cten018469 g_7011/7012       815     80     85     98     87   11   82     45
+ Cten013898      g_7010       825    440    417    401    509  515  800    644
+
+Scaled reads:
+       gene         set positions larva1 larva2 larva3 larva4  pupa  male female
+ Cten018468 g_7011/7012       836  144.2  103.7  122.2  127.0 290.1 567.5  265.4
+ Cten018469 g_7011/7012       815  102.1  122.4  146.1  108.4   9.0  57.5   25.8
+ Cten013898      g_7010       825  561.5  600.4  597.6  634.0 419.7 561.1  369.1
+
+Percentile among controls (reads per position):
+       gene         set positions larva1 larva2 larva3 larva4 pupa male female
+ Cten018468 g_7011/7012       836     68     62     65     66   80   90     77
+ Cten018469 g_7011/7012       815     63     65     68     64   32   57     46
+ Cten013898      g_7010       825     87     88     88     89   87   90     84
+
+>= 4-fold higher in the first (>= 50 reads); % of controls that pass:
+  first second Cten018468 Cten018469 Cten013898 controls
+ female   male          -          -          -      10%
+   male female          -          -          -       3%
+   male larva4        yes          -          -       8%
+ larva4   male          -          -          -      12%
+ female larva4          -          -          -      13%
+ larva4 female          -        yes          -      13%
+
+Label checks (summed scaled reads):
+       marker genes      expected  fold   ok larva1 larva2 larva3 larva4    pupa male female
+ vitellogenin     2 female > male 714.2 TRUE      0      0      3      2 1489084  607 434533
+       tektin     5 male > female   5.9 TRUE     26     30     30     24      86  205     34
+   hemoglobin    50 larva4 > male 303.9 TRUE 681895 910778 905712 538629    4397 1771    993
