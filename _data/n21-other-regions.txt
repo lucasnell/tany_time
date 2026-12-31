@@ -1,0 +1,59 @@
+All checks together, 21-pool top-10 SNPs that passed the repeat screen, plus Dhc1
+(`_R/n21-other-regions.R`). raw: raw-read verdict; link: linkage call; snps20, indels20:
+others >= 20 dB within 5 kb; detail: offset in bp (BF, |r| with the top SNP; SNPs: first 4).
+
+ timing rank                id linked linked_bf20        link   bf    raw snps20 indels20
+  adult    1  CONTIG39:3623088     27          13   haplotype 58.5  holds     13        2
+  adult    2  CONTIG39:2621670      1           0        pair 50.9  holds      0        1
+  adult    3  CONTIG41:4594922      8           0   haplotype 50.9  fails      0        0
+  adult    4  CONTIG44:4204463      0           0 single site 50.7  holds      0        0
+  adult    5 CONTIG44:10849538      6           1   haplotype 42.4  holds      2        0
+  adult    6   CONTIG36:186849      4           0   haplotype 42.3 partly      0        0
+  adult    7   CONTIG31:198421      6           1   haplotype 40.7 partly      1        0
+  adult    8     CONTIG8:86310      6           0   haplotype 36.2  fails      0        0
+  adult    9  CONTIG43:1725172      0           0 single site 35.7  holds      0        0
+  adult   10  CONTIG33:1770736      2           0        pair 34.8  holds      0        0
+ larval    2  CONTIG39:3418261      0           0 single site 60.0  holds      0        0
+ larval    4  CONTIG44:8095639      0           0 single site 60.0  fails      0        0
+ larval    7 CONTIG45:10372897     12           0   haplotype 60.0 partly      0        1
+ larval    8  CONTIG37:3153966      2           1        pair 60.0 partly      2        0
+ larval    9  CONTIG45:8316876      4           2   haplotype 60.0  fails      2        1
+ larval   10  CONTIG44:7363697      6           1   haplotype 60.0 partly      2        0
+ larval Dhc1  CONTIG39:4267464      5           0   haplotype 60.0  holds      1        0
+
+CONTIG39:3623088: S-1543(28 dB, r 0.75); S-1310(30 dB, r 0.93); S-1268(34 dB, r 0.94); S-1226(50 dB, r 0.94); I-1121(23 dB, r 0.84); I-1070(25 dB, r 0.84)
+CONTIG39:2621670: I+57(38 dB, r 0.86)
+CONTIG44:10849538: S+3(42 dB, r 0.98); S+676(22 dB, r 0.68)
+CONTIG31:198421: S-23(22 dB, r 0.97)
+CONTIG45:10372897: I-98(27 dB, r 0.95)
+CONTIG37:3153966: S-30(20 dB, r 0.54); S+19(49 dB, r 0.95)
+CONTIG45:8316876: S-3(32 dB, r 0.99); S-2(26 dB, r 0.99); I+7(28 dB, r 0.99)
+CONTIG44:7363697: S+34(25 dB, r 0.97); S+63(21 dB, r 0.67)
+CONTIG39:4267464: S+336(24 dB, r 0.45)
+
+Leave one pool out: r of frequency with the covariate, and the weakest r after
+dropping one pool (which pool; percentile of its abundance).
+
+ timing rank                id     r weakest_r        pool abund_pctl
+  adult    1  CONTIG39:3623088  0.84      0.72 SN-2-00_S29        100
+  adult    2  CONTIG39:2621670  0.74      0.66 SN-2-00_S29        100
+  adult    3  CONTIG41:4594922 -0.80     -0.74 SN-2-92_S35         95
+  adult    4  CONTIG44:4204463  0.83      0.79 SN-1-13_S56          5
+  adult    5 CONTIG44:10849538 -0.61     -0.55 SN-1-13_S56          5
+  adult    6   CONTIG36:186849  0.76      0.66 SN-2-92_S35         95
+  adult    7   CONTIG31:198421 -0.76     -0.71 SN-1-13_S56          5
+  adult    8     CONTIG8:86310 -0.69     -0.60 SN-2-92_S35         95
+  adult    9  CONTIG43:1725172 -0.56     -0.47 SN-2-00_S29        100
+  adult   10  CONTIG33:1770736  0.81      0.72 SN-2-00_S29        100
+ larval    2  CONTIG39:3418261  0.85      0.82 SN-1-14_S27        100
+ larval    4  CONTIG44:8095639  0.85      0.78 SN-2-97_S37          5
+ larval    7 CONTIG45:10372897 -0.66     -0.53 SN-2-97_S37          5
+ larval    8  CONTIG37:3153966  0.78      0.71 SN-2-97_S37          5
+ larval    9  CONTIG45:8316876  0.68      0.57 SN-2-97_S37          5
+ larval   10  CONTIG44:7363697  0.59      0.47 SN-2-97_S37          5
+ larval Dhc1  CONTIG39:4267464 -0.65     -0.57 SN-2-97_S37          5
+
+Codon changes in g_3345 (Patched-related), 3'-end exon:
+  10849538: codon 1058 of 1130, GTG > ATG, V > M
+  10849541: codon 1057 of 1130, TCG > ACG, S > T
+  10850214: codon 832 of 1130, TCA > TCC, S > S

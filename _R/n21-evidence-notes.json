@@ -1,0 +1,158 @@
+{
+"CONTIG39:3623088": {
+ "fn": "Lipid carriers of the CRAL-TRIO (Sec14-like) family; what they carry is unknown.",
+ "for": ["The rarer haplotype is more common after abundant parent generations.", "One linked SNP changes an amino acid in g_7012 (I/V at 240)."],
+ "against": ["The 13-bp insertion in the region (24.6 dB), annotated as a frameshift near the end of g_7012, doesn't track abundance itself in raw reads (r 0.00), so it isn't the likely cause.", "In the one RNA-seq library per stage, g_7012 is nearly silent in adult males and g_7011 is ~5-fold higher in juveniles, although the association is with the parents' generation."],
+ "hyp": [["Food or starvation", "The genes could move or store lipids during larval growth, and so affect the reserves that adults emerge with. Expression mainly in juveniles fits this; the timing (parents' generation) fits only if the effect carries over to the adults."], ["Reproduction", "Lipid carriers could help supply eggs or seminal fluid. The evidence is weak: the mosquito relative AGAP002835 is expressed in male accessory glands, but its direct counterpart is g_7008, outside this region."], ["Regulation", "The top SNPs are between genes, and the rarer haplotype carries a diverged stretch where a g_7011 promoter could be, so a change in expression is as plausible as a change in protein."]]
+},
+"CONTIG43:2441175": {
+ "fn": "Unknown. The fly match is weak (36% identical over part of the protein).",
+ "hyp": [["None specific", "The gene's function is unknown in fly and mosquito. Fly CG9411 is expressed in embryos and early larvae and some mutants die before adulthood, so a role in larval survival is possible.", [["FlyBase", "https://flybase.org/reports/FBgn0030569"]]]]
+},
+"CONTIG39:2621670": {
+ "fn": "Ankyrin-repeat protein of unknown function; a clear mosquito counterpart, but no fly match.",
+ "hyp": [["None specific", "The gene is 4.4 kb away and its function is unknown. If the variants matter, they would act on regulation."]]
+},
+"CONTIG33:1307178": {
+ "fn": "C2-domain protein related to vertebrate C2CD3, which helps build centrioles and cilia.",
+ "against": ["Both SNPs are synonymous."],
+ "hyp": [["Other: sensing", "In insects, cilia are found in sensory neurons and sperm. A change could affect how larvae sense food, vibration, or crowding."], ["Reproduction", "The fly relative CG32425 peaks in adult males, which fits a role in sperm. That would fit the parents' generation better than the larval timing seen here.", [["FlyBase", "https://flybase.org/reports/FBgn0052425"]]]]
+},
+"CONTIG43:5876447": {
+ "fn": "No fly or mosquito match.",
+ "hyp": [["None", "The nearest gene (1.4 kb) has no known relatives."]]
+},
+"CONTIG37:5048301": {
+ "fn": "Netrin receptor that guides axons.",
+ "hyp": [["Other: nervous system", "Differences in larval wiring could change feeding, movement, or tube building under crowding. There is no direct evidence for this."]]
+},
+"CONTIG45:2524230": {
+ "fn": "Skeletor-related membrane protein of unknown function.",
+ "hyp": [["None specific", "The gene is well conserved (72% identical), but its function isn't known. Fly mutants are viable and fertile.", [["FlyBase", "https://flybase.org/reports/FBgn0085384"]]]]
+},
+"CONTIG39:208414": {
+ "fn": "Involved in long-term memory, response to ethanol, and control of blood-cell (hemocyte) numbers.",
+ "hyp": [["Other: immunity", "Blood cells defend against parasites and microbes, whose spread could rise with larval density. The project's test of parasite reads against the next change in abundance found nothing."], ["Other: behaviour", "A role in learning could matter for larval foraging under crowding."]]
+},
+"CONTIG44:10849538": {
+ "fn": "Membrane protein related to the Hedgehog receptor Patched; needed for nervous-system development.",
+ "against": ["Both amino-acid changes swap fairly similar residues."],
+ "hyp": [["Other: development and survival", "Fly mutants mostly die as embryos, larvae rarely pupate, and surviving males live longer as adults. A mild change could alter survival or adult lifespan, and so the time available for mating in the parents' generation.", [["Bolatto et al. 2022", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9446084"], ["preprint, 2024", "https://www.biorxiv.org/content/10.1101/2024.05.07.592982.full.pdf"]]]]
+},
+"CONTIG38:370721": {
+ "fn": "Cell-surface protein of the Sidestep family, which guides axons.",
+ "hyp": [["Other: nervous system", "Sidestep proteins pair with Beaten path (Beat) proteins to connect nerve cells; a Beat gene is near another larval region here (CONTIG45:5,271,725). Two genes from large families can easily turn up by chance."]]
+},
+"CONTIG27:202134": {
+ "fn": "No fly or mosquito match.",
+ "hyp": [["None", "The gene has no known relatives."]]
+},
+"CONTIG39:3418261": {
+ "fn": "Voltage-gated potassium channel in nerve and muscle.",
+ "hyp": [["Reproduction", "Fly eag mutants have altered courtship learning. That would act in adults, whereas the association is with larval abundance.", [["Griffith et al. 1994", "https://pmc.ncbi.nlm.nih.gov/articles/PMC44954"]]], ["Other: larval activity", "The channel controls nerve firing, and fly expression peaks in late larvae and early pupae, so it could affect larval movement or feeding. The SNP is 7.4 kb from the gene, so it would have to act on regulation.", [["FlyBase", "https://flybase.org/reports/FBgn0000535"]]]]
+},
+"CONTIG25:401377": {"fn": "No fly or mosquito match.", "hyp": [["None", "The nearest gene (92 bp) has no known relatives."]]},
+"CONTIG39:1502968": {
+ "fn": "Cuts microtubules; shapes sensory-neuron branches.",
+ "for": ["Two other variants ≥ 20 dB lie within 5 kb (not linked to the top SNP)."],
+ "hyp": [["Other: sensing and stress", "Fly mutants have altered pain and stress responses, which could matter for larvae in crowded or poor conditions.", [["FlyBase", "https://flybase.org/reports/FBgn0037375"]]]]
+},
+"CONTIG44:11364263": {
+ "fn": "cGMP-dependent protein kinase (DG1), highly expressed in the Malpighian tubules.",
+ "hyp": [["Food or starvation", "It regulates fluid transport in the insect kidney, which could matter for larvae coping with changes in lake water or diet. The fly's known feeding-behaviour kinase is a different gene (foraging).", [["DG1 study", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3651634"]]], ["Reproduction", "One fly mutant has abnormal mating behaviour.", [["FlyBase", "https://flybase.org/reports/FBgn0000442"]]]]
+},
+"CONTIG42:3645389": {
+ "fn": "Zinc-finger transcription factor (Oaz) involved in development.",
+ "hyp": [["Other: breathing", "In flies it shapes the spiracles. Tanytarsus larvae have a closed tracheal system, so any link to low oxygen in the sediment is speculative.", [["FlyBase", "https://flybase.org/reports/FBgn0288433"]]]]
+},
+"CONTIG45:4149643": {
+ "fn": "Controls the release of transmitter at synapses.",
+ "for": ["Four other variants ≥ 20 dB lie within 5 kb in the same gene (|r| 0.41–0.65 with the top SNP, so only partly the same signal)."],
+ "against": ["A 1-bp homopolymer indel 17 kb away in the same gene (21.8 dB) didn't fully hold in raw reads."],
+ "hyp": [["Reproduction", "Fly mutants move abnormally, one is sterile, and expression is high in adult males. Swarming needs sustained, coordinated flight, so nerve and muscle performance could affect mating success at different densities. This fits the parents' generation.", [["FlyBase", "https://flybase.org/reports/FBgn0041605"]]]]
+},
+"CONTIG31:1355551": {"fn": "No gene within 10 kb.", "hyp": [["None", "There is no gene to build a hypothesis on."]]},
+"CONTIG39:3115869": {
+ "fn": "Arrestin-domain proteins; related ones help remove proteins from the cell surface.",
+ "for": ["Two other variants ≥ 20 dB lie within about 5 kb (|r| 0.61 and 0.68, just under the 0.70 cutoff)."],
+ "hyp": [["Food or starvation", "Related arrestin-domain proteins control which transporters and receptors stay on the cell surface, including nutrient transporters in yeast and mammals. Nothing is known for these copies."]]
+},
+"CONTIG33:1770736": {
+ "fn": "Removes ubiquitin from proteins; needed for lysosomes and autophagy.",
+ "hyp": [["Food or starvation", "Autophagy recycles cell contents during starvation, and flies lacking Usp8 in the fat body can't complete it. Food-limited generations could favour different versions.", [["Ubpy and autophagy", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4646453"]]], ["Reproduction", "It keeps germline cells connected in the ovary, and fly expression is high in testis. This fits the parents' generation.", [["FlyBase", "https://flybase.org/reports/FBgn0038862"]]]]
+},
+"CONTIG37:3751643": {"fn": "No fly or mosquito match.", "hyp": [["None", "The nearest gene (563 bp) has no known relatives."]]},
+"CONTIG37:6732714": {
+ "fn": "Transcriptional repressor; patterning of the embryo and bristles.",
+ "hyp": [["Food or starvation", "hairy lowers metabolism and is needed to survive low oxygen in flies. Dense generations could face low oxygen or food shortage as larvae. The gene is 6.3 kb away and the timing is the parents' generation, so the fit is loose.", [["Zhou et al. 2008", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2556400"]]]]
+},
+"CONTIG39:4267464": {
+ "fn": "Axonemal dynein heavy chain, in the hearing and stretch-sensing (chordotonal) neurons.",
+ "for": ["Another SNP ≥ 20 dB lies 336 bp away (|r| 0.45)."],
+ "against": ["Dismissed as chance on 2026-12-30: the SNP is synonymous, and no linked variant that could explain it was found, including filtered variants and insertions."],
+ "hyp": [["Other: sensing", "Fly mutants hear and move abnormally. Larvae could sense vibration or crowding through these neurons, but a synonymous SNP gives no route to an effect.", [["FlyBase", "https://flybase.org/reports/FBgn0287844"]]]]
+},
+"CONTIG40:3007625": {"fn": "Unknown.", "hyp": [["None specific", "Fly CG13954 has no known function, and its mutants are viable.", [["FlyBase", "https://flybase.org/reports/FBgn0033405"]]]]},
+"CONTIG27:172139": {
+ "fn": "Membrane protein (tetraspanin) that acts during egg development.",
+ "for": ["The SNP changes an amino acid to a very different one (C/R at 373)."],
+ "hyp": [["Reproduction", "Flies lacking Tsp66E and Tsp74F together make defective eggs. A change could affect egg number or quality in the parents' generation, which matches the timing.", [["FlyBase", "https://flybase.org/reports/FBgn0035936"]]]]
+},
+"CONTIG44:4204463": {
+ "fn": "Repairs DNA, including during meiosis.",
+ "hyp": [["Reproduction", "Fly mutants are partly sterile as females, which fits the parents' generation. But the SNP is 6.5 kb from the gene, and the match is only 22% identical.", [["FlyBase", "https://flybase.org/reports/FBgn0038827"]]]]
+},
+"CONTIG45:2050680": {
+ "fn": "Adds sugars to proteins in the endoplasmic reticulum.",
+ "hyp": [["None specific", "This is a general cell function. Fly mutants are viable but short-lived.", [["FlyBase", "https://flybase.org/reports/FBgn0037743"]]]]
+},
+"CONTIG15:181694": {
+ "fn": "Part of complexes that open chromatin and switch genes on (TRRAP).",
+ "hyp": [["None specific", "It affects many genes. Fly mutants affect the gonad and male germline stem cells, but the association is with larval abundance.", [["FlyBase", "https://flybase.org/reports/FBgn0053554"]]]]
+},
+"CONTIG44:7667355": {
+ "fn": "Enzyme that breaks down sugars (maltase).",
+ "hyp": [["Food or starvation", "Digesting carbohydrates from algae could matter most when food is scarce in crowded generations. The gene is 7.7 kb away, one of several maltase copies, and may not be the one affected.", [["FlyBase", "https://flybase.org/reports/FBgn0032381"]]]]
+},
+"CONTIG44:239070": {
+ "fn": "Secreted protein needed for normal nervous-system development and survival.",
+ "hyp": [["Other: development and survival", "Some fly mutants die during development, so a change could affect larval survival. Nothing ties it to density or food.", [["FlyBase", "https://flybase.org/reports/FBgn0011818"]]]]
+},
+"CONTIG38:383600": {
+ "fn": "Cell-surface receptor used by blood cells to engulf microbes.",
+ "against": ["Only 13 kb from CONTIG38:370,721, also larval, so the two may not be independent."],
+ "hyp": [["Other: immunity", "Infection could spread more in dense larval populations, favouring different immune variants. The project's test of parasite reads against the next change in abundance found nothing.", [["FlyBase", "https://flybase.org/reports/FBgn0010395"]]]]
+},
+"CONTIG28:39978": {"fn": "Zinc-finger transcription factor of unknown role; weak mosquito match (27%), no fly match.", "hyp": [["None specific", "Its targets are unknown."]]},
+"CONTIG37:6009609": {"fn": "No fly or mosquito match.", "hyp": [["None", "The gene has no known relatives."]]},
+"CONTIG43:1725172": {"fn": "No fly or mosquito match.", "hyp": [["None", "The gene has no known relatives."]]},
+"CONTIG44:11039463": {
+ "fn": "Dipeptidase: breaks down small peptides.",
+ "hyp": [["Food or starvation", "Digesting or recycling protein could matter when food is limited. Fly mutants are viable and fertile, and its role in digestion hasn't been shown.", [["FlyBase", "https://flybase.org/reports/FBgn0261804"]]]]
+},
+"CONTIG37:4484449": {
+ "fn": "Structural protein of the cuticle.",
+ "hyp": [["Food or starvation", "Larvae build new cuticle at each molt, so variants could affect growth or molting when food is short. Cuticle proteins form a large family, and this is one of many.", [["FlyBase", "https://flybase.org/reports/FBgn0035686"]]]]
+},
+"CONTIG37:4737867": {
+ "fn": "Receptor for lipid-carrying particles.",
+ "hyp": [["Food or starvation", "In flies it helps carry fat-body lipid particles into the brain, which tells the insulin-producing cells that food is available. Blocking this slows larval growth. This is the most direct food link on the list, and it fits larval timing; the evidence for the SNP itself is among the weakest here.", [["Brankatschk et al. 2014", "https://elifesciences.org/articles/02862"]]]]
+},
+"CONTIG45:5271725": {
+ "fn": "Cell-surface protein that connects nerve cells.",
+ "hyp": [["Other: nervous system", "It could affect larval wiring, with no known link to density. The gene is 8 kb away. See CONTIG38:370,721 for a gene from the partner family."]]
+},
+"CONTIG41:1568616": {
+ "fn": "Adaptor protein in many signalling pathways, including insulin and FoxO.",
+ "hyp": [["Food or starvation", "It holds back FoxO, the switch that slows growth and raises stress resistance when food is short. This is a plausible route to larval growth under crowding, and it fits larval timing; the evidence for the SNP itself is among the weakest here.", [["Nielsen et al. 2008", "https://flybase.org/reports/FBrf0207166.html"]]], ["Reproduction", "Some fly mutants are sterile in both sexes.", [["FlyBase", "https://flybase.org/reports/FBgn0020238"]]]]
+},
+"CONTIG11:74233": {
+ "fn": "Controls the cell's actin skeleton and synapses.",
+ "hyp": [["None specific", "This is a general cell function, also used in egg development. Nothing ties it to density.", [["FlyBase", "https://flybase.org/reports/FBgn0038320"]]]]
+},
+"CONTIG44:11338617": {
+ "fn": "Subunit of the receptor for the nerve transmitter acetylcholine.",
+ "for": ["A 1-bp insertion 7 kb away, just past the same gene, also reaches 29.9 dB for larval abundance."],
+ "hyp": [["Other: nervous system or toxins", "These receptors are the target of some insecticides and natural toxins, but no exposure is known for Mývatn. An effect on larval activity is also possible."]]
+}
+}

@@ -17,6 +17,17 @@ targets <- read_csv("_data/n21-repeat-screen-regions.csv",
             pos = 4267464L) |>
     mutate(id = paste0(contig, ":", pos), timing = unname(cov_nm[covariate]))
 stopifnot(nrow(targets) == 17, !anyDuplicated(targets$id))
+#' With `N21_EVIDENCE=1`: instead, the SNP leads of all regions >= 30 dB
+#' (`_R/n21-evidence-regions.R`), for the evidence summary page.
+evidence_run <- Sys.getenv("N21_EVIDENCE") == "1"
+if (evidence_run) {
+    targets <- read_csv("_data/n21-evidence-leads.csv", show_col_types = FALSE) |>
+        filter(type == "SNP") |>
+        mutate(rank = as.character(row_number()), .by = covariate) |>
+        transmute(covariate, rank, contig, pos = as.integer(pos),
+                  id = paste0(contig, ":", pos), timing = unname(cov_nm[covariate]))
+    stopifnot(!anyDuplicated(targets$id))
+}
 covs <- read_csv("_data/baypass-covariates-n21.csv", show_col_types = FALSE)
 covs <- covs[match(pools, covs$pool), ]
 stopifnot(identical(covs$pool, pools))

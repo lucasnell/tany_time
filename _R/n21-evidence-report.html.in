@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best-supported abundance regions</title>
+<meta name="claude:search" content="Ranked summary of the genome regions in pooled midge samples whose allele frequencies follow larval or adult abundance and that pass repeat and raw-read checks. Each entry lists evidence for and against, the closest fly and mosquito genes with links, and hypotheses about food, reproduction, or other causes. A ranked bar table leads to a list of entries that can be filtered by larval or adult.">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #14171a); --ink: light-dark(#15181b, #eceeef); --ink2: light-dark(#4c5358, #b4bbc0);
+  --rule: light-dark(#d9dddf, #333a3f); --soft: light-dark(#f3f5f6, #1d2226);
+  --lar: light-dark(#1f6fb8, #6db1ee); --adu: light-dark(#b4501a, #f0995f);
+}
+:root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 16px }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: clip }
+main { max-width: 1080px; margin: 0 auto; padding: 32px max(16px, 3vw) 64px }
+h1 { font-size: clamp(28px, 4.4vw, 40px); line-height: 1.1; margin: 0 0 14px; max-width: 24ch; text-wrap: balance }
+h2 { font-size: 23px; line-height: 1.2; margin: 44px 0 8px; text-wrap: balance }
+h3 { font-size: 18px; line-height: 1.3; margin: 0; overflow-wrap: anywhere }
+h4 { font-size: 14px; margin: 0 0 4px; color: var(--ink2); font-weight: 600 }
+p { margin: 0 0 10px; max-width: 72ch }
+a { color: var(--lar) }
+.sub { color: var(--ink2); font-size: 15px }
+ul { margin: 0; padding-left: 18px } li { margin: 0 0 4px }
+.key { background: var(--soft); padding: 14px 18px; margin: 18px 0 }
+.key p:last-child { margin: 0 }
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 }
+button { font: inherit; font-size: 15px; min-height: 44px; padding: 6px 16px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; border-radius: 4px }
+button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--lar); outline-offset: 2px }
+.row { display: grid; grid-template-columns: 28px minmax(0, 1.5fr) 58px 52px 52px minmax(90px, 1.2fr) minmax(0, 1.3fr); gap: 4px 12px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 14px; font-variant-numeric: tabular-nums }
+.row.head { font-size: 13px; color: var(--ink2); align-items: end; border-color: var(--ink2) }
+.row .n { text-align: right }
+.grp { font-weight: 600; font-size: 14px; padding: 16px 0 4px }
+.bar { display: flex; align-items: center; gap: 6px }
+.bar i { display: block; height: 12px; background: var(--c) }
+.t { color: var(--c); font-weight: 600 }
+.larval { --c: var(--lar) } .adult { --c: var(--adu) }
+.item { border-top: 2px solid var(--ink); padding: 16px 0 26px }
+.meta { font-size: 14px; color: var(--ink2); margin: 4px 0 12px; max-width: none }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; font-size: 15px }
+.genes { background: var(--soft); padding: 10px 14px; margin: 12px 0; font-size: 15px }
+.genes p { margin: 0 0 4px; max-width: none }
+.hyp { font-size: 15px } .hyp p { margin: 0 0 6px; max-width: 86ch }
+[hidden] { display: none !important }
+details { margin-top: 10px } summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600 }
+summary::before { content: "+"; width: 20px } details[open] > summary::before { content: "\2212" }
+.scroll { overflow-x: auto } table { border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums }
+th, td { text-align: left; padding: 4px 14px 4px 0; border-bottom: 1px solid var(--rule); vertical-align: top } th { color: var(--ink2); font-weight: 600 }
+footer { margin-top: 44px; border-top: 1px solid var(--rule); padding-top: 14px; font-size: 14px; color: var(--ink2) }
+code { font: 13px ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere }
+@media (max-width: 720px) {
+  .cols { grid-template-columns: 1fr }
+  .row { grid-template-columns: 24px minmax(0, 1fr) 52px minmax(80px, .8fr) }
+  .row > :nth-child(4), .row > :nth-child(5), .row > :nth-child(7) { display: none }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>One region stands out for abundance: CONTIG39 ~3.62 Mb</h1>
+<p>It follows <b class="adult t">adult</b> abundance (logN_adult1, the parents' generation, t−1), with 15 linked SNPs and indels that agree. Forty other regions also pass the repeat and raw-read checks, but on much thinner evidence: most rest on a single SNP or indel. Thirty-two of the 41 follow <b class="larval t">larval</b> abundance (logN_larval1, the sampled generation, t).</p>
+<div class="key">
+<p><b>None of these is statistically significant.</b> The 21-pool runs have no null distribution to test against. The checks rule out technical errors; they don't show that an association is real.</p>
+<p><b>The hypotheses are speculation.</b> They were written after the genes were known, and a plausible story can be told for most genes. They played no part in the order.</p>
+</div>
+
+<h2>How regions were chosen and ordered</h2>
+<p>These rules were set before the checks were run on the full list.</p>
+<ul class="sub">
+<li><b>Grouping:</b> SNPs and indels with a median Bayes factor (BF) ≥ 20 dB for the same abundance measure are one region if each is within 5 kb of the next. Read depth had to be at least half the genome's median.</li>
+<li><b>Included:</b> regions whose top SNP or indel reaches 30 dB.</li>
+<li><b>Passing:</b> the top one is in sequence that occurs once in the genome, and allele frequencies counted straight from the reads agree with the mapped ones (r ≥ 0.7) and keep at least two-thirds of the correlation with abundance.</li>
+<li><b>Order:</b> first by how many other strong variants are linked to the top one (three or more, one or two, or none), then by its correlation with abundance in raw reads.</li>
+</ul>
+<div class="scroll" style="margin-top:12px"><table id="fun"></table></div>
+
+<h2>The 41 regions, in order</h2>
+<p class="sub">Linked: other SNPs or indels ≥ 20 dB whose frequencies follow the top one (|r| ≥ 0.70). Bars: strength of the correlation with abundance in raw reads. Select a region to go to its details.</p>
+<p class="sub">CONTIG43:2,441,175 is second because the order was fixed beforehand, not because it is convincing: its three linked SNPs are all within 100 bp of it, and its correlation in raw reads is among the lowest here. Its neighbours in the list have better support in other ways.</p>
+<div class="filter" role="group" aria-label="Show regions for"><button id="f-all" data-f="all" aria-pressed="true">Both</button><button id="f-larval" data-f="larval" aria-pressed="false">Larval (t)</button><button id="f-adult" data-f="adult" aria-pressed="false">Adult (t−1)</button></div>
+<div id="index"></div>
+
+<h2>Evidence, genes, and hypotheses</h2>
+<p class="sub">r: correlation between allele frequency and abundance across pools; its sign depends only on which allele is counted. “Best match both ways” means that the two genes are each other's closest match, which suggests direct counterparts.</p>
+<div id="items"></div>
+
+<h2>Regions that didn't pass</h2>
+<p>These 64 also reached 30 dB, including many at the highest BF possible (60.0 dB). They shouldn't be interpreted without more work.</p>
+<details><summary>Show the 64 regions</summary><div class="scroll"><table id="fail"></table></div></details>
+
+<h2>What applies to every region</h2>
+<ul>
+<li>Regions were picked for high BFs, so their correlations with abundance are overestimated.</li>
+<li>Linked variants are easy to find: 54% of random SNPs have at least three. What is unusual at CONTIG39 ~3.62 Mb is how many of them are also strong.</li>
+<li>The checks were run on each region's top SNP or indel, not on every variant in it.</li>
+<li>“Nearest gene” is only a guess at the gene involved, more so when it is several kb away.</li>
+<li>Food is a natural candidate for the larval associations, because <i>T. gracilentus</i> crashes are thought to follow from larvae exhausting their algal food (<a href="https://ives.labs.wisc.edu/pdf/Ives_et_al._2008.pdf">Ives et al. 2008</a>). But anything else that changes with abundance would look the same here.</li>
+</ul>
+<footer>
+<p>21 pools (20 for adult abundance); abundance is log(1 + SN + KS trap counts); BFs are medians of 10 BayPass runs. Fly matches: best BLASTP hit in <i>D. melanogaster</i>. Mosquito matches: best BLASTP hit in <i>Anopheles gambiae</i> (UniProt UP000007062). Gene functions: FlyBase FB2026_03 unless linked otherwise; papers were read as abstracts or summaries only.</p>
+<p>Scripts: <code>_R/n21-evidence-regions.R</code>, <code>-genes.R</code>, <code>-summary.R</code>, <code>-report.R</code>. Data: <code>_data/n21-evidence.csv</code>, <code>_data/n21-evidence.txt</code>. December 31, 2026.</p>
+</footer>
+</main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+{
+const D = JSON.parse(document.getElementById("data").textContent), $ = i => document.getElementById(i);
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const fx = (x, d) => x.toFixed(d).replace("-", "−"), aid = i => i.id.replace(":", "-").toLowerCase();
+const T = { larval: "Larval", adult: "Adult" };
+const G = { 1: "Three or more linked variants", 2: "One or two linked variants", 3: "No linked variant" };
+const url = u => `<a href="${esc(u)}">`;
+$("fun").innerHTML = "<tr><th>Abundance</th><th>Regions ≥ 30 dB</th><th>Not repeated</th><th>Also hold in raw reads</th></tr>" +
+  D.funnel.map(f => `<tr class="${f.timing}"><td class="t">${T[f.timing]}</td><td>${f.all}</td><td>${f.unrep}</td><td>${f.pass}</td></tr>`).join("");
+const gname = i => !i.genes.length ? "None within 10 kb" : [...new Set(i.genes.map(g => g.sym || g.agap || g.g))].join(", ");
+let h = '<div class="row head"><span></span><span>Region or top variant</span><span>Stage</span><span class="n">BF (dB)</span><span class="n">Linked</span><span>|r|, raw reads</span><span>Nearest gene or its relative</span></div>', t = 0;
+for (const i of D.items) {
+  if (i.tier !== t) { t = i.tier; h += `<div class="grp">${G[t]}</div>`; }
+  h += `<div class="row ${i.timing}" data-t="${i.timing}"><span class="n">${i.rank}</span><span><a href="#${aid(i)}">${esc(i.where)}</a></span><span class="t">${T[i.timing]}</span><span class="n">${fx(i.bf, 1)}</span><span class="n">${i.linked}</span><span class="bar"><i style="width:${Math.abs(i.r_raw) * 75}%"></i>${Math.abs(i.r_raw).toFixed(2)}</span><span>${esc(gname(i))}</span></div>`;
+}
+$("index").innerHTML = h;
+const gene = g => {
+  const at = g.dist === 0 ? "" : ` (${g.dist.toLocaleString("en-US")} bp away)`;
+  const fly = g.fbgn ? `fly ${url("https://flybase.org/reports/" + g.fbgn)}${esc(g.sym)}</a>${g.full && g.full !== g.sym ? ", " + esc(g.full) : ""} (${g.pid}% identical${g.rbh ? ", best match both ways" : ""})` : "no fly match";
+  const mos = g.agap ? `mosquito ${url("https://vectorbase.org/vectorbase/app/record/gene/" + g.agap)}${esc(g.agap)}</a> (${g.apid}%${g.arbh ? ", best match both ways" : ""})` : "no mosquito match";
+  return `<p><b>${esc(g.g)}</b>${at}: ${fly}; ${mos}</p>`;
+};
+$("items").innerHTML = D.items.map(i => {
+  const n = [i.n_snp && `${i.n_snp} SNP${i.n_snp > 1 ? "s" : ""}`, i.n_indel && `${i.n_indel} indel${i.n_indel > 1 ? "s" : ""}`].filter(Boolean).join(" and ");
+  return `<section class="item ${i.timing}" id="${aid(i)}" data-t="${i.timing}"><h3>${i.rank}. ${esc(i.where)}</h3>
+<p class="meta"><span class="t">${T[i.timing]} abundance (${i.timing === "larval" ? "t" : "t−1"})</span> · ${i.single ? "Single " + i.kind : `${n} ≥ 20 dB; top ${i.kind}: ${esc(i.lead)}`} · ${esc(i.cons)}</p>
+<div class="cols"><div><h4>Evidence for</h4><ul>${i.pro.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>Evidence against</h4><ul>${i.anti.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
+<div class="genes"><h4>${i.genes.length > 1 ? "Genes" : "Gene"}</h4>${i.genes.length ? i.genes.map(gene).join("") : ""}<p>${esc(i.fn)}</p></div>
+<div class="hyp"><h4>Hypotheses</h4>${i.hyp.map(x => `<p><b>${esc(x[0])}:</b> ${esc(x[1])}${x[2] ? " (" + x[2].map(l => url(l[1]) + esc(l[0]) + "</a>").join(", ") + ")" : ""}</p>`).join("")}</div></section>`;
+}).join("");
+$("fail").innerHTML = "<tr><th>Top variant</th><th>Abundance</th><th>BF (dB)</th><th>Why</th></tr>" + D.fail.map(f => `<tr class="${f.timing}"><td>${esc(f.lead)}</td><td class="t">${T[f.timing]}</td><td>${fx(f.bf, 1)}</td><td>${esc(f.why)}</td></tr>`).join("");
+const bs = document.querySelectorAll(".filter button");
+bs.forEach(b => b.addEventListener("click", () => {
+  bs.forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll("[data-t]").forEach(e => { e.hidden = b.dataset.f !== "all" && e.dataset.t !== b.dataset.f; });
+  document.querySelectorAll(".grp").forEach(g => { let n = g.nextElementSibling, any = false; while (n && !n.classList.contains("grp")) { any = any || !n.hidden; n = n.nextElementSibling; } g.hidden = !any; });
+}));
+}
+</script>
+</body>
+</html>

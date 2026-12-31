@@ -26,7 +26,9 @@
 #'
 #' Cache: `_data/snp-reads-n21/` (git-ignored). Writes
 #' `_data/n21-snp-raw-reads.txt`, `.csv` (per anchor), and
-#' `_data/n21-snp-raw-reads-pools.csv` (counts per pool).
+#' `_data/n21-snp-raw-reads-pools.csv` (counts per pool). With
+#' `N21_EVIDENCE=1`, checks the SNP leads of `_R/n21-evidence-regions.R`
+#' instead; cache and outputs then end in `-evidence`.
 #'
 library(tidyverse)
 source("_R/data-dir.R")
@@ -34,7 +36,8 @@ source("_R/n21-top-snps.R")
 options(width = 160)
 
 anc_len <- 20L; pad <- 15L; max_edit <- 3L
-cache_dir <- "_data/snp-reads-n21"
+sfx <- if (evidence_run) "-evidence" else ""
+cache_dir <- paste0("_data/snp-reads-n21", sfx)
 dir.create(cache_dir, showWarnings = FALSE)
 trim_dir <- c("/Volumes/lan_images4/ill/dna/trimmed",
               "/Volumes/LAN_4TB_SSD/sequencing/ill/dna/trimmed")
@@ -162,7 +165,7 @@ per_pool <- calls |>
     left_join(mapped, by = c("id", "pool")) |>
     left_join(cov_l, by = c("pool", "covariate")) |>
     mutate(raw_f = if_else(n_ref + n_alt >= 5, n_alt / (n_ref + n_alt), NA))
-write_csv(select(per_pool, -covariate), "_data/n21-snp-raw-reads-pools.csv")
+write_csv(select(per_pool, -covariate), paste0("_data/n21-snp-raw-reads-pools", sfx, ".csv"))
 
 per_anchor <- per_pool |>
     group_by(id, side) |>
@@ -214,9 +217,9 @@ verdict <- res |>
 res <- res |> left_join(verdict, by = "id") |>
     mutate(o = as.integer(if_else(rank == "Dhc1", "11", rank))) |>
     arrange(desc(timing), o, side) |> select(-o)
-write_csv(res, "_data/n21-snp-raw-reads.csv")
+write_csv(res, paste0("_data/n21-snp-raw-reads", sfx, ".csv"))
 
-out <- "_data/n21-snp-raw-reads.txt"
+out <- paste0("_data/n21-snp-raw-reads", sfx, ".txt")
 r2 <- \(x) mutate(x, across(where(is.double), \(v) round(v, 2)))
 sink(out)
 cat("Raw-read check of the top 21-pool SNPs (`_R/n21-snp-raw-reads.R`,",

@@ -24,6 +24,17 @@
       linked SNPs (13 of 27 >= 20 dB; <= 2 elsewhere). Both are
       in the 21-pool SNP report page (artifact) with numbered notes.
       Owner, 2026-12-30: the Dhc1 association is dismissed as chance.
+      All checks together (2026-12-31, `_data/n21-other-regions.txt`):
+      besides CONTIG39 ~3.62 Mb, only CONTIG44:10,849,538 (adult; in the
+      Patched-related gene) passes everything, with thinner support
+      (2 amino-acid changes 3 bp apart; r -0.61; 9.8 dB with 17 pools);
+      CONTIG39:2,621,670 (adult; intergenic) has one linked SNP but a
+      high-BF indel 57 bp away that also holds in raw reads.
+      Extended to all 105 regions >= 30 dB (2026-12-31,
+      `_data/n21-evidence.txt`; the top-10 larval list had been cut among
+      ~12 regions tied at the BF ceiling): 41 pass the repeat and raw-read
+      checks (32 larval, 9 adult); only CONTIG39 ~3.62 Mb has many linked
+      strong variants. Summary page: `_plots/n21-evidence-report.html`.
 - [ ] **What could the CONTIG39 ~3.62 Mb genes do (owner,
       2026-12-30)?** g_7010-7012 are CRAL-TRIO (Sec14-like) proteins,
       which carry small lipids inside cells; best fly match CG3823, whose
